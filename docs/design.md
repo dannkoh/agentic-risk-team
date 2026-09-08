@@ -1,125 +1,94 @@
 # Design checkpoint
 
-**8 September 2026.** This note preserves the project discussion and the earlier uploaded-file audit. Agreed scope, working proposals and unresolved choices are distinguished below. The statistical formulation and agent policies are not yet final.
+8 September 2026. The scope is agreed. Prediction targets, model choices and action policies remain provisional.
 
-## 1. Scope
+## Scope
 
-The project studies risk management for cryptocurrency perpetual futures. It is a contained subsystem of a larger trading architecture; it does not generate alpha, choose assets or operate a complete trading strategy. Initial development and evaluation are offline.
+The project studies a risk subsystem for cryptocurrency perpetual-futures accounts through offline evaluation. An external trading process supplies exposure changes and retains responsibility for alpha generation and profit taking. The risk team combines calculated constraints with forecasts of position and account risk, monitors accepted exposure and retrieves experience from earlier decisions.
 
-The agreed direction is to use real, public account-linked histories, preserving both position and account context. Two accounts facing the same market can reasonably receive different decisions because their exposure and collateral differ. Account identifiers are for reconstruction and evaluation; predictive inputs should describe the account's state rather than the owner's identity.
+Public account-linked histories are the preferred data source. Account identifiers support reconstruction and evaluation. Model inputs describe exposure, collateral and market conditions. Stop-loss and take-profit instructions can be inputs where their historical availability is established.
 
-Current quantities and hard constraints are calculated directly. ML estimates uncertain future risk. The preferred retrospective decision point is immediately before acquiring additional exposure, using the account state then. This is a proposed replay interface, not evidence that historical resting orders could have been intercepted at that instant.
+## Data
 
-## 2. Trajectories, examples and horizons
+The earlier local audit examined a [third-party BTC account export](https://github.com/pystashell/track_paul_btc_hyperliquid_trade/tree/646df2b5390392fdc7f5c307840100fbfa5da178).
 
-An account history is a trajectory containing orders, fills, positions and cash movements. Preserve that trajectory before constructing model examples. One account need not become one fixed-length training vector, and one fill need not represent one independent trading decision.
-
-The working proposal creates gate examples at exposure increases and at the opening portion of a reversal. The model may consume a state snapshot with trailing features or a history window; the representation remains open. Multiple partial fills from one order require explicit grouping. Reductions and closures remain in the trajectory, while an idle interval does not end an episode if exposure is still open. Stop-loss and take-profit instructions are inputs only when their historical availability is established.
-
-Monitoring examples would be drawn while exposure remains active. Event-driven versus periodic observation is unresolved. Accounts trading during the same event provide different portfolio states but share market conditions, so sample counts must distinguish accounts, decisions and market periods.
-
-The desired forecast range spans minutes through longer holding periods. Use several supported horizons without forcing trades to close at those horizons. Input lookback windows and forecast horizons are separate choices. Maintain a compact multiscale feature set covering market behaviour, funding or liquidity where available, current exposure and collateral. Standard indicators need implementation settings, not lengthy derivations in the proposal.
-
-**Unresolved target semantics:** a later trade or transfer changes the account being forecast. We have discussed ending a decision interval at the next relevant action and treating longer outcomes as censored. Survival or time-to-event modelling is a candidate, not an adopted solution. Its assumptions need checking because account actions may themselves respond to risk. An interval ending without an observed event must not automatically become a long-horizon safe label. Distinguish forecasts of the observed trading process from risk under hypothetical unchanged exposure.
-
-## 3. Risk-team design
-
-### Gate and risk forecasts
-
-The gate combines policy-defined constraints with a learned position-and-account risk profile. Exposure, concentration and margin quantities should be calculated from available state under the applicable account mode. Calculable limits need no learned substitute, and passing them does not guarantee that a position is safe.
-
-Candidate forecast families are recorded below. These are not a commitment to a particular number of output heads.
-
-| Scope | Candidate quantities |
+| Check | Recorded finding |
 |---|---|
-| Position | Future downside or adverse-PnL quantiles, loss-threshold probabilities and adverse excursion. |
-| Account | Equity loss or drawdown, margin-buffer deterioration and excessive margin utilisation. |
-| Severe outcomes | Near-liquidation or own-account liquidation, if definitions and sufficient observations are available. |
+| Executions | 341 fills across 203 executed orders. |
+| Positions | All fills were quantity-consistent after resolving timestamp ties; reconstructed positions matched 47 checkpoints. |
+| Exposure segments | Ten completed directional segments and one still open under the audit's constant-sign convention. |
+| Liquidations | All 37 fill annotations identified other accounts as liquidated. |
+| Capital | Two deposits totalled 99,999.804 USDC; inventory accounting reproduced the final saved balance. |
 
-Several thresholds or horizons can be derived from a distribution or time-to-event formulation instead of separate unrelated classifiers. The model output may contain probabilities, quantiles and other estimates; they should not all be labelled probabilities. Each retained output needs an operational definition, an observable target and a role in a decision. Final targets, loss functions and consistency checks are TODOs.
+These checks establish internal consistency. Authentication against the exchange and completeness remain unverified. The export lacks continuous market history and explicit account-mode history. Funding includes daily aggregates. Balance reconciliation used the publisher's account-mode convention and retained small discrepancies at some checkpoints. The segment count is an audit convention; training units remain to be defined.
 
-The starting gate policy is hard checks followed by explicit tolerances on selected forecasts. Tolerances are development choices to validate. A secondary learned policy is optional; an LLM is not required on the fast gate path.
+The next source is [Hyperliquid's official historical archive](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data). Its object inventory, usable coverage and access costs have not been checked. Start with a small overlapping sample of fills, non-trade events and market observations. Verify starting balances, concurrent positions, cash movements, account modes and pricing inputs before selecting accounts. Preserve source files and hashes. Five years of coverage and a storage budget remain unconfirmed.
 
-### Live monitor
+## Learning task
 
-The working proposal is an exception-driven monitor with three operational states:
+Preserve each account as a chronological trajectory. The proposed gate dataset samples decisions immediately before exposure increases, including the opening portion of reversals. Grouping partial fills into decisions requires an explicit rule. Reductions and closures remain in the history, and idle periods remain relevant while positions are open. The input representation may use trailing features or a history window.
 
-| State | Proposed handling |
+Execution-time gating is a retrospective assumption. Resting orders can acquire exposure long after submission; the replay must specify how a gate decision affects their fills. A live implementation would require a separate execution interface.
+
+Forecasts should cover both the affected position and the account across several supported horizons. Candidate quantities include downside quantiles, loss-threshold probabilities, account drawdown and margin-buffer deterioration. Near-liquidation and liquidation targets depend on sufficient labelled events. Exact targets and horizons follow the data audit. Longer forecasts require adequate follow-up; a forecast horizon does not prescribe when a position must close.
+
+Use a compact multiscale feature set describing market behaviour, exposure and collateral. Input lookback windows and forecast horizons are separate choices. Record standard indicator settings in the implementation.
+
+Later trades or transfers change the exposure being forecast. We must choose how targets treat those actions. Ending an observation at the next action may introduce informative censoring because the trader can respond to deteriorating risk. Survival modelling remains a candidate to assess. A truncated observation cannot be labelled safe for the unobserved remainder of a horizon.
+
+## Gate and monitor
+
+The gate calculates current exposure, concentration and margin quantities under the applicable account rules. It combines these checks with learned forecasts and explicit risk tolerances. The initial policy uses numerical thresholds; tolerance selection remains part of model development.
+
+The proposed monitor has three states:
+
+| State | Handling |
 |---|---|
-| Routine | Update risk and continue without an LLM call. |
-| Deteriorating | Let an agent inspect the state, forecasts and relevant prior experience before choosing a permitted action. |
-| Hard breach | Apply a specified mandatory response that the agent cannot override. |
+| Routine | Update risk numerically and continue. |
+| Deteriorating | Let the agent inspect current state, forecasts and retrieved experience before choosing an allowed action. |
+| Hard breach | Apply a predefined response that the agent cannot override. |
 
-The suggested actions are continue, reduce or close. Fixed reduction fractions were discussed as examples, not selected settings. The response must be checked against the resulting account state; no action is assumed to guarantee loss containment. Account-level action allocation, stale-data handling, response latency and fallback behaviour remain TODOs. The monitor cannot originate speculative exposure and has no profit-taking mandate.
+Candidate actions are continue, reduce and close. Each action must be checked against the resulting account state. Observation cadence, reduction sizes, breach responses and fallback behaviour remain open. The agent's authority is limited to risk management.
 
-A deterministic monitor should receive the same risk forecasts, observations and permitted actions. This is the main comparison for deciding whether agent reasoning adds value beyond a numerical policy.
+Compare this monitor with a deterministic policy using the same observations, forecasts and permitted actions.
 
-### Reflection and retrieval
+## Reflection memory
 
-The preferred role for reflection is to support the live monitor through queryable experience. Numerical model retraining remains a separate scheduled process using matured labels. Reflection does not automatically rewrite model weights or relax hard limits.
-
-Each memory should retain the decision context, forecasts, action and outcome with source references. Quantitative fields are computed from records. Agent-written fields are a short diagnosis, a tentative lesson and its uncertainty. An observed historical outcome and a counterfactual replay outcome must be labelled separately; an untested alternative action has no known outcome.
-
-A provisional memory record contains:
+Reflection supports the monitor through compact records of completed risk decisions. Each record should contain:
 
 ```text
-identity: episode reference, decision time, outcome window, available_at
-context: account and position state, market features, forecasts
-action: selected action, policy/model versions
-outcome: measured result, observed-or-replayed status, data-quality flags
-reflection: diagnosis, short lesson, uncertainty
-provenance: references to the supporting records
+reference: episode, decision time, outcome window, available_at
+context: account state, position state, market features, forecasts
+action: decision and policy/model versions
+outcome: measurements, observed or replayed, data-quality flags
+reflection: short diagnosis, tentative lesson, uncertainty
+sources: supporting record references
 ```
 
-Only memories available before the current decision may be retrieved. Start with eligibility filters and numerical similarity using features scaled on past data. Optional semantic ranking can select a few concise records from those candidates. Similarity features, retention rules and retrieval budget remain open; no particular database or embedding service is selected.
+Measurements come from recorded data or an explicitly defined replay. The agent supplies the diagnosis and lesson. Untested alternative actions have no known outcome.
 
-Evaluate the same monitor with no memory, raw numerical experience and reflected experience. Irrelevant or shuffled reflections are a possible negative control. Keep model updates, information access and agent budgets comparable so that extra retraining is not mistaken for a benefit from reflection.
+Retrieve only records whose outcomes were available before the current decision. Begin with eligibility filters and numerical similarity using preprocessing fitted on past data. Text-based ranking is optional. The retrieval budget and storage implementation remain open.
 
-## 4. Data evidence and archive plan
+Evaluate the same agent with no memory, raw numerical records and reflected records. Shuffled reflections are an optional control. Numerical model retraining uses matured labels on a separate schedule so that its contribution can be distinguished from memory retrieval. Reflections cannot relax hard limits.
 
-The earlier full-file audit examined a user-uploaded, third-party Hyperliquid account export at repository revision `646df2b5390392fdc7f5c307840100fbfa5da178` [1]. Its reported findings were:
+## Evaluation
 
-| Check | Result in that archive |
-|---|---|
-| Coverage | One BTC account; 341 fills and 203 executed orders. |
-| Position reconstruction | All fills consistent after resolving timestamp ties; quantities match all 47 position checkpoints. |
-| Directional segments | Ten completed through reversals and one still open, under the audit's constant-sign convention. |
-| Liquidation annotations | 37 fills identify other accounts as liquidated; no own-account liquidation in those fills. |
-| Capital | Two recorded deposits total 99,999.804 USDC. Inventory accounting reproduces the final saved balance. |
-| Missing information | No continuous market-price history, incomplete intraday funding detail and no explicit account-mode history. |
+Split all accounts globally by time. Exclude training examples whose outcome windows overlap held-out periods and fit preprocessing on training data. An additional test can hold out accounts in a later period. Report account counts and market-period coverage alongside the number of decisions.
 
-These are internal consistency findings, not independent exchange authentication or proof of completeness. Some balance checks retained small discrepancies. Equity reconciliation used a publisher-specific account-mode convention and prices inferred from the snapshots; it is not a general multi-account accounting implementation. The directional segments are an audit convention, not the final training units.
+At each decision, the gate and monitor can use only information then available. Outcome labels may use later observations. Retrieval must respect memory availability times. Historical data delays and gaps need explicit treatment.
 
-The local evidence was saved as `full_account_audit/audit_report.md` and `full_account_audit/results/summary.json` during the prior audit. The full audit bundle and raw data are not included in this documentation checkpoint. The input ZIP SHA-256 is `68dfcc395f809ecdf415449aed78642f44c8de8d3e685229d676f1067ad29126`.
+Candidate measures include calibration, risk-event detection, drawdown, tail loss, breaches and retained exposure or return. Sharpe requires a defined account-return series and cash-flow treatment. Compare calculated limits, simple learned models and agent policies under comparable information and execution assumptions. Stress-period evaluation should include adverse moves in both directions.
 
-The next source to investigate is Hyperliquid's documented S3 history [2], including account-linked fills, non-trade events and matching market observations. No S3 objects have yet been inventoried or downloaded in this project. Five years of coverage, a storage estimate and download costs have not been established. The GitHub export's omissions must not be attributed automatically to S3.
+Forecast evaluation and account-policy replay are separate experiments. Rejecting an opening or closing early changes the simulated account. Rules for subsequent instructions, collateral and execution costs must therefore be specified. Recorded trader actions do not reveal how the trader would respond to our interventions. Claims about improved performance depend on those replay assumptions.
 
-Begin with a small overlapping period. Measure object sizes and coverage before bulk transfer. Check schemas, ordering, initial account state, cash movements, account modes and historical pricing or margin inputs. Cross-margin reconstruction must account for relevant simultaneous exposures. Preserve source files and hashes, keep unknown fields unknown and clarify redistribution terms before publishing data.
+## Pending work
 
-## 5. Evaluation and information boundaries
+- [ ] Inventory a bounded archive period and estimate download size and cost.
+- [ ] Establish account reconstruction, decision grouping and label definitions.
+- [ ] Specify baselines, tolerances and replay accounting.
+- [ ] Implement reconstruction tests before the model and agent experiments.
+- [ ] Revise the proposal after these choices are settled; retain citations in `refs.bib`.
 
-The study asks whether a risk overlay reduces downside while retaining useful exposure and returns. Rejecting every proposal is not sufficient evidence of usefulness. Candidate measures include risk-forecast calibration, event detection, tail loss, drawdown, breaches, retained exposure, intervention costs and return. Sharpe may be a secondary account-level measure once return accounting and cash flows are defined.
+Setup, code layout and results will be added with implementation.
 
-Compare calculated limits, simple learned risk models, the learned gate, a deterministic monitor and the agent with and without memory. Specific baselines and matched budgets remain TODOs. Report results across accounts and market periods, including defined stress periods. Do not identify operators as retail or institutional without evidence.
-
-Split globally by time, exclude training examples whose outcomes reach into held-out periods and fit preprocessing on past data. Later-time unseen-account evaluation is an additional test. Future observations may form labels, but the gate, monitor and retrieval store may use only information available at their respective decision times. Historical publication delays, missing data and memory maturity need explicit treatment. Long-horizon predictions require adequate follow-up; more rows do not establish that support.
-
-Forecast testing and full-account policy replay are separate experiments. After a rejected opening or an early exit, simulated account state differs from history. Rules for subsequent orders, reductions, collateral and costs remain unresolved. Historical trader actions are not known responses to our intervention, and recorded fills do not establish counterfactual execution prices. No replay-performance claim should precede those definitions.
-
-## 6. Next checkpoint
-
-- [ ] **Archive pilot:** inventory a bounded period, check overlap and estimate download size/cost before scaling.
-- [ ] **Dataset definition:** determine reconstructable accounts, available state, decision grouping, target semantics and supported horizons.
-- [ ] **Baseline implementation:** specify tolerances and accounting, then build reconstruction tests and a simple gate/monitor comparison.
-- [ ] **Agent experiment:** implement bounded retrieval and reflection only after numerical outcomes can be reproduced.
-- [ ] **Paper:** condense the confirmed design into the proposal, retain a feature table and keep equations for study-specific definitions. Verify related-work claims and maintain citations in `refs.bib`.
-
-Code layout, setup commands, final schema, numerical settings and results remain placeholders. Add files when needed by a working component rather than scaffolding the whole system now.
-
-### Sources and provenance
-
-[1] [Pinned account-export repository](https://github.com/pystashell/track_paul_btc_hyperliquid_trade/tree/646df2b5390392fdc7f5c307840100fbfa5da178). The numerical findings above summarise the earlier local audit of the uploaded ZIP, not claims taken from the publisher's README.
-
-[2] [Hyperliquid historical-data documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data). Starting point identified in the earlier source review; access, schemas, coverage and charges must be rechecked during the pilot.
-
-Agent-memory papers discussed as possible related work: [Reflexion](https://arxiv.org/abs/2303.11366) and [Generative Agents](https://arxiv.org/abs/2304.03442). They are conceptual references, not evidence that reflection improves this financial-risk task. A task-specific literature review remains pending.
+Related work to review: [Reflexion](https://arxiv.org/abs/2303.11366) and [Generative Agents](https://arxiv.org/abs/2304.03442).

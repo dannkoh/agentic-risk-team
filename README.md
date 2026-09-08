@@ -1,31 +1,27 @@
 # Cryptocurrency Agentic Risk Team
 
-A CS8001 coursework project investigating a risk-management subsystem for cryptocurrency perpetual-futures accounts. The proposed system receives exposure changes from an independent trading process, assesses their risk and monitors accepted positions. Alpha generation and profit-taking decisions remain outside its remit.
+A CS8001 coursework project on risk management for cryptocurrency perpetual-futures accounts. Proposed exposure changes come from an external trading process. The risk team assesses both position and account risk.
 
-**Status:** design checkpoint, 8 September 2026. One published account archive has undergone an offline consistency audit. The official archive pilot, training dataset and risk-system evaluation are pending. No performance improvement is claimed.
+## Status
 
-## Working design
+Design stage. A published account export has undergone a consistency audit. Official archive collection, model development and evaluation are pending.
 
-| Component | Responsibility |
+## Components
+
+| Component | Role |
 |---|---|
-| Pre-exposure risk gate | Combine calculated constraints with learned forecasts of position and account risk before an exposure increase. |
-| Live risk monitor | Reassess accepted exposure as information arrives and choose permitted risk actions. |
-| Reflection memory | Turn completed, traceable risk episodes into compact experience that the monitor can retrieve. |
+| Pre-exposure gate | Combine calculated limits with learned risk forecasts before accepting additional exposure. |
+| Live monitor | Reassess open positions and choose permitted risk actions. |
+| Reflection memory | Store reviewed outcomes for retrieval during later monitoring decisions. |
 
-The model should support several risk quantities and forecast horizons. Their definitions will depend on the observations the data can support. Forecast horizons do not impose a maximum holding period on a trader.
+The [design note](docs/design.md) records the working architecture, audit findings and unresolved choices.
 
-The current monitor proposal uses automatic handling for routine states, an agent for deteriorating states and mandatory handling of hard breaches. Thresholds, reduction sizes and the precise action policy remain open.
+## Next step
 
-## Design and evidence
+Inspect a small overlapping sample of account events and market history from the official archives. Use the findings to define the dataset and prediction targets.
 
-[Design checkpoint](docs/design.md) records the agreed scope, working proposals, previous audit findings and unresolved decisions. It is the working reference for development. Update it when decisions change rather than maintaining parallel specifications.
+## Development
 
-## Next work
+Setup: TODO. Implementation: TODO. Results: TODO.
 
-- [ ] Audit a small overlapping sample of official account-event and market archives, including coverage and download size.
-- [ ] Establish reconstructable account state and define decision times, risk targets and valid forecast horizons.
-- [ ] Implement reconstruction checks and simple baselines before adding the monitor and reflection experiments.
-
-Implementation and setup instructions: **TODO**. Dataset specification: **TODO after the archive pilot**. Experimental results: **TODO**.
-
-This checkpoint contains documentation only. Add code and tests when there is a working component to maintain. Keep raw archives, credentials and generated outputs outside version control. The Overleaf proposal will be revised after the data-dependent decisions are settled.
+Keep raw data, credentials and generated outputs outside version control.
