@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.aws/
+.env
+.env.*
+credentials
+credentials.*
+*.pem
+*.key
