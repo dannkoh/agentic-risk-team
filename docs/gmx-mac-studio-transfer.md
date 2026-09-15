@@ -1,5 +1,7 @@
 # Moving the GMX work to the Mac Studio
 
+**Current collection instructions:** follow the [final GMX/Binance collection handover](gmx-binance-collection-handover.md), agreed 15 September. It supersedes the acquisition scope in the older brief and in the frozen reference archive. If the archive has already been transferred, fetch the new document without downloading or extracting the archive again.
+
 The source, reports and compressed reference evidence are on GitHub branch `codex/gmx-mac-studio-handoff`. The archive is `handoff/gmx-reference-evidence-2026-09-14.tar.gz`. It includes a matching source snapshot as well, so it can be used as a standalone handoff. This one reference archive is being included in Git at the user's explicit request; future bulk acquisitions still belong on the Mac Studio, outside Git.
 
 ## Get the source from GitHub
@@ -13,7 +15,7 @@ cd agentic-risk-team
 
 If an agent already has a checkout, fetch `origin` and inspect the working tree before bringing in this branch. Preserve its existing work; do not reset or overwrite local changes. The branch contains the reports, collection brief and scripts missing from the original two-file checkout.
 
-Read [the collection brief](gmx-mac-studio-data-collection-brief.md). This is still a collection/research checkpoint, not a completed five-year dataset or a ready full-history downloader.
+Read [the current collection handover](gmx-binance-collection-handover.md). This is still a collection/research checkpoint, not a completed five-year dataset or a ready full-history downloader.
 
 ## Open the cached evidence
 
@@ -40,4 +42,4 @@ Treat the transferred audit/recovery directories as frozen evidence. Some old he
 
 ## Tell the receiving agent
 
-The fuller source is in `dannkoh/agentic-risk-team`, branch `codex/gmx-mac-studio-handoff`. Read `docs/gmx-mac-studio-transfer.md` and `docs/gmx-mac-studio-data-collection-brief.md`. The tracked `handoff/gmx-reference-evidence-2026-09-14.tar.gz` archive supplies the ignored `.local` evidence and a source snapshot. Verify it before using it, preserve any work already done on the Mac Studio, and continue the collection brief using the recovered reports and scripts instead of repeating the source investigation.
+The fuller source is in `dannkoh/agentic-risk-team`, branch `codex/gmx-mac-studio-handoff`. Read `docs/gmx-mac-studio-transfer.md` and the current `docs/gmx-binance-collection-handover.md`. The tracked `handoff/gmx-reference-evidence-2026-09-14.tar.gz` archive supplies the ignored `.local` evidence and an older source snapshot. Verify it before using it, preserve any work already done on the Mac Studio, and follow the revised collection scope instead of repeating the source investigation or restoring superseded requirements.

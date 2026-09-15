@@ -2,6 +2,8 @@
 
 A CS8001 coursework project on risk management for cryptocurrency perpetual-futures accounts. Proposed exposure changes come from an external trading process. The risk team assesses both position and account risk.
 
+**Current collection scope, 15 September 2026:** the [final GMX/Binance collection handover](docs/gmx-binance-collection-handover.md) directs the existing Mac Studio agent to prepare three datasets: GMX BTC/ETH activity, Binance perpetual trade candles, and funding/fee evidence. It supersedes conflicting acquisition requirements below and in older reports. Position reconstruction and simulation are later work; the existing evidence archive remains frozen.
+
 ## Status
 
 Design stage. A published account export has undergone a consistency audit. The approved official S3 pilot completed 46 metadata HTTP attempts, listed 901 unique keys and downloaded three objects in three GET attempts, transferring 35,723,884 bytes. Broader listings remain partial. The node-data bucket is in Tokyo (`ap-northeast-1`) and the archive bucket is in Northern Virginia (`us-east-1`). Archive decoding and the bounded sample audit are complete; model development and evaluation remain pending.
@@ -26,7 +28,7 @@ Four complete measured key-days imply hypothetical annual raw volumes of 257–4
 
 ## Next step
 
-For work on the Mac Studio, use the [data-collection brief](docs/gmx-mac-studio-data-collection-brief.md) and [source/evidence transfer instructions](docs/gmx-mac-studio-transfer.md). The handoff branch includes the code, reports and a verified reference-evidence archive. Future bulk downloads remain outside Git.
+For work on the Mac Studio, use the [current collection handover](docs/gmx-binance-collection-handover.md) and [source/evidence transfer instructions](docs/gmx-mac-studio-transfer.md). The handoff branch includes the code, reports and a verified reference-evidence archive. Future bulk downloads remain outside Git.
 
 The [active recovery and experiment-readiness report](docs/gmx-experiment-readiness.md) records the additional data recovered after source selection, the required evidence for each experiment, and limitations on any eventual performance claim. The saved candidate decisions separate historical inputs from later outcomes; no model or policy-performance result has been produced.
 

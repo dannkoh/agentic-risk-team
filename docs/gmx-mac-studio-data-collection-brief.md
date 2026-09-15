@@ -2,6 +2,8 @@
 
 Agent execution brief · prepared 14 September 2026
 
+**Superseded acquisition scope, 15 September 2026:** use the [final GMX/Binance collection handover](gmx-binance-collection-handover.md). The owner now wants collection/preparation of GMX BTC/ETH activity, one Binance perpetual trade-price family and funding/fee evidence in three folders. Exact GMX reconstruction and simulation belong to later work. This older brief remains historical context; its conflicting requirements must not restore the previous collection scope.
+
 This document is a reusable instruction for a data-collection agent. Preparing this brief does not start a download. When the user gives an agent this brief with an instruction to execute it, carry out the collection, local preparation and verification described below. Do not stop after writing another plan or retrieving a handful of demonstration accounts.
 
 ## 1. Objective
