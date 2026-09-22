@@ -1,0 +1,25 @@
+{
+  "condition": "learning",
+  "daily_reflection": true,
+  "execution_delay_ms": 0,
+  "experiment_id": "development_mechanics",
+  "feature_availability_delay_ms": 0,
+  "feature_bundle": "/Users/daniel/Datasets/gmx-arbitrum/market_data/features/market_128_by_symbol",
+  "feature_manifest": "/Users/daniel/ML815_Project/feature_eng/feature_manifest_128.json",
+  "indicator_lookback_minutes": 60,
+  "measurement_horizons_ms": [
+    3600000
+  ],
+  "notes_mode": "learning",
+  "policy_id": "portfolio_monitor",
+  "run_label": "minute_feature_inspection",
+  "scenario_id": "A_10000",
+  "schedule": {
+    "entry": "0.06",
+    "interval_ms": 7200000,
+    "recovery": "0.04",
+    "reflection_anchor_ms": 0,
+    "skip_flat": true,
+    "step": "0.02"
+  }
+}

@@ -1,0 +1,5 @@
+# Feature diagnostics use the same pinned numerical stack as the shared builder.
+-r requirements-gmx-local.txt
+
+# Optional drawdown PDF/SVG rendering also needs ReportLab.
+# PNG rendering uses the external pdftoppm program when available.

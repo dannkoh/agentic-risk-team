@@ -1,0 +1,13 @@
+{
+  "authorised": false,
+  "model": null,
+  "budget_usd": null,
+  "max_requests": null,
+  "max_output_tokens": null,
+  "model_context_limit": null,
+  "input_token_bound": null,
+  "input_usd_per_million": null,
+  "output_usd_per_million": null,
+  "pricing_reference": null,
+  "request_timeout_seconds": 120
+}

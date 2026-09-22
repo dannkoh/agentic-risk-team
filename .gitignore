@@ -11,3 +11,14 @@ credentials
 credentials.*
 *.pem
 *.key
+
+# Runtime datasets, archives and credentials stay outside source control.
+/outputs/
+/Dataset/
+/market_data/
+/funding_and_fees/
+/account_activity/
+auth.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
