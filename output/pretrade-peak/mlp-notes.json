@@ -1,0 +1,135 @@
+{
+  "inputs": 266,
+  "horizons": [
+    15,
+    60,
+    120,
+    240
+  ],
+  "training": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 4
+  },
+  "search": [
+    {
+      "width": 128,
+      "depth": 2,
+      "dropout": 0.1,
+      "validation_loss": 0.2603779435157776,
+      "epochs": 8,
+      "seconds": 63.01149392127991
+    },
+    {
+      "width": 128,
+      "depth": 3,
+      "dropout": 0.1,
+      "validation_loss": 0.26027923822402954,
+      "epochs": 8,
+      "seconds": 84.54097819328308
+    },
+    {
+      "width": 256,
+      "depth": 2,
+      "dropout": 0.1,
+      "validation_loss": 0.26047515869140625,
+      "epochs": 8,
+      "seconds": 104.98423051834106
+    },
+    {
+      "width": 256,
+      "depth": 3,
+      "dropout": 0.1,
+      "validation_loss": 0.260776162147522,
+      "epochs": 8,
+      "seconds": 147.45354509353638
+    }
+  ],
+  "temperature": {
+    "MLP_monotone": 0.9963555754832296,
+    "MLP_free": 1.035953555789339,
+    "MLP_separate": 1.012247149917707
+  },
+  "validation_loss": {
+    "MLP_monotone": 0.26027923822402954,
+    "MLP_free": 0.26028233766555786,
+    "MLP_separate": 0.2611640393733978
+  },
+  "room_violations": {
+    "MLP_monotone__h15": 0.0,
+    "MLP_monotone__h60": 0.0005857677336457427,
+    "MLP_monotone__h120": 0.0028343600015116586,
+    "MLP_monotone__h240": 0.018272174143078492,
+    "MLP_free__h15": 0.0,
+    "MLP_free__h60": 0.00026454026680775483,
+    "MLP_free__h120": 0.002928838668228714,
+    "MLP_free__h240": 0.01796039454291221,
+    "MLP_separate__h15": 0.0,
+    "MLP_separate__h60": 0.00031177960016628243,
+    "MLP_separate__h120": 0.001823438267639167,
+    "MLP_separate__h240": 0.014521371074411397
+  },
+  "seeds": [
+    {
+      "seed": 20261022,
+      "width": 128,
+      "depth": 3,
+      "dropout": 0.1,
+      "validation_loss": 0.2609792649745941,
+      "epochs": 4,
+      "seconds": 50.87737584114075,
+      "development_test": {
+        "15": {
+          "auroc": 0.9484695315026861,
+          "brier": 0.043957896530628204
+        },
+        "60": {
+          "auroc": 0.9229597219345811,
+          "brier": 0.08196721225976944
+        },
+        "120": {
+          "auroc": 0.9137621017573746,
+          "brier": 0.10150870680809021
+        },
+        "240": {
+          "auroc": 0.9096936642412802,
+          "brier": 0.11577574163675308
+        }
+      }
+    },
+    {
+      "seed": 20261023,
+      "width": 128,
+      "depth": 3,
+      "dropout": 0.1,
+      "validation_loss": 0.26111942529678345,
+      "epochs": 5,
+      "seconds": 56.79541087150574,
+      "development_test": {
+        "15": {
+          "auroc": 0.9480608935801077,
+          "brier": 0.04397115483880043
+        },
+        "60": {
+          "auroc": 0.9225751744314596,
+          "brier": 0.08215383440256119
+        },
+        "120": {
+          "auroc": 0.9135754620865061,
+          "brier": 0.10160380601882935
+        },
+        "240": {
+          "auroc": 0.909947742645617,
+          "brier": 0.115658238530159
+        }
+      }
+    }
+  ],
+  "config": {
+    "width": 128,
+    "depth": 3,
+    "dropout": 0.1
+  }
+}
