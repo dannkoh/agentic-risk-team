@@ -51,6 +51,13 @@ EPISODE_CAP = 10                          # episodes per trader at full weight i
 PERIOD = tuple(int(pd.Timestamp(d, tz='UTC').timestamp() * 1000) for d in SPLITS['development_test'])
 
 
+class ModelFile(pickle.Unpickler):
+    """Reads models.pkl; one written by `python -m pretrade.baselines` names its classes __main__.*."""
+
+    def find_class(self, module, name):
+        return super().find_class('pretrade.baselines' if module == '__main__' else module, name)
+
+
 class Policy:
     """What fast_replay.Replay.run consults: the stop, the size of each order and the review of the book."""
 
@@ -342,7 +349,7 @@ def run(dataset_root, market_root, accounts_dir, models, out, *, workers, seeds=
     shards = json.loads((accounts_dir / 'shards.json').read_text())['shards'][:limit]
     shards = [(i, members) for i, members in ((i, [a for a in s if a in wanted]) for i, s in enumerate(shards)) if members]
     with open(models, 'rb') as f:
-        _CONTEXT = Context(market_root, dataset_root, pickle.load(f))
+        _CONTEXT = Context(market_root, dataset_root, ModelFile(f).load())
     print(f'{len(shards)} shards with {sum(len(s) for _, s in shards)} development-period accounts; '
           f'checksummed {verify_inputs_once(dataset_root)} source files', flush=True)
     context = multiprocessing.get_context('fork')

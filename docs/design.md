@@ -42,14 +42,14 @@ What the gate does at an order:
 | Binance USD-M funding settlements | the same folder | BTC, ETH |
 | Binance USD-M 1-minute klines and the 128 features per symbol | `/nfs-stor/daniel.koh/ML815/MarketData` | 2021-01-01 to 2026-08-31, 2,979,360 minutes per symbol |
 
-Orders by the same trader in the same minute count as one decision:
+Replayed as traded (build of 22 October, commit `0b1b104`), the histories form 530,985 episodes with 2,072,029 accepted risk-increasing orders. Orders by the same trader in the same minute count as one decision, giving 1,996,099 decisions. 306,588 of them (15.4%) add risk to an account already at or past its line and are left out, with 459 more that leave no net position, lack market inputs or cross a block; 1,689,052 labelled rows remain:
 
-| Block | Dates | Decisions | Traders |
-|---|---|---|---|
-| Train | 2021-01 to 2023-12 | 1,136,900 | 162,716 |
-| Validation | 2024-01 to 2024-06 | 232,997 | 36,469 |
-| Development test | 2024-07 to 2024-12 | 261,170 | 31,505 |
-| Sealed test | 2025-01 to 2026-08 | 636,039 | 23,261 |
+| Block | Dates | Rows | Traders | Breach rate, 120 min (traders capped at 10) |
+|---|---|---|---|---|
+| Train | 2021-01 to 2023-12 | 903,100 | 162,706 | 3.1% |
+| Validation | 2024-01 to 2024-06 | 173,100 | 36,127 | 3.3% |
+| Development test | 2024-07 to 2024-12 | 176,144 | 30,188 | 3.6% |
+| Sealed test | 2025-01 to 2026-08 | 436,708 | 23,036 | not computed |
 
 No label path crosses a block boundary.
 

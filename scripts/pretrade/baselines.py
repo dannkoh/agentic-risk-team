@@ -275,4 +275,6 @@ def main():
 
 
 if __name__ == '__main__':
+    # Run the imported module, so pickled classes in models.pkl are pretrade.baselines.*, not __main__.*.
+    from pretrade.baselines import main
     main()

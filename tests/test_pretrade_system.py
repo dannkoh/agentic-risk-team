@@ -1,5 +1,7 @@
 """The system replay: the stop and its lock, the sizing rungs, the monitor, chance, model inputs and the summary."""
+import io
 from pathlib import Path
+import pickle
 import sys
 import unittest
 
@@ -132,6 +134,14 @@ class ModelInputs(unittest.TestCase):
         ctx.xgboost = dict(model=Model(), columns=['leverage', 'room'])
         p = ctx.probability('xgboost', np.array([[0.0, 0.0], [20_000.0, 0.0]]), np.zeros(2), 10_000.0, 10_000.0, 300)
         np.testing.assert_allclose(p, [0.0, 0.2])
+
+
+class Models(unittest.TestCase):
+    def test_a_model_file_written_by_the_command_line_still_loads(self):
+        # `python -m pretrade.baselines` pickles its calibration class as __main__.Platt.
+        from pretrade.baselines import Platt
+        raw = pickle.dumps(dict(platt=Platt()), protocol=0).replace(b'pretrade.baselines', b'__main__')
+        self.assertIsInstance(system.ModelFile(io.BytesIO(raw)).load()['platt'], Platt)
 
 
 class Summary(unittest.TestCase):
