@@ -1,4 +1,4 @@
-"""Sample simultaneous RSS for one job's process tree and macOS memory pressure.
+"""Sample simultaneous RSS for one job's process tree and, where available, macOS memory pressure.
 
 RSS sums count shared pages in each process: a conservative job-memory proxy,
 not exclusive physical footprint. This watchdog never targets unrelated PIDs.
@@ -24,7 +24,11 @@ def sample(root):
         selected|=more
     rss={str(pid):all_rows[pid][1] for pid in selected if pid in all_rows}
     def probe(args):
-        p=subprocess.run(args,capture_output=True,text=True)
+        # memory_pressure and vm_stat are macOS tools; on Linux (DANA) they are recorded as unavailable.
+        try:
+            p=subprocess.run(args,capture_output=True,text=True)
+        except FileNotFoundError:
+            return None
         return p.stdout.strip() if p.returncode==0 else None
     pressure=probe(['sysctl','-n','kern.memorystatus_vm_pressure_level'])
     return dict(time_unix=time.time(),root_alive=root in all_rows,

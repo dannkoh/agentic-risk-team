@@ -73,9 +73,16 @@ def expected_calibration_error(y, p, bins=15):
     return sum(len(c) * abs(p[c].mean() - y[c].mean()) for c in np.array_split(order, bins)) / len(y)
 
 
-def block_weights(times, frequency, draws, seed, chunk=100):
-    """Row weights for bootstrap draws that resample whole blocks of time with replacement."""
-    codes, blocks = pd.factorize(pd.DatetimeIndex(times).floor(frequency))
+def block_codes(frame, spec):
+    """Block of each row: a time floor such as '1D', or 'column:<name>' for a categorical column."""
+    if spec.startswith('column:'):
+        return pd.factorize(frame[spec.split(':', 1)[1]])
+    return pd.factorize(pd.DatetimeIndex(frame['decision_time']).floor(spec))
+
+
+def block_weights(frame, spec, draws, seed, chunk=100):
+    """Row weights for bootstrap draws that resample whole blocks (of time, or of a column) with replacement."""
+    codes, blocks = block_codes(frame, spec)
     rng = np.random.default_rng(seed)
     for start in range(0, draws, chunk):
         picks = rng.integers(0, len(blocks), (min(chunk, draws - start), len(blocks)))
@@ -97,8 +104,10 @@ def interval(values):
     return [float(v) for v in np.percentile(values, [2.5, 97.5])]
 
 
-def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
+def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS, split=None):
     frame = load_scores(paths)
+    if split is not None:
+        frame = frame[frame['split'] == split].reset_index(drop=True)
     found = [SCORE.match(c) for c in frame if SCORE.match(c)]
     horizons = sorted({int(f['horizon']) for f in found})
     methods = list(dict.fromkeys(f['method'] for f in found))
@@ -128,8 +137,8 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
 
     point = {k: {m: float(v[0]) for m, v in r.items()} for k, r in measure(np.ones((1, len(frame)))).items()}
     boot = {}
-    for name, (frequency, draws) in blocks.items():
-        parts = [measure(w) for w in block_weights(frame['decision_time'], frequency, draws, seed)]
+    for name, (spec, draws) in blocks.items():
+        parts = [measure(w) for w in block_weights(frame, spec, draws, seed)]
         boot[name] = {k: {m: np.concatenate([part[k][m] for part in parts]) for m in parts[0][k]} for k in p}
 
     def paired(h, a, b, metric):
@@ -183,7 +192,7 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
             order[m] = dict(share=float((drop > 1e-9).mean()), share_above_0_005=float((drop > 0.005).mean()),
                             largest=max(float(drop.max()), 0.0) + 0.0)
     report = dict(reference=REFERENCE, headline_horizon=HEADLINE_HORIZON, band=BAND,
-                  bootstrap={k: dict(frequency=f, draws=d) for k, (f, d) in blocks.items()},
+                  bootstrap={k: dict(block=spec, draws=d) for k, (spec, d) in blocks.items()},
                   results=results, horizon_order=order)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -196,31 +205,33 @@ def table(report):
     def ci(pair):
         return f'[{pair[0]:+.3f}, {pair[1]:+.3f}]'
 
-    lines = [f"Reference: {report['reference']}. Intervals: 95% paired bootstrap over days "
-             f"({report['bootstrap']['day']['draws']} draws) and weeks ({report['bootstrap']['week']['draws']} draws). "
-             f"Decision band: reference probability {report['band'][0]:.1%} to {report['band'][1]:.0%}."]
+    kinds = list(report['bootstrap'])
+    labels = ' '.join(f'[{k} CI]' for k in kinds)
+    lines = [f"Reference: {report['reference']}. Intervals: 95% paired bootstrap over "
+             + ', '.join(f"{k} blocks ({v['draws']} draws)" for k, v in report['bootstrap'].items())
+             + f". Decision band: reference probability {report['band'][0]:.1%} to {report['band'][1]:.0%}."]
     for h, entry in report['results'].items():
         band = entry.get('band', {})
         lines += ['', f"### Horizon {h} min: {entry['rows']:,} rows, positive rate {entry['positive_rate']:.3f}; "
                       f"decision band {band.get('share_of_rows', float('nan')):.1%} of rows "
                       f"(positive rate {band.get('positive_rate', float('nan')):.3f})", '',
-                  '| Method | Brier | Brier skill vs B2+ [day CI] [week CI] | Log loss | AUROC | Beyond arithmetic | '
+                  f'| Method | Brier | Brier skill vs B2+ {labels} | Log loss | AUROC | Beyond arithmetic | '
                   'Beyond formula | Band Brier skill | ECE |',
                   '|---|---|---|---|---|---|---|---|---|']
         for m, r in entry['methods'].items():
             skill = '—'
             if 'brier_skill' in r:
-                skill = (f"{r['brier_skill']:+.3f} {ci(r['brier_skill_95ci']['day'])} "
-                         f"{ci(r['brier_skill_95ci']['week'])}")
+                skill = f"{r['brier_skill']:+.3f} " + ' '.join(ci(r['brier_skill_95ci'][k]) for k in kinds)
             band_skill = f"{r['band_brier_skill']:+.3f}" if 'band_brier_skill' in r else '—'
             lines.append(f"| {m} | {r['brier']:.4f} | {skill} | {r['log_loss']:.4f} | {r['auroc']:.3f} | "
                          f"{r.get('beyond_arithmetic_auroc', float('nan')):.3f} | "
                          f"{r.get('beyond_formula_auroc', float('nan')):.3f} | {band_skill} | {r['ece']:.4f} |")
         if entry['pairs']:
-            lines += ['', '| Paired difference | Brier [day] [week] | Log loss [day] [week] |', '|---|---|---|']
+            names = ' '.join(f'[{k}]' for k in kinds)
+            lines += ['', f'| Paired difference | Brier {names} | Log loss {names} |', '|---|---|---|']
             for name, d in entry['pairs'].items():
-                lines.append(f"| {name} | {ci4(d['brier']['day'])} {ci4(d['brier']['week'])} | "
-                             f"{ci4(d['log_loss']['day'])} {ci4(d['log_loss']['week'])} |")
+                lines.append(f"| {name} | {' '.join(ci4(d['brier'][k]) for k in kinds)} | "
+                             f"{' '.join(ci4(d['log_loss'][k]) for k in kinds)} |")
     lines += ['', '### Rows where a longer horizon gets a lower probability', '',
               '| Method | Any drop | Drop > 0.005 | Largest drop |', '|---|---|---|---|']
     for m, v in report['horizon_order'].items():
@@ -237,8 +248,14 @@ def main():
     parser.add_argument('--scores', nargs='+', required=True, help='Score parquet files from baselines and mlp.')
     parser.add_argument('--out', required=True)
     parser.add_argument('--seed', type=int, default=20261021)
+    parser.add_argument('--group-column', help='Also resample whole groups of this column (e.g. window_id for '
+                                               'real books, whose capital scenarios share one trading history).')
+    parser.add_argument('--split', help='Evaluate only rows of this block (score files must carry a split column).')
     args = parser.parse_args()
-    report = evaluate(args.scores, args.out, seed=args.seed)
+    blocks = dict(BLOCKS)
+    if args.group_column:
+        blocks = dict(day=BLOCKS['day'], group=(f'column:{args.group_column}', 2000))
+    report = evaluate(args.scores, args.out, seed=args.seed, blocks=blocks, split=args.split)
     print(table(report))
 
 

@@ -10,8 +10,9 @@ B3   logistic regression and XGBoost on all inputs; XGBoost also on two smaller 
      (room and book with volatility-scaled room; plus volatility features) as a feature-group ablation.
 
 Each baseline is a separate model per horizon. Selection and calibration use the
-validation block only; the sealed test block is never read. pretrade.evaluate
-computes the metrics.
+validation block only; the sealed test block is never read. Extra row sets in the
+same layout (for example real GMX books) are scored by the same fitted models.
+pretrade.evaluate computes the metrics.
 """
 import argparse
 import json
@@ -36,6 +37,8 @@ ACCOUNT_INPUTS = BOOK + ARITHMETIC + SCALED_ROOM
 VOLATILITY_PATTERNS = ('return_vol_', 'atr_normalized_', 'bb_width_', 'downside_deviation_', 'candle_range',
                        'pair_return_corr_')
 KEEP = ['row_id', 'decision_time', 'w_btc', 'w_eth', 'log_delta', 'room', 'leverage']
+# Carried into score files when present, so real-book results can be grouped by replay run.
+IDENTIFIERS = ['split', 'window_id', 'scenario_id', 'capital', 'regime', 'event_sequence']
 
 
 def breach_tables(horizons, *, paths=200_000, bins=800, seed=0):
@@ -95,10 +98,10 @@ def formula_probability(frame, sigma, table):
 
 class Platt:
     """Logistic recalibration of a score (and optional extra columns), fitted on validation."""
-    def fit(self, x, y):
+    def fit(self, x, y, sample_weight=None):
         x = np.asarray(x, np.float64).reshape(len(y), -1)
         self.scale = StandardScaler().fit(x)
-        self.model = LogisticRegression(C=1e6, max_iter=2000).fit(self.scale.transform(x), y)
+        self.model = LogisticRegression(C=1e6, max_iter=2000).fit(self.scale.transform(x), y, sample_weight=sample_weight)
         return self
 
     def predict(self, x):
@@ -137,46 +140,79 @@ def input_sets(manifest):
                 all=market + ACCOUNT_INPUTS)
 
 
-def load(rows_dir, splits=('train', 'validation', 'development_test')):
+def load(rows_dir, splits=('train', 'validation', 'development_test'), train_extra=None):
+    """Sampled-book rows per block, each with a 'weight' column (1 for sampled books).
+
+    train_extra: real-book rows (pretrade.real_books) whose train and validation blocks join
+    training and validation. Each source then carries the same total weight, so the far more
+    numerous sampled books do not drown out the real ones in fitting, early stopping or calibration.
+    """
     rows_dir = Path(rows_dir)
     manifest = json.loads((rows_dir / 'manifest.json').read_text())
-    parts = {name: pq.read_table(rows_dir / f'rows_{name}.parquet').to_pandas() for name in splits}
+    parts = {name: pq.read_table(rows_dir / f'rows_{name}.parquet').to_pandas().assign(weight=1.0)
+             for name in splits}
+    if train_extra:
+        real = pd.read_parquet(train_extra)
+        for name in ('train', 'validation'):
+            add = real[real['split'] == name]
+            if len(add):
+                add = add.assign(weight=len(parts[name]) / len(add))[parts[name].columns]
+                parts[name] = pd.concat([parts[name], add], ignore_index=True)
     return manifest, parts
 
 
-def write_scores(out, test, horizons, scores, notes):
+def write_scores(out, frames, horizons, scores, notes):
+    """One score file per scored row set: 'scores.parquet' for the development test, 'scores_<name>' for extras."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    frame = test[KEEP + [f'y_h{h}' for h in horizons]].reset_index(drop=True)
-    frame = pd.concat([frame, pd.DataFrame(scores)], axis=1)
-    frame.to_parquet(out / 'scores.parquet')
+    for name, frame in frames.items():
+        keep = KEEP + [c for c in IDENTIFIERS if c in frame] + [f'y_h{h}' for h in horizons]
+        result = pd.concat([frame[keep].reset_index(drop=True), pd.DataFrame(scores[name])], axis=1)
+        result.to_parquet(out / ('scores.parquet' if name == 'development_test' else f'scores_{name}.parquet'))
     (out / 'notes.json').write_text(json.dumps(notes, indent=2, default=float))
 
 
-def run(rows_dir, out, *, threads, seed, table_paths=200_000):
+def load_extra(extra):
+    """Extra row sets to score, from 'name=path.parquet' strings; only rows outside the sealed block."""
+    frames = {}
+    for item in extra or ():
+        name, path = item.split('=', 1)
+        frame = pd.read_parquet(path)
+        frames[name] = frame[frame['split'] != 'sealed_test'].reset_index(drop=True)
+    return frames
+
+
+def run(rows_dir, out, *, threads, seed, table_paths=200_000, extra=None, train_extra=None):
     import xgboost as xgb
 
-    manifest, parts = load(rows_dir)
+    manifest, parts = load(rows_dir, train_extra=train_extra)
     horizons = manifest['horizons_minutes']
     sets = input_sets(manifest)
     inputs = sets['all']
     train, val, test = parts['train'], parts['validation'], parts['development_test']
+    weight = {k: v['weight'].to_numpy() for k, v in parts.items()}
+    frames = dict(development_test=test, **load_extra(extra))
     scaler = StandardScaler().fit(train[inputs].to_numpy())
-    x = {k: scaler.transform(v[inputs].to_numpy()) for k, v in parts.items()}
+    x = {k: scaler.transform(v[inputs].to_numpy()) for k, v in parts.items() if k != 'development_test'}
     arithmetic = StandardScaler().fit(train[ARITHMETIC].to_numpy())
     tables = breach_tables(horizons, paths=table_paths, seed=seed)
-    scores = {}
+    scores = {name: {} for name in frames}
     notes = dict(inputs=len(inputs), input_sets={k: len(v) for k, v in sets.items()}, horizons=horizons,
-                 per_horizon={})
+                 training_rows={k: dict(rows=len(v), real=int((v['weight'] != 1).sum())) for k, v in parts.items()},
+                 scored={name: len(frame) for name, frame in frames.items()}, per_horizon={})
+
+    def clip(p):
+        return np.clip(p, EPS, 1 - EPS)
 
     for h in horizons:
         y = {k: v[f'y_h{h}'].to_numpy() for k, v in parts.items()}
         note = notes['per_horizon'][h] = {}
+        predictors = {}
 
         # B1: arithmetic only, fitted on train.
-        b1 = LogisticRegression(C=1e6, max_iter=2000).fit(arithmetic.transform(train[ARITHMETIC].to_numpy()), y['train'])
-        scores[f'B1_arithmetic__h{h}'] = np.clip(
-            b1.predict_proba(arithmetic.transform(test[ARITHMETIC].to_numpy()))[:, 1], EPS, 1 - EPS)
+        b1 = LogisticRegression(C=1e6, max_iter=2000).fit(arithmetic.transform(train[ARITHMETIC].to_numpy()), y['train'],
+                                                          sample_weight=weight['train'])
+        predictors['B1_arithmetic'] = lambda f, m=b1: clip(m.predict_proba(arithmetic.transform(f[ARITHMETIC].to_numpy()))[:, 1])
 
         # B2: Gaussian-walk formula; half-life and volatility kind chosen on validation log loss.
         table = tables[h]
@@ -184,29 +220,29 @@ def run(rows_dir, out, *, threads, seed, table_paths=200_000):
         for kind in ('close', 'range'):
             for hl in manifest['ewma_half_lives']:
                 losses[f'{kind}_hl{hl}'] = log_loss(
-                    y['validation'], formula_probability(val, val[f'book_sigma_{kind}_hl{hl}'], table))
+                    y['validation'], formula_probability(val, val[f'book_sigma_{kind}_hl{hl}'], table),
+                    sample_weight=weight['validation'])
             choice = min((k for k in losses if k.startswith(kind)), key=losses.get)
-            scores[f'B2_{kind}__h{h}'] = formula_probability(test, test[f'book_sigma_{choice}'], table)
+            predictors[f'B2_{kind}'] = lambda f, c=choice, t=table: formula_probability(f, f[f'book_sigma_{c}'], t)
             note[f'B2_{kind}_choice'] = choice
         note['B2_validation_log_loss'] = losses
         choice = note['B2_plus_base'] = min(losses, key=losses.get)
-        p_val = formula_probability(val, val[f'book_sigma_{choice}'], table)
-        p_test = formula_probability(test, test[f'book_sigma_{choice}'], table)
-        b2_plus = Platt().fit(calibration_inputs(val, p_val), y['validation'])
-        scores[f'B2_plus__h{h}'] = b2_plus.predict(calibration_inputs(test, p_test))
+        b2_plus = Platt().fit(calibration_inputs(val, formula_probability(val, val[f'book_sigma_{choice}'], table)),
+                              y['validation'], sample_weight=weight['validation'])
+        predictors['B2_plus'] = lambda f, c=choice, t=table, m=b2_plus: m.predict(
+            calibration_inputs(f, formula_probability(f, f[f'book_sigma_{c}'], t)))
 
         # B3a: logistic regression on all inputs, C chosen on validation.
         started, chosen = time.time(), None
         for c in (0.01, 0.1, 1.0):
-            model = LogisticRegression(C=c, max_iter=3000).fit(x['train'], y['train'])
-            loss = log_loss(y['validation'], model.predict_proba(x['validation'])[:, 1])
+            model = LogisticRegression(C=c, max_iter=3000).fit(x['train'], y['train'], sample_weight=weight['train'])
+            loss = log_loss(y['validation'], model.predict_proba(x['validation'])[:, 1], sample_weight=weight['validation'])
             if chosen is None or loss < chosen[0]:
                 chosen = (loss, c, model)
-        logistic = chosen[2]
         note['B3_logistic_C'], note['B3_logistic_seconds'] = chosen[1], time.time() - started
-        scores[f'B3_logistic__h{h}'] = np.clip(logistic.predict_proba(x['development_test'])[:, 1], EPS, 1 - EPS)
+        predictors['B3_logistic'] = lambda f, m=chosen[2]: clip(m.predict_proba(scaler.transform(f[inputs].to_numpy()))[:, 1])
         note['B3_logistic_room_violations'] = room_violations(
-            lambda f: logistic.predict_proba(scaler.transform(f.to_numpy()))[:, 1], test, inputs)
+            lambda f, m=chosen[2]: m.predict_proba(scaler.transform(f.to_numpy()))[:, 1], test, inputs)
 
         # B3b: XGBoost with early stopping on validation, on each input set.
         for name, columns in sets.items():
@@ -215,9 +251,11 @@ def run(rows_dir, out, *, threads, seed, table_paths=200_000):
                                         colsample_bytree=0.5, min_child_weight=50, tree_method='hist',
                                         eval_metric='logloss', early_stopping_rounds=100, n_jobs=threads,
                                         random_state=seed)
-            booster.fit(train[columns], y['train'], eval_set=[(val[columns], y['validation'])], verbose=False)
+            booster.fit(train[columns], y['train'], sample_weight=weight['train'],
+                        eval_set=[(val[columns], y['validation'])], sample_weight_eval_set=[weight['validation']],
+                        verbose=False)
             method = 'B3_xgboost' if name == 'all' else f'B3_xgboost_{name}'
-            scores[f'{method}__h{h}'] = np.clip(booster.predict_proba(test[columns])[:, 1], EPS, 1 - EPS)
+            predictors[method] = lambda f, b=booster, c=columns: clip(b.predict_proba(f[c])[:, 1])
             note[f'{method}_trees'] = int(booster.best_iteration + 1)
             note[f'{method}_seconds'] = time.time() - started
             note[f'{method}_room_violations'] = room_violations(
@@ -225,10 +263,14 @@ def run(rows_dir, out, *, threads, seed, table_paths=200_000):
             if name == 'all':
                 importance = pd.Series(booster.feature_importances_, index=columns).sort_values(ascending=False)
                 note['B3_xgboost_top_features'] = importance.head(15).round(4).to_dict()
+
+        for method, predict in predictors.items():
+            for name, frame in frames.items():
+                scores[name][f'{method}__h{h}'] = predict(frame)
         print(f'h={h}: B2+ on {note["B2_plus_base"]}, logistic C {chosen[1]}, '
               f'xgboost trees {note["B3_xgboost_trees"]}', flush=True)
 
-    write_scores(out, test, horizons, scores, notes)
+    write_scores(out, frames, horizons, scores, notes)
     return notes
 
 
@@ -238,8 +280,10 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--threads', type=int, default=8)
     parser.add_argument('--seed', type=int, default=20261021)
+    parser.add_argument('--extra', nargs='*', default=[], help='Extra row sets to score, as name=rows.parquet.')
+    parser.add_argument('--train-extra', help='Real-book rows whose train/validation blocks join training, weighted equally.')
     args = parser.parse_args()
-    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed)
+    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed, extra=args.extra, train_extra=args.train_extra)
     print(json.dumps({h: {k: v for k, v in n.items() if 'top_features' not in k and 'log_loss' not in k}
                       for h, n in notes['per_horizon'].items()}, indent=2, default=float))
 

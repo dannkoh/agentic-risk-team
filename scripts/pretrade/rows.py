@@ -179,17 +179,21 @@ def load_market(root):
     return klines, features, names
 
 
-def decision_times(candle_end, valid, stride, horizon):
-    """Indices t on the stride whose features are complete and whose path stays inside one split."""
-    n = len(candle_end)
-    index = np.arange(0, n - horizon - 1, stride)
-    index = index[valid[index]]
+def split_of(candle_end, index, horizon):
+    """The block each decision bar belongs to, or '' when its path t+1..t+h would cross a block boundary."""
     path_end = candle_end[index + horizon]  # close of bar t+h ends the path t+1..t+h
     split = np.full(len(index), '', dtype=object)
     for name, (start, end) in SPLITS.items():
         start, end = pd.Timestamp(start, tz='UTC'), pd.Timestamp(end, tz='UTC')
-        inside = (candle_end[index] >= start) & (path_end <= end)
-        split[inside] = name
+        split[(candle_end[index] >= start) & (path_end <= end)] = name
+    return split
+
+
+def decision_times(candle_end, valid, stride, horizon):
+    """Indices t on the stride whose features are complete and whose path stays inside one split."""
+    index = np.arange(0, len(candle_end) - horizon - 1, stride)
+    index = index[valid[index]]
+    split = split_of(candle_end, index, horizon)
     keep = split != ''
     return index[keep], split[keep]
 
@@ -225,14 +229,11 @@ def label_comparison(frame, horizons):
     return result
 
 
-def build(root, out, *, horizons, stride, books_per_time, seed):
-    rng = np.random.default_rng(seed)
-    horizons = sorted(horizons)
-    longest = horizons[-1]
+def market_inputs(root):
+    """Klines, the per-bar model inputs (258 market columns), log returns and the complete-input mask."""
     klines, features, names = load_market(root)
     btc, eth = klines['BTCUSDT'], klines['ETHUSDT']
     candle_end = pd.DatetimeIndex(features['BTCUSDT']['candle_end_utc'])
-
     market = {}
     for symbol in SYMBOLS:
         for name in names:
@@ -243,15 +244,19 @@ def build(root, out, *, horizons, stride, books_per_time, seed):
     for window in (20, 80):
         market[f'pair_return_corr_{window}'] = pair['b'].rolling(window).corr(pair['e']).to_numpy(np.float32)
     valid = np.all(np.isfinite(np.column_stack(list(market.values()))), axis=1)
+    return dict(btc=btc, eth=eth, candle_end=candle_end, market=market, returns=returns, valid=valid)
 
-    # Every horizon uses the same rows: eligibility follows the longest path.
-    decisions, split = decision_times(candle_end, valid, stride, longest)
-    repeat = np.repeat(np.arange(len(decisions)), books_per_time)
+
+def labelled_columns(inputs, decisions, repeat, weights, room, leverage, fee, horizons):
+    """Labels, account inputs and market inputs for books at decision bars (one row per book).
+
+    decisions: the distinct decision bars; repeat maps each book to its decision; weights, room,
+    leverage and fee describe each book. Returns a dict of columns in the training-row layout.
+    """
+    btc, eth, market, returns = inputs['btc'], inputs['eth'], inputs['market'], inputs['returns']
+    longest = max(horizons)
     t = decisions[repeat]
-    weights = sample_books(len(t), rng)
-    room, leverage, share = sample_account(len(t), rng)
-    delta, fee = room / leverage, FEE_RATE * share
-
+    delta = room / leverage
     ratios = [path_ratios(k['open'].to_numpy(), k['high'].to_numpy(), k['low'].to_numpy(), decisions, longest)
               for k in (btc, eth)]
     closes = [path_closes(k['open'].to_numpy(), k['close'].to_numpy(), decisions, longest) for k in (btc, eth)]
@@ -267,10 +272,10 @@ def build(root, out, *, horizons, stride, books_per_time, seed):
         labels['y_fixed'][rows] = (book_mae(w, r, horizons) >= d[:, None]).astype(np.int8)
 
     columns = dict(
-        row_id=np.arange(len(t)), decision_time=candle_end[t], decision_index=t, split=split[repeat],
+        decision_time=inputs['candle_end'][t], decision_index=t,
         w_btc=weights[:, 0].astype(np.float32), w_eth=weights[:, 1].astype(np.float32),
         room=room.astype(np.float32), leverage=leverage.astype(np.float32),
-        log_leverage=np.log(leverage).astype(np.float32), proposal_share=share.astype(np.float32),
+        log_leverage=np.log(leverage).astype(np.float32), proposal_share=(fee / FEE_RATE).astype(np.float32),
         fee=fee.astype(np.float32), delta=delta.astype(np.float32), log_delta=np.log(delta).astype(np.float32))
     for name, values in labels.items():
         for k, h in enumerate(horizons):
@@ -287,6 +292,22 @@ def build(root, out, *, horizons, stride, books_per_time, seed):
             delta / (columns[f'book_sigma_{kind}_hl60'] + 1e-12)).astype(np.float32)
     for name, values in market.items():
         columns[name] = values[t]
+    return columns
+
+
+def build(root, out, *, horizons, stride, books_per_time, seed):
+    rng = np.random.default_rng(seed)
+    horizons = sorted(horizons)
+    inputs = market_inputs(root)
+    market = inputs['market']
+
+    # Every horizon uses the same rows: eligibility follows the longest path.
+    decisions, split = decision_times(inputs['candle_end'], inputs['valid'], stride, horizons[-1])
+    repeat = np.repeat(np.arange(len(decisions)), books_per_time)
+    weights = sample_books(len(repeat), rng)
+    room, leverage, share = sample_account(len(repeat), rng)
+    columns = dict(row_id=np.arange(len(repeat)), split=split[repeat],
+                   **labelled_columns(inputs, decisions, repeat, weights, room, leverage, FEE_RATE * share, horizons))
 
     frame = pd.DataFrame(columns)
     out = Path(out)

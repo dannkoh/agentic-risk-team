@@ -24,6 +24,9 @@ _MARKET=_CONFIG=_INSTRUCTIONS=_SEGMENTS=None
 EFFECTIVE_LIMITS={
     'original':dict(accounts=8,windows_per_account=2,days_per_window=30,primary_actions_per_window=2000,primary_actions_total=20000),
     'additional':dict(accounts=64,windows_per_account=1,days_per_window=30,primary_actions_per_window=5000,primary_actions_total=100000)}
+# The pilot's five capitals plus intermediate and larger levels (added 22 Oct 2026 for the pre-trade
+# real-book rows): the same source trades at more starting capitals give more leverage/room states.
+CAPITALS=['500','1000','2500','5000','10000','25000','50000','100000','250000','1000000']
 
 
 def load_config(path):
@@ -41,7 +44,7 @@ def load_config(path):
     if len({w['id'] for w in c['windows']})!=len(c['windows']):raise ValueError('Duplicate window')
     if c['commission']!='0.0005' or c['slippage']!='0' or c['extra_forced_exit_charge']!='0':raise ValueError('Fixed costs changed')
     if c['regimes']!={'A':{'initial':'0.10','maintenance':'0.005'},'B':{'initial':'0.05','maintenance':'0.005'},'C':{'initial':'0.01','maintenance':'0.005'}}:raise ValueError('Margin conventions changed')
-    if not set(c['capitals'])<=set(['500','2500','10000','50000','250000']):raise ValueError('Capital conventions')
+    if not set(c['capitals'])<=set(CAPITALS):raise ValueError('Capital conventions')
     return c
 
 
