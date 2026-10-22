@@ -135,6 +135,16 @@ class ModelInputs(unittest.TestCase):
         p = ctx.probability('xgboost', np.array([[0.0, 0.0], [20_000.0, 0.0]]), np.zeros(2), 10_000.0, 10_000.0, 300)
         np.testing.assert_allclose(p, [0.0, 0.2])
 
+    def test_past_the_line_every_held_book_breaches_without_asking_the_model(self):
+        class Model:
+            def predict_proba(self, frame):
+                raise AssertionError('the model must not see an account past its line')
+        ctx = self.context(market())
+        ctx.xgboost = dict(model=Model(), columns=['leverage'])
+        books = np.array([[0.0, 0.0], [5_000.0, 0.0]])
+        np.testing.assert_allclose(ctx.probability('xgboost', books, np.zeros(2), 8_900.0, 10_000.0, 300), [0.0, 1.0])
+        np.testing.assert_allclose(ctx.probability('xgboost', books, np.zeros(2), -50.0, 10_000.0, 300), [0.0, 1.0])
+
 
 class Models(unittest.TestCase):
     def test_a_model_file_written_by_the_command_line_still_loads(self):

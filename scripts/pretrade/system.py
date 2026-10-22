@@ -105,10 +105,12 @@ class Context:
         return pd.concat([pd.DataFrame(columns), market], axis=1)
 
     def probability(self, method, books, fees, equity, peak, bar):
-        """Probability that each candidate book reaches the line within GATE_HORIZON; zero for a flat book."""
-        p = np.zeros(len(books))
+        """Probability that each candidate book reaches the line within GATE_HORIZON: zero for a flat book, and
+        one for any held book once the account is at or past the line (fills earlier in the same minute can
+        take it there before the stop's next check)."""
         held = np.abs(books).sum(axis=1) > 0
-        if held.any():
+        p = held.astype(np.float64)
+        if held.any() and equity > (1 - DRAWDOWN) * peak:
             frame = self.frame(books[held], fees[held], equity, peak, bar)
             if method == 'formula':
                 raw = formula_probability(frame, frame[self.formula['sigma']], self.formula['table'])
