@@ -54,23 +54,23 @@ def equal_mass_bins(values, bins, seed=0):
     return groups
 
 
-def within_auroc(y, p, groups):
-    """AUROC inside each group, averaged with weights equal to its positive-negative pairs."""
+def within_auroc(y, p, groups, w):
+    """AUROC inside each group, averaged with weights equal to its weighted positive-negative pairs."""
     total = weight = 0.0
     for g in np.unique(groups):
         m = groups == g
-        pos = y[m].sum()
-        pairs = pos * (m.sum() - pos)
+        pairs = (w[m] * y[m]).sum() * (w[m] * (1 - y[m])).sum()
         if pairs:
-            total += roc_auc_score(y[m], p[m]) * pairs
+            total += roc_auc_score(y[m], p[m], sample_weight=w[m]) * pairs
             weight += pairs
     return total / weight
 
 
-def expected_calibration_error(y, p, bins=15):
-    """Equal-mass bins, weighted absolute gap between mean prediction and observed rate."""
+def expected_calibration_error(y, p, w, bins=15):
+    """Equal-count bins, weighted absolute gap between mean prediction and observed rate."""
     order = np.argsort(p)
-    return sum(len(c) * abs(p[c].mean() - y[c].mean()) for c in np.array_split(order, bins)) / len(y)
+    return sum(w[c].sum() * abs(np.average(p[c], weights=w[c]) - np.average(y[c], weights=w[c]))
+               for c in np.array_split(order, bins)) / w.sum()
 
 
 def block_codes(frame, spec):
@@ -105,7 +105,9 @@ def interval(values):
 
 
 def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
+    """Every metric weights rows by the score files' weight column (each trader capped), if they have one."""
     frame = load_scores(paths)
+    w = frame['weight'].to_numpy(np.float64) if 'weight' in frame else np.ones(len(frame))
     found = [SCORE.match(c) for c in frame if SCORE.match(c)]
     horizons = sorted({int(f['horizon']) for f in found})
     methods = list(dict.fromkeys(f['method'] for f in found))
@@ -133,10 +135,10 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
             result[k] = r
         return result
 
-    point = {k: {m: float(v[0]) for m, v in r.items()} for k, r in measure(np.ones((1, len(frame)))).items()}
+    point = {k: {m: float(v[0]) for m, v in r.items()} for k, r in measure(w[None, :]).items()}
     boot = {}
     for name, (spec, draws) in blocks.items():
-        parts = [measure(w) for w in block_weights(frame, spec, draws, seed)]
+        parts = [measure(counts * w) for counts in block_weights(frame, spec, draws, seed)]
         boot[name] = {k: {m: np.concatenate([part[k][m] for part in parts]) for m in parts[0][k]} for k in p}
 
     def paired(h, a, b, metric):
@@ -147,21 +149,23 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
         present = [m for m in methods if (h, m) in p]
         arithmetic = equal_mass_bins(p[(h, ARITHMETIC)], BINS) if (h, ARITHMETIC) in p else None
         formula = equal_mass_bins(p[(h, REFERENCE)], BINS) if (h, REFERENCE) in p else None
-        entry = dict(rows=len(frame), positive_rate=float(y[h].mean()), methods={}, pairs={})
+        entry = dict(rows=len(frame), weighted_rows=float(w.sum()), positive_rate=float(np.average(y[h], weights=w)),
+                     methods={}, pairs={})
         if h in band:
-            entry['band'] = dict(share_of_rows=float(band[h].mean()), positive_rate=float(y[h][band[h]].mean()))
+            b = band[h]
+            entry['band'] = dict(share_of_rows=float(w[b].sum() / w.sum()), positive_rate=float(np.average(y[h][b], weights=w[b])))
         for m in present:
             k = (h, m)
-            r = dict(point[k], ece=float(expected_calibration_error(y[h], p[k])))
+            r = dict(point[k], ece=float(expected_calibration_error(y[h], p[k], w)))
             r['auroc_95ci'] = {name: interval(boot[name][k]['auroc']) for name in boot}
             if arithmetic is not None:
-                r['beyond_arithmetic_auroc'] = float(within_auroc(y[h], p[k], arithmetic))
+                r['beyond_arithmetic_auroc'] = float(within_auroc(y[h], p[k], arithmetic, w))
             if formula is not None:
-                r['beyond_formula_auroc'] = float(within_auroc(y[h], p[k], formula))
+                r['beyond_formula_auroc'] = float(within_auroc(y[h], p[k], formula, w))
             if h in band:
                 b = band[h]
-                r['band_ece'] = float(expected_calibration_error(y[h][b], p[k][b], bins=10))
-                r['band_mean_prediction'] = float(p[k][b].mean())
+                r['band_ece'] = float(expected_calibration_error(y[h][b], p[k][b], w[b], bins=10))
+                r['band_mean_prediction'] = float(np.average(p[k][b], weights=w[b]))
             if (h, REFERENCE) in p and m != REFERENCE:
                 ref = (h, REFERENCE)
                 r['brier_skill'] = 1 - point[k]['brier'] / point[ref]['brier']
@@ -174,8 +178,10 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
             r['by_book'] = {}
             for kind in ('single', 'same_sign', 'hedged'):
                 s = kinds == kind
-                r['by_book'][kind] = dict(rows=int(s.sum()), auroc=float(roc_auc_score(y[h][s], p[k][s])),
-                                          brier=float(squared[k][s].mean()), log_loss=float(logs[k][s].mean()))
+                r['by_book'][kind] = dict(rows=int(s.sum()),
+                                          auroc=float(roc_auc_score(y[h][s], p[k][s], sample_weight=w[s])),
+                                          brier=float(np.average(squared[k][s], weights=w[s])),
+                                          log_loss=float(np.average(logs[k][s], weights=w[s])))
             entry['methods'][m] = r
         for a, b in PAIRS:
             if (h, a) in p and (h, b) in p:
@@ -190,6 +196,7 @@ def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
             order[m] = dict(share=float((drop > 1e-9).mean()), share_above_0_005=float((drop > 0.005).mean()),
                             largest=max(float(drop.max()), 0.0) + 0.0)
     report = dict(reference=REFERENCE, headline_horizon=HEADLINE_HORIZON, band=BAND,
+                  row_weights='weight column' if 'weight' in frame else 'none',
                   bootstrap={k: dict(block=spec, draws=d) for k, (spec, d) in blocks.items()},
                   results=results, horizon_order=order)
     out = Path(out)
@@ -207,7 +214,8 @@ def table(report):
     labels = ' '.join(f'[{k} CI]' for k in kinds)
     lines = [f"Reference: {report['reference']}. Intervals: 95% paired bootstrap over "
              + ', '.join(f"{k} blocks ({v['draws']} draws)" for k, v in report['bootstrap'].items())
-             + f". Decision band: reference probability {report['band'][0]:.1%} to {report['band'][1]:.0%}."]
+             + f". Decision band: reference probability {report['band'][0]:.1%} to {report['band'][1]:.0%}."
+             + f" Row weights: {report['row_weights']}."]
     for h, entry in report['results'].items():
         band = entry.get('band', {})
         lines += ['', f"### Horizon {h} min: {entry['rows']:,} rows, positive rate {entry['positive_rate']:.3f}; "

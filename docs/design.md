@@ -18,11 +18,13 @@ The team has two members:
 
 - **The limit.** Equity may not fall more than 10% below its running peak.
 - **The peak.** It is the highest equity since the episode (Section 4) began. It is never reset by a calendar boundary, a review or a closed position.
+- **Names, as in the proposal:** the loss budget is `B = ρ C`, with capital basis `C` (the running peak) and tolerance `ρ = 0.10`.
 - **Notation:**
-  - equity `E`, peak `P`, boundary `0.9 P`;
-  - room `B = E − 0.9 P`, room fraction `b = B / E`;
-  - gross exposure `G` after the order, leverage `L = G / E`, and `δ = b / L`, the adverse book move that uses up the room;
+  - equity `E`, drawdown `D = C − E`, line `0.9 C`;
+  - remaining budget `B − D = E − 0.9 C`, as a fraction of equity `b = (B − D) / E` (the `room` column);
+  - gross exposure `G` after the order, leverage `L = G / E`, and `δ = b / L`, the adverse book move that uses up the budget;
   - entry fee `κ`.
+- **Stop-out (decided 22 October).** When the budget is used up, the book is flattened and no new risk is admitted until the episode's recorded end. The next episode starts with fresh capital. Restarting at once is the sensitivity, because the lock favours the gate.
 
 What the gate does at an order:
 
@@ -90,11 +92,16 @@ Code: `scripts/pretrade/fast_replay.py`, a float64 port of the exact Decimal eng
 - **Prices.** Fills and minute marks use Binance minute opens. Funding is applied at settlement; the 6,622 settlements that fall slightly off the minute mark move to their minute.
 - **Costs.** 5 bp commission, no slippage.
 - **Exchange.** It allows 100× (1% initial margin, 0.5% maintenance). An over-limit order is refused and the account carries on; the episode stops if the exchange closes the account.
-- **Rows.** Every accepted risk-increasing fill gives one row: the account just before the fill, labelled as in Section 6. Rows whose account is already at or below its line are left out.
+- **Rows.** A trader's accepted risk-increasing fills in one minute form one decision and give one row: the account just before them, labelled as in Section 6. Rows whose account is already at or below its line are left out.
+- **Weights.** Each row's `weight` counts a trader as at most 10 decisions per period, in training and in every metric.
 
 To build everything, run `STAGES=accounts` in `scripts/pretrade/run.sbatch`. It is one job that resumes if stopped, and it writes:
 - `rows_real.parquet`;
-- `episodes.parquet`, with per-episode depth, first breach, refusals and forced exits;
+- `episodes.parquet`, one row per episode, as traded:
+  - depth, first breach, refusals and forced exits;
+  - GMX liquidations, and orders added while already past the line;
+  - the breach capital: the largest starting capital at which the same fills still breach, exact while no order is refused;
+  - the period the episode starts in. The sealed period's outcomes are not summarised before the final report.
 - `manifest.json`.
 
 ## 5. Sampled books: the controlled benchmark
@@ -155,7 +162,7 @@ All inputs are known at the decision and do not depend on the horizon.
 - Calibration.
 - At the operating γ, the share of approved books that breach must be at most γ, tested with Kupiec's coverage test.
 - Sizing curves: the exposure kept at a given breach rate, compared with formula sizing and a fixed leverage cap.
-- Intervals: day and week blocks for sampled books, and a trader × week bootstrap with capped per-trader weights for real accounts. The top 1% of traders place 49% of orders. Weighted by orders, the development block counts as only about 540 independent traders; with each trader capped at 10 orders it counts as about 13,800.
+- Weights and intervals: each trader counts as at most 10 decisions per period, and intervals resample whole days and, separately, whole traders. The top 1% of traders place 49% of orders. Weighted by orders, the development block counts as only about 540 independent traders; with each trader capped at 10 orders it counts as about 13,800.
 
 **The team (does it stop the hole?):** each episode is replayed four ways, with the same orders and the same prices.
 
@@ -164,7 +171,7 @@ All inputs are known at the decision and do not depend on the horizon.
 | As traded | No limit; the trader digs as deep as they did |
 | Risk team | The gate sizes each order; the monitor reduces or closes |
 | Chance | Random interventions at the team's rate and size |
-| Plain stop | Flatten when the account hits the line |
+| Plain stop | Flatten when the account hits the line; no new risk until the episode ends |
 
 Measures:
 - how far each episode falls past the line;
@@ -215,12 +222,11 @@ The real-account build in Section 4 replaces it.
 
 ## 12. Open
 
-1. Run the real-account build.
-2. Train and score with real rows, capping each trader's weight.
+1. Run the real-account build, then train and score on its rows (`STAGES=baselines`, `mlp`, `evaluate`).
+2. Summarise the as-traded episodes of the development period, per trader, for the midterm.
 3. Fix the evaluation code:
    - the beyond-formula test fails at low breach rates, so use bins with equal numbers of breaches or a likelihood-ratio test;
-   - the decision band should not be chosen by one of the models being compared;
-   - real rows need the trader × week bootstrap.
+   - the decision band should not be chosen by one of the models being compared.
 4. Replay the team against chance and the plain stop. The live monitor is to be rebuilt on these episodes; the September draft is preserved on `codex/gmx-mac-studio-handoff`.
 5. Score the sealed block once.
 

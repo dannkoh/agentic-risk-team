@@ -36,7 +36,7 @@ SCALED_ROOM = ['log_delta_over_sigma', 'log_delta_over_sigma_range']
 ACCOUNT_INPUTS = BOOK + ARITHMETIC + SCALED_ROOM
 VOLATILITY_PATTERNS = ('return_vol_', 'atr_normalized_', 'bb_width_', 'downside_deviation_', 'candle_range',
                        'pair_return_corr_')
-KEEP = ['row_id', 'decision_time', 'w_btc', 'w_eth', 'log_delta', 'room', 'leverage']
+KEEP = ['row_id', 'decision_time', 'w_btc', 'w_eth', 'log_delta', 'room', 'leverage', 'weight']
 # Carried into score files when present, so real-book results can be grouped by replay run.
 IDENTIFIERS = ['split', 'account', 'episode', 'capital', 'flat_start', 'source_id', 'asset', 'notional']
 

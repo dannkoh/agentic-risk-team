@@ -16,10 +16,12 @@ whole account, and deeper losses come from the trader's own escalation.
 
 Episodes are replayed as traded, with no risk limit, on an exchange that allows 100x
 (initial margin 1%, maintenance 0.5%), until the episode ends or the exchange closes
-the account (pretrade.fast_replay). Every accepted risk-increasing fill gives one row:
-the account just before the fill, labelled with the frozen-book running-peak breach of
-pretrade.rows. Rows whose account is already at or below 90% of its peak are left out:
-there the mandate is already breached. Design: docs/design.md.
+the account (pretrade.fast_replay). A trader's accepted risk-increasing fills in one
+minute form one decision, which gives one row: the account just before them, labelled
+with the frozen-book running-peak breach of pretrade.rows. Rows whose account is already
+at or below 90% of its peak are left out: there the mandate is already breached. The
+rows' weight column counts each trader as at most TRADER_CAP decisions per period, in
+training and in evaluation. Design: docs/design.md.
 """
 import argparse
 import bisect
@@ -51,9 +53,11 @@ FLAT_GAP = DAY                    # holding nothing this long with no order ends
 IDLE = 30 * DAY                   # no order this long ends an episode
 CAPITAL_LOOKBACK = 30 * DAY
 EXCHANGE = dict(initial=0.01, maintenance=0.005)
+TRADER_CAP = 10                   # decisions per trader and period at full weight; the top 1% place 49% of orders
+SHARD_VERSION = 2                 # raise when what a shard writes changes, so older shards are replayed again
 START_MS = int(pd.Timestamp(SPLITS['train'][0], tz='UTC').timestamp() * 1000)
 END_MS = int(pd.Timestamp(SPLITS['sealed_test'][1], tz='UTC').timestamp() * 1000)
-IDENTIFIERS = ('account', 'episode', 'capital', 'flat_start', 'source_id', 'asset', 'notional')
+IDENTIFIERS = ('account', 'episode', 'capital', 'flat_start', 'source_id', 'asset', 'notional', 'orders')
 TABLES = (('v1', 'vault_events'), ('v2', 'position_changes'))
 
 
@@ -260,7 +264,7 @@ def run_shard(number, accounts, dataset_root, work, prices):
         episode_rows += e
         states += s
     shutil.rmtree(folder)
-    notes = dict(shard=number, accounts=len(accounts), records=sum(map(len, records.values())),
+    notes = dict(shard=number, version=SHARD_VERSION, accounts=len(accounts), records=sum(map(len, records.values())),
                  episodes=len(episode_rows), states=len(states), failed_accounts=failures,
                  extract_seconds=round(extracted - started, 1), replay_seconds=round(time.time() - extracted, 1))
     return episode_rows, states, notes
@@ -282,7 +286,17 @@ def _shard_worker(args):
 # ---------- rows ----------
 
 def decision_rows(states):
-    """Account inputs of each replayed decision; drops flat books and accounts already at the boundary."""
+    """Account inputs of each replayed decision; drops flat books and accounts already at the boundary.
+
+    A trader's fills in one minute form one decision: the account before the first of them, with
+    the book after the last and the commission and notional of all of them.
+    """
+    keys = ['account', 'episode', 'time_ms']
+    minute = states.groupby(keys, sort=False)
+    last = states.drop_duplicates(keys, keep='last').set_index(keys)
+    states = states.drop_duplicates(keys).set_index(keys).assign(
+        net_btc=last['net_btc'], net_eth=last['net_eth'], commission=minute['commission'].sum(),
+        notional=minute['notional'].sum(), orders=minute.size()).reset_index()
     gross = states['net_btc'].abs() + states['net_eth'].abs()
     equity, peak = states['equity_before'], states['peak_before']
     with np.errstate(divide='ignore', invalid='ignore'):
@@ -295,7 +309,14 @@ def decision_rows(states):
                    at_or_below_boundary=int((~flat_book & ~broke & ~keep).sum()))
     frame = frame[keep].reset_index(drop=True)
     frame.attrs['dropped'] = dropped
+    frame.attrs['decisions'] = len(states)
     return frame
+
+
+def trader_weights(rows, cap=TRADER_CAP):
+    """min(1, cap / n) for a trader with n decisions in a period, so no trader counts as more than cap."""
+    n = rows.groupby(['split', 'account'])['split'].transform('size').to_numpy()
+    return np.minimum(1.0, cap / n).astype(np.float32)
 
 
 def label_rows(inputs, states, horizons):
@@ -345,8 +366,10 @@ def build(dataset_root, market_root, out, *, workers, horizons, limit=None, targ
     _PRICES = Prices(inputs, dataset_root)
     print(f'{len(shards)} shards; checksummed {verify_inputs_once(dataset_root)} source files; '
           f'{_PRICES.funding_off_boundary} funding settlements moved to their minute boundary', flush=True)
-    todo = [(i, shards[i], dataset_root, str(out / 'work'), str(parts)) for i in range(len(shards))
-            if not (parts / f'shard-{i:05d}.json').exists()]
+    # A shard written by older code (another SHARD_VERSION) is replayed again rather than mixed in.
+    done = lambda i: (parts / f'shard-{i:05d}.json').exists() and json.loads(
+        (parts / f'shard-{i:05d}.json').read_text()).get('version') == SHARD_VERSION
+    todo = [(i, shards[i], dataset_root, str(out / 'work'), str(parts)) for i in range(len(shards)) if not done(i)]
     with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork')) as pool:
         for notes in pool.map(_shard_worker, todo):
             print(json.dumps(notes), flush=True)
@@ -362,14 +385,21 @@ def build(dataset_root, market_root, out, *, workers, horizons, limit=None, targ
         rows.append(chunk)
     rows = pd.concat(rows, ignore_index=True)
     rows['row_id'] = np.arange(len(rows))
+    rows['weight'] = trader_weights(rows)
     rows.to_parquet(out / 'rows_real.parquet')
+    # Episodes take the period of their start; sealed episodes are not summarised before the final report.
+    starts = pd.to_datetime(episodes_frame['start_ms'], unit='ms', utc=True)
+    episodes_frame['split'] = ''
+    for name, (start, end) in SPLITS.items():
+        episodes_frame.loc[(starts >= pd.Timestamp(start, tz='UTC')) & (starts < pd.Timestamp(end, tz='UTC')), 'split'] = name
     episodes_frame.to_parquet(out / 'episodes.parquet')
 
     notes = [json.loads((parts / f'shard-{i:05d}.json').read_text()) for i in range(len(shards))]
     failed = {a: e for n in notes for a, e in n['failed_accounts'].items()}
     code = sorted(Path(__file__).parents[1].glob('*/*.py'))
     manifest = dict(shards=len(shards), accounts=sum(n['accounts'] for n in notes), episodes=len(episodes_frame),
-                    decisions=len(states), rows=len(rows), dropped=dict(dropped), failed_accounts=len(failed),
+                    orders=len(states), decisions=decisions.attrs['decisions'], rows=len(rows), trader_cap=TRADER_CAP,
+                    dropped=dict(dropped), failed_accounts=len(failed),
                     failure_examples=dict(list(failed.items())[:20]), horizons=sorted(horizons), exchange=EXCHANGE,
                     rules=dict(dust_usd=DUST / USD, flat_gap_hours=FLAT_GAP / 3_600_000, idle_days=IDLE / DAY,
                                capital='median peak position of episodes ended in the previous 30 days, else first order'),
@@ -381,11 +411,14 @@ def build(dataset_root, market_root, out, *, workers, horizons, limit=None, targ
                                  for c in code},
                     splits={})
     for name, part in rows.groupby('split'):
-        entry = dict(rows=len(part), accounts=int(part['account'].nunique()),
+        entry = dict(rows=len(part), weighted_rows=round(float(part['weight'].sum()), 1),
+                     accounts=int(part['account'].nunique()),
                      leverage_quantiles=part['leverage'].quantile([0.05, 0.5, 0.95]).round(3).tolist(),
                      room_quantiles=part['room'].quantile([0.05, 0.5, 0.95]).round(4).tolist())
         if name != 'sealed_test':  # no label statistics for the sealed block
             entry['positive_rate'] = {h: float(part[f'y_h{h}'].mean()) for h in sorted(horizons)}
+            entry['weighted_positive_rate'] = {h: float(np.average(part[f'y_h{h}'], weights=part['weight']))
+                                               for h in sorted(horizons)}
         manifest['splits'][name] = entry
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, default=str))
     return manifest

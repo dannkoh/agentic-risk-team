@@ -68,6 +68,33 @@ class Layout(unittest.TestCase):
         self.assertEqual(layout['ewma_half_lives'], [15, 60])
 
 
+class WeightedEvaluation(unittest.TestCase):
+    def test_the_weight_column_weights_every_score(self):
+        from pretrade import evaluate
+        rng = np.random.default_rng(1)
+        n = 600
+        good = np.arange(n) < n // 2                # the method is right on these rows and wrong on the rest
+        books = np.array([[1.0, 0.0], [0.5, 0.5], [0.5, -0.5]])[np.arange(n) % 3]
+        frame = pd.DataFrame(dict(row_id=np.arange(n), w_btc=books[:, 0], w_eth=books[:, 1],
+                                  decision_time=pd.date_range('2024-07-01', periods=n, freq='h', tz='UTC')))
+        y60 = rng.integers(0, 2, n)
+        for h, y in ((15, y60 * (rng.random(n) < 0.5)), (60, y60)):
+            frame[f'y_h{h}'] = y
+            frame[f'B2_plus__h{h}'] = np.where(np.arange(n) % 2, 0.05, 0.5)
+            frame[f'M__h{h}'] = np.where(good, 0.1 + 0.8 * y, 0.9 - 0.8 * y)
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            frame.to_parquet(folder / 'plain.parquet')
+            frame.assign(weight=np.where(good, 1.0, 0.01)).to_parquet(folder / 'weighted.parquet')
+            plain = evaluate.evaluate([folder / 'plain.parquet'], folder / 'plain', seed=0, blocks=dict(day=('1D', 5)))
+            weighted = evaluate.evaluate([folder / 'weighted.parquet'], folder / 'weighted', seed=0,
+                                         blocks=dict(day=('1D', 5)))
+        self.assertGreater(plain['results'][60]['methods']['M']['brier'], 0.3)
+        self.assertLess(weighted['results'][60]['methods']['M']['brier'], 0.05)
+        self.assertLess(weighted['results'][60]['methods']['M']['ece'], plain['results'][60]['methods']['M']['ece'])
+        self.assertEqual((plain['row_weights'], weighted['row_weights']), ('none', 'weight column'))
+
+
 @unittest.skipUnless(AVAILABLE, 'needs torch and xgboost')
 class Pipeline(unittest.TestCase):
     def test_baselines_mlp_and_evaluation_agree_on_one_row_file(self):

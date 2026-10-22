@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from gmx.data import Market
 from gmx.ordering import normalize
 from gmx.replay import replay_window
-from pretrade.accounts import DAY, decision_rows, episodes, label_rows
+from pretrade.accounts import DAY, decision_rows, episodes, label_rows, trader_weights
 from pretrade.fast_replay import Replay
 from pretrade.rows import path_closes, peak_breach
 
@@ -138,12 +138,43 @@ class FastReplayMatchesTheExactEngine(unittest.TestCase):
         self.assertIsNotNone(fast.forced_exit_ms)
 
 
+class EpisodeRecords(unittest.TestCase):
+    """What the as-traded replay records per episode besides its equity path."""
+
+    def replay(self, capital):
+        # BTC opens at 100, rallies to 110 at minute 10 and falls to 95 at minute 20; GMX liquidates at minute 40.
+        btc = np.full(60, 100.0)
+        btc[10:20], btc[20:] = 110.0, 95.0
+        opens = np.column_stack([btc, np.full(60, 50.0)])
+        closes = np.vstack([opens[1:], opens[-1:]])
+        leg = dict(fill_eligible=True, leg_id='long', asset='BTC', side=1)
+        orders = [dict(leg, decision_time_ms=0, kind='increase', notional='10000'),
+                  dict(leg, decision_time_ms=25 * MINUTE, kind='increase', notional='1000'),
+                  dict(leg, decision_time_ms=40 * MINUTE, kind='source_liquidation')]
+        return Replay(opens, closes, opens[0], 0, capital, 0.01, 0.005).run(orders, [])
+
+    def test_breach_capital_separates_capital_that_breaches_from_capital_that_does_not(self):
+        summary = self.replay(10_000.0).summary()
+        self.assertIsNotNone(summary['first_breach_ms'])   # 110 to 95 at 1x is a 13.6% fall from the peak
+        cut = summary['breach_capital']
+        self.assertGreater(cut, 10_000.0)
+        self.assertIsNotNone(self.replay(cut - 1.0).first_breach_ms)
+        self.assertIsNone(self.replay(cut + 1.0).first_breach_ms)
+
+    def test_gmx_liquidations_and_adds_past_the_line_are_counted(self):
+        summary = self.replay(10_000.0).summary()
+        self.assertEqual(summary['liquidations'], 1)
+        self.assertEqual(summary['underwater_adds'], 1)   # the second order comes after the fall past the line
+        self.assertEqual(summary['filled_increases'], 2)
+
+
 class Rows(unittest.TestCase):
     def test_room_leverage_and_weights_from_states(self):
-        states = pd.DataFrame(dict(time_ms=[1, 2, 3, 4], equity_before=[10_000.0, 9_500.0, 9_000.0, 10_000.0],
+        states = pd.DataFrame(dict(account='a', episode=0, time_ms=[1, 2, 3, 4],
+                                   equity_before=[10_000.0, 9_500.0, 9_000.0, 10_000.0],
                                    peak_before=[10_000.0, 10_000.0, 10_000.0, 10_000.0],
                                    net_btc=[30_000.0, 0.0, 10_000.0, 20_000.0], net_eth=[-10_000.0, 0.0, 0.0, 0.0],
-                                   commission=[20.0, 1.0, 1.0, 10.0]))
+                                   commission=[20.0, 1.0, 1.0, 10.0], notional=1_000.0))
         rows = decision_rows(states)
         self.assertEqual(rows['time_ms'].tolist(), [1, 4])        # flat net book and an account at the boundary
         first = rows.iloc[0]
@@ -153,6 +184,29 @@ class Rows(unittest.TestCase):
         self.assertAlmostEqual(first['w_eth'], -0.25)
         self.assertAlmostEqual(first['fee'], 20.0 / 40_000.0)
         self.assertEqual(rows.attrs['dropped'], dict(flat_net_book=1, nonpositive_equity=0, at_or_below_boundary=1))
+        self.assertEqual(rows.attrs['decisions'], 4)
+
+    def test_orders_in_one_minute_form_one_decision(self):
+        states = pd.DataFrame(dict(account=['a', 'a', 'a', 'b'], episode=0, time_ms=[5, 5, 9, 5],
+                                   equity_before=[10_000.0, 9_995.0, 9_990.0, 2_000.0],
+                                   peak_before=[10_000.0, 10_000.0, 10_000.0, 2_000.0],
+                                   net_btc=[10_000.0, 30_000.0, 30_000.0, 1_000.0], net_eth=[0.0, 0.0, 5_000.0, 0.0],
+                                   commission=[5.0, 10.0, 2.5, 0.5], notional=[10_000.0, 20_000.0, 5_000.0, 1_000.0]))
+        rows = decision_rows(states)
+        self.assertEqual(rows.attrs['decisions'], 3)
+        self.assertEqual(rows['account'].tolist(), ['a', 'a', 'b'])
+        first = rows.iloc[0]
+        self.assertEqual((first['time_ms'], first['orders']), (5, 2))
+        # The account before the first fill, holding the book after the second.
+        self.assertAlmostEqual(first['leverage'], 3.0)
+        self.assertAlmostEqual(first['fee'], 15.0 / 30_000.0)
+        self.assertAlmostEqual(first['notional'], 30_000.0)
+
+    def test_each_trader_counts_as_at_most_ten_decisions_per_period(self):
+        rows = pd.DataFrame(dict(split=['train'] * 23 + ['validation'] * 2, account=['a'] * 20 + ['b'] * 3 + ['a'] * 2))
+        weights = trader_weights(rows)
+        self.assertAlmostEqual(float(weights[:20].sum()), 10.0, places=5)
+        self.assertTrue((weights[20:] == 1).all())
 
     def market(self, n=600, start='2023-12-31 20:00'):
         rng = np.random.default_rng(4)

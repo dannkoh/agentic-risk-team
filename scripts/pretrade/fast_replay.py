@@ -10,6 +10,10 @@ Besides the equity path statistics, the replay records the account state just
 before every accepted risk-increasing fill: equity after the decision minute's
 mark, the running peak including that mark, and the net BTC/ETH notionals after
 the fill. tests/test_pretrade_accounts.py checks it against the Decimal engine.
+
+The summary also gives the breach capital: the largest starting capital at which
+the same fills would still breach the line. Profit and loss do not depend on the
+capital, so this is exact while the exchange refuses no order and closes no account.
 """
 import numpy as np
 
@@ -36,8 +40,10 @@ class Replay:
         self.entry_cost = 0.0
         self.peak = self.capital
         self.max_drawdown = 0.0
+        # Largest (1 - DRAWDOWN) * peak - equity over the marks; a breach once it reaches zero.
+        self.worst_gap = -DRAWDOWN * self.capital
         self.first_breach_ms = self.forced_exit_ms = None
-        self.rejections = 0
+        self.rejections = self.liquidations = self.underwater_adds = 0
         self.peak_gross = 0.0
         self.states = []
 
@@ -65,6 +71,7 @@ class Replay:
         peaks = np.maximum.accumulate(np.maximum(equity, self.peak))
         drawdown = 1.0 - equity / peaks
         self.max_drawdown = max(self.max_drawdown, float(drawdown.max()))
+        self.worst_gap = max(self.worst_gap, float(((1 - DRAWDOWN) * peaks - equity).max()))
         if self.first_breach_ms is None:
             hit = np.flatnonzero(equity <= (1 - DRAWDOWN) * peaks)
             if hit.size:
@@ -167,6 +174,8 @@ class Replay:
                 self.rejections += 1
                 return
             peak = max(self.peak, equity)
+            if equity <= (1 - DRAWDOWN) * peak:
+                self.underwater_adds += 1
             delta = side * notional / price
             leg[3] = (abs(leg[2]) * leg[3] + notional) / abs(leg[2] + delta)
             leg[2] += delta
@@ -179,6 +188,7 @@ class Replay:
         else:
             if not leg[2]:
                 return
+            self.liquidations += r['kind'] == 'source_liquidation'
             if r['kind'] == 'source_liquidation' or r.get('full_close'):
                 fraction = 1.0
             else:
@@ -193,6 +203,10 @@ class Replay:
             self._rebuild()
 
     def summary(self):
+        """liquidations: GMX liquidations replayed as closes; underwater_adds: accepted risk-increasing
+        orders placed while the account was already at or past the line."""
         return dict(capital=self.capital, peak_equity=self.peak, max_drawdown=self.max_drawdown,
                     first_breach_ms=self.first_breach_ms, forced_exit_ms=self.forced_exit_ms,
-                    rejections=self.rejections, peak_gross=self.peak_gross, decisions=len(self.states))
+                    breach_capital=self.capital + self.worst_gap / DRAWDOWN, rejections=self.rejections,
+                    liquidations=self.liquidations, underwater_adds=self.underwater_adds,
+                    peak_gross=self.peak_gross, filled_increases=len(self.states))
