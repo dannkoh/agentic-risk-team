@@ -1,11 +1,14 @@
 #!/bin/bash
 # Pre-trade gate pipeline on the DANA CPU partition. Python runs only through Slurm, never on the login node.
 # Submit from the repository root; each stage is sized to what it uses:
-#   STAGES=rows sbatch --cpus-per-task=8 --mem=40G scripts/pretrade/run.sbatch                       # sampled books
-#   STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch # real accounts
-#   STAGES="baselines mlp" REAL=1 TRAIN_REAL=1 sbatch --cpus-per-task=16 --mem=64G scripts/pretrade/run.sbatch
-#   STAGES="evaluate evaluate_real" sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
+#   STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch  # real-account rows
+#   STAGES=baselines sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch  # these two can run
+#   STAGES=mlp sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch        # at the same time
+#   STAGES=evaluate sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
+# The models train on, and score, the row file ROWS names: the real-account rows unless you set it.
 # The accounts stage resumes if stopped; LIMIT=3 replays only the first 3 of its ~108 account batches, as a quick test.
+# STAGES=rows builds the sampled-book benchmark into $SAMPLED/rows.parquet; ROWS=$SAMPLED/rows.parquet GROUP= uses it.
+# Anyone else: set BASE (or ACCOUNTS, ROWS and RUN) to folders you own and add --output=<your folder>/%x-%j.out.
 #SBATCH --job-name=pretrade
 #SBATCH --partition=cscc-cpu-p
 #SBATCH --qos=cscc-cpu-qos
@@ -20,29 +23,25 @@ set -euo pipefail
 BASE=${BASE:-/nfs-stor/daniel.koh/risk-baselines}
 MARKET=${MARKET:-/nfs-stor/daniel.koh/ML815/MarketData}       # Binance klines and the 128 features
 DATASET=${DATASET:-/nfs-stor/daniel.koh/Datasets/gmx-arbitrum}  # GMX orders and Binance funding
-RUN=${RUN:-$BASE/runs/peak}                                     # sampled-book rows and model outputs
-ACCOUNTS=${ACCOUNTS:-$BASE/runs/accounts}                       # real-account rows
+ACCOUNTS=${ACCOUNTS:-$BASE/runs/accounts}                       # real-account rows, episodes and manifest
+ROWS=${ROWS:-$ACCOUNTS/rows_real.parquet}                       # the row file the models train on and score
+RUN=${RUN:-$BASE/runs/real}                                     # model scores and the evaluation
+SAMPLED=${SAMPLED:-$BASE/runs/sampled}                          # sampled-book rows, built only by STAGES=rows
+GROUP=${GROUP-account}                                          # evaluation resamples whole traders; empty for weeks
 PY=${PY:-$BASE/.venv/bin/python}
 THREADS=${SLURM_CPUS_PER_TASK:-8}
 export PYTHONPATH=$PWD/scripts
 
-# REAL=1 also scores the real-account rows; TRAIN_REAL=1 adds their train/validation rows to training,
-# weighted equally with the sampled books.
-EXTRA=()
-[ "${REAL:-0}" = 1 ] && EXTRA=(--extra "real=$ACCOUNTS/rows_real.parquet")
-[ "${TRAIN_REAL:-0}" = 1 ] && EXTRA+=(--train-extra "$ACCOUNTS/rows_real.parquet")
-
-for stage in ${STAGES:-rows baselines mlp evaluate}; do
+for stage in ${STAGES:?set STAGES to the stages to run, as in the header}; do
   echo "== $stage $(date -u +%FT%TZ) on $(hostname) with $THREADS cores"
   case $stage in
-    rows) $PY -m pretrade.rows --market-root "$MARKET" --out "$RUN/rows" --horizons 15 60 120 240 --stride 5 ;;
     accounts) $PY -m pretrade.accounts --dataset-root "$DATASET" --market-root "$MARKET" --out "$ACCOUNTS" \
                 --workers "${WORKERS:-$((THREADS / 4))}" ${LIMIT:+--limit $LIMIT} ;;
-    baselines) $PY -m pretrade.baselines --rows "$RUN/rows" --out "$RUN/baselines" --threads "$THREADS" "${EXTRA[@]}" ;;
-    mlp) $PY -m pretrade.mlp --rows "$RUN/rows" --out "$RUN/mlp" --threads "$THREADS" "${EXTRA[@]}" ;;
-    evaluate) $PY -m pretrade.evaluate --scores "$RUN/baselines/scores.parquet" "$RUN/mlp/scores.parquet" --out "$RUN/evaluation" ;;
-    evaluate_real) $PY -m pretrade.evaluate --scores "$RUN/baselines/scores_real.parquet" "$RUN/mlp/scores_real.parquet" \
-                     --out "$RUN/evaluation-real" --split development_test --group-column account ;;
+    rows) $PY -m pretrade.rows --market-root "$MARKET" --out "$SAMPLED" --horizons 15 60 120 240 --stride 5 ;;
+    baselines) $PY -m pretrade.baselines --rows "$ROWS" --out "$RUN/baselines" --threads "$THREADS" ;;
+    mlp) $PY -m pretrade.mlp --rows "$ROWS" --out "$RUN/mlp" --threads "$THREADS" ;;
+    evaluate) $PY -m pretrade.evaluate --scores "$RUN/baselines/scores.parquet" "$RUN/mlp/scores.parquet" \
+                --out "$RUN/evaluation" ${GROUP:+--group-column "$GROUP"} ;;
     *) echo "unknown stage $stage"; exit 2 ;;
   esac
 done

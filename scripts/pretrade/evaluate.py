@@ -104,10 +104,8 @@ def interval(values):
     return [float(v) for v in np.percentile(values, [2.5, 97.5])]
 
 
-def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS, split=None):
+def evaluate(paths, out, *, seed=20261021, blocks=BLOCKS):
     frame = load_scores(paths)
-    if split is not None:
-        frame = frame[frame['split'] == split].reset_index(drop=True)
     found = [SCORE.match(c) for c in frame if SCORE.match(c)]
     horizons = sorted({int(f['horizon']) for f in found})
     methods = list(dict.fromkeys(f['method'] for f in found))
@@ -248,14 +246,13 @@ def main():
     parser.add_argument('--scores', nargs='+', required=True, help='Score parquet files from baselines and mlp.')
     parser.add_argument('--out', required=True)
     parser.add_argument('--seed', type=int, default=20261021)
-    parser.add_argument('--group-column', help='Also resample whole groups of this column (e.g. window_id for '
-                                               'real books, whose capital scenarios share one trading history).')
-    parser.add_argument('--split', help='Evaluate only rows of this block (score files must carry a split column).')
+    parser.add_argument('--group-column', help='Resample whole groups of this column instead of weeks (e.g. account, '
+                                               'since one trader makes many decisions).')
     args = parser.parse_args()
     blocks = dict(BLOCKS)
     if args.group_column:
         blocks = dict(day=BLOCKS['day'], group=(f'column:{args.group_column}', 2000))
-    report = evaluate(args.scores, args.out, seed=args.seed, blocks=blocks, split=args.split)
+    report = evaluate(args.scores, args.out, seed=args.seed, blocks=blocks)
     print(table(report))
 
 

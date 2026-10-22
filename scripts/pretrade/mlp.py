@@ -21,7 +21,7 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 import torch
 from torch import nn
 
-from .baselines import EPS, input_sets, load, load_extra, room_violations, write_scores
+from .baselines import EPS, input_sets, load, room_violations, write_scores
 
 SEARCH = [dict(width=w, depth=d, dropout=0.1) for w in (128, 256) for d in (2, 3)]
 TRAINING = dict(lr=1e-3, weight_decay=1e-4, batch=2048, max_epochs=40, patience=4)
@@ -119,12 +119,11 @@ def probabilities(z):
     return np.clip(torch.sigmoid(z).numpy(), EPS, 1 - EPS)
 
 
-def run(rows_dir, out, *, threads, seed, quick=False, extra=None, train_extra=None):
+def run(rows, out, *, threads, seed, quick=False):
     torch.set_num_threads(threads)
-    manifest, parts = load(rows_dir, train_extra=train_extra)
-    frames = dict(development_test=parts['development_test'], **load_extra(extra))
-    horizons = manifest['horizons_minutes']
-    inputs = input_sets(manifest)['all']
+    layout, parts = load(rows)
+    horizons = layout['horizons_minutes']
+    inputs = input_sets(layout)['all']
     labels = [f'y_h{h}' for h in horizons]
     scale = Standardiser(parts['train'], inputs)
     x = {k: scale(v) for k, v in parts.items()}
@@ -132,9 +131,8 @@ def run(rows_dir, out, *, threads, seed, quick=False, extra=None, train_extra=No
     w = {k: torch.from_numpy(v['weight'].to_numpy(np.float32, copy=True))[:, None] for k, v in parts.items()}
     training = dict(TRAINING, max_epochs=2) if quick else TRAINING
     search = SEARCH[:1] if quick else SEARCH
-    notes = dict(inputs=len(inputs), horizons=horizons, training=training, search=[], temperature={},
-                 training_rows={k: dict(rows=len(v), real=int((v['weight'] != 1).sum())) for k, v in parts.items()},
-                 validation_loss={}, room_violations={}, seeds=[])
+    notes = dict(rows=str(rows), inputs=len(inputs), horizons=horizons, training=training, search=[], temperature={},
+                 block_rows={k: len(v) for k, v in parts.items()}, validation_loss={}, room_violations={}, seeds=[])
 
     def train(config, *, monotone, seed, outputs=len(horizons), target=None):
         torch.manual_seed(seed)
@@ -165,16 +163,15 @@ def run(rows_dir, out, *, threads, seed, quick=False, extra=None, train_extra=No
     variants['MLP_separate'] = Separate(networks)
 
     test = parts['development_test']
-    scores = {frame: {} for frame in frames}
+    scores = {}
     for name, model in variants.items():
         t = notes['temperature'][name] = temperature(logits(model, x['validation']), y['validation'], w['validation'])
         notes['validation_loss'][name] = mean_loss(model, x['validation'], y['validation'], w['validation'])
-        for frame_name, frame in frames.items():
-            z = logits(model, x['development_test'] if frame_name == 'development_test' else scale(frame))
-            for k, h in enumerate(horizons):
-                if name == 'MLP_monotone':
-                    scores[frame_name][f'{name}__h{h}'] = probabilities(z[:, k])
-                scores[frame_name][f'{name}_temp__h{h}'] = probabilities(z[:, k] / t)
+        z = logits(model, x['development_test'])
+        for k, h in enumerate(horizons):
+            if name == 'MLP_monotone':
+                scores[f'{name}__h{h}'] = probabilities(z[:, k])
+            scores[f'{name}_temp__h{h}'] = probabilities(z[:, k] / t)
         for k, h in enumerate(horizons):
             notes['room_violations'][f'{name}__h{h}'] = room_violations(
                 lambda f, k=k, model=model: torch.sigmoid(logits(model, scale(f))[:, k]).numpy(), test, inputs)
@@ -189,22 +186,19 @@ def run(rows_dir, out, *, threads, seed, quick=False, extra=None, train_extra=No
         notes['seeds'].append(dict(seed=other_seed, **record))
         print('seed', other_seed, record['development_test'], flush=True)
 
-    write_scores(out, frames, horizons, scores, notes)
+    write_scores(out, test, horizons, scores, notes)
     return notes
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--rows', required=True, help='Output folder of pretrade.rows.')
+    parser.add_argument('--rows', required=True, help='Row file with a split column, e.g. rows_real.parquet.')
     parser.add_argument('--out', required=True)
     parser.add_argument('--threads', type=int, default=8)
     parser.add_argument('--seed', type=int, default=20261021)
     parser.add_argument('--quick', action='store_true', help='One configuration, two epochs, no extra seeds.')
-    parser.add_argument('--extra', nargs='*', default=[], help='Extra row sets to score, as name=rows.parquet.')
-    parser.add_argument('--train-extra', help='Real-book rows whose train/validation blocks join training, weighted equally.')
     args = parser.parse_args()
-    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed, quick=args.quick, extra=args.extra,
-                train_extra=args.train_extra)
+    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed, quick=args.quick)
     print(json.dumps({k: notes[k] for k in ('config', 'temperature', 'validation_loss', 'room_violations')},
                      indent=2, default=float))
 

@@ -106,6 +106,8 @@ Real Binance price paths every 5 minutes. At each time, two books are drawn from
 
 This tests whether a method can tell, from the market, which book and account will breach. Its pooled scores depend on the sampling ranges, which is why Section 9 leads with in-band results.
 
+The models read one row file with a `split` column, whichever builder wrote it. The run script points them at the real-account rows; the sampled books are built only on request (`STAGES=rows`).
+
 ## 6. Label: running-peak breach of a frozen book
 
 Hold the post-order book unchanged and mark it at each minute close. With book return `x_j = Σ_a w_a (C_a,t+j / p_a,0 − 1) − κ` and `x_0 = −κ`:
@@ -208,7 +210,7 @@ The real-account build in Section 4 replaces it.
 
 - Python runs only on compute nodes through Slurm: partition `cscc-cpu-p`, QoS `cscc-cpu-qos`, at most three jobs at once.
 - Every stage, with its resources, is in the header of `scripts/pretrade/run.sbatch`.
-- Each person or agent writes to their own `RUN` and `ACCOUNTS` folders.
+- Each person or agent writes to their own `RUN` and `ACCOUNTS` folders; `ROWS` picks the row file the models use.
 - The environment is Python 3.12, pinned in `requirements.txt`.
 
 ## 12. Open

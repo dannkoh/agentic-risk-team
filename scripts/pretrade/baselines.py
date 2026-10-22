@@ -9,10 +9,10 @@ B2+  the better B2 recalibrated on validation with the room and book variables. 
 B3   logistic regression and XGBoost on all inputs; XGBoost also on two smaller input sets
      (room and book with volatility-scaled room; plus volatility features) as a feature-group ablation.
 
-Each baseline is a separate model per horizon. Selection and calibration use the
-validation block only; the sealed test block is never read. Extra row sets in the
-same layout (for example real GMX books) are scored by the same fitted models.
-pretrade.evaluate computes the metrics.
+Each baseline is a separate model per horizon, fitted on the training block of one row
+file (--rows, for example rows_real.parquet from pretrade.accounts). Selection and
+calibration use its validation block only, scores are written for its development-test
+block, and the sealed test block is never read. pretrade.evaluate computes the metrics.
 """
 import argparse
 import json
@@ -27,7 +27,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss
 from sklearn.preprocessing import StandardScaler
 
-from .rows import DRAWDOWN, ROOM_RANGE, book_kind
+from .rows import DRAWDOWN, ROOM_RANGE, book_kind, row_layout
 
 EPS = 1e-6
 BOOK = ['w_btc', 'w_eth']
@@ -133,73 +133,52 @@ def calibration_inputs(frame, p):
     return np.column_stack([logit(p), frame[ARITHMETIC].to_numpy(np.float64), kind == 'single', kind == 'hedged'])
 
 
-def input_sets(manifest):
-    market = manifest['market_features']
+def input_sets(layout):
+    market = layout['market_features']
     volatility = [c for c in market if any(p in c for p in VOLATILITY_PATTERNS)]
     return dict(formula_inputs=ACCOUNT_INPUTS, volatility=ACCOUNT_INPUTS + volatility,
                 all=market + ACCOUNT_INPUTS)
 
 
-def load(rows_dir, splits=('train', 'validation', 'development_test'), train_extra=None):
-    """Sampled-book rows per block, each with a 'weight' column (1 for sampled books).
+def load(rows, splits=('train', 'validation', 'development_test')):
+    """The file's layout (rows.row_layout) and its blocks, each with a 'weight' column.
 
-    train_extra: real-account rows (pretrade.accounts) whose train and validation blocks join
-    training and validation. Each source then carries the same total weight, so the far more
-    numerous sampled books do not drown out the real ones in fitting, early stopping or calibration.
+    rows: one parquet with a 'split' column, such as rows_real.parquet from pretrade.accounts.
+    The sealed block is never read. A 'weight' column in the file weights fitting, early
+    stopping and calibration; without one, every row counts once.
     """
-    rows_dir = Path(rows_dir)
-    manifest = json.loads((rows_dir / 'manifest.json').read_text())
-    parts = {name: pq.read_table(rows_dir / f'rows_{name}.parquet').to_pandas().assign(weight=1.0)
-             for name in splits}
-    if train_extra:
-        real = pd.read_parquet(train_extra)
-        for name in ('train', 'validation'):
-            add = real[real['split'] == name]
-            if len(add):
-                add = add.assign(weight=len(parts[name]) / len(add))[parts[name].columns]
-                parts[name] = pd.concat([parts[name], add], ignore_index=True)
-    return manifest, parts
+    layout = row_layout(pq.read_schema(rows).names)
+    frame = pq.read_table(rows, filters=[('split', 'in', list(splits))]).to_pandas()
+    if 'weight' not in frame:
+        frame['weight'] = 1.0
+    return layout, {name: frame[frame['split'] == name].reset_index(drop=True) for name in splits}
 
 
-def write_scores(out, frames, horizons, scores, notes):
-    """One score file per scored row set: 'scores.parquet' for the development test, 'scores_<name>' for extras."""
+def write_scores(out, frame, horizons, scores, notes):
+    """Development-test scores, one column per method and horizon, beside the labels and account columns."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, frame in frames.items():
-        keep = KEEP + [c for c in IDENTIFIERS if c in frame] + [f'y_h{h}' for h in horizons]
-        result = pd.concat([frame[keep].reset_index(drop=True), pd.DataFrame(scores[name])], axis=1)
-        result.to_parquet(out / ('scores.parquet' if name == 'development_test' else f'scores_{name}.parquet'))
+    keep = KEEP + [c for c in IDENTIFIERS if c in frame] + [f'y_h{h}' for h in horizons]
+    pd.concat([frame[keep].reset_index(drop=True), pd.DataFrame(scores)], axis=1).to_parquet(out / 'scores.parquet')
     (out / 'notes.json').write_text(json.dumps(notes, indent=2, default=float))
 
 
-def load_extra(extra):
-    """Extra row sets to score, from 'name=path.parquet' strings; only rows outside the sealed block."""
-    frames = {}
-    for item in extra or ():
-        name, path = item.split('=', 1)
-        frame = pd.read_parquet(path)
-        frames[name] = frame[frame['split'] != 'sealed_test'].reset_index(drop=True)
-    return frames
-
-
-def run(rows_dir, out, *, threads, seed, table_paths=200_000, extra=None, train_extra=None):
+def run(rows, out, *, threads, seed, table_paths=200_000):
     import xgboost as xgb
 
-    manifest, parts = load(rows_dir, train_extra=train_extra)
-    horizons = manifest['horizons_minutes']
-    sets = input_sets(manifest)
+    layout, parts = load(rows)
+    horizons = layout['horizons_minutes']
+    sets = input_sets(layout)
     inputs = sets['all']
     train, val, test = parts['train'], parts['validation'], parts['development_test']
     weight = {k: v['weight'].to_numpy() for k, v in parts.items()}
-    frames = dict(development_test=test, **load_extra(extra))
     scaler = StandardScaler().fit(train[inputs].to_numpy())
     x = {k: scaler.transform(v[inputs].to_numpy()) for k, v in parts.items() if k != 'development_test'}
     arithmetic = StandardScaler().fit(train[ARITHMETIC].to_numpy())
     tables = breach_tables(horizons, paths=table_paths, seed=seed)
-    scores = {name: {} for name in frames}
-    notes = dict(inputs=len(inputs), input_sets={k: len(v) for k, v in sets.items()}, horizons=horizons,
-                 training_rows={k: dict(rows=len(v), real=int((v['weight'] != 1).sum())) for k, v in parts.items()},
-                 scored={name: len(frame) for name, frame in frames.items()}, per_horizon={})
+    scores = {}
+    notes = dict(rows=str(rows), inputs=len(inputs), input_sets={k: len(v) for k, v in sets.items()},
+                 horizons=horizons, block_rows={k: len(v) for k, v in parts.items()}, per_horizon={})
 
     def clip(p):
         return np.clip(p, EPS, 1 - EPS)
@@ -218,7 +197,7 @@ def run(rows_dir, out, *, threads, seed, table_paths=200_000, extra=None, train_
         table = tables[h]
         losses = {}
         for kind in ('close', 'range'):
-            for hl in manifest['ewma_half_lives']:
+            for hl in layout['ewma_half_lives']:
                 losses[f'{kind}_hl{hl}'] = log_loss(
                     y['validation'], formula_probability(val, val[f'book_sigma_{kind}_hl{hl}'], table),
                     sample_weight=weight['validation'])
@@ -265,25 +244,22 @@ def run(rows_dir, out, *, threads, seed, table_paths=200_000, extra=None, train_
                 note['B3_xgboost_top_features'] = importance.head(15).round(4).to_dict()
 
         for method, predict in predictors.items():
-            for name, frame in frames.items():
-                scores[name][f'{method}__h{h}'] = predict(frame)
+            scores[f'{method}__h{h}'] = predict(test)
         print(f'h={h}: B2+ on {note["B2_plus_base"]}, logistic C {chosen[1]}, '
               f'xgboost trees {note["B3_xgboost_trees"]}', flush=True)
 
-    write_scores(out, frames, horizons, scores, notes)
+    write_scores(out, test, horizons, scores, notes)
     return notes
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--rows', required=True, help='Output folder of pretrade.rows.')
+    parser.add_argument('--rows', required=True, help='Row file with a split column, e.g. rows_real.parquet.')
     parser.add_argument('--out', required=True)
     parser.add_argument('--threads', type=int, default=8)
     parser.add_argument('--seed', type=int, default=20261021)
-    parser.add_argument('--extra', nargs='*', default=[], help='Extra row sets to score, as name=rows.parquet.')
-    parser.add_argument('--train-extra', help='Real-book rows whose train/validation blocks join training, weighted equally.')
     args = parser.parse_args()
-    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed, extra=args.extra, train_extra=args.train_extra)
+    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed)
     print(json.dumps({h: {k: v for k, v in n.items() if 'top_features' not in k and 'log_loss' not in k}
                       for h, n in notes['per_horizon'].items()}, indent=2, default=float))
 

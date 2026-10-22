@@ -17,13 +17,13 @@ Everything about the design and the current results is in **[docs/design.md](doc
 Python runs only through Slurm, never on the login node. From the repository root:
 
 ```bash
-STAGES=rows sbatch --cpus-per-task=8 --mem=40G scripts/pretrade/run.sbatch                        # sampled books
-STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch  # real accounts
-STAGES="baselines mlp" REAL=1 TRAIN_REAL=1 sbatch --cpus-per-task=16 --mem=64G scripts/pretrade/run.sbatch
-STAGES="evaluate evaluate_real" sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
+STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch  # real-account rows
+STAGES=baselines sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch  # these two can run
+STAGES=mlp sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch        # at the same time
+STAGES=evaluate sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
 ```
 
-Set `RUN` and `ACCOUNTS` to your own output folders. The data paths are in `run.sbatch` and in Section 3 of the design.
+The models train on, and score, the one row file that `ROWS` names: the real-account rows unless you set it. Set `BASE` (or `ACCOUNTS`, `ROWS` and `RUN`) to folders you own and add `--output=<your folder>/%x-%j.out`. The data paths are in `run.sbatch` and in Section 3 of the design.
 
 ## Tests
 

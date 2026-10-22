@@ -5,10 +5,14 @@ leverage) and one entry fee. Labels are computed from the recorded price path
 alone, so no policy enters them. The primary label follows the agreed mandate:
 equity may not fall below 90% of its running peak, and gains made after entry
 raise that peak. See docs/design.md.
+
+A row file is one parquet with a 'split' column, written here for sampled books and by
+pretrade.accounts for real accounts; the models read either (row_layout).
 """
 import argparse
 import json
 from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
@@ -17,6 +21,8 @@ import pyarrow.parquet as pq
 
 SYMBOLS = ('BTCUSDT', 'ETHUSDT')
 PREFIX = dict(BTCUSDT='btc', ETHUSDT='eth')
+# Market input columns are named '<symbol prefix>_<feature>' or 'pair_<feature>' (market_inputs).
+MARKET_PREFIXES = tuple(f'{p}_' for p in PREFIX.values()) + ('pair_',)
 KLINE_COLUMNS = ['open_time', 'open', 'high', 'low', 'close']
 # Development blocks end before 2025; 2025-01-01 onward stays sealed for the final report.
 SPLITS = dict(
@@ -247,6 +253,14 @@ def market_inputs(root):
     return dict(btc=btc, eth=eth, candle_end=candle_end, market=market, returns=returns, valid=valid)
 
 
+def row_layout(columns):
+    """Horizons, market input columns and EWMA half-lives of a row file, read from its column names."""
+    return dict(horizons_minutes=sorted(int(c[3:]) for c in columns if re.fullmatch(r'y_h\d+', c)),
+                market_features=[c for c in columns if c.startswith(MARKET_PREFIXES)],
+                ewma_half_lives=sorted(int(c.rsplit('hl', 1)[1]) for c in columns
+                                       if re.fullmatch(r'book_sigma_close_hl\d+', c)))
+
+
 def labelled_columns(inputs, decisions, repeat, weights, room, leverage, fee, horizons):
     """Labels, account inputs and market inputs for books at decision bars (one row per book).
 
@@ -312,10 +326,10 @@ def build(root, out, *, horizons, stride, books_per_time, seed):
     frame = pd.DataFrame(columns)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), out / 'rows.parquet')
     summary, development = {}, []
     for name in SPLITS:
         part = frame[frame['split'] == name]
-        pq.write_table(pa.Table.from_pandas(part, preserve_index=False), out / f'rows_{name}.parquet')
         summary[name] = dict(rows=int(len(part)), decision_times=int(part['decision_index'].nunique()),
                              first=str(part['decision_time'].min()), last=str(part['decision_time'].max()))
         # Label statistics are never computed for the sealed block.
