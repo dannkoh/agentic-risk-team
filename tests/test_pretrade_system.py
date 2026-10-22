@@ -14,9 +14,14 @@ from pretrade.fast_replay import MINUTE, Replay
 from pretrade.rows import ewma_moments, ewma_range_moments, labelled_columns
 
 
-def increase(t, notional):
+def increase(t, notional, **record):
     return dict(fill_eligible=True, decision_time_ms=t, leg_id='long', asset='BTC', side=1, kind='increase',
-                notional=str(notional))
+                notional=str(notional), **record)
+
+
+def liquidation(t):
+    return dict(fill_eligible=True, decision_time_ms=t, leg_id='long', asset='BTC', side=1, kind='source_liquidation',
+                full_close=True)
 
 
 def replay(btc, orders, policy, capital=10_000.0):
@@ -59,6 +64,27 @@ class Rungs(unittest.TestCase):
         self.assertEqual(result.states[0]['notional'], 18_000.0)  # 0.6 is the largest tenth within 2x
         self.assertEqual((result.cut_orders, result.refused, result.kept), (1, 0, [0.6]))
         self.assertAlmostEqual(result.cut_notional, 12_000.0)
+
+    def test_the_real_leverage_cap_holds_the_leg_within_the_cap_on_posted_collateral(self):
+        orders = [increase(0, 30_000, collateral_usd='1000'),                 # 30x posted; 20x admits 0.6
+                  increase(5 * MINUTE, 30_000, collateral_usd='2000'),        # held 18,000: (18,000 + f 30,000) <= 40,000
+                  increase(10 * MINUTE, 30_000)]                              # no collateral on the record: untouched
+        result = replay(np.full(30, 100.0), orders, system.Policy(size=system.real_leverage_cap(20.0)))
+        self.assertEqual([s['notional'] for s in result.states], [18_000.0, 21_000.0, 30_000.0])
+        self.assertEqual((result.cut_orders, result.refused, result.kept), (2, 0, [0.6, 0.7, 1.0]))
+        self.assertEqual([name for name, _, _ in system.rungs(None)][3:6],
+                         ['real_leverage_cap_10x', 'real_leverage_cap_20x', 'real_leverage_cap_50x'])
+
+    def test_a_recorded_liquidation_closes_what_the_rung_still_held_and_records_it(self):
+        btc = np.full(30, 100.0)
+        as_traded = replay(btc, [increase(0, 30_000, collateral_usd='1000'), liquidation(5 * MINUTE)], None)
+        capped = replay(btc, [increase(0, 30_000, collateral_usd='1000'), liquidation(5 * MINUTE)],
+                        system.Policy(size=system.real_leverage_cap(10.0)))
+        self.assertEqual((as_traded.liquidations, as_traded.liquidated_notional), (1, 30_000.0))
+        self.assertEqual((capped.liquidations, capped.liquidated_notional), (1, 9_000.0))  # 0.3 is the largest tenth within 10x
+        refused = replay(btc, [increase(0, 30_000, collateral_usd='1000'), liquidation(5 * MINUTE)],
+                         system.Policy(size=system.real_leverage_cap(2.0)))
+        self.assertEqual((refused.liquidations, refused.liquidated_notional), (0, 0.0))  # nothing held to liquidate
 
     def test_the_gate_keeps_the_largest_part_within_gamma(self):
         size = system.gate(FakeContext(), 'xgboost', 0.05)       # leverage 2.5 at most
@@ -189,6 +215,7 @@ class Summary(unittest.TestCase):
                                      cut_orders=0, increase_orders=1, monitor_cut=0.0, liquidations=0))
         report = system.summarize(pd.DataFrame(rows), draws=20)
         stop = next(r for r in report['rungs'] if r['rung'] == 'stop')
+        self.assertEqual((stop['liquidations'], stop['liquidated_notional_vs_traded']), (0.0, 0.0))
         self.assertAlmostEqual(stop['reached'], 10 / 12)          # trader a counts as 10 episodes, not 20
         self.assertAlmostEqual(stop['exposure_removed'], 0.5)
         self.assertAlmostEqual(stop['depth'], 10 * 0.05 / 12)

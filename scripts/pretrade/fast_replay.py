@@ -54,6 +54,7 @@ class Replay:
         self.worst_gap = -DRAWDOWN * self.capital
         self.first_breach_ms = self.forced_exit_ms = self.stopped_ms = None
         self.rejections = self.liquidations = self.underwater_adds = 0
+        self.liquidated_notional = 0.0  # notional held at the minutes GMX liquidated the trader
         self.peak_gross = 0.0
         self.equity = self.capital
         self.states = []
@@ -284,6 +285,8 @@ class Replay:
             if not fraction:
                 return
             quantity = leg[2] if fraction == 1.0 else leg[2] * fraction
+            if r['kind'] == 'source_liquidation':
+                self.liquidated_notional += abs(quantity) * price
             self.cash += quantity * (price - leg[3]) - abs(quantity) * price * self.rate
             leg[2] = 0.0 if fraction == 1.0 else leg[2] - quantity
             if not leg[2]:
@@ -291,15 +294,17 @@ class Replay:
             self._rebuild()
 
     def summary(self):
-        """liquidations: GMX liquidations replayed as closes; underwater_adds: accepted risk-increasing
-        orders placed while the account was already at or past the line; exposure: gross notional
-        times minutes held; cut_notional and monitor_cut: notional the policy removed at orders and
-        at reviews."""
+        """liquidations: GMX liquidations replayed as closes of a leg the policy still held, and
+        liquidated_notional the notional they closed (what the policy left in the venue's hands);
+        underwater_adds: accepted risk-increasing orders placed while the account was already at or
+        past the line; exposure: gross notional times minutes held; cut_notional and monitor_cut:
+        notional the policy removed at orders and at reviews."""
         return dict(capital=self.capital, peak_equity=self.peak, final_equity=self.equity,
                     max_drawdown=self.max_drawdown, first_breach_ms=self.first_breach_ms,
                     forced_exit_ms=self.forced_exit_ms, stopped_ms=self.stopped_ms,
                     breach_capital=self.capital + self.worst_gap / DRAWDOWN, rejections=self.rejections,
-                    liquidations=self.liquidations, underwater_adds=self.underwater_adds,
+                    liquidations=self.liquidations, liquidated_notional=self.liquidated_notional,
+                    underwater_adds=self.underwater_adds,
                     peak_gross=self.peak_gross, filled_increases=len(self.states), increase_orders=self.increases,
                     cut_orders=self.cut_orders, refused=self.refused, cut_notional=self.cut_notional,
                     monitor_cut=self.monitor_cut, reviews=self.reviews, exposure=self.exposure)

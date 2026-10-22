@@ -7,6 +7,8 @@ as_traded             no control: the account as the trader ran it
 stop                  the book is closed at the first minute mark at or below the line, and no
                       new risk is admitted until the episode ends
 leverage_cap          the stop, and each order cut so gross exposure stays within 2x equity
+real_leverage_cap_Nx  the stop, and each order cut so the leg's notional stays within N times the
+                      collateral the trader posted on GMX, for N in 10, 20 and 50
 no_adds_down_5        the stop, and no new risk while equity is more than 5% below its peak
 formula_gate          the stop, and each order cut to the largest part whose calibrated-formula
                       probability of reaching the line within 120 minutes is at most gamma
@@ -44,6 +46,8 @@ GAMMAS = (0.01, 0.02, 0.05, 0.10)
 GATE_HORIZON = 120                        # minutes, the monitor's review interval
 REVIEW_MINUTES = 120
 LEVERAGE_CAP = 2.0                        # gross exposure over equity
+REAL_LEVERAGE_CAPS = (10.0, 20.0, 50.0)   # a leg's notional over the collateral posted on GMX
+SIZE_SCALE = 10**30                       # GMX records sizes in USD x 1e30
 DOWN_LIMIT = 0.05                         # no new risk below 95% of the peak
 GRID = np.round(np.linspace(1.0, 0.0, 11), 2)   # fractions tried, largest first
 SEEDS = 20
@@ -196,6 +200,23 @@ def leverage_cap(replay, r, k, t, notional):
     return largest(np.abs(books).sum(axis=1) <= LEVERAGE_CAP * equity)
 
 
+def real_leverage_cap(cap):
+    """Cut an increase so the leg's notional stays within cap times the collateral the trader posted.
+
+    The GMX record gives the collateral behind the leg after the order (collateral_usd); the trader is
+    taken to post it in full whatever part of the size is admitted, so the admitted part is the largest
+    tenth that keeps (held + kept x notional) / collateral at or below cap. The leg's held notional is
+    the replay's own, which allows for earlier cuts. A record without collateral is admitted untouched."""
+    def size(replay, r, k, t, notional):
+        collateral = float(r.get('collateral_usd') or 0)
+        if collateral <= 0:
+            return 1.0
+        leg = replay.legs.get(r['leg_id'])
+        held = abs(leg[2]) * replay.opens[k, ASSETS[r['asset']]] if leg else 0.0
+        return largest(held + GRID * notional <= cap * collateral)
+    return size
+
+
 def no_adds_down(replay, r, k, t, notional):
     equity = replay._value(replay.opens[k])[0]
     return 0.0 if equity < (1 - DOWN_LIMIT) * max(replay.peak, equity) else 1.0
@@ -213,6 +234,8 @@ def rungs(ctx):
     yield 'as_traded', None, None
     yield 'stop', None, Policy()
     yield 'leverage_cap', None, Policy(size=leverage_cap)
+    for cap in REAL_LEVERAGE_CAPS:
+        yield f'real_leverage_cap_{cap:g}x', None, Policy(size=real_leverage_cap(cap))
     yield 'no_adds_down_5', None, Policy(size=no_adds_down)
     for gamma in GAMMAS:
         yield 'formula_gate', gamma, Policy(size=gate(ctx, 'formula', gamma))
@@ -322,15 +345,19 @@ def summarize(outcomes, cap=EPISODE_CAP, draws=200, seed=0):
     reached: share of episodes whose equity reached the line; depth: mean fall past the line, as a
     share of the peak; exposure_removed: share of the as-traded exposure (notional x minutes) the
     rung did not hold; orders_cut: share of risk-increasing orders cut; mean_return: final equity
-    over capital, minus one. Chance rows are first averaged over their seeds.
+    over capital, minus one; liquidations: recorded GMX liquidations per episode that closed a leg
+    the rung still held, and liquidated_notional_vs_traded the notional they closed as a share of
+    the as-traded figure. Chance rows are first averaged over their seeds.
     """
     o = outcomes.assign(reached=outcomes['first_breach_ms'].notna().astype(float),
                         depth=np.maximum(outcomes['max_drawdown'] - DRAWDOWN, 0.0),
                         forced=outcomes['forced_exit_ms'].notna().astype(float),
                         mean_return=outcomes['final_equity'] / outcomes['capital'] - 1,
                         gamma=outcomes['gamma'].fillna(-1.0))
+    if 'liquidated_notional' not in o:  # outcomes written before the field existed
+        o = o.assign(liquidated_notional=0.0)
     metrics = ['reached', 'depth', 'max_drawdown', 'forced', 'mean_return', 'exposure', 'cut_orders',
-               'increase_orders', 'monitor_cut', 'liquidations']
+               'increase_orders', 'monitor_cut', 'liquidations', 'liquidated_notional']
     per = o.groupby(['rung', 'gamma', 'account', 'episode'], sort=False)[metrics].mean().reset_index()
     base = per[per['rung'] == 'as_traded'].set_index(['account', 'episode'])
     accounts, code = np.unique(base.index.get_level_values('account'), return_inverse=True)
@@ -340,6 +367,7 @@ def summarize(outcomes, cap=EPISODE_CAP, draws=200, seed=0):
     resampled = np.stack([np.bincount(rng.integers(0, len(accounts), len(accounts)), minlength=len(accounts))
                           for _ in range(draws)])[:, code] * weight            # draws x episodes
     base_exposure = base['exposure'].to_numpy()
+    base_liquidated = base['liquidated_notional'].to_numpy()
     rows = []
     for (rung, gamma), group in per.groupby(['rung', 'gamma'], sort=False):
         group = group.set_index(['account', 'episode'])
@@ -359,20 +387,25 @@ def summarize(outcomes, cap=EPISODE_CAP, draws=200, seed=0):
                              [removed(row) for row in wd], [2.5, 97.5])],
                          orders_cut=float(w @ group['cut_orders'].to_numpy() / max(w @ group['increase_orders'].to_numpy(), 1e-12)),
                          forced=float(w @ group['forced'].to_numpy() / w.sum()),
-                         mean_return=float(w @ group['mean_return'].to_numpy() / w.sum())))
+                         mean_return=float(w @ group['mean_return'].to_numpy() / w.sum()),
+                         liquidations=float(w @ group['liquidations'].to_numpy() / w.sum()),
+                         liquidated_notional_vs_traded=float(
+                             (w @ group['liquidated_notional'].to_numpy()) / max(w @ base_liquidated[where], 1e-12))))
     return dict(episode_cap=cap, draws=draws, rungs=rows)
 
 
 def table(report):
     lines = ['| Rung | γ | Episodes | Reached the line [95% CI] | Mean depth past the line | Drawdown p50 / p90 / p99 '
-             '| Exposure removed [95% CI] | Orders cut | Mean return |', '|---|---|---|---|---|---|---|---|---|']
+             '| Exposure removed [95% CI] | Orders cut | Mean return | GMX liquidations per episode '
+             '| Liquidated notional vs as traded |', '|---|---|---|---|---|---|---|---|---|---|---|']
     for r in report['rungs']:
         gamma = '—' if r['gamma'] is None else f"{r['gamma']:.0%}"
         lines.append(f"| {r['rung']} | {gamma} | {r['episodes']:,} | {r['reached']:.1%} "
                      f"[{r['reached_95ci'][0]:.1%}, {r['reached_95ci'][1]:.1%}] | {r['depth']:.2%} | "
                      f"{r['drawdown_p50']:.1%} / {r['drawdown_p90']:.1%} / {r['drawdown_p99']:.1%} | "
                      f"{r['exposure_removed']:.1%} [{r['exposure_removed_95ci'][0]:.1%}, "
-                     f"{r['exposure_removed_95ci'][1]:.1%}] | {r['orders_cut']:.1%} | {r['mean_return']:+.2%} |")
+                     f"{r['exposure_removed_95ci'][1]:.1%}] | {r['orders_cut']:.1%} | {r['mean_return']:+.2%} | "
+                     f"{r['liquidations']:.3f} | {r['liquidated_notional_vs_traded']:.1%} |")
     return '\n'.join(lines) + '\n'
 
 

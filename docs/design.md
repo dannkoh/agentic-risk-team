@@ -228,7 +228,8 @@ The real-account build in Section 4 replaces it.
    - the beyond-formula test fails at low breach rates, so use bins with equal numbers of breaches or a likelihood-ratio test;
    - the decision band should not be chosen by one of the models being compared.
 4. Replay the team against chance and the plain stop: `STAGES=system` does this for the development period. Every rung but as traded has the stop and its lock:
-   - as traded; stop only; a 2× leverage cap; no new risk more than 5% down;
+   - as traded; stop only; a 2× leverage cap on declared equity; no new risk more than 5% down;
+   - a real-leverage cap: each order cut so the leg's notional stays within 10×, 20× or 50× the collateral the trader posted on GMX (`collateral_usd` on the record). Declared capital is about 8× the posted collateral at the median, so the 2× cap above is a ~17× real-leverage cap; the summary also reports GMX liquidations per episode and the notional the rung still held at the recorded liquidation minutes, relative to as traded;
    - the formula gate and the XGBoost gate, which cut each order to the largest tenth whose 120-minute breach probability is at most γ, for γ of 1%, 2%, 5% and 10%;
    - the XGBoost gate with a deterministic monitor that cuts the held book the same way every 120 minutes;
    - chance: random cuts at the XGBoost gate's rate and sizes, over 20 seeds.
