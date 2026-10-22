@@ -1,13 +1,11 @@
 #!/bin/bash
 # Pre-trade gate pipeline on the DANA CPU partition. Python runs only through Slurm, never on the login node.
 # Submit from the repository root; each stage is sized to what it uses:
-#   STAGES=rows sbatch --cpus-per-task=8 --mem=40G scripts/pretrade/run.sbatch              # sampled books
-#   plan=$(STAGES=plan sbatch --parsable --cpus-per-task=8 --mem=16G scripts/pretrade/run.sbatch)
-#   real=$(STAGES=accounts sbatch --parsable --array=0-2 --cpus-per-task=16 --mem=96G --time=12:00:00 \
-#          -d afterok:$plan scripts/pretrade/run.sbatch)                                      # real-account rows
-#   STAGES=merge sbatch --cpus-per-task=4 --mem=48G -d afterok:$real scripts/pretrade/run.sbatch
+#   STAGES=rows sbatch --cpus-per-task=8 --mem=40G scripts/pretrade/run.sbatch                       # sampled books
+#   STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch # real accounts
 #   STAGES="baselines mlp" REAL=1 TRAIN_REAL=1 sbatch --cpus-per-task=16 --mem=64G scripts/pretrade/run.sbatch
 #   STAGES="evaluate evaluate_real" sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
+# The accounts stage resumes if stopped; LIMIT=3 replays only the first 3 of its ~108 account batches, as a quick test.
 #SBATCH --job-name=pretrade
 #SBATCH --partition=cscc-cpu-p
 #SBATCH --qos=cscc-cpu-qos
@@ -38,10 +36,8 @@ for stage in ${STAGES:-rows baselines mlp evaluate}; do
   echo "== $stage $(date -u +%FT%TZ) on $(hostname) with $THREADS cores"
   case $stage in
     rows) $PY -m pretrade.rows --market-root "$MARKET" --out "$RUN/rows" --horizons 15 60 120 240 --stride 5 ;;
-    plan) $PY -m pretrade.accounts plan --dataset-root "$DATASET" --out "$ACCOUNTS" ${LIMIT_SHARDS:+--limit-shards $LIMIT_SHARDS} ;;
-    accounts) $PY -m pretrade.accounts shard --dataset-root "$DATASET" --market-root "$MARKET" --out "$ACCOUNTS" \
-                --task "${SLURM_ARRAY_TASK_ID:-0}" --tasks "${SLURM_ARRAY_TASK_COUNT:-1}" --workers "${WORKERS:-4}" ;;
-    merge) $PY -m pretrade.accounts merge --out "$ACCOUNTS" ;;
+    accounts) $PY -m pretrade.accounts --dataset-root "$DATASET" --market-root "$MARKET" --out "$ACCOUNTS" \
+                --workers "${WORKERS:-$((THREADS / 4))}" ${LIMIT:+--limit $LIMIT} ;;
     baselines) $PY -m pretrade.baselines --rows "$RUN/rows" --out "$RUN/baselines" --threads "$THREADS" "${EXTRA[@]}" ;;
     mlp) $PY -m pretrade.mlp --rows "$RUN/rows" --out "$RUN/mlp" --threads "$THREADS" "${EXTRA[@]}" ;;
     evaluate) $PY -m pretrade.evaluate --scores "$RUN/baselines/scores.parquet" "$RUN/mlp/scores.parquet" --out "$RUN/evaluation" ;;

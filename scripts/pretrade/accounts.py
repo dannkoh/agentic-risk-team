@@ -1,9 +1,8 @@
 """Training rows from every GMX BTC/ETH account, replayed as traded on Binance prices.
 
-Stages (python -m pretrade.accounts <stage> ...):
-  plan    split the accounts into shards of similar work by their number of orders
-  shard   extract, order, split into episodes, replay and label the shards of one task
-  merge   combine the tasks' rows and episodes, with a manifest
+One command (python -m pretrade.accounts) writes rows_real.parquet, episodes.parquet and
+manifest.json. Accounts are grouped into shards of similar work so that one job can
+replay many at once; finished shards are kept, so a stopped job resumes.
 
 Each account's whole history is read once from the GMX V1 vault events and V2
 position changes, with the pilot's validation and same-block ordering (gmx.ordering),
@@ -20,7 +19,7 @@ Episodes are replayed as traded, with no risk limit, on an exchange that allows 
 the account (pretrade.fast_replay). Every accepted risk-increasing fill gives one row:
 the account just before the fill, labelled with the frozen-book running-peak breach of
 pretrade.rows. Rows whose account is already at or below 90% of its peak are left out:
-there the mandate is already breached. Design: docs/pretrade-real-book-design-review-2026-10-22.md.
+there the mandate is already breached. Design: docs/design.md.
 """
 import argparse
 import bisect
@@ -327,69 +326,65 @@ def label_rows(inputs, states, horizons):
     return frame
 
 
-# ---------- stages ----------
+# ---------- one command ----------
 
-def shard_stage(dataset_root, market_root, out, *, task, tasks, workers, horizons):
-    """Process shards task, task + tasks, ...; then label all of their states once."""
+def build(dataset_root, market_root, out, *, workers, horizons, limit=None, target_actions=40_000):
+    """Plan the shards, replay them in parallel, label every decision and write the outputs.
+
+    Finished shards are kept in out/parts, so a stopped job resumes where it ended. limit keeps
+    only the first shards, for a quick test.
+    """
     global _PRICES
     out = Path(out)
     parts = out / 'parts'
     parts.mkdir(parents=True, exist_ok=True)
-    shards = json.loads((out / 'shards.json').read_text())['shards']
-    mine = [i for i in range(len(shards)) if i % tasks == task]
+    if not (out / 'shards.json').exists():
+        plan(dataset_root, out, target_actions=target_actions)
+    shards = json.loads((out / 'shards.json').read_text())['shards'][:limit]
     inputs = market_inputs(market_root)
     _PRICES = Prices(inputs, dataset_root)
-    print(f'task {task}: checksummed {verify_inputs_once(dataset_root)} source files', flush=True)
-    todo = [(i, shards[i], dataset_root, str(out / 'work'), str(parts)) for i in mine
+    print(f'{len(shards)} shards; checksummed {verify_inputs_once(dataset_root)} source files; '
+          f'{_PRICES.funding_off_boundary} funding settlements moved to their minute boundary', flush=True)
+    todo = [(i, shards[i], dataset_root, str(out / 'work'), str(parts)) for i in range(len(shards))
             if not (parts / f'shard-{i:05d}.json').exists()]
-    print(f'task {task}: {len(mine)} shards, {len(todo)} to run, funding off boundary: {_PRICES.funding_off_boundary}',
-          flush=True)
     with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork')) as pool:
         for notes in pool.map(_shard_worker, todo):
             print(json.dumps(notes), flush=True)
-    states = [pd.read_parquet(parts / f'states-{i:05d}.parquet') for i in mine]
-    states = pd.concat([s for s in states if len(s)], ignore_index=True)
+
+    read = lambda name: [f for f in (pd.read_parquet(parts / f'{name}-{i:05d}.parquet') for i in range(len(shards))) if len(f)]
+    states, episodes_frame = pd.concat(read('states'), ignore_index=True), pd.concat(read('episodes'), ignore_index=True)
     decisions = decision_rows(states)
-    rows = label_rows(inputs, decisions, sorted(horizons))
-    rows.to_parquet(out / f'rows-task{task:03d}.parquet')
-    notes = dict(task=task, shards=len(mine), states=len(states), decisions=len(decisions), rows=len(rows),
-                 dropped={**decisions.attrs['dropped'], **rows.attrs['dropped']})
-    (out / f'task{task:03d}.json').write_text(json.dumps(notes, indent=2))
-    return notes
-
-
-def merge_stage(out, *, horizons):
-    """One rows file and one episodes file; label statistics are never computed for sealed rows."""
-    out = Path(out)
-    rows = pd.concat([pd.read_parquet(p) for p in sorted(out.glob('rows-task*.parquet'))], ignore_index=True)
+    dropped = Counter(decisions.attrs['dropped'])
+    rows = []
+    for start in range(0, len(decisions), 250_000):  # bounded memory for the path arrays
+        chunk = label_rows(inputs, decisions.iloc[start:start + 250_000].reset_index(drop=True), sorted(horizons))
+        dropped.update(chunk.attrs['dropped'])
+        rows.append(chunk)
+    rows = pd.concat(rows, ignore_index=True)
     rows['row_id'] = np.arange(len(rows))
     rows.to_parquet(out / 'rows_real.parquet')
-    episodes_frame = [pd.read_parquet(p) for p in sorted((out / 'parts').glob('episodes-*.parquet'))]
-    episodes_frame = pd.concat([e for e in episodes_frame if len(e)], ignore_index=True)
     episodes_frame.to_parquet(out / 'episodes.parquet')
-    tasks = [json.loads(p.read_text()) for p in sorted(out.glob('task*.json'))]
-    shards = [json.loads(p.read_text()) for p in sorted((out / 'parts').glob('shard-*.json'))]
-    dropped = Counter()
-    for t in tasks:
-        dropped.update(t['dropped'])
+
+    notes = [json.loads((parts / f'shard-{i:05d}.json').read_text()) for i in range(len(shards))]
+    failed = {a: e for n in notes for a, e in n['failed_accounts'].items()}
     code = sorted(Path(__file__).parents[1].glob('*/*.py'))
-    failed = {a: e for s in shards for a, e in s['failed_accounts'].items()}
-    manifest = dict(rows=len(rows), accounts=int(rows['account'].nunique()), episodes=len(episodes_frame),
-                    dropped=dict(dropped), failed_accounts=len(failed), failure_examples=dict(list(failed.items())[:20]), horizons=sorted(horizons), exchange=EXCHANGE,
+    manifest = dict(shards=len(shards), accounts=sum(n['accounts'] for n in notes), episodes=len(episodes_frame),
+                    decisions=len(states), rows=len(rows), dropped=dict(dropped), failed_accounts=len(failed),
+                    failure_examples=dict(list(failed.items())[:20]), horizons=sorted(horizons), exchange=EXCHANGE,
                     rules=dict(dust_usd=DUST / USD, flat_gap_hours=FLAT_GAP / 3_600_000, idle_days=IDLE / DAY,
                                capital='median peak position of episodes ended in the previous 30 days, else first order'),
                     episode_end_reasons=episodes_frame['end_reason'].value_counts().to_dict(),
                     capital_basis=episodes_frame['capital_basis'].value_counts().to_dict(),
-                    shard_seconds=dict(extract=sum(s['extract_seconds'] for s in shards),
-                                       replay=sum(s['replay_seconds'] for s in shards)),
-                    code_sha256={str(p.relative_to(Path(__file__).parents[1])): hashlib.sha256(p.read_bytes()).hexdigest()
-                                 for p in code},
+                    shard_seconds=dict(extract=sum(n['extract_seconds'] for n in notes),
+                                       replay=sum(n['replay_seconds'] for n in notes)),
+                    code_sha256={str(c.relative_to(Path(__file__).parents[1])): hashlib.sha256(c.read_bytes()).hexdigest()
+                                 for c in code},
                     splits={})
     for name, part in rows.groupby('split'):
         entry = dict(rows=len(part), accounts=int(part['account'].nunique()),
                      leverage_quantiles=part['leverage'].quantile([0.05, 0.5, 0.95]).round(3).tolist(),
                      room_quantiles=part['room'].quantile([0.05, 0.5, 0.95]).round(4).tolist())
-        if name != 'sealed_test':
+        if name != 'sealed_test':  # no label statistics for the sealed block
             entry['positive_rate'] = {h: float(part[f'y_h{h}'].mean()) for h in sorted(horizons)}
         manifest['splits'][name] = entry
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, default=str))
@@ -398,28 +393,16 @@ def merge_stage(out, *, horizons):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('stage', choices=['plan', 'shard', 'merge'])
-    parser.add_argument('--dataset-root', help='GMX collection root (with _control/manifests).')
-    parser.add_argument('--market-root', help='Folder containing pre_processed/ and features/.')
+    parser.add_argument('--dataset-root', required=True, help='GMX collection root (with _control/manifests).')
+    parser.add_argument('--market-root', required=True, help='Folder containing pre_processed/ and features/.')
     parser.add_argument('--out', required=True)
-    parser.add_argument('--task', type=int, default=0)
-    parser.add_argument('--tasks', type=int, default=1)
-    parser.add_argument('--workers', type=int, default=4)
-    parser.add_argument('--target-actions', type=int, default=40_000)
-    parser.add_argument('--limit-shards', type=int, help='Keep only the first N shards in the plan (smoke runs).')
+    parser.add_argument('--workers', type=int, default=8, help='Shards replayed at once; each reader uses 4 threads.')
+    parser.add_argument('--limit', type=int, help='Only the first N shards, for a quick test.')
     parser.add_argument('--horizons', type=int, nargs='+', default=list(HORIZONS))
     args = parser.parse_args()
-    if args.stage == 'plan':
-        result = plan(args.dataset_root, args.out, target_actions=args.target_actions)
-        if args.limit_shards:
-            result['shards'] = result['shards'][:args.limit_shards]
-            (Path(args.out) / 'shards.json').write_text(json.dumps(result))
-        print(json.dumps({k: v for k, v in result.items() if k != 'shards'} | dict(shards=len(result['shards']))))
-    elif args.stage == 'shard':
-        print(json.dumps(shard_stage(args.dataset_root, args.market_root, args.out, task=args.task, tasks=args.tasks,
-                                     workers=args.workers, horizons=args.horizons), indent=2))
-    else:
-        print(json.dumps(merge_stage(args.out, horizons=args.horizons), indent=2, default=str))
+    manifest = build(args.dataset_root, args.market_root, args.out, workers=args.workers, horizons=args.horizons,
+                     limit=args.limit)
+    print(json.dumps({k: v for k, v in manifest.items() if k != 'code_sha256'}, indent=2, default=str))
 
 
 if __name__ == '__main__':

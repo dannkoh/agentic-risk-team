@@ -4,7 +4,7 @@ Each row is one decision time, one sampled book, one account state (room and
 leverage) and one entry fee. Labels are computed from the recorded price path
 alone, so no policy enters them. The primary label follows the agreed mandate:
 equity may not fall below 90% of its running peak, and gains made after entry
-raise that peak. See docs/pretrade-target-and-data-spec-2026-10-21.md.
+raise that peak. See docs/design.md.
 """
 import argparse
 import json
