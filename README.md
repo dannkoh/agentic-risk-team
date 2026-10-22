@@ -1,39 +1,59 @@
 # Cryptocurrency Agentic Risk Team
 
-A research implementation for replaying GMX BTC/ETH account activity against Binance USD-M perpetual prices and funding, with position/account accounting, a portfolio-risk monitor and reflection tools.
+A risk team for retail perpetual-futures traders. A pre-trade gate decides how much of each proposed order an account can take, and a live monitor manages the exposure already held. The test environment is every GMX BTC/ETH trader from 2021 to 2026, replayed on Binance minute prices.
 
-The collection and bounded accounting pilots are complete. The shared market layer supplies **128 features per symbol** across minute, hourly, four-hour, daily, weekly and settled-funding histories. Pre-trade assessment and monitoring use the same completed observations; account balances and positions remain separate inputs. The monitor, execution tool and reflection infrastructure have deterministic integration checks. One bounded live model review also completed an execution; full model experiments and performance evaluation remain outstanding.
+The design is in [docs/pretrade-real-book-design-review-2026-10-22.md](docs/pretrade-real-book-design-review-2026-10-22.md). The target, label and current results are in [docs/pretrade-target-and-data-spec-2026-10-21.md](docs/pretrade-target-and-data-spec-2026-10-21.md).
 
-## Market features
+## Layout
 
-Start with [running and transferring the shared feature store](docs/shared-market-features.md). The [128-feature catalogue](docs/market-feature-catalogue/catalogue.md), generated from its [executable definitions](scripts/gmx_pilot/market_feature_specs.py), lists every formula, interval, historical requirement and missing-value rule. [Verification evidence](docs/market-feature-verification.md) records the completed data preparation and its limitations.
+| Path | What it holds |
+|---|---|
+| `scripts/gmx/` | Reading GMX orders. `v1_vault_events.py` reads GMX V1 (2021–23) and `v2_position_changes.py` reads GMX V2 (2023–); these are two GMX exchanges with different event formats, and both are needed. `ordering.py` fixes same-block order. `engine.py` and `replay.py` are the exact Decimal account engine, kept as the reference. |
+| `scripts/pretrade/rows.py` | Sampled books on real price paths, labels, and the 128 market features. |
+| `scripts/pretrade/accounts.py` | Real-account rows: every trader's history in episodes, declared capital, replayed as traded. |
+| `scripts/pretrade/fast_replay.py` | The float64 replay used at scale, tested against the exact engine. |
+| `scripts/pretrade/baselines.py`, `mlp.py`, `evaluate.py` | Formula baselines, logistic regression, XGBoost, our multi-horizon MLP, and the evaluation. |
+| `scripts/pretrade/run.sbatch` | Every stage on the cluster, with submission commands in its header. |
+| `tests/` | Unit and end-to-end tests. |
+| `output/` | Result summaries and the design-review evidence. |
 
-```sh
+The data-collection tooling, the S3 pilot and the September monitor draft are not used here. They are preserved on the `codex/gmx-mac-studio-handoff` branch.
+
+## Data (DANA, readable by the cscc-users group)
+
+| Path | Contents |
+|---|---|
+| `/nfs-stor/daniel.koh/Datasets/gmx-arbitrum` | GMX V1/V2 orders and Binance funding, with checksummed manifests in `_control/manifests` |
+| `/nfs-stor/daniel.koh/ML815/MarketData` | Binance USD-M BTC/ETH 1-minute klines for 2021-01-01 to 2026-08-31, plus the 128 features per symbol |
+| `/nfs-stor/daniel.koh/risk-baselines/runs/peak/rows` | Sampled-book rows (train, validation, development_test, sealed_test) |
+| `/nfs-stor/daniel.koh/risk-baselines/runs/accounts` | Real-account rows (`rows_real.parquet`), episodes and manifest |
+
+## Running
+
+Python runs only through Slurm (partition `cscc-cpu-p`, QoS `cscc-cpu-qos`, at most three jobs at once), never on the login node. Submit from the repository root:
+
+```bash
+STAGES=rows sbatch --cpus-per-task=8 --mem=40G scripts/pretrade/run.sbatch
+```
+
+The header of `scripts/pretrade/run.sbatch` lists every stage:
+- sampled rows;
+- the real-account plan, array and merge;
+- baselines and the MLP, with or without real rows in training;
+- evaluation.
+
+Each person or agent should write to their own run folder by setting `RUN`, and `ACCOUNTS` for real-account rows.
+
+## Tests
+
+```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-gmx-local.txt
-export PYTHONPATH=scripts
-.venv/bin/python -m gmx_pilot.market_feature_specs --output /path/to/catalogue
-.venv/bin/python -m gmx_pilot.market_feature_build \
-  --canonical-root /path/to/gmx-arbitrum \
-  --end 2026-09-14T00:00:00+00:00 --output /path/to/new-feature-store
+.venv/bin/pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+PYTHONPATH=scripts .venv/bin/python -m unittest discover -s tests
 ```
 
-The calculated native store is portable: copy its manifest and all 13 Parquets together. Rebuilding from source additionally requires the canonical candle/funding files and their source manifest. Source market data, prepared feature files, account histories and run outputs are stored outside Git.
+## Working together
 
-## Accounting and monitoring
-
-- [Accounting pilot](docs/gmx-accounting-pilot.md), [validation](docs/gmx-accounting-validation.md) and [position collateral audit](docs/position-collateral-leverage-audit.md).
-- [Simulation and model access](docs/portfolio-monitor-model-access.md), with fixture and Responses transports, resumable accounting and execution verification.
-- [Collection layout and commands](docs/gmx-local-dataset.md), [final collection scope](docs/gmx-binance-collection-handover.md) and [GMX price authority](docs/gmx-price-authority.md).
-
-Saved Mac configurations retain their original paths and research settings. On another machine, copy a configuration and supply local paths through the documented CLI arguments. Copying only the feature store supports market observations; replaying accounts also requires the saved account histories, window selection and finer-trade coverage. Dataset manifests and configuration identities prevent silent input replacement.
-
-## Verification
-
-```sh
-PYTHONPATH=scripts .venv/bin/python -m unittest discover -s tests -p 'test_gmx_*.py'
-```
-
-Checks cover chronological information availability, indicator calculations, accounting, funding, duplicate/invalid execution requests, model transport and restart behavior. Tests use local fixtures; the command does not run a model experiment or start collection. The earlier S3 tests also require `requirements.txt`; their [original commands](docs/s3-pilot.md) remain available.
-
-Historical design and collection reports are retained as evidence. They may describe earlier plans; the implemented shared-feature contract and current run configurations describe the delivered system. No simulation is a claim that Binance replay reproduces original GMX economics or that a model policy is profitable.
+- Changes reach `main` through pull requests, with tests passing and a command that runs on the cluster.
+- The sealed block (2025-01-01 onward) is not scored until the final evaluation.
+- Label statistics are never computed on it.

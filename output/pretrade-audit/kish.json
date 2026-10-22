@@ -1,0 +1,42 @@
+{
+  "train": {
+    "decisions": 1136900,
+    "traders": 162716,
+    "kish_traders_order_weighted": 3666.4115153328507,
+    "kish_traders_cap_1": 162716.0,
+    "kish_traders_cap_10": 73667.60976067846,
+    "kish_traders_cap_100": 18562.964089786936,
+    "traders_seen_in_earlier_blocks": 0,
+    "decisions_by_traders_seen_earlier": 0
+  },
+  "validation": {
+    "decisions": 232997,
+    "traders": 36469,
+    "kish_traders_order_weighted": 1139.0046298208863,
+    "kish_traders_cap_1": 36469.0,
+    "kish_traders_cap_10": 16954.643533075683,
+    "kish_traders_cap_100": 4515.093349282558,
+    "traders_seen_in_earlier_blocks": 6478,
+    "decisions_by_traders_seen_earlier": 114739
+  },
+  "development_test": {
+    "decisions": 261170,
+    "traders": 31505,
+    "kish_traders_order_weighted": 540.1828836886249,
+    "kish_traders_cap_1": 31505.0,
+    "kish_traders_cap_10": 13823.958439254395,
+    "kish_traders_cap_100": 3885.084932864135,
+    "traders_seen_in_earlier_blocks": 9562,
+    "decisions_by_traders_seen_earlier": 147228
+  },
+  "sealed_test": {
+    "decisions": 636039,
+    "traders": 23261,
+    "kish_traders_order_weighted": 838.9729191824678,
+    "kish_traders_cap_1": 23261.0,
+    "kish_traders_cap_10": 14945.349596480706,
+    "kish_traders_cap_100": 5929.311886394837,
+    "traders_seen_in_earlier_blocks": 5711,
+    "decisions_by_traders_seen_earlier": 268146
+  }
+}

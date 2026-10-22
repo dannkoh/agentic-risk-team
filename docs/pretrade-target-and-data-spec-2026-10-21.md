@@ -147,8 +147,8 @@ These are **development results**: the development-test block has informed metri
 | Horizons | 15, 60, 120 and 240 minutes. 60 is the headline; 120 matches the monitor's two-hour scheduled reviews, the longest gap the gate must cover |
 | Mandate | 10% drawdown from running peak; sensitivity 15% and 20% later |
 | Splits | Train 2021-01 to 2023-12; validation 2024-01 to 2024-06 (selection and calibration); development test 2024-07 to 2024-12; sealed test 2025-01 to 2026-08. No path crosses a block boundary |
-| Code | `scripts/pretrade/{rows,baselines,mlp,evaluate}.py`, `scripts/pretrade/run_ciai.sbatch`; tests in `tests/test_pretrade_rows.py` and `tests/test_pretrade_pipeline.py` |
-| Environment | Python 3.12 virtual environment at `/nfs-stor/daniel.koh/risk-baselines/.venv`, pinned in `requirements-pretrade.txt`. The cluster's base Anaconda has PyTorch 2.4.1 but no XGBoost, and only Python 3.8, pandas 1.3 and scikit-learn 1.0 |
+| Code | `scripts/pretrade/` (rows, accounts, fast_replay, baselines, mlp, evaluate) and `scripts/gmx/`, run through `scripts/pretrade/run.sbatch`; tests in `tests/` |
+| Environment | Python 3.12 virtual environment at `/nfs-stor/daniel.koh/risk-baselines/.venv`, pinned in `requirements.txt`. The cluster's base Anaconda has PyTorch 2.4.1 but no XGBoost, and only Python 3.8, pandas 1.3 and scikit-learn 1.0 |
 | Storage | Lustre `/l/users` is being rebuilt; data needed after 26 Oct 2026 lives on `/nfs-stor`. Market data: `/nfs-stor/daniel.koh/ML815/MarketData` (a copy of `/l/users/arham.riaz/ML815/Dataset/MarketData`; all 8,317 files match in path and size). Pipeline, environment and runs: `/nfs-stor/daniel.koh/risk-baselines` |
 
 ## 11. Running on DANA
@@ -156,7 +156,7 @@ These are **development results**: the development-test block has informed metri
 The [HPC policies](https://hpc.mbzuai.ac.ae/wiki/) apply to every run:
 
 - Login nodes are for editing, file management and job submission. Every Python process, including tests, runs on a compute node through `sbatch` or `srun`.
-- CPU jobs use `--partition=cscc-cpu-p --qos=cscc-cpu-qos` and request only what they use: rows 8 cores and 40 GB; baselines and MLP 16 cores and 24 GB each; evaluation 4 cores and 16 GB. The submission commands are in the header of `run_ciai.sbatch`.
+- CPU jobs use `--partition=cscc-cpu-p --qos=cscc-cpu-qos` and request only what they use: rows 8 cores and 40 GB; baselines and MLP 16 cores and 24 GB each; evaluation 4 cores and 16 GB. The submission commands are in the header of `scripts/pretrade/run.sbatch`.
 - Outputs stay in a few large Parquet files. Superseded intermediate rows are not carried over to `/nfs-stor`; results files are kept.
 - Large copies run as Slurm jobs, not on the login node, and are verified by comparing every file's path and size.
 

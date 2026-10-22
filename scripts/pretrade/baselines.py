@@ -38,7 +38,7 @@ VOLATILITY_PATTERNS = ('return_vol_', 'atr_normalized_', 'bb_width_', 'downside_
                        'pair_return_corr_')
 KEEP = ['row_id', 'decision_time', 'w_btc', 'w_eth', 'log_delta', 'room', 'leverage']
 # Carried into score files when present, so real-book results can be grouped by replay run.
-IDENTIFIERS = ['split', 'window_id', 'scenario_id', 'capital', 'regime', 'event_sequence']
+IDENTIFIERS = ['split', 'account', 'episode', 'capital', 'flat_start', 'source_id', 'asset', 'notional']
 
 
 def breach_tables(horizons, *, paths=200_000, bins=800, seed=0):
@@ -143,7 +143,7 @@ def input_sets(manifest):
 def load(rows_dir, splits=('train', 'validation', 'development_test'), train_extra=None):
     """Sampled-book rows per block, each with a 'weight' column (1 for sampled books).
 
-    train_extra: real-book rows (pretrade.real_books) whose train and validation blocks join
+    train_extra: real-account rows (pretrade.accounts) whose train and validation blocks join
     training and validation. Each source then carries the same total weight, so the far more
     numerous sampled books do not drown out the real ones in fitting, early stopping or calibration.
     """

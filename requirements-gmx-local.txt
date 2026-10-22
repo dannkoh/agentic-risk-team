@@ -1,5 +1,0 @@
-# Tested with CPython 3.12.12 on macOS Apple Silicon.
-pyarrow==25.0.1
-duckdb==1.5.5
-numpy==2.3.5
-pandas==2.2.3

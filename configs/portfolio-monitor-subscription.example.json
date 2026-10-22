@@ -1,9 +1,0 @@
-{
-  "auth_mode": "codex_subscription",
-  "authorised": false,
-  "model": null,
-  "max_requests": null,
-  "max_total_tokens": null,
-  "model_context_limit": null,
-  "request_timeout_seconds": 120
-}

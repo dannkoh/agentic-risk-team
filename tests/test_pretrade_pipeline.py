@@ -65,23 +65,23 @@ class Pipeline(unittest.TestCase):
             folder = Path(folder)
             parts = synthetic_rows(folder)
             # A real-book-like extra set: development rows tagged with replay windows, plus sealed rows to skip.
-            real = pd.concat([parts['development_test'].assign(window_id=lambda f: f['row_id'] % 5),
-                              parts['train'].head(50).assign(split='sealed_test', window_id=9)], ignore_index=True)
+            real = pd.concat([parts['development_test'].assign(account=lambda f: f['row_id'] % 5),
+                              parts['train'].head(50).assign(split='sealed_test', account=9)], ignore_index=True)
             real.to_parquet(folder / 'real.parquet')
             extra = [f'real={folder / "real.parquet"}']
             baselines.run(folder, folder / 'baselines', threads=2, seed=0, table_paths=20_000, extra=extra)
             mlp.run(folder, folder / 'mlp', threads=2, seed=0, quick=True, extra=extra)
             real_report = evaluate.evaluate(
                 [folder / 'baselines/scores_real.parquet', folder / 'mlp/scores_real.parquet'], folder / 'real-eval',
-                seed=0, blocks=dict(day=('1D', 10), group=('column:window_id', 10)), split='development_test')
+                seed=0, blocks=dict(day=('1D', 10), group=('column:account', 10)), split='development_test')
             scored = pd.read_parquet(folder / 'baselines/scores_real.parquet')
             self.assertEqual(len(scored), len(parts['development_test']))   # sealed rows are never scored
-            self.assertEqual(sorted(scored['window_id'].unique()), [0, 1, 2, 3, 4])
+            self.assertEqual(sorted(scored['account'].unique()), [0, 1, 2, 3, 4])
             self.assertIn('group', real_report['results'][60]['methods']['B3_xgboost']['brier_skill_95ci'])
 
             # Real train/validation books join training with the same total weight as the sampled books.
-            mixed = pd.concat([real, parts['train'].head(300).assign(window_id=7),
-                               parts['validation'].head(100).assign(window_id=8)], ignore_index=True)
+            mixed = pd.concat([real, parts['train'].head(300).assign(account=7),
+                               parts['validation'].head(100).assign(account=8)], ignore_index=True)
             mixed.to_parquet(folder / 'mixed.parquet')
             notes = baselines.run(folder, folder / 'baselines-mixed', threads=2, seed=0, table_paths=20_000,
                                   train_extra=folder / 'mixed.parquet')

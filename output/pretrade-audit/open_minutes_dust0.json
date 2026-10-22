@@ -1,0 +1,53 @@
+{
+  "dust_usd": 0.0,
+  "long_spans": {
+    "over_90d": 7237652926.533334,
+    "over_365d": 5281845187.533334,
+    "open_at_data_end": 1578.0
+  },
+  "open_account_minutes_total": 10470007064.083332,
+  "by_block": [
+    {
+      "block": "train",
+      "accounts": 161607,
+      "open_account_minutes": 4154877145.65
+    },
+    {
+      "block": "validation",
+      "accounts": 42511,
+      "open_account_minutes": 2034732907.0333333
+    },
+    {
+      "block": "development_test",
+      "accounts": 38158,
+      "open_account_minutes": 1928660188.3333333
+    },
+    {
+      "block": "sealed_test",
+      "accounts": 28888,
+      "open_account_minutes": 2351736823.0666666
+    }
+  ],
+  "per_account_open_minutes_quantiles_50_90_99_999": [
+    123.0,
+    72974.0,
+    995206.0,
+    1579200.0
+  ],
+  "open_minutes_share": {
+    "top_1pct": 0.29359621211988773,
+    "top_10pct": 0.889183340484061
+  },
+  "accounts_with_open_minutes": 231100,
+  "increases_per_account_quantiles_50_90_99_999": [
+    1.0,
+    11.0,
+    161.0,
+    943.9890000000014
+  ],
+  "increases_share": {
+    "top_1pct": 0.4926863681001399,
+    "top_10pct": 0.8319563299705969
+  },
+  "accounts_with_increases": 232338
+}

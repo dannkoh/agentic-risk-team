@@ -1,0 +1,24 @@
+streams 80 runs 1440
+identity violations before first capital-dependent event: 0
+shortcut breach-time mismatches (breach before any rejection/forced exit): 0
+shortcut first-rejection mismatches: 0
+forced exits before breach: 0
+runs with a rejection before the breach, by (IM, L):
+   IM 0.10 L 1 reject_before_breach 0 max G/E before breach 1.2 bound 0.9/(IM+5bp) = 8.96
+   IM 0.10 L 2 reject_before_breach 0 max G/E before breach 2.2 bound 0.9/(IM+5bp) = 8.96
+   IM 0.10 L 3 reject_before_breach 0 max G/E before breach 3.4 bound 0.9/(IM+5bp) = 8.96
+   IM 0.10 L 5 reject_before_breach 0 max G/E before breach 5.4 bound 0.9/(IM+5bp) = 8.96
+   IM 0.10 L 10 reject_before_breach 3 max G/E before breach 10.6 bound 0.9/(IM+5bp) = 8.96
+   IM 0.10 L 20 reject_before_breach 33 max G/E before breach 10.5 bound 0.9/(IM+5bp) = 8.96
+   IM 0.05 L 1 reject_before_breach 0 max G/E before breach 1.2 bound 0.9/(IM+5bp) = 17.82
+   IM 0.05 L 2 reject_before_breach 0 max G/E before breach 2.2 bound 0.9/(IM+5bp) = 17.82
+   IM 0.05 L 3 reject_before_breach 0 max G/E before breach 3.4 bound 0.9/(IM+5bp) = 17.82
+   IM 0.05 L 5 reject_before_breach 0 max G/E before breach 5.4 bound 0.9/(IM+5bp) = 17.82
+   IM 0.05 L 10 reject_before_breach 0 max G/E before breach 10.7 bound 0.9/(IM+5bp) = 17.82
+   IM 0.05 L 20 reject_before_breach 2 max G/E before breach 20.7 bound 0.9/(IM+5bp) = 17.82
+   IM 0.01 L 1 reject_before_breach 0 max G/E before breach 1.2 bound 0.9/(IM+5bp) = 85.71
+   IM 0.01 L 2 reject_before_breach 0 max G/E before breach 2.2 bound 0.9/(IM+5bp) = 85.71
+   IM 0.01 L 3 reject_before_breach 0 max G/E before breach 3.4 bound 0.9/(IM+5bp) = 85.71
+   IM 0.01 L 5 reject_before_breach 0 max G/E before breach 5.4 bound 0.9/(IM+5bp) = 85.71
+   IM 0.01 L 10 reject_before_breach 0 max G/E before breach 10.7 bound 0.9/(IM+5bp) = 85.71
+   IM 0.01 L 20 reject_before_breach 0 max G/E before breach 21.5 bound 0.9/(IM+5bp) = 85.71
