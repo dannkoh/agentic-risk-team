@@ -76,20 +76,56 @@ class Context:
         self.market = np.column_stack([inputs['market'][c] for c in self.columns])
         fitted = models['models'][GATE_HORIZON]
         self.formula, self.xgboost = fitted['formula'], fitted['xgboost']
-        self.xgboost['model'].set_params(n_jobs=1)
+        model = self.xgboost['model']
+        model.set_params(n_jobs=1)
+        # The fast path: the native booster on one float32 array, with only the trees up to early stopping.
+        self.booster = model.get_booster()
+        self.booster.set_param({'nthread': 1})
+        self.trees = (0, int(model.best_iteration) + 1)
+        position = {c: i for i, c in enumerate(self.columns)}
+        slots = list(enumerate(self.xgboost['columns']))
+        self.market_slots = np.array([j for j, c in slots if c in position])
+        self.market_sources = np.array([position[c] for j, c in slots if c in position])
+        self.account_slots = [(j, c) for j, c in slots if c not in position]
         highs, lows = [[inputs[a][c].to_numpy() for a in ('btc', 'eth')] for c in ('high', 'low')]
         self.moments = {}
         for name in {'book_sigma_close_hl60', 'book_sigma_range_hl60', self.formula['sigma']}:
             kind, half_life = name.removeprefix('book_sigma_').split('_hl')
             self.moments[name] = (ewma_moments(inputs['returns'], int(half_life)) if kind == 'close' else
                                   ewma_range_moments(highs, lows, inputs['returns'], int(half_life)))
+        self.check_fast_path()
+
+    def check_fast_path(self):
+        """Stop before any replay if the fast XGBoost path disagrees with predict_proba on a development-period bar."""
+        bar = self.bar(PERIOD[0] + 45 * 86_400_000)
+        books = np.array([[10_000.0, 0.0], [6_000.0, -4_000.0], [30_000.0, 10_000.0]])
+        account = self.inputs(books, np.full(3, 5.0), 10_000.0, 10_500.0, bar)
+        fast, slow = self.predict_xgboost(account, bar, 3), self.predict_xgboost(account, bar, 3, fast=False)
+        if not np.allclose(fast, slow, atol=1e-6):
+            raise RuntimeError(f'fast XGBoost path disagrees with predict_proba: {fast} against {slow}')
 
     def bar(self, time_ms):
         """The bar that closes at time_ms; a decision or review then sees it and the bars before."""
         return (time_ms - self.prices.first_ms) // MINUTE - 1
 
     def frame(self, books, fees, equity, peak, bar):
-        """Model inputs of candidate books (rows of net BTC and ETH notional) at one bar, as pretrade.rows builds them."""
+        """Model inputs of candidate books at one bar, with the bar's market features, as one table."""
+        market = pd.DataFrame(np.repeat(self.market[bar][None, :], len(books), axis=0), columns=self.columns)
+        return pd.concat([pd.DataFrame(self.inputs(books, fees, equity, peak, bar)), market], axis=1)
+
+    def predict_xgboost(self, account, bar, n, fast=True):
+        if fast and getattr(self, 'booster', None) is not None:
+            x = np.empty((n, len(self.xgboost['columns'])), np.float32)
+            x[:, self.market_slots] = self.market[bar, self.market_sources]
+            for j, name in self.account_slots:
+                x[:, j] = account[name]
+            return self.booster.inplace_predict(x, iteration_range=self.trees, validate_features=False)
+        market = pd.DataFrame(np.repeat(self.market[bar][None, :], n, axis=0), columns=self.columns)
+        frame = pd.concat([pd.DataFrame(account), market], axis=1)
+        return self.xgboost['model'].predict_proba(frame[self.xgboost['columns']])[:, 1]
+
+    def inputs(self, books, fees, equity, peak, bar):
+        """Account inputs of candidate books (rows of net BTC and ETH notional) at one bar, as pretrade.rows builds them."""
         gross = np.abs(books).sum(axis=1)
         weights = books / gross[:, None]
         room = (equity - (1 - DRAWDOWN) * peak) / equity
@@ -101,8 +137,7 @@ class Context:
             columns[name] = book_sigma(weights, np.repeat(moments[bar][None, :], len(books), axis=0))
         for kind, suffix in (('close', ''), ('range', '_range')):
             columns[f'log_delta_over_sigma{suffix}'] = np.log(delta / (columns[f'book_sigma_{kind}_hl60'] + 1e-12))
-        market = pd.DataFrame(np.repeat(self.market[bar][None, :], len(books), axis=0), columns=self.columns)
-        return pd.concat([pd.DataFrame(columns), market], axis=1)
+        return columns
 
     def probability(self, method, books, fees, equity, peak, bar):
         """Probability that each candidate book reaches the line within GATE_HORIZON: zero for a flat book, and
@@ -111,12 +146,13 @@ class Context:
         held = np.abs(books).sum(axis=1) > 0
         p = held.astype(np.float64)
         if held.any() and equity > (1 - DRAWDOWN) * peak:
-            frame = self.frame(books[held], fees[held], equity, peak, bar)
+            account = self.inputs(books[held], fees[held], equity, peak, bar)
             if method == 'formula':
+                frame = pd.DataFrame(account)
                 raw = formula_probability(frame, frame[self.formula['sigma']], self.formula['table'])
                 p[held] = self.formula['platt'].predict(calibration_inputs(frame, raw))
             else:
-                p[held] = self.xgboost['model'].predict_proba(frame[self.xgboost['columns']])[:, 1]
+                p[held] = self.predict_xgboost(account, bar, int(held.sum()))
         return p
 
 

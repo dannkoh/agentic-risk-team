@@ -135,6 +135,29 @@ class ModelInputs(unittest.TestCase):
         p = ctx.probability('xgboost', np.array([[0.0, 0.0], [20_000.0, 0.0]]), np.zeros(2), 10_000.0, 10_000.0, 300)
         np.testing.assert_allclose(p, [0.0, 0.2])
 
+    def test_the_fast_path_places_every_input_where_predict_proba_reads_it(self):
+        columns = ['leverage', 'btc_feature', 'room', 'pair_return_corr_20', 'w_btc']
+        weights = np.arange(1, len(columns) + 1, dtype=np.float64)
+
+        class Booster:
+            def inplace_predict(self, x, iteration_range, validate_features):
+                return x.astype(np.float64) @ weights
+
+        class Model:
+            def predict_proba(self, frame):
+                score = frame[columns].to_numpy(np.float64) @ weights
+                return np.column_stack([1 - score, score])
+
+        ctx = self.context(market())
+        ctx.xgboost, ctx.booster, ctx.trees = dict(model=Model(), columns=columns), Booster(), (0, 1)
+        position = {c: i for i, c in enumerate(ctx.columns)}
+        ctx.market_slots = np.array([j for j, c in enumerate(columns) if c in position])
+        ctx.market_sources = np.array([position[c] for c in columns if c in position])
+        ctx.account_slots = [(j, c) for j, c in enumerate(columns) if c not in position]
+        account = ctx.inputs(np.array([[15_000.0, -5_000.0], [8_000.0, 0.0]]), np.array([6.0, 4.0]), 10_000.0, 10_500.0, 300)
+        np.testing.assert_allclose(ctx.predict_xgboost(account, 300, 2), ctx.predict_xgboost(account, 300, 2, fast=False),
+                                   rtol=1e-5)
+
     def test_past_the_line_every_held_book_breaches_without_asking_the_model(self):
         class Model:
             def predict_proba(self, frame):
