@@ -213,13 +213,19 @@ def study_limits(accounts):
                 primary_actions_per_window=2_000_000, primary_actions_total=10_000_000, memory_gib=8)
 
 
-def account_states(account, records, anchors, prices):
-    """Episodes and replayed decision states of one account."""
+def account_episodes(account, records, anchors):
+    """One account's ordered instructions split into episodes, and the end of its usable history."""
     window = dict(id=account, account=account, start_ms=START_MS, end_ms=END_MS)
     _, instructions, segments, _ = normalize(records, anchors, [window])
     stop = segments[0]['effective_end_ms']
+    return episodes(instructions, stop), stop
+
+
+def account_states(account, records, anchors, prices):
+    """Episodes and replayed decision states of one account."""
+    account_episode_list, stop = account_episodes(account, records, anchors)
     episode_rows, states = [], []
-    for number, e in enumerate(episodes(instructions, stop)):
+    for number, e in enumerate(account_episode_list):
         opens, closes, prior, funding = prices.window(e['start_ms'], e['end_ms'])
         replay = Replay(opens, closes, prior, e['start_ms'], e['capital'], **EXCHANGE).run(e['items'], funding)
         summary = replay.summary()
@@ -233,9 +239,8 @@ def account_states(account, records, anchors, prices):
     return episode_rows, states
 
 
-def run_shard(number, accounts, dataset_root, work, prices):
-    """Extract, order, episode and replay one shard; returns (episodes, states, notes)."""
-    started = time.time()
+def read_accounts(number, accounts, dataset_root, work):
+    """Each account's GMX V1 and V2 records and anchors, read through a scratch folder that is then removed."""
     root = Path(dataset_root)
     manifest = json.loads((root / '_control/manifests/account-preparation.json').read_text())
     windows = [dict(id=a, account=a, start_ms=START_MS, end_ms=END_MS) for a in accounts]
@@ -245,12 +250,20 @@ def run_shard(number, accounts, dataset_root, work, prices):
     limits = study_limits(len(accounts))
     v1 = v1_vault_events.extract(root, manifest, windows, folder, limits=limits)
     v2 = v2_position_changes.extract(root, manifest, windows, folder, limits=limits)
-    extracted = time.time()
+    shutil.rmtree(folder)
     records, anchors = defaultdict(list), defaultdict(list)
     for r in v1['records'] + v2['records']:
         records[r['window_id']].append(r)
     for a in v1['anchors'] + v2['anchors']:
         anchors[a['window_id']].append(a)
+    return records, anchors
+
+
+def run_shard(number, accounts, dataset_root, work, prices):
+    """Extract, order, episode and replay one shard; returns (episodes, states, notes)."""
+    started = time.time()
+    records, anchors = read_accounts(number, accounts, dataset_root, work)
+    extracted = time.time()
     episode_rows, states, failures = [], [], {}
     for account in accounts:
         if not records[account]:
@@ -263,7 +276,6 @@ def run_shard(number, accounts, dataset_root, work, prices):
             continue
         episode_rows += e
         states += s
-    shutil.rmtree(folder)
     notes = dict(shard=number, version=SHARD_VERSION, accounts=len(accounts), records=sum(map(len, records.values())),
                  episodes=len(episode_rows), states=len(states), failed_accounts=failures,
                  extract_seconds=round(extracted - started, 1), replay_seconds=round(time.time() - extracted, 1))

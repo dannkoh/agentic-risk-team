@@ -13,10 +13,13 @@ Each baseline is a separate model per horizon, fitted on the training block of o
 file (--rows, for example rows_real.parquet from pretrade.accounts). Selection and
 calibration use its validation block only, scores are written for its development-test
 block, and the sealed test block is never read. pretrade.evaluate computes the metrics.
+The calibrated formula and the all-input XGBoost of every horizon are kept in models.pkl
+for the gate in pretrade.system.
 """
 import argparse
 import json
 from pathlib import Path
+import pickle
 import time
 
 import numpy as np
@@ -163,12 +166,13 @@ def write_scores(out, frame, horizons, scores, notes):
     (out / 'notes.json').write_text(json.dumps(notes, indent=2, default=float))
 
 
-def run(rows, out, *, threads, seed, table_paths=200_000):
+def run(rows, out, *, threads, seed, table_paths=200_000, sets=('all', 'formula_inputs', 'volatility')):
+    """sets: the input sets XGBoost is fitted on; 'all' is always fitted, the others form the input-group ablation."""
     import xgboost as xgb
 
     layout, parts = load(rows)
     horizons = layout['horizons_minutes']
-    sets = input_sets(layout)
+    sets = {k: v for k, v in input_sets(layout).items() if k == 'all' or k in sets}
     inputs = sets['all']
     train, val, test = parts['train'], parts['validation'], parts['development_test']
     weight = {k: v['weight'].to_numpy() for k, v in parts.items()}
@@ -176,7 +180,7 @@ def run(rows, out, *, threads, seed, table_paths=200_000):
     x = {k: scaler.transform(v[inputs].to_numpy()) for k, v in parts.items() if k != 'development_test'}
     arithmetic = StandardScaler().fit(train[ARITHMETIC].to_numpy())
     tables = breach_tables(horizons, paths=table_paths, seed=seed)
-    scores = {}
+    scores, fitted = {}, {}
     notes = dict(rows=str(rows), inputs=len(inputs), input_sets={k: len(v) for k, v in sets.items()},
                  horizons=horizons, block_rows={k: len(v) for k, v in parts.items()}, per_horizon={})
 
@@ -210,6 +214,7 @@ def run(rows, out, *, threads, seed, table_paths=200_000):
                               y['validation'], sample_weight=weight['validation'])
         predictors['B2_plus'] = lambda f, c=choice, t=table, m=b2_plus: m.predict(
             calibration_inputs(f, formula_probability(f, f[f'book_sigma_{c}'], t)))
+        fitted[h] = dict(formula=dict(sigma=f'book_sigma_{choice}', table=table, platt=b2_plus))
 
         # B3a: logistic regression on all inputs, C chosen on validation.
         started, chosen = time.time(), None
@@ -242,6 +247,7 @@ def run(rows, out, *, threads, seed, table_paths=200_000):
             if name == 'all':
                 importance = pd.Series(booster.feature_importances_, index=columns).sort_values(ascending=False)
                 note['B3_xgboost_top_features'] = importance.head(15).round(4).to_dict()
+                fitted[h]['xgboost'] = dict(model=booster, columns=columns)
 
         for method, predict in predictors.items():
             scores[f'{method}__h{h}'] = predict(test)
@@ -249,6 +255,8 @@ def run(rows, out, *, threads, seed, table_paths=200_000):
               f'xgboost trees {note["B3_xgboost_trees"]}', flush=True)
 
     write_scores(out, test, horizons, scores, notes)
+    with open(Path(out) / 'models.pkl', 'wb') as f:
+        pickle.dump(dict(layout=layout, models=fitted), f)
     return notes
 
 
@@ -258,8 +266,10 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--threads', type=int, default=8)
     parser.add_argument('--seed', type=int, default=20261021)
+    parser.add_argument('--sets', nargs='+', default=['all', 'formula_inputs', 'volatility'],
+                        help="XGBoost input sets; 'all' alone skips the input-group ablation.")
     args = parser.parse_args()
-    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed)
+    notes = run(args.rows, args.out, threads=args.threads, seed=args.seed, sets=args.sets)
     print(json.dumps({h: {k: v for k, v in n.items() if 'top_features' not in k and 'log_loss' not in k}
                       for h, n in notes['per_horizon'].items()}, indent=2, default=float))
 

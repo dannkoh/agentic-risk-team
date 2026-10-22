@@ -1,0 +1,394 @@
+"""The risk team replayed rung by rung on the development period's real accounts.
+
+Every episode (pretrade.accounts) that starts and ends inside the development period is
+replayed with its recorded orders and Binance prices under each rung:
+
+as_traded             no control: the account as the trader ran it
+stop                  the book is closed at the first minute mark at or below the line, and no
+                      new risk is admitted until the episode ends
+leverage_cap          the stop, and each order cut so gross exposure stays within 2x equity
+no_adds_down_5        the stop, and no new risk while equity is more than 5% below its peak
+formula_gate          the stop, and each order cut to the largest part whose calibrated-formula
+                      probability of reaching the line within 120 minutes is at most gamma
+xgboost_gate          the same with XGBoost
+xgboost_gate_monitor  the XGBoost gate, and every 120 minutes the held book cut to the largest
+                      part whose probability is at most gamma; the monitor never adds
+chance                the stop, and random cuts at the XGBoost gate's rate and sizes (per gamma),
+                      over several seeds
+
+The trader's later orders are applied as recorded: reductions take their recorded fraction of
+whatever is held, and every increase passes the rung again. Orders and books are cut on a grid
+of tenths. Outputs in --out: outcomes.parquet (one row per episode, rung, gamma and seed), and
+summary.json and summary.md, where each trader counts as at most EPISODE_CAP episodes and the
+intervals resample whole traders. Design: docs/design.md.
+"""
+import argparse
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import json
+import multiprocessing
+from pathlib import Path
+import pickle
+import time
+import zlib
+
+import numpy as np
+import pandas as pd
+
+from .accounts import EXCHANGE, Prices, account_episodes, read_accounts, verify_inputs_once
+from .baselines import calibration_inputs, formula_probability
+from .fast_replay import ASSETS, MINUTE, Replay
+from .rows import DRAWDOWN, SPLITS, book_sigma, ewma_moments, ewma_range_moments, market_inputs
+
+GAMMAS = (0.01, 0.02, 0.05, 0.10)
+GATE_HORIZON = 120                        # minutes, the monitor's review interval
+REVIEW_MINUTES = 120
+LEVERAGE_CAP = 2.0                        # gross exposure over equity
+DOWN_LIMIT = 0.05                         # no new risk below 95% of the peak
+GRID = np.round(np.linspace(1.0, 0.0, 11), 2)   # fractions tried, largest first
+SEEDS = 20
+EPISODE_CAP = 10                          # episodes per trader at full weight in the summary
+PERIOD = tuple(int(pd.Timestamp(d, tz='UTC').timestamp() * 1000) for d in SPLITS['development_test'])
+
+
+class Policy:
+    """What fast_replay.Replay.run consults: the stop, the size of each order and the review of the book."""
+
+    def __init__(self, stop=True, size=None, review=None):
+        self.stop, self.size, self.review = stop, size, review
+        self.review_minutes = REVIEW_MINUTES
+
+
+class Context:
+    """What every worker shares: minute prices, market inputs and book-volatility moments per bar, the gates."""
+
+    def __init__(self, market_root, dataset_root, models):
+        inputs = market_inputs(market_root)
+        self.prices = Prices(inputs, dataset_root)
+        self.columns = models['layout']['market_features']
+        self.market = np.column_stack([inputs['market'][c] for c in self.columns])
+        fitted = models['models'][GATE_HORIZON]
+        self.formula, self.xgboost = fitted['formula'], fitted['xgboost']
+        self.xgboost['model'].set_params(n_jobs=1)
+        highs, lows = [[inputs[a][c].to_numpy() for a in ('btc', 'eth')] for c in ('high', 'low')]
+        self.moments = {}
+        for name in {'book_sigma_close_hl60', 'book_sigma_range_hl60', self.formula['sigma']}:
+            kind, half_life = name.removeprefix('book_sigma_').split('_hl')
+            self.moments[name] = (ewma_moments(inputs['returns'], int(half_life)) if kind == 'close' else
+                                  ewma_range_moments(highs, lows, inputs['returns'], int(half_life)))
+
+    def bar(self, time_ms):
+        """The bar that closes at time_ms; a decision or review then sees it and the bars before."""
+        return (time_ms - self.prices.first_ms) // MINUTE - 1
+
+    def frame(self, books, fees, equity, peak, bar):
+        """Model inputs of candidate books (rows of net BTC and ETH notional) at one bar, as pretrade.rows builds them."""
+        gross = np.abs(books).sum(axis=1)
+        weights = books / gross[:, None]
+        room = (equity - (1 - DRAWDOWN) * peak) / equity
+        leverage = gross / equity
+        delta = room / leverage
+        columns = dict(w_btc=weights[:, 0], w_eth=weights[:, 1], room=np.full(len(books), room), leverage=leverage,
+                       log_leverage=np.log(leverage), fee=fees / gross, delta=delta, log_delta=np.log(delta))
+        for name, moments in self.moments.items():
+            columns[name] = book_sigma(weights, np.repeat(moments[bar][None, :], len(books), axis=0))
+        for kind, suffix in (('close', ''), ('range', '_range')):
+            columns[f'log_delta_over_sigma{suffix}'] = np.log(delta / (columns[f'book_sigma_{kind}_hl60'] + 1e-12))
+        market = pd.DataFrame(np.repeat(self.market[bar][None, :], len(books), axis=0), columns=self.columns)
+        return pd.concat([pd.DataFrame(columns), market], axis=1)
+
+    def probability(self, method, books, fees, equity, peak, bar):
+        """Probability that each candidate book reaches the line within GATE_HORIZON; zero for a flat book."""
+        p = np.zeros(len(books))
+        held = np.abs(books).sum(axis=1) > 0
+        if held.any():
+            frame = self.frame(books[held], fees[held], equity, peak, bar)
+            if method == 'formula':
+                raw = formula_probability(frame, frame[self.formula['sigma']], self.formula['table'])
+                p[held] = self.formula['platt'].predict(calibration_inputs(frame, raw))
+            else:
+                p[held] = self.xgboost['model'].predict_proba(frame[self.xgboost['columns']])[:, 1]
+        return p
+
+
+# ---------- rungs ----------
+
+def largest(admissible):
+    """The largest grid fraction that is admissible; zero always is."""
+    admissible = np.array(admissible, dtype=bool)
+    admissible[-1] = True
+    return float(GRID[np.argmax(admissible)])
+
+
+def order_books(replay, r, k, notional):
+    """The book after each grid fraction of an order, its commission, and the account before it."""
+    prices = replay.opens[k]
+    equity = replay._value(prices)[0]
+    books = np.repeat((replay.quantity * prices)[None, :], len(GRID), axis=0)
+    books[:, ASSETS[r['asset']]] += int(r['side']) * GRID * notional
+    return books, GRID * notional * replay.rate, equity, max(replay.peak, equity)
+
+
+def gate(ctx, method, gamma):
+    def size(replay, r, k, t, notional):
+        books, fees, equity, peak = order_books(replay, r, k, notional)
+        return largest(ctx.probability(method, books, fees, equity, peak, ctx.bar(t)) <= gamma)
+    return size
+
+
+def monitor(ctx, method, gamma):
+    def review(replay, k, t):
+        prices = replay.opens[k]
+        equity = replay._value(prices)[0]
+        books = GRID[:, None] * (replay.quantity * prices)[None, :]
+        return largest(ctx.probability(method, books, np.zeros(len(GRID)), equity, max(replay.peak, equity),
+                                       ctx.bar(t)) <= gamma)
+    return review
+
+
+def leverage_cap(replay, r, k, t, notional):
+    books, _, equity, _ = order_books(replay, r, k, notional)
+    return largest(np.abs(books).sum(axis=1) <= LEVERAGE_CAP * equity)
+
+
+def no_adds_down(replay, r, k, t, notional):
+    equity = replay._value(replay.opens[k])[0]
+    return 0.0 if equity < (1 - DOWN_LIMIT) * max(replay.peak, equity) else 1.0
+
+
+def chance(rate, values, probabilities, rng):
+    """Cut an order with probability rate, to a fraction drawn like the gate's cuts."""
+    def size(replay, r, k, t, notional):
+        return float(rng.choice(values, p=probabilities)) if rng.random() < rate else 1.0
+    return size
+
+
+def rungs(ctx):
+    """(name, gamma, policy) of every rung but chance."""
+    yield 'as_traded', None, None
+    yield 'stop', None, Policy()
+    yield 'leverage_cap', None, Policy(size=leverage_cap)
+    yield 'no_adds_down_5', None, Policy(size=no_adds_down)
+    for gamma in GAMMAS:
+        yield 'formula_gate', gamma, Policy(size=gate(ctx, 'formula', gamma))
+        yield 'xgboost_gate', gamma, Policy(size=gate(ctx, 'xgboost', gamma))
+        yield 'xgboost_gate_monitor', gamma, Policy(size=gate(ctx, 'xgboost', gamma),
+                                                     review=monitor(ctx, 'xgboost', gamma))
+
+
+def match_chance(kept_by_gamma):
+    """Per gamma, the XGBoost gate's rate of cutting an order and the distribution of the fractions it kept."""
+    matched = {}
+    for gamma, kept in kept_by_gamma.items():
+        kept = np.asarray(kept, np.float64)
+        cut = kept[kept < 1]
+        values = GRID[1:]
+        counts = np.array([(np.isclose(cut, v)).sum() for v in values], np.float64)
+        probabilities = counts / counts.sum() if counts.sum() else np.full(len(values), 1 / len(values))
+        matched[gamma] = (float(len(cut) / len(kept)) if len(kept) else 0.0, values, probabilities)
+    return matched
+
+
+# ---------- replays ----------
+
+def replay_episode(prices, episode, policy):
+    opens, closes, prior, funding = prices.window(episode['start_ms'], episode['end_ms'])
+    return Replay(opens, closes, prior, episode['start_ms'], episode['capital'], **EXCHANGE).run(
+        episode['items'], funding, policy=policy)
+
+
+def outcome(episode, rung, gamma, seed, replay):
+    return dict(account=episode['account'], episode=episode['episode'], start_ms=episode['start_ms'], rung=rung,
+                gamma=np.nan if gamma is None else gamma, seed=-1 if seed is None else seed, **replay.summary())
+
+
+_CONTEXT = None
+
+
+def first_pass(args):
+    """Read one shard's accounts, keep their development-period episodes and replay every rung but chance."""
+    shard, accounts, dataset_root, work, out = args
+    started = time.time()
+    out = Path(out)
+    records, anchors = read_accounts(shard, accounts, dataset_root, work)
+    kept_episodes, rows, failures, into_sealed = [], [], {}, 0
+    kept = defaultdict(list)
+    for account in accounts:
+        if not records[account]:
+            continue
+        try:
+            account_list, _ = account_episodes(account, records[account], anchors[account])
+        except (ValueError, ArithmeticError, KeyError) as error:
+            failures[account] = f'{type(error).__name__}: {error}'
+            continue
+        for index, e in enumerate(account_list):
+            if not PERIOD[0] <= e['start_ms'] < PERIOD[1]:
+                continue
+            if e['end_ms'] > PERIOD[1]:  # its path would run into the sealed period
+                into_sealed += 1
+                continue
+            episode = dict(account=account, episode=index, start_ms=e['start_ms'], end_ms=e['end_ms'],
+                           capital=e['capital'], items=e['items'])
+            kept_episodes.append(episode)
+            for name, gamma, policy in rungs(_CONTEXT):
+                replay = replay_episode(_CONTEXT.prices, episode, policy)
+                rows.append(outcome(episode, name, gamma, None, replay))
+                if name == 'xgboost_gate':
+                    kept[gamma] += replay.kept
+    with open(out / f'episodes-{shard:05d}.pkl', 'wb') as f:
+        pickle.dump(kept_episodes, f)
+    pd.DataFrame(rows).to_parquet(out / f'first-{shard:05d}.parquet')
+    with open(out / f'kept-{shard:05d}.pkl', 'wb') as f:
+        pickle.dump(dict(kept), f)
+    notes = dict(shard=shard, accounts=len(accounts), episodes=len(kept_episodes), into_sealed=into_sealed,
+                 failed_accounts=failures, seconds=round(time.time() - started, 1))
+    (out / f'first-{shard:05d}.json').write_text(json.dumps(notes))
+    return notes
+
+
+def second_pass(args):
+    """Replay one shard's kept episodes under chance, for every gamma and seed."""
+    shard, out, matched, seeds = args
+    out = Path(out)
+    with open(out / f'episodes-{shard:05d}.pkl', 'rb') as f:
+        episodes = pickle.load(f)
+    rows = []
+    for e in episodes:
+        for gamma, (rate, values, probabilities) in matched.items():
+            for seed in range(seeds):
+                rng = np.random.default_rng([seed, zlib.crc32(e['account'].encode()), e['episode'], int(gamma * 1e4)])
+                replay = replay_episode(_CONTEXT.prices, e, Policy(size=chance(rate, values, probabilities, rng)))
+                rows.append(outcome(e, 'chance', gamma, seed, replay))
+    pd.DataFrame(rows).to_parquet(out / f'second-{shard:05d}.parquet')
+    return dict(shard=shard, episodes=len(episodes), replays=len(rows))
+
+
+# ---------- summary ----------
+
+def weighted_quantiles(values, weights, quantiles):
+    order = np.argsort(values)
+    cumulative = np.cumsum(weights[order]) / weights.sum()
+    return [float(values[order][min(np.searchsorted(cumulative, q), len(values) - 1)]) for q in quantiles]
+
+
+def summarize(outcomes, cap=EPISODE_CAP, draws=200, seed=0):
+    """Per rung and gamma, with each trader counted as at most cap episodes; 95% intervals resample traders.
+
+    reached: share of episodes whose equity reached the line; depth: mean fall past the line, as a
+    share of the peak; exposure_removed: share of the as-traded exposure (notional x minutes) the
+    rung did not hold; orders_cut: share of risk-increasing orders cut; mean_return: final equity
+    over capital, minus one. Chance rows are first averaged over their seeds.
+    """
+    o = outcomes.assign(reached=outcomes['first_breach_ms'].notna().astype(float),
+                        depth=np.maximum(outcomes['max_drawdown'] - DRAWDOWN, 0.0),
+                        forced=outcomes['forced_exit_ms'].notna().astype(float),
+                        mean_return=outcomes['final_equity'] / outcomes['capital'] - 1,
+                        gamma=outcomes['gamma'].fillna(-1.0))
+    metrics = ['reached', 'depth', 'max_drawdown', 'forced', 'mean_return', 'exposure', 'cut_orders',
+               'increase_orders', 'monitor_cut', 'liquidations']
+    per = o.groupby(['rung', 'gamma', 'account', 'episode'], sort=False)[metrics].mean().reset_index()
+    base = per[per['rung'] == 'as_traded'].set_index(['account', 'episode'])
+    accounts, code = np.unique(base.index.get_level_values('account'), return_inverse=True)
+    weight = np.minimum(1.0, cap / np.bincount(code))[code]
+    position = pd.Series(np.arange(len(base)), index=base.index)
+    rng = np.random.default_rng(seed)
+    resampled = np.stack([np.bincount(rng.integers(0, len(accounts), len(accounts)), minlength=len(accounts))
+                          for _ in range(draws)])[:, code] * weight            # draws x episodes
+    base_exposure = base['exposure'].to_numpy()
+    rows = []
+    for (rung, gamma), group in per.groupby(['rung', 'gamma'], sort=False):
+        group = group.set_index(['account', 'episode'])
+        where = position.loc[group.index].to_numpy()
+        w, wd = weight[where], resampled[:, where]
+        reached, exposure = group['reached'].to_numpy(), group['exposure'].to_numpy()
+        removed = lambda ws: 1 - (ws @ exposure) / (ws @ base_exposure[where])
+        p50, p90, p99 = weighted_quantiles(group['max_drawdown'].to_numpy(), w, (0.5, 0.9, 0.99))
+        rows.append(dict(rung=rung, gamma=None if gamma < 0 else gamma, episodes=len(group),
+                         traders=int(len(np.unique(code[where]))),
+                         reached=float(w @ reached / w.sum()),
+                         reached_95ci=[float(v) for v in np.percentile(wd @ reached / wd.sum(axis=1), [2.5, 97.5])],
+                         depth=float(w @ group['depth'].to_numpy() / w.sum()),
+                         drawdown_p50=p50, drawdown_p90=p90, drawdown_p99=p99,
+                         exposure_removed=float(removed(w)),
+                         exposure_removed_95ci=[float(v) for v in np.percentile(
+                             [removed(row) for row in wd], [2.5, 97.5])],
+                         orders_cut=float(w @ group['cut_orders'].to_numpy() / max(w @ group['increase_orders'].to_numpy(), 1e-12)),
+                         forced=float(w @ group['forced'].to_numpy() / w.sum()),
+                         mean_return=float(w @ group['mean_return'].to_numpy() / w.sum())))
+    return dict(episode_cap=cap, draws=draws, rungs=rows)
+
+
+def table(report):
+    lines = ['| Rung | γ | Episodes | Reached the line [95% CI] | Mean depth past the line | Drawdown p50 / p90 / p99 '
+             '| Exposure removed [95% CI] | Orders cut | Mean return |', '|---|---|---|---|---|---|---|---|---|']
+    for r in report['rungs']:
+        gamma = '—' if r['gamma'] is None else f"{r['gamma']:.0%}"
+        lines.append(f"| {r['rung']} | {gamma} | {r['episodes']:,} | {r['reached']:.1%} "
+                     f"[{r['reached_95ci'][0]:.1%}, {r['reached_95ci'][1]:.1%}] | {r['depth']:.2%} | "
+                     f"{r['drawdown_p50']:.1%} / {r['drawdown_p90']:.1%} / {r['drawdown_p99']:.1%} | "
+                     f"{r['exposure_removed']:.1%} [{r['exposure_removed_95ci'][0]:.1%}, "
+                     f"{r['exposure_removed_95ci'][1]:.1%}] | {r['orders_cut']:.1%} | {r['mean_return']:+.2%} |")
+    return '\n'.join(lines) + '\n'
+
+
+# ---------- one command ----------
+
+def run(dataset_root, market_root, accounts_dir, models, out, *, workers, seeds=SEEDS, limit=None):
+    global _CONTEXT
+    out, accounts_dir = Path(out), Path(accounts_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    built = pd.read_parquet(accounts_dir / 'episodes.parquet', columns=['account', 'split'])
+    wanted = set(built.loc[built['split'] == 'development_test', 'account'])
+    shards = json.loads((accounts_dir / 'shards.json').read_text())['shards'][:limit]
+    shards = [(i, members) for i, members in ((i, [a for a in s if a in wanted]) for i, s in enumerate(shards)) if members]
+    with open(models, 'rb') as f:
+        _CONTEXT = Context(market_root, dataset_root, pickle.load(f))
+    print(f'{len(shards)} shards with {sum(len(s) for _, s in shards)} development-period accounts; '
+          f'checksummed {verify_inputs_once(dataset_root)} source files', flush=True)
+    context = multiprocessing.get_context('fork')
+    todo = [(i, s, dataset_root, str(out / 'work'), str(out)) for i, s in shards
+            if not (out / f'first-{i:05d}.json').exists()]
+    with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
+        for notes in pool.map(first_pass, todo):
+            print(json.dumps(notes), flush=True)
+    kept = defaultdict(list)
+    for i, _ in shards:
+        with open(out / f'kept-{i:05d}.pkl', 'rb') as f:
+            for gamma, values in pickle.load(f).items():
+                kept[gamma] += values
+    matched = match_chance(kept)
+    todo = [(i, str(out), matched, seeds) for i, _ in shards if not (out / f'second-{i:05d}.parquet').exists()]
+    with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
+        for notes in pool.map(second_pass, todo):
+            print(json.dumps(notes), flush=True)
+    outcomes = pd.concat([pd.read_parquet(out / f'{name}-{i:05d}.parquet') for name in ('first', 'second')
+                          for i, _ in shards], ignore_index=True)
+    outcomes.to_parquet(out / 'outcomes.parquet')
+    report = summarize(outcomes)
+    report.update(gammas=GAMMAS, gate_horizon=GATE_HORIZON, review_minutes=REVIEW_MINUTES, leverage_cap=LEVERAGE_CAP,
+                  down_limit=DOWN_LIMIT, seeds=seeds,
+                  chance={g: dict(rate=r, fractions=dict(zip(v.tolist(), p.tolist()))) for g, (r, v, p) in matched.items()},
+                  notes=[json.loads((out / f'first-{i:05d}.json').read_text()) for i, _ in shards])
+    (out / 'summary.json').write_text(json.dumps(report, indent=2, default=float))
+    (out / 'summary.md').write_text(table(report))
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--dataset-root', required=True, help='GMX collection root (with _control/manifests).')
+    parser.add_argument('--market-root', required=True, help='Folder containing pre_processed/ and features/.')
+    parser.add_argument('--accounts', required=True, help='Output folder of pretrade.accounts.')
+    parser.add_argument('--models', required=True, help='models.pkl written by pretrade.baselines.')
+    parser.add_argument('--out', required=True)
+    parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--seeds', type=int, default=SEEDS)
+    parser.add_argument('--limit', type=int, help='Only the first shards, as a quick test.')
+    args = parser.parse_args()
+    run(args.dataset_root, args.market_root, args.accounts, args.models, args.out, workers=args.workers,
+        seeds=args.seeds, limit=args.limit)
+    print((Path(args.out) / 'summary.md').read_text())
+
+
+if __name__ == '__main__':
+    main()

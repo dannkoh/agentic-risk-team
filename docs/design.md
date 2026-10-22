@@ -227,7 +227,13 @@ The real-account build in Section 4 replaces it.
 3. Fix the evaluation code:
    - the beyond-formula test fails at low breach rates, so use bins with equal numbers of breaches or a likelihood-ratio test;
    - the decision band should not be chosen by one of the models being compared.
-4. Replay the team against chance and the plain stop. The live monitor is to be rebuilt on these episodes; the September draft is preserved on `codex/gmx-mac-studio-handoff`.
+4. Replay the team against chance and the plain stop: `STAGES=system` does this for the development period. Every rung but as traded has the stop and its lock:
+   - as traded; stop only; a 2× leverage cap; no new risk more than 5% down;
+   - the formula gate and the XGBoost gate, which cut each order to the largest tenth whose 120-minute breach probability is at most γ, for γ of 1%, 2%, 5% and 10%;
+   - the XGBoost gate with a deterministic monitor that cuts the held book the same way every 120 minutes;
+   - chance: random cuts at the XGBoost gate's rate and sizes, over 20 seeds.
+
+   Only episodes that start and end in the development period are replayed. The LLM monitor is still to be built on these episodes; the September draft is preserved on `codex/gmx-mac-studio-handoff`.
 5. Score the sealed block once.
 
 ## 13. Changes from the proposal

@@ -2,9 +2,10 @@
 # Pre-trade gate pipeline on the DANA CPU partition. Python runs only through Slurm, never on the login node.
 # Submit from the repository root; each stage is sized to what it uses:
 #   STAGES=accounts sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch  # real-account rows
-#   STAGES=baselines sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch  # these two can run
-#   STAGES=mlp sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch        # at the same time
+#   STAGES=baselines sbatch --cpus-per-task=16 --mem=64G --time=24:00:00 scripts/pretrade/run.sbatch  # and models.pkl
 #   STAGES=evaluate sbatch --cpus-per-task=4 --mem=24G scripts/pretrade/run.sbatch
+#   STAGES=system sbatch --cpus-per-task=48 --mem=180G --time=24:00:00 scripts/pretrade/run.sbatch    # the risk team, rung by rung
+# STAGES=mlp fits the multi-horizon network (optional); SETS=all skips the XGBoost input-group ablation.
 # The models train on, and score, the row file ROWS names: the real-account rows unless you set it.
 # The accounts stage resumes if stopped; LIMIT=3 replays only the first 3 of its ~108 account batches, as a quick test.
 # STAGES=rows builds the sampled-book benchmark into $SAMPLED/rows.parquet; ROWS=$SAMPLED/rows.parquet GROUP= uses it.
@@ -38,10 +39,13 @@ for stage in ${STAGES:?set STAGES to the stages to run, as in the header}; do
     accounts) $PY -m pretrade.accounts --dataset-root "$DATASET" --market-root "$MARKET" --out "$ACCOUNTS" \
                 --workers "${WORKERS:-$((THREADS / 4))}" ${LIMIT:+--limit $LIMIT} ;;
     rows) $PY -m pretrade.rows --market-root "$MARKET" --out "$SAMPLED" --horizons 15 60 120 240 --stride 5 ;;
-    baselines) $PY -m pretrade.baselines --rows "$ROWS" --out "$RUN/baselines" --threads "$THREADS" ;;
+    baselines) $PY -m pretrade.baselines --rows "$ROWS" --out "$RUN/baselines" --threads "$THREADS" ${SETS:+--sets $SETS} ;;
     mlp) $PY -m pretrade.mlp --rows "$ROWS" --out "$RUN/mlp" --threads "$THREADS" ;;
-    evaluate) $PY -m pretrade.evaluate --scores "$RUN/baselines/scores.parquet" "$RUN/mlp/scores.parquet" \
+    evaluate) $PY -m pretrade.evaluate --scores $(ls "$RUN"/baselines/scores.parquet "$RUN"/mlp/scores.parquet 2>/dev/null) \
                 --out "$RUN/evaluation" ${GROUP:+--group-column "$GROUP"} ;;
+    system) OMP_NUM_THREADS=1 $PY -m pretrade.system --dataset-root "$DATASET" --market-root "$MARKET" --accounts "$ACCOUNTS" \
+              --models "$RUN/baselines/models.pkl" --out "$RUN/system" --workers "${WORKERS:-$((THREADS / 4))}" \
+              ${LIMIT:+--limit $LIMIT} ;;
     *) echo "unknown stage $stage"; exit 2 ;;
   esac
 done

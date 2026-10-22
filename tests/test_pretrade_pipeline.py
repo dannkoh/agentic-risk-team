@@ -4,6 +4,7 @@ Needs xgboost and torch; skipped where they are not installed.
 """
 import importlib.util
 from pathlib import Path
+import pickle
 import sys
 import tempfile
 import unittest
@@ -110,6 +111,11 @@ class Pipeline(unittest.TestCase):
 
             notes = baselines.run(rows, folder / 'baselines', threads=2, seed=0, table_paths=20_000)
             self.assertEqual(notes['block_rows'], dict(train=3000, validation=1000, development_test=1000))
+            with open(folder / 'baselines/models.pkl', 'rb') as f:   # what the system replay's gates read
+                models = pickle.load(f)
+            self.assertEqual(sorted(models['models']), sorted(HORIZONS))
+            self.assertEqual(set(models['models'][120]), {'formula', 'xgboost'})
+            self.assertEqual(models['layout']['market_features'], MARKET)
             mlp.run(rows, folder / 'mlp', threads=2, seed=0, quick=True)
             scores = [folder / 'baselines/scores.parquet', folder / 'mlp/scores.parquet']
             for path in scores:
