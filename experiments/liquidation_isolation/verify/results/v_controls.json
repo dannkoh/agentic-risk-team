@@ -1,0 +1,49 @@
+{
+ "placebo train": {
+  "rows": 113818,
+  "cells": 1581,
+  "source_in_same_cell": true,
+  "A_columns_untouched": true,
+  "rows_outside_idx_untouched": true,
+  "block_moves_whole": true,
+  "per_cell_multiset_unchanged": true,
+  "share_rows_with_changed_block": 0.9861269746437294,
+  "singleton_cells": 87
+ },
+ "placebo test": {
+  "rows": 86032,
+  "cells": 919,
+  "source_in_same_cell": true,
+  "A_columns_untouched": true,
+  "rows_outside_idx_untouched": true,
+  "block_moves_whole": true,
+  "per_cell_multiset_unchanged": true,
+  "share_rows_with_changed_block": 0.9895039055235262,
+  "singleton_cells": 0
+ },
+ "null": {
+  "q_equals_stored_calibrated_on_test": 0.0,
+  "q_differs_from_raw_p_arith_mean_abs": 0.19435129556440026,
+  "slope_on_standardised_logit_p": 3.260257053542567,
+  "q_nondecreasing_in_p_arith_in_band": true,
+  "q_ties_in_band": 0,
+  "p_ties_in_band": 0,
+  "seed0_mean_label_minus_mean_q": 0.000771964644413814,
+  "seed0_band_test_mean_label": 0.0685375614203941,
+  "seed0_band_test_mean_q": 0.06886512631435734
+ },
+ "reversed": {
+  "eval_rows": 96730,
+  "embargo_ok_equals_end_le_split": true,
+  "train_min_t_dec": "2024-10-01 00:13:00",
+  "train_min_leg_open": "2024-10-01 00:12:13",
+  "eval_max_end": "2024-09-30 23:45:00",
+  "eval_max_t_liq": "2024-09-30 23:43:02",
+  "episode_pairs_same_account_overlapping": 0,
+  "eval_rows_t_dec_after_split": 1,
+  "eval_rows_leg_final_after_split": 3,
+  "eval_rows_leg_final_after_split_y24": 0.0,
+  "eval_rows_leg_final_after_episode_end": 923,
+  "eval_rows_liq_after_episode_end": 9
+ }
+}

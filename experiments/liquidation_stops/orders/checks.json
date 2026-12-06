@@ -1,0 +1,698 @@
+{
+ "rows": 91584,
+ "orders_unique": 1,
+ "census_reproduction_mismatched_rows": {
+  "v2_lifecycle_by_kind_terminal": 0,
+  "v2_stop_loss_summary": 0,
+  "v2_lifecycle_by_year": 0
+ },
+ "parquet_vs_period_table": [
+  [
+   "5",
+   "limit decrease (take profit)",
+   "cancelled",
+   "27960",
+   "27960",
+   "3853",
+   "3853"
+  ],
+  [
+   "5",
+   "limit decrease (take profit)",
+   "created only",
+   "1188",
+   "1188",
+   "934",
+   "934"
+  ],
+  [
+   "5",
+   "limit decrease (take profit)",
+   "executed",
+   "10553",
+   "10553",
+   "2362",
+   "2362"
+  ],
+  [
+   "6",
+   "collateral withdrawal only",
+   "cancelled",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "cancelled",
+   "20303",
+   "20303",
+   "2972",
+   "2972"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "created only",
+   "550",
+   "550",
+   "467",
+   "467"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "executed",
+   "31025",
+   "31025",
+   "3297",
+   "3297"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "frozen only",
+   "4",
+   "4",
+   "3",
+   "3"
+  ]
+ ],
+ "parquet_vs_period_table_all_equal": true,
+ "period_within_census_pre2025": [
+  [
+   "collateral withdrawal only",
+   "cancelled",
+   "1",
+   "5447",
+   "0.0"
+  ],
+  [
+   "limit decrease (take profit)",
+   "cancelled",
+   "27960",
+   "50320",
+   "0.556"
+  ],
+  [
+   "limit decrease (take profit)",
+   "created only",
+   "1188",
+   "2800",
+   "0.424"
+  ],
+  [
+   "limit decrease (take profit)",
+   "executed",
+   "10553",
+   "21195",
+   "0.498"
+  ],
+  [
+   "stop-loss decrease",
+   "cancelled",
+   "20303",
+   "37922",
+   "0.535"
+  ],
+  [
+   "stop-loss decrease",
+   "created only",
+   "550",
+   "1220",
+   "0.451"
+  ],
+  [
+   "stop-loss decrease",
+   "executed",
+   "31025",
+   "54035",
+   "0.574"
+  ],
+  [
+   "stop-loss decrease",
+   "frozen only",
+   "4",
+   "12",
+   "0.333"
+  ]
+ ],
+ "period_never_exceeds_census": true,
+ "period_vs_census_first_event_in_2024": [
+  [
+   "collateral withdrawal only",
+   "cancelled",
+   "1",
+   "5433"
+  ],
+  [
+   "limit decrease (take profit)",
+   "cancelled",
+   "27960",
+   "42581"
+  ],
+  [
+   "limit decrease (take profit)",
+   "created only",
+   "1188",
+   "2359"
+  ],
+  [
+   "limit decrease (take profit)",
+   "executed",
+   "10553",
+   "17307"
+  ],
+  [
+   "stop-loss decrease",
+   "cancelled",
+   "20303",
+   "31329"
+  ],
+  [
+   "stop-loss decrease",
+   "created only",
+   "550",
+   "1032"
+  ],
+  [
+   "stop-loss decrease",
+   "executed",
+   "31025",
+   "46337"
+  ],
+  [
+   "stop-loss decrease",
+   "frozen only",
+   "4",
+   "10"
+  ]
+ ],
+ "stop_loss_summary_census_vs_period": [
+  [
+   "cancelled",
+   "37922",
+   "5516",
+   "58.4",
+   "3.52",
+   "20303",
+   "2972",
+   "35.2",
+   "2.53"
+  ],
+  [
+   "created only",
+   "1220",
+   "1031",
+   "nan",
+   "nan",
+   "550",
+   "467",
+   "nan",
+   "nan"
+  ],
+  [
+   "executed",
+   "54035",
+   "6463",
+   "nan",
+   "nan",
+   "31025",
+   "3297",
+   "nan",
+   "nan"
+  ],
+  [
+   "frozen only",
+   "12",
+   "10",
+   "nan",
+   "nan",
+   "4",
+   "3",
+   "nan",
+   "nan"
+  ]
+ ],
+ "binance_range": {
+  "BTC": [
+   48888.0,
+   108366.8
+  ],
+  "ETH": [
+   2112.0,
+   4109.99
+  ]
+ },
+ "BTC_trigger_price_usd_in_binance_range": {
+  "in": 52280,
+  "n": 53284,
+  "in_0.5x_2x": 53132,
+  "zero": 2,
+  "min": 0.0,
+  "max": 100000000.0
+ },
+ "BTC_trigger_price_usd_at_terminal_in_binance_range": {
+  "in": 52298,
+  "n": 53284,
+  "in_0.5x_2x": 53146,
+  "zero": 3,
+  "min": 0.0,
+  "max": 147000000.0
+ },
+ "BTC_execution_price_usd_in_binance_range": {
+  "in": 23913,
+  "n": 23913,
+  "in_0.5x_2x": 23913,
+  "zero": 0,
+  "min": 49723.5079283218,
+  "max": 108304.13286318607
+ },
+ "BTC_exec_index_price_min_usd_in_binance_range": {
+  "in": 23913,
+  "n": 23913,
+  "in_0.5x_2x": 23913,
+  "zero": 0,
+  "min": 49740.323000000004,
+  "max": 108314.10998605809
+ },
+ "BTC_exec_index_price_max_usd_in_binance_range": {
+  "in": 23913,
+  "n": 23913,
+  "in_0.5x_2x": 23913,
+  "zero": 0,
+  "min": 49758.90665,
+  "max": 108314.10998605809
+ },
+ "BTC_cancel_index_price_min_usd_in_binance_range": {
+  "in": 7269,
+  "n": 7269,
+  "in_0.5x_2x": 7269,
+  "zero": 0,
+  "min": 49754.0,
+  "max": 108255.137596472
+ },
+ "BTC_trigger_outside_tenth_low_to_10x_high": 43,
+ "BTC_trigger_outside_by_market": [
+  [
+   "0x47c031236e19d024b42f8ae6780e44a573170703",
+   129,
+   47436
+  ],
+  [
+   "0x7c11f78ce78768518d743e81fdfa2f860c6b9a77",
+   22,
+   5721
+  ],
+  [
+   "0xd62068697bcc92af253225676d618b0c9f17c663",
+   1,
+   127
+  ]
+ ],
+ "BTC_update_trigger_in_binance_range": {
+  "in": 24683,
+  "n": 25210,
+  "in_0.5x_2x": 25141
+ },
+ "ETH_trigger_price_usd_in_binance_range": {
+  "in": 37298,
+  "n": 38300,
+  "in_0.5x_2x": 38132,
+  "zero": 0,
+  "min": 0.003,
+  "max": 3.55e+21
+ },
+ "ETH_trigger_price_usd_at_terminal_in_binance_range": {
+  "in": 37278,
+  "n": 38300,
+  "in_0.5x_2x": 38132,
+  "zero": 1,
+  "min": 0.0,
+  "max": 3.55e+21
+ },
+ "ETH_execution_price_usd_in_binance_range": {
+  "in": 17665,
+  "n": 17665,
+  "in_0.5x_2x": 17665,
+  "zero": 0,
+  "min": 2160.050920923839,
+  "max": 4101.362067952321
+ },
+ "ETH_exec_index_price_min_usd_in_binance_range": {
+  "in": 17665,
+  "n": 17665,
+  "in_0.5x_2x": 17665,
+  "zero": 0,
+  "min": 2158.677579,
+  "max": 4101.362067952321
+ },
+ "ETH_exec_index_price_max_usd_in_binance_range": {
+  "in": 17665,
+  "n": 17665,
+  "in_0.5x_2x": 17665,
+  "zero": 0,
+  "min": 2159.605721746561,
+  "max": 4101.362067952321
+ },
+ "ETH_cancel_index_price_min_usd_in_binance_range": {
+  "in": 5010,
+  "n": 5010,
+  "in_0.5x_2x": 5010,
+  "zero": 0,
+  "min": 2204.9623,
+  "max": 4106.274490288863
+ },
+ "ETH_trigger_outside_tenth_low_to_10x_high": 43,
+ "ETH_trigger_outside_by_market": [
+  [
+   "0x0cf1fb4d1ff67a3d8ca92c9d6643f8f9be8e03e5",
+   6,
+   771
+  ],
+  [
+   "0x450bb6774dd8a756274e0ab4107953259d2ac541",
+   12,
+   5119
+  ],
+  [
+   "0x70d95587d40a2caf56bd97485ab3eec10bee6336",
+   150,
+   32410
+  ]
+ ],
+ "ETH_update_trigger_in_binance_range": {
+  "in": 18048,
+  "n": 18459,
+  "in_0.5x_2x": 18410
+ },
+ "exec_price_vs_binance_minute": {
+  "n": 41578,
+  "missing_minute": 0,
+  "inside_low_high": 26387,
+  "within_0.25pct": 41345,
+  "within_1pct": 41571,
+  "abs_dev_from_close_quantiles_50_90_99_max": [
+   0.00076,
+   0.00228,
+   0.00644,
+   0.06187
+  ],
+  "ratio_to_close_median_by_asset": {
+   "BTC": 1.00021,
+   "ETH": 1.0002
+  }
+ },
+ "executed_sl_sample200": {
+  "within_2pct": 200,
+  "n": 200,
+  "abs_dev_quantiles_50_90_99_max": [
+   0.00022,
+   0.001,
+   0.00208,
+   0.00261
+  ],
+  "within_2pct_using_creation_trigger_ignoring_updates": 192,
+  "with_updates": 55
+ },
+ "executed_sl_all": {
+  "within_2pct": 31008,
+  "n": 31025,
+  "within_0.5pct": 30960,
+  "abs_dev_quantiles_50_90_99_999_max": [
+   0.00022,
+   0.00108,
+   0.00259,
+   0.0115,
+   0.37445
+  ]
+ },
+ "executed_side_of_trigger": {
+  "type5_short": {
+   "n": 3893,
+   "beyond_trigger_or_within_0.1pct": 3620,
+   "median_rel_exec_minus_trigger": -2e-05
+  },
+  "type5_long": {
+   "n": 6660,
+   "beyond_trigger_or_within_0.1pct": 6538,
+   "median_rel_exec_minus_trigger": 0.00014
+  },
+  "type6_short": {
+   "n": 10603,
+   "beyond_trigger_or_within_0.1pct": 10587,
+   "median_rel_exec_minus_trigger": 0.00029
+  },
+  "type6_long": {
+   "n": 20422,
+   "beyond_trigger_or_within_0.1pct": 20372,
+   "median_rel_exec_minus_trigger": -8e-05
+  }
+ },
+ "executed_tp_all": {
+  "within_2pct": 10522,
+  "n": 10553,
+  "abs_dev_quantiles_50_90_99_max": [
+   0.00025,
+   0.00086,
+   0.0023,
+   0.55495
+  ]
+ },
+ "position_key_matches_recorded": [
+  91584,
+  91584
+ ],
+ "hazard_v2_legs": 42053,
+ "hazard_v2_legs_whose_position_has_a_type5or6_order": 10841,
+ "orders_on_a_hazard_leg_position": 79751,
+ "orders_created_while_a_tracked_leg_was_open": [
+  38737,
+  91584
+ ],
+ "orders_created_up_to_10min_before_a_tracked_leg_opened": 21486,
+ "orders_attached_to_a_tracked_leg_by_type": [
+  [
+   5,
+   26448,
+   39701
+  ],
+  [
+   6,
+   33775,
+   51883
+  ]
+ ],
+ "orders_attached_by_created_month": [
+  [
+   "2024-06",
+   0,
+   7833
+  ],
+  [
+   "2024-07",
+   8649,
+   12722
+  ],
+  [
+   "2024-08",
+   10652,
+   13603
+  ],
+  [
+   "2024-09",
+   10816,
+   13725
+  ],
+  [
+   "2024-10",
+   7967,
+   11004
+  ],
+  [
+   "2024-11",
+   13795,
+   20463
+  ],
+  [
+   "2024-12",
+   8344,
+   12234
+  ]
+ ],
+ "tracked_v2_legs": 129372,
+ "tracked_v2_legs_with_an_attached_order": 37149,
+ "tracked_v2_legs_with_an_attached_stop_loss": 27321,
+ "tracked_v2_liquidated_legs": 19353,
+ "tracked_v2_liquidated_legs_with_an_attached_stop_loss": 539,
+ "created_in_period": true,
+ "terminal_before_2025": true,
+ "terminal_not_before_created": 0,
+ "orders_with_updates_out_of_order_or_period": 0,
+ "updates_after_terminal": 0,
+ "status_by_type": [
+  [
+   "5",
+   "limit decrease (take profit)",
+   "cancelled",
+   "27960"
+  ],
+  [
+   "5",
+   "limit decrease (take profit)",
+   "executed",
+   "10553"
+  ],
+  [
+   "5",
+   "limit decrease (take profit)",
+   "live",
+   "1188"
+  ],
+  [
+   "6",
+   "collateral withdrawal only",
+   "cancelled",
+   "1"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "cancelled",
+   "20303"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "executed",
+   "31025"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "frozen",
+   "4"
+  ],
+  [
+   "6",
+   "stop-loss decrease",
+   "live",
+   "550"
+  ]
+ ],
+ "cancel_reasons": [
+  [
+   "5",
+   "AUTO_CANCEL",
+   "6994"
+  ],
+  [
+   "5",
+   "USER_INITIATED_CANCEL",
+   "20966"
+  ],
+  [
+   "6",
+   "AUTO_CANCEL",
+   "4494"
+  ],
+  [
+   "6",
+   "USER_INITIATED_CANCEL",
+   "15810"
+  ]
+ ],
+ "frozen_reasons": [
+  [
+   "5",
+   "cancelled",
+   "InsufficientOutputAmount",
+   "1"
+  ],
+  [
+   "5",
+   "cancelled",
+   "LiquidatablePosition",
+   "2"
+  ],
+  [
+   "5",
+   "cancelled",
+   "OrderNotFulfillableAtAcceptablePrice",
+   "14"
+  ],
+  [
+   "5",
+   "executed",
+   "OrderNotFulfillableAtAcceptablePrice",
+   "53"
+  ],
+  [
+   "6",
+   "cancelled",
+   "InsufficientFundsToPayForCosts",
+   "5"
+  ],
+  [
+   "6",
+   "cancelled",
+   "InsufficientOutputAmount",
+   "4"
+  ],
+  [
+   "6",
+   "cancelled",
+   "LiquidatablePosition",
+   "55"
+  ],
+  [
+   "6",
+   "cancelled",
+   "OrderNotFulfillableAtAcceptablePrice",
+   "57"
+  ],
+  [
+   "6",
+   "executed",
+   "LiquidatablePosition",
+   "67"
+  ],
+  [
+   "6",
+   "executed",
+   "OrderNotFulfillableAtAcceptablePrice",
+   "7"
+  ],
+  [
+   "6",
+   "frozen",
+   "InsufficientFundsToPayForCosts",
+   "1"
+  ],
+  [
+   "6",
+   "frozen",
+   "LiquidatablePosition",
+   "1"
+  ],
+  [
+   "6",
+   "frozen",
+   "OrderNotFulfillableAtAcceptablePrice",
+   "2"
+  ]
+ ],
+ "updates_per_order": {
+  "count": 91584.0,
+  "mean": 0.477,
+  "std": 1.842,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.0,
+  "75%": 0.0,
+  "max": 165.0
+ },
+ "orders_with_updates": 20555
+}

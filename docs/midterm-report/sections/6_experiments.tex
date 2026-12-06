@@ -1,0 +1,686 @@
+% ===== Pre-condense version (23 Oct 2026), commented out =====
+% \section{Experiments and Preliminary Results}
+% \label{sec:experiments}
+% 
+% \subsection{Diagnosis: the earlier mandate}
+% \label{sec:diagnosis}
+% 
+% The project proposal set the mandate as a loss budget of 10\% below the running peak of the account's equity. The capital of each replayed account was declared from the trader's typical position size (Section~\ref{sec:orders}). We built the pipeline for this mandate, trained three estimators of the probability that the account's positions, held unchanged, exhaust the budget within 120 minutes (a calibrated Gaussian first-passage formula, a logistic regression and XGBoost), and replayed the development period's 53,701 episodes under a ladder of controls. These results decided the direction of the project and are summarised here. The tables are in the repository. As traded, 14.9\% of episodes reached the line. A mandatory stop at the line removed the deep losses and took the 99th percentile of drawdown from 82\% to 12\%. It did so by stopping out those 14.9\% of episodes and refusing them new risk for the rest of the episode, which removed half of the exposure. XGBoost improved the calibrated formula's Brier score by 2.7\% [1.6, 3.8]. As a gate it prevented no more stop-outs than a fixed cap on gross exposure: 13.0\% of episodes stopped out, against 12.8\% for the formula gate, 12.1\% for the cap and 13.8\% for random cuts of the same rate and sizes. A monitor that re-checked the held positions every two hours halved the stop-outs, to 7.1\% at $\gamma=5\%$ and 2.3\% at $\gamma=1\%$. A closed-form rule on the room left to the line, divided by volatility, with no learned model, came within a point of the $\gamma=5\%$ result at the same orders cut. The halving itself turned out to be an artefact of the metric: the monitor trims positions just before they touch the line, so it reduces touches, but at the same number of interventions random or constant trims leave fewer episodes past a 9\% drawdown, and the episodes the monitor keeps off the line end at a median drawdown of 9.6\%. The lock after the stop, which refuses new risk for the rest of the episode, accounted for a quarter of the stop's protection and for half of its exposure removal, much of it taken while the account was already back above its line; restarting at once kept three quarters of the protection and cut no orders. Within an episode, the protection came from the rules, not from the model, and the line measured its own trigger rather than harm.
+% 
+% The collateral ledger of Section~\ref{sec:ledger} shows that this mandate measures the wrong quantity. Declared capital is 8.4 times the collateral behind a trader's first order at the median. The 10\% line therefore sits at 46--84\% of the trader's own money, depending on whether all the collateral posted in the episode or only the first order's is counted. For the most leveraged accounts it lies beyond the venue's liquidation point. Of the development period's episodes, 13.2\% contain a liquidation but never reach the line. Their median drawdown on declared capital is 2.2\%, and they carry 41\% of the collateral the venue liquidated. The stop at the line avoids 28.4\% of recorded liquidations; a stop at 25\% of the trader's committed collateral avoids 90.0\%, at 42\% of orders cut against 24\%. The comparison at equal intervention cost is instructive. Tightening the declared line until it cuts the same 42\% of orders destroys less collateral in dollars than the collateral stop, because the dollars sit with a few large accounts whose losses are ordinary trading losses; but it avoids 33 points fewer liquidations [31, 36], and it leaves 6--7\% of episodes losing half their stake where the collateral stop leaves 0.7\%. The choice of harm therefore decides the policy, and the venue's event is the one this report adopts. The share of episodes that reach the line also falls with leverage, from 22\% at 5--10$\times$ to 7\% at 50$\times$ and above, while liquidations per episode rise from 0.13 to 1.55. The mandate thus ranks the accounts that lose their stake most often as the safest. A loss budget on a declared account does not limit the losses of a trader whose real stake is the collateral posted on each position. The remainder of this section evaluates the team on the event the venue enforces.
+% 
+% \subsection{Experimental setup}
+% \label{sec:protocol}
+% 
+% All experiments replay the development period's episodes (Table~\ref{tab:periods}) in the engine of Section~\ref{sec:ledger}. The engine marks every held position at every minute, liquidates it by the venue's rule from its own collateral, and values the collateral destroyed by the ledger: from the chain's records until a policy first departs from them, and from the position's marked state afterwards. The replay assumptions of Section~\ref{sec:pf_decisions} apply, and every later increase passes the policy again as a new proposal. A sensitivity scales the posted collateral with the admitted size instead of holding it fixed. The trader cap and the trader-level bootstrap of Section~\ref{sec:ledger} apply, with draws paired across policies. For each policy we report the four harm measures of Section~\ref{sec:pf_event}, with the collateral destroyed also as a share of the as-traded total, and the four measures of intervention cost of Section~\ref{sec:pf_decisions} separately. Policies are compared at equal intervention cost, by interpolating a rule's frontier to the learned policy's share of orders cut. The liquidation-probability model is trained on decisions in episodes that start in July to September 2024, with 20\% of training traders held out for model selection, and tested on episodes that start in October to December (Section~\ref{sec:periods}). The learned policies are replayed on the October to December episodes only, so that no episode is replayed by a model that saw it. The same procedure on the full 2021--2023 training period is remaining work (Section~\ref{sec:feasibility}).
+% 
+% \subsection{Results}
+% \label{sec:results}
+% 
+% % \textcolor{red}{To be filled from tonight's runs: (1) the rule frontier on the liquidation objective (Table~\ref{tab:rules}); (2) the learned model's test scores and the value of each input group (Table~\ref{tab:hazard}); (3) the learned policy against the rules, chance and the oracle at equal intervention cost (Table~\ref{tab:policy} and Figure~\ref{fig:frontier}).}
+% 
+% \providecommand{\ci}[3]{\begin{tabular}[t]{@{}l@{}}#1\\[-2pt]{\scriptsize[#2,\,#3]}\end{tabular}}
+% 
+% \paragraph{The rules.}
+% Table~\ref{tab:rules} replays the rules on the development period's 53,701 episodes. As traded, with each trader counted as at most ten episodes, the engine liquidates 0.41 positions per episode, and the episodes destroy \$83.0M of collateral. The two levers differ mainly in what they cost. A cap of ten times the posted collateral on each position avoids 82\% of liquidations and 29\% of the collateral destroyed. It cuts 57\% of increase orders and clips 49\% of their notional, but removes only 8.5\% of exposure. The exit lever is a review every 15 minutes that trims each position, leaving its collateral in place, until its remaining collateral is at least 5\% of its size. It avoids 78\% of liquidations with no order cut and 5.2\% of exposure removed. It saves only 12\% of the collateral destroyed. The positions the venue still liquidates destroy \$8.1M under the trim, against \$34.7M as traded, yet the total falls by only \$10.3M: most of the collateral on the positions the trim keeps from liquidation is lost anyway. Reviewed every 120 minutes, the same trim avoids 52\%. Stopping a position at half of its collateral avoids 55\% of liquidations and saves 6\% of the collateral, an interval that includes zero. The earlier mandate's stop avoids 26\% of liquidations while removing 56\% of exposure. A stop at 25\% of the committed collateral avoids 85\% in the engine, against 90\% counted on the venue's recorded liquidations in Section~\ref{sec:diagnosis}. Random cuts at the cap's rate (59\% of increase orders against 57\%) avoid 46\% of liquidations, yet save more collateral than the cap (36\% against 29\%, a difference of 7 points [3, 11]). The difference comes from positions that are never liquidated, where random cuts save \$11.9M against the cap's \$4.9M, and they remove four times the exposure. Apart from the trim, which does at least as well as the stop at half of the collateral on every column and better on four, no rule dominates another. Which rule is best depends on which harm and which part of the intervention cost are counted. The learned gate is therefore compared with each rule at equal cost on each measure separately.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Rules on the liquidation objective, all 53,701 development-period episodes, in the replay engine. Harm columns: venue liquidations avoided relative to the as-traded run, collateral destroyed as a share of the as-traded \$83.0M, and the share of episodes that lose at least half of the collateral they posted. Intervention-cost columns: increase orders cut, increase notional clipped and exposure (notional times minutes held) removed. Intervals are 95\% bootstrap intervals over traders, each counted as at most ten episodes. Negative exposure removed means that positions kept from liquidation stay open longer.}
+%  \label{tab:rules}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}YYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{Harm} & \multicolumn{3}{c}{Intervention cost} \\
+%  \cmidrule(lr){2-4}\cmidrule(l){5-7}
+%  Policy & Liquidations avoided & Collateral destroyed & Episodes losing $\geq$50\% & Orders cut & Notional clipped & Exposure removed \\
+%  \midrule
+%  As traded & 0 & 100 & 13.1 & 0 & 0 & 0 \\
+%  Cap $S\leq 5C$ & \ci{94.2}{93.5}{94.9} & \ci{49.5}{45.4}{53.7} & 1.7 & 72.9 & 68.2 & 30.9 \\
+%  Cap $S\leq 10C$ & \ci{81.6}{80.6}{82.8} & \ci{71.0}{67.2}{74.6} & 4.0 & 57.2 & 48.6 & 8.5 \\
+%  Cap $S\leq 20C$ & \ci{59.4}{58.1}{60.8} & \ci{86.4}{83.5}{88.9} & 7.0 & 41.6 & 30.4 & 0.9 \\
+%  Cap $S\leq 50C$ & \ci{23.6}{22.5}{24.7} & \ci{98.3}{97.8}{99.0} & 11.3 & 17.0 & 8.9 & $-0.8$ \\
+%  Stop at 50\% of collateral & \ci{55.0}{52.3}{57.3} & \ci{94.4}{89.5}{100.8} & 13.4 & 0 & 0 & 24.1 \\
+%  Trim to $R\geq 5\%\,S$, 15 min & \ci{78.3}{77.4}{79.1} & \ci{87.6}{85.4}{89.4} & 6.5 & 0 & 0 & 5.2 \\
+%  Trim to $R\geq 5\%\,S$, 120 min & \ci{51.5}{50.3}{52.7} & \ci{91.8}{89.6}{93.6} & 8.7 & 0 & 0 & 4.9 \\
+%  Cap $20C$ and trim, 15 min & \ci{89.2}{88.3}{89.9} & \ci{82.2}{79.6}{84.9} & 5.6 & 39.7 & 29.7 & 5.0 \\
+%  Stop at 25\% of committed $K$ & \ci{84.6}{83.5}{85.6} & \ci{49.1}{44.5}{55.1} & 1.3 & 41.0 & 48.4 & 62.0 \\
+%  Earlier mandate (declared line) & \ci{25.7}{23.9}{27.5} & \ci{63.7}{58.5}{68.7} & 11.5 & 22.7 & 28.4 & 55.6 \\
+%  Random cuts at cap $10C$'s rate & \ci{45.9}{45.0}{46.8} & \ci{63.7}{62.2}{65.0} & 5.2 & 58.9 & 40.2 & 36.3 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \paragraph{The liquidation-probability model.}
+% Table~\ref{tab:hazard} scores the model on the October to December decisions at a 24-hour horizon, where 12.4\% of decisions are followed by a liquidation of the position. The first-passage probability ranks the liquidations at AUROC 0.879 with no fitted parameter. Its probabilities average 0.27 against the realised 0.12, because it assumes the position is held for the whole horizon while most traders close or top up first, and recalibrating it with a one-input logistic regression removes almost all of that error. A logistic regression on the 14 position features reaches AUROC 0.882 and improves the recalibrated probability's Brier score by 1.8\% [1.0, 2.6]. The full model, gradient-boosted trees on the position features, the state and the trader's record, reaches 0.885. Against the logistic regression on the position features alone, it gains 0.004 [0.002, 0.006] of AUROC and 0.1\% [$-1.0$, 1.1] of Brier skill; a logistic regression on all three groups gains 0.8\% [0.1, 1.7], at the edge of significance. Trees on the position features alone do worse than the logistic regression. The event rate rose from 8.0\% in the training quarter to 12.4\% in the test quarter, and the full model's probabilities are too low on average (0.110 against 0.124) and too extreme (calibration slope 0.79), so a threshold on them must be set after recalibration on recent data. Within the trees, the trader's record adds 2.2\% [1.5, 2.8] of Brier skill over the position and state. The trader's own liquidation record carries most of it: the shares of earlier episodes that ended in a liquidation or lost half of their collateral. The gain survives three checks that could have removed it: it turns negative ($-0.5\%$ [$-0.9$, $-0.2$]) when the record is shuffled across traders, it is 1.6\% [1.0, 2.3] when training episodes that end after the split are dropped, and it is 2.3\% [0.7, 3.8] for traders not seen in training. Dropping those training episodes also lowers the full model's gain over the recalibrated first-passage probability to 1.1\% [$-0.1$, 2.3]. Of these three groups, then, a logistic regression on the position's own arithmetic captures most of the measurable gain over the first-passage probability at a 24-hour horizon: 1.8\% of the 2.6\% Brier skill that the best three-group model reaches. The trader's record is real information, but second-order.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{The liquidation-probability model on the October--December decisions, 24-hour horizon, each trader counted as at most ten decisions. Brier skill is relative to the recalibrated first-passage probability (left) and to the logistic regression on the position features (right), with 95\% paired bootstrap intervals over traders. Position features: 14 inputs; state: 16; trader's record: 9; orders: 9, six on the orders resting on the position and three on the trader's earlier use of stops and collateral top-ups. Below the rule: models with the orders, added after the first results; the stop flag marks a stop-loss order resting before the liquidation price.}
+%  \label{tab:hazard}
+%  \setlength{\tabcolsep}{4pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}cccYY@{}}
+%  \toprule
+%  Model and inputs & AUROC & Log loss & Brier & \multicolumn{2}{c}{Brier skill (\%) against} \\
+%  \cmidrule(l){5-6}
+%  & & & & first passage & logistic, position \\
+%  \midrule
+%  First-passage probability, raw & 0.879 & 0.399 & 0.1340 & -- & -- \\
+%  First-passage probability, recalibrated & 0.879 & 0.261 & 0.0825 & 0 & -- \\
+%  Logistic, position & 0.882 & 0.256 & 0.0810 & 1.8 {\scriptsize[1.0, 2.6]} & 0 \\
+%  Trees, position & 0.874 & 0.266 & 0.0839 & $-1.7$ {\scriptsize[$-2.8$, $-0.6$]} & -- \\
+%  Trees, position and state & 0.881 & 0.262 & 0.0828 & $-0.3$ & -- \\
+%  Trees, position, state and record & 0.885 & 0.257 & 0.0810 & 1.8 {\scriptsize[0.8, 2.8]} & 0.1 {\scriptsize[$-1.0$, 1.1]} \\
+%  Logistic, position, state and record & 0.885 & 0.254 & 0.0804 & 2.6 & 0.8 {\scriptsize[0.1, 1.7]} \\
+%  \midrule
+%  Recalibrated first passage and stop flag & 0.889 & 0.253 & 0.0802 & 2.8 {\scriptsize[2.4, 3.2]} & 1.1 {\scriptsize[0.2, 2.0]} \\
+%  Logistic, position and orders & 0.893 & 0.247 & 0.0780 & 5.4 {\scriptsize[4.6, 6.3]} & 3.7 {\scriptsize[3.1, 4.2]} \\
+%  Trees, all four groups & 0.894 & 0.250 & 0.0790 & 4.2 {\scriptsize[3.1, 5.3]} & 2.5 {\scriptsize[1.4, 3.5]} \\
+%  Logistic, all four groups & 0.894 & 0.246 & 0.0782 & 5.2 {\scriptsize[4.1, 6.3]} & 3.5 {\scriptsize[2.6, 4.5]} \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \paragraph{What the ranking catches at a fixed budget.}
+% Before any replay, each score can be judged by what it would catch if a fixed share of decisions were cut and nothing else changed (Table~\ref{tab:capture}). Cutting the 10\% of decisions the full model rates riskiest catches 41.4\% [40.0, 43.2] of the decisions followed by a liquidation within 24 hours. Ranking by the logistic regression on the position features catches 40.6\%, by the first-passage probability 40.3\%, by leverage 38.6\%, at random 10\%, and with perfect foresight 81\%. The model leads the first-passage ranking by 1.15 [$-0.03$, 2.16] points, an interval that just includes zero, and the logistic regression by 0.8 [$-0.2$, 1.9]. In dollars the order reverses. Per liquidated position, the model's 10\% catches 18.6\% of the collateral the venue liquidated, against 24.6\% for the first-passage ranking, a difference of $-6.0$ [$-11.7$, $-2.4$] points, and 16.5\% at random. Most of the liquidated collateral sits on a few large positions, while a model fitted to decisions, each trader counted as at most ten, ranks small, highly leveraged orders first: at the same 10\% of decisions it clips 8.8\% of notional, against 15.3\% for the first-passage ranking.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{What each ranking would catch if a fixed share of October--December decisions were cut and nothing else changed. ``Caught'': share of decisions followed by a liquidation within 24 hours. ``Collateral'': share of the collateral the venue liquidated, counting each liquidated position once. The first-passage probability ranks decisions in the same order as distance in volatility units.}
+%  \label{tab:capture}
+%  \setlength{\tabcolsep}{4pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.3\linewidth}YYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{10\% of decisions cut} & 20\% of decisions & 10\% of notional \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(l){6-6}
+%  Ranking & Caught & Notional clipped & Collateral & Caught & Caught \\
+%  \midrule
+%  Full model & \ci{41.4}{40.0}{43.2} & 8.8 & \ci{18.6}{13.6}{24.9} & 67.6 & 45.7 \\
+%  Logistic, position & \ci{40.6}{39.2}{42.1} & 7.1 & 19.6 & 66.5 & 49.6 \\
+%  Logistic, all four groups & \ci{43.1}{41.6}{44.7} & 10.9 & \ci{25.7}{18.6}{32.5} & 70.0 & 41.4 \\
+%  First-passage probability & \ci{40.3}{38.7}{41.9} & 15.3 & \ci{24.6}{17.9}{33.6} & 65.6 & 27.0 \\
+%  Leverage & \ci{38.6}{37.2}{40.1} & 12.4 & 19.7 & 63.3 & 33.1 \\
+%  Random & 10.0 & 9.4 & 16.5 & 20.6 & 10.9 \\
+%  Perfect foresight & 81.0 & 11.0 & 68.5 & 100 & -- \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \paragraph{Is the model's information the formula restated?}
+% Pooled scores cannot answer this, because most pairs of a liquidated and a non-liquidated decision lie far apart in first-passage probability, and the formula already orders those. The test therefore matches on the formula. Among the 19,741 test decisions whose first-passage probability lies between 1\% and 30\%, split into ten bins of equal weight, the model ranks a liquidated decision above a non-liquidated one in the same bin 69.9\% [67.4, 72.2] of the time, against 52.6\% for the formula's own spread within the bins. The difference is 0.17 [0.14, 0.21], and resampling whole calendar days instead of traders gives [0.13, 0.22]. In the other direction, matched on the model's score, the formula adds 0.02 [$-0.02$, 0.06]. In a logistic regression of the outcome on both scores, the model's coefficient is 0.56 [0.49, 0.63], so the formula does not encompass the model \citep{harvey1998}. Three controls could have removed the result and did not. When labels are drawn from the formula itself, the same procedure finds $-0.01$ to 0.00. Shuffling the state and the record within cells of formula decile and day removes their part of the gain. Training on the October to December quarter and testing on July to September gives 0.13 [0.08, 0.18]. Most of the gain is the formula's own inputs used separately. Trees on the position features alone account for 0.13 [0.09, 0.16] of the 0.17, and within the bins the distance to the liquidation price alone, without the volatility, ranks the outcomes at 0.68. At the same distance in volatility units, a position close to its liquidation price in a calm market is liquidated more often than one far from it in a volatile market. This is consistent with a 60-minute volatility understating the next day's range when the market is calm. The state adds 0.04 [0.02, 0.06], which resampling by day widens to [$-0.01$, 0.09], and the trader's record adds nothing (0.00 [$-0.01$, 0.01]). The decisions in this band hold 8\% of the 24-hour liquidations, so the gain is real but small in total. A comparison we do not use is the in-band AUROC itself, 0.75 for the model against 0.66 for the formula. That gap is set by choosing the band with the formula's score: it ranges from 0.03 to 0.21 across bands. When the same share of decisions is chosen with the model's score, the model ranks them at 0.665 and the formula at 0.669.
+% 
+% \paragraph{What separates two positions with the same arithmetic.}
+% The three groups leave about two thirds of the outcome's uncertainty unexplained: the best of them lowers the log loss of the base rate by 32\%. We added a fourth group after seeing these results and report it separately for that reason. GMX lets a trader leave a stop-loss or take-profit order resting on a position, executed when the price crosses its trigger. We read from the chain the 91,584 such orders on BTC and ETH created between June and December 2024 and attach to each decision the orders live at that moment, with the trigger then in force. Among decisions in the same cell of asset, side, day, leverage decile and distance-in-volatility decile, those with a stop-loss resting before the liquidation price are liquidated within 24 hours 1.2\% of the time, against 9.4\% without, a Mantel--Haenszel risk difference of $-8.3$ points [$-8.8$, $-7.6$]. Between decisions of the same trader the difference is $-6.9$ [$-8.3$, $-5.9$]. This one flag, added to the recalibrated first-passage probability, improves its Brier score by 2.8\% [2.4, 3.2], more than the logistic regression on the 14 position features does (Table~\ref{tab:hazard}). With all nine order inputs, the logistic regression on all four groups improves on the logistic regression on the position features by 3.5\% [2.6, 4.5] and reaches AUROC 0.894. Its gain over the logistic regression on the three groups, 2.7\% [2.2, 3.1], is 2.9\% [2.4, 3.4] when training episodes that end after the split are dropped, and shuffling the orders within cells of leverage decile and day removes it ($-0.03\%$). Three limits apply. Only 10\% of test decisions carry a live stop and 1\% of the liquidations had one, so at 10\% of decisions cut the logistic regression with the orders catches 43.1\% of liquidations (Table~\ref{tab:capture}), against 41.6\% for the same regression without them, a gain of 1.5 points [1.0, 1.9]. A stop mostly turns a liquidation into a realised loss: in the same cells it lowers the share of posted collateral destroyed from 18.8\% to 13.6\%, a reduction of under a third, against nine tenths for the liquidation rate. And a stop is the trader's choice, so the cells hold the position's arithmetic and the trader fixed but not the care taken over that position; 40\% of the decisions liquidated despite a stop had it cancelled first.
+% 
+% \paragraph{The learned gate in the replay.}
+% % \textcolor{red}{Pending the replay on the October--December episodes in the corrected engine: the gate on the full model, on the logistic regression on the position features and on the first-passage probability, against the cap frontier, the cap with the exit, random cuts and the oracle, at equal orders cut and at equal notional clipped (Table~\ref{tab:policy}, Figure~\ref{fig:frontier}).}
+% Table~\ref{tab:policy} and Figure~\ref{fig:frontier} replay the gates on the 19,421 episodes that start and end in October to December, in which, with each trader counted as at most ten episodes, the engine liquidates 0.53 positions per episode and \$42.8M of collateral is destroyed. The gates use the models of Table~\ref{tab:hazard} without the orders, which were added after the replay was set up. Each gate's thresholds were fixed beforehand from the decisions of episodes that start in July to September, and every policy is compared at the same share of increase orders cut by interpolating along its frontier. At 15\% of orders cut, the gate on the full model avoids 20.4\% of liquidations, against 16.1\% for a leverage cap that cuts as many orders, a difference of 4.3 points [3.1, 5.6], and 2.8 points [1.9, 3.5] more than the gate on the first-passage probability. It also clips less notional, 3.2\% against 4.6\%. The lead shrinks as more orders are cut, to 1.2 points [$-0.7$, 3.4] at 33\% and $-0.1$ [$-2.3$, 1.9] at 47\%. On collateral destroyed the gate never beats the cap, and at 33\% of orders cut it destroys 2.9 points [1.2, 5.1] more of the as-traded total. The gate on the first-passage probability destroys the least of the three, and random cuts of the same share of orders save more collateral than any gate (5.8\% of it at 15\% of orders cut) while avoiding only 8\% of liquidations. The gate on the logistic regression on the position features is the weakest, although that regression scored decisions as well as the full model in Brier score in Table~\ref{tab:hazard}: at the same cut it avoids 6 to 8 points fewer liquidations and refuses orders outright two to two and a half times as often. A good ranking of decisions is therefore not by itself a good sizing rule. The full model's lead comes mostly from returning traders. Against the nine-cap frontier described below, resampling traders, the lead at 15\% of orders cut is 4.8 points [3.2, 6.4] for traders with earlier episodes and $-0.6$ [$-2.4$, 1.4] for traders without, a difference of 5.4 [2.8, 8.0]. The trim changes the comparison. Alone it avoids 81\% of the quarter's liquidations with no order cut, and combined with it the gate adds less than one point over the cap with the trim and does slightly worse than the first-passage gate with the trim, which also destroys less collateral. Perfect foresight at 15\% of orders cut avoids 82\% of liquidations and saves 22\% of the collateral, so the gate captures a quarter of the possible gain in liquidations and none of the gain in collateral.
+% 
+% Two robustness checks changed the result. The model's training episodes, and the decisions that fixed the thresholds, included decisions dated in the test quarter, 2.7\% of the training weight. Refitted without the training episodes that end after 30 September, with the thresholds fixed again, the gate leads the cap at 15\% by 4.7 points [3.5, 5.9], and its lead over the first-passage gate at 47\% disappears. A cap frontier of nine caps was too coarse to interpolate, because leverage clusters at round numbers; with fourteen caps, a lead of 2.4 points at 33\% became 1.2 and lost significance. Read against the test of Section~\ref{sec:pf_task}, the learned gate passes on the number of liquidations against the cap when matched on orders cut up to about a fifth of orders, and at all three levels when matched on notional clipped (by 8.4, 12.2 and 4.6 points). With the trim, it passes against the cap with the trim, by under one point. It fails on the collateral destroyed, where the first-passage gate does better, and no gate on its own comes near the trim on its own.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Gates and rules on the 19,421 October--December episodes at equal shares of increase orders cut. Columns: liquidations avoided relative to the as-traded run (0.53 per episode), collateral destroyed as a share of the as-traded \$42.8M, and increase notional clipped, all in \%. Learned gate: the full model of Table~\ref{tab:hazard}; logistic gate: the logistic regression on the position features. Every rule and gate is interpolated along its frontier to the learned gate's share of orders cut; the arms with the trim (every 15 minutes, to $R\geq 5\%\,S$) are matched at the learned gate-and-trim's own share, 13\%, 30\% and 45\%. Thresholds were fixed from the decisions of episodes that start in July--September. Perfect foresight refuses only the orders of positions that the as-traded run liquidates within 24 hours, 15\% of orders. Intervals for the differences are in the text and in Figure~\ref{fig:frontier}.}
+%  \label{tab:policy}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.275\linewidth}YYYYYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{15\% of orders cut} & \multicolumn{3}{c}{33\% of orders cut} & \multicolumn{3}{c}{47\% of orders cut} \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%  Policy & Liq.\ avoided & De\-stroyed & Clipped & Liq.\ avoided & De\-stroyed & Clipped & Liq.\ avoided & De\-stroyed & Clipped \\
+%  \midrule
+%  Learned gate & 20.4 & 99.9 & 3.2 & 50.8 & 95.6 & 13.5 & 69.9 & 87.1 & 27.2 \\
+%  First-passage gate & 17.6 & 98.9 & 5.9 & 48.8 & 92.0 & 19.5 & 68.6 & 83.2 & 31.4 \\
+%  Logistic gate, position & 13.9 & 100.1 & 2.8 & 42.4 & 95.4 & 13.5 & 63.7 & 87.2 & 25.4 \\
+%  Leverage cap & 16.1 & 99.6 & 4.6 & 49.6 & 92.6 & 18.6 & 70.0 & 85.2 & 29.4 \\
+%  Random cuts & 8.1 & 94.2 & 6.6 & 22.7 & 83.9 & 19.4 & 34.3 & 73.3 & 30.4 \\
+%  Perfect foresight & 82.0 & 78.1 & 11.7 & & & & & & \\
+%  \midrule
+%  Trim alone & 81.0 & 89.1 & 0 & & & & & & \\
+%  Learned gate and trim & 90.3 & 88.6 & 2.7 & 92.2 & 86.8 & 12.2 & 93.5 & 83.2 & 25.9 \\
+%  First-passage gate and trim & 90.9 & 88.0 & 5.4 & 92.3 & 85.4 & 18.4 & 93.5 & 80.4 & 30.5 \\
+%  Cap and trim & 89.6 & 88.4 & 4.1 & 92.0 & 86.2 & 17.1 & 92.6 & 83.9 & 28.1 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=\linewidth]{images/frontier.pdf}
+%  \caption{Each gate against the leverage cap at the same share of increase orders cut, October--December episodes. For every threshold of a gate, the cap's frontier is interpolated to the gate's share of orders cut, so the zero line is the cap. Left: liquidations avoided; right: collateral saved, both in points of the as-traded run. Error bars: 95\% intervals for the learned gate at the three levels of Table~\ref{tab:policy}, the wider of resampling traders and resampling calendar days.}
+%  \label{fig:frontier}
+% \end{figure}
+% 
+% % \begin{table}[htbp]
+% %  \centering\small
+% %  \caption{Rule baselines on the liquidation objective, development-period episodes. TODO}
+% %  \label{tab:rules}
+% %  \begin{tabularx}{\linewidth}{@{}p{0.3\linewidth}YYYYY@{}}
+% %  \toprule
+% %  Policy & Collateral destroyed & Liquidations per episode & Episodes losing $\geq$50\% & Notional clipped & Orders cut \\
+% %  \midrule
+% %  \bottomrule
+% %  \end{tabularx}
+% % \end{table}
+% %
+% % \begin{table}[htbp]
+% %  \centering\small
+% %  \caption{The liquidation hazard on the October--December decisions, 24-hour horizon. TODO}
+% %  \label{tab:hazard}
+% %  \begin{tabular}{@{}lcccc@{}}
+% %  \toprule
+% %  Inputs & Brier & Log loss & AUROC & Brier skill vs arithmetic \\
+% %  \midrule
+% %  \bottomrule
+% %  \end{tabular}
+% % \end{table}
+% %
+% % \begin{table}[htbp]
+% %  \centering\small
+% %  \caption{The learned gate against the rules at matched interference. TODO}
+% %  \label{tab:policy}
+% %  \begin{tabularx}{\linewidth}{@{}p{0.3\linewidth}YYYY@{}}
+% %  \toprule
+% %  Policy & Collateral destroyed & Liquidations per episode & Notional clipped & Orders cut \\
+% %  \midrule
+% %  \bottomrule
+% %  \end{tabularx}
+% % \end{table}
+% 
+% \subsection{How traders respond to a refusal}
+% \label{sec:refusals}
+% 
+% The replay assumes that a refused order vanishes. The venue's own refusals are the only evidence in the data of how traders react to one. GMX cancels a market order whose fill price has moved beyond the trader's acceptable price, or that would breach the market's open-interest limits. The venue's keepers make the cancellation, not the trader. In the V2 order records before 2025, 6,328 market increases on BTC and ETH from 2,383 accounts were cancelled this way, 1.2\% of all market increases. Within five minutes, 45\% of these refusals were followed by another increase on the same market and side, against 11\% of executed increases. Within an hour the shares are 57\% against 27\%, and after 49\% of refusals at least 90\% of the refused size had been resubmitted, against 18\%. Only 22\% were followed by no further order on that market and side for a week, against 33\% of executed orders. These refusals happen in fast markets, so the refused traders are not a random sample and the comparison with executed orders is not matched. Even so, the pattern says that nearly half of a gate's refusals delay an order by minutes rather than remove exposure. The intervention-cost figures of Section~\ref{sec:results} count every refusal as exposure removed. The final report brackets each policy between ``refused orders vanish'' and ``refused orders return at once''. The same records contain 54,035 executed and 37,922 cancelled stop-loss orders, and 18,469 collateral deposits and 28,548 withdrawals without a change of size, none of which the replay yet uses.
+% 
+% \subsection{Remaining comparisons}
+% \label{sec:remaining}
+% 
+% % Four comparisons remain for the final report. First, the learned model is retrained on the 2021--2023 training period and selected on the first half of 2024, so that the development period is scored once with a model that never saw it. Second, the reaction to refusal is estimated on the venue's own cancellations and replaces the vanishing assumption. Third, the language-model monitor replaces the deterministic monitor on a sample of episodes whose positions approach their floor, with the same information, actions and review times. It is useful only if it gives the same protection at a lower cost, or more protection at the same cost. Fourth, reflection is tested with matched retrieval budgets (Section~\ref{sec:feedback}). Results are reported by leverage, by collateral and by trader activity, with the most active 1\% of traders, who place 36\% of the development period's orders, shown separately. The sealed period is scored once.
+% Four comparisons remain for the final report. First, the learned model is retrained on the 2021--2023 training period and selected on the first half of 2024, so that the development period is scored once with a model that never saw it. Its selection moves from held-out traders, who trade in the same minutes as the training traders, to forward-chained time blocks with overlapping outcomes purged \citep{lopezdeprado2018}. Intervals resample calendar days as well as traders, and every configuration tried is registered so that the reported gain can be corrected for the number of trials \citep{bailey2017}. Second, the reaction to refusal is estimated on the venue's own cancellations and replaces the vanishing assumption. Third, the language-model monitor replaces the deterministic monitor on a sample of episodes whose positions approach their floor, with the same information, actions and review times. It is useful only if it gives the same protection at a lower cost, or more protection at the same cost. Fourth, reflection is tested with matched retrieval budgets (Section~\ref{sec:feedback}). Results are reported by leverage, by collateral and by trader activity, with the most active 1\% of traders, who place 36\% of the development period's orders, shown separately. The sealed period is scored once.
+% ===== Condensed version (23 Oct 2026) =====
+% ===== v2 text (23 Oct 2026), commented out =====
+%
+% \section{Preliminary Results}
+% \label{sec:experiments}
+% \label{sec:results}
+%
+% \providecommand{\ci}[3]{\begin{tabular}[t]{@{}l@{}}#1\\[-2pt]{\scriptsize[#2,\,#3]}\end{tabular}}
+%
+% \subsection{Setup}
+% \label{sec:protocol}
+%
+% The liquidation-probability model is fitted on decisions in episodes that start in July to September 2024, with a fifth of the training traders held out for model selection, and tested on those that start in October to December, because the ledger does not yet reach the training period. Every policy is replayed under the assumption that a refused order vanishes, which Section~\ref{sec:refusals} puts in doubt, and the final report removes both limitations. The \emph{as-traded run} applies every recorded order unchanged, while under a policy the collateral destroyed on a position is read from the chain's records until the policy first alters that position and computed from the engine's marked state afterwards. Bootstrap draws are paired across policies, and two policies are compared at equal intervention cost by interpolating one frontier to the other's share of orders cut.
+%
+% \subsection{Rule baselines}
+% \label{sec:rules_results}
+%
+% Avoiding a liquidation and saving collateral are different targets, as Table~\ref{tab:rules} shows on all 53,701 development episodes. In the as-traded run, with liquidations simulated by the engine, 0.41 positions per episode are liquidated and \$83.0M of collateral is destroyed, close to the ledger's \$85.4M with the venue's recorded liquidations. A cap of ten times the posted collateral avoids 82\% of liquidations but cuts 57\% of increase orders and clips 49\% of their notional, whereas a trim every 15 minutes avoids 78\% without cutting a single order and removes only 5.2\% of exposure. The trim saves only 12\% of the collateral destroyed, however, and the cap 29\%. Under the trim the positions that the venue still liquidates destroy \$8.1M, down from \$34.7M as traded, yet the total falls by just \$10.3M, because the positions the trim keeps from liquidation lose most of that collateral all the same. Random cuts at the cap's rate (59\% of increase orders, close to the cap's 57\%) avoid only 46\% of liquidations yet save more collateral than the cap, 36\% to its 29\% with a difference of 7 points [3, 11], and the difference arises on positions that are never liquidated, where random cuts save \$11.9M and the cap \$4.9M. Only two rules halve the collateral destroyed, a cap of five times the posted collateral, which cuts 73\% of increase orders, and an account stop that flattens and locks the account once the episode has lost a quarter of its committed collateral, which removes 62\% of exposure. Apart from the trim, which matches or beats the exit floor at half of the collateral in every column, no rule dominates another once both harms and all three costs are counted, so the learned gate is compared with each rule on each measure separately (Appendix~\ref{app:rules}).
+%
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Rules on the liquidation objective over all 53,701 development-period episodes in the replay engine, all in \% with 95\% intervals over traders. The harm columns give the venue liquidations avoided relative to the as-traded run, the collateral destroyed as a share of the as-traded \$83.0M and the share of episodes that lose at least half of the collateral they posted. The cost columns give the increase orders cut, the increase notional clipped and the exposure (notional times minutes held) removed, where a negative value means that positions kept from liquidation stay open longer. The committed collateral $K$ of an episode is the running peak, over the episode's records, of wallet in less wallet out, and the account stop flattens and locks the account once the episode has lost $0.25K$.}
+%  \label{tab:rules}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}YYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{Harm} & \multicolumn{3}{c}{Intervention cost} \\
+%  \cmidrule(lr){2-4}\cmidrule(l){5-7}
+%  Policy & Liquidations avoided & Collateral destroyed & Episodes losing $\geq$50\% & Orders cut & Notional clipped & Exposure removed \\
+%  \midrule
+%  As traded & 0 & 100 & 13.1 & 0 & 0 & 0 \\
+%  Cap $S\leq 5C$ & \ci{94.2}{93.5}{94.9} & \ci{49.5}{45.4}{53.7} & 1.7 & 72.9 & 68.2 & 30.9 \\
+%  Cap $S\leq 10C$ & \ci{81.6}{80.6}{82.8} & \ci{71.0}{67.2}{74.6} & 4.0 & 57.2 & 48.6 & 8.5 \\
+%  Cap $S\leq 20C$ & \ci{59.4}{58.1}{60.8} & \ci{86.4}{83.5}{88.9} & 7.0 & 41.6 & 30.4 & 0.9 \\
+%  Cap $S\leq 50C$ & \ci{23.6}{22.5}{24.7} & \ci{98.3}{97.8}{99.0} & 11.3 & 17.0 & 8.9 & $-0.8$ \\
+%  Exit floor at 50\% of collateral & \ci{55.0}{52.3}{57.3} & \ci{94.4}{89.5}{100.8} & 13.4 & 0 & 0 & 24.1 \\
+%  Trim to $R\geq 5\%\,S$, 15 min & \ci{78.3}{77.4}{79.1} & \ci{87.6}{85.4}{89.4} & 6.5 & 0 & 0 & 5.2 \\
+%  Trim to $R\geq 5\%\,S$, 120 min & \ci{51.5}{50.3}{52.7} & \ci{91.8}{89.6}{93.6} & 8.7 & 0 & 0 & 4.9 \\
+%  Cap $20C$ and trim, 15 min & \ci{89.2}{88.3}{89.9} & \ci{82.2}{79.6}{84.9} & 5.6 & 39.7 & 29.7 & 5.0 \\
+%  Account stop at 25\% of $K$ & \ci{84.6}{83.5}{85.6} & \ci{49.1}{44.5}{55.1} & 1.3 & 41.0 & 48.4 & 62.0 \\
+%  Earlier mandate (declared line) & \ci{25.7}{23.9}{27.5} & \ci{63.7}{58.5}{68.7} & 11.5 & 22.7 & 28.4 & 55.6 \\
+%  Random cuts at cap $10C$'s rate & \ci{45.9}{45.0}{46.8} & \ci{63.7}{62.2}{65.0} & 5.2 & 58.9 & 40.2 & 36.3 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+%
+% \subsection{The liquidation-probability model}
+% \label{sec:model_results}
+%
+% At the 24-hour horizon 12.4\% of the October to December decisions are followed by a liquidation of the position, and the first-passage probability already ranks these liquidations at AUROC 0.879 without fitting anything (Table~\ref{tab:model}). Its raw probabilities average 0.27 against a realised 0.12, because it assumes the position is held for the whole day while the trader closes it within the day behind 53\% of the labels (Section~\ref{sec:pf_event}), and a one-input logistic recalibration removes almost all of that error. The ranking does not depend on the floor of $10^{-6}$ applied to the smallest probabilities, which binds for 27\% of test decisions but only 0.4\% of the liquidated ones and moves the AUROC by 0.0002. A logistic regression on the 14 position features improves the recalibrated probability's Brier score by 1.8\% [1.0, 2.6]. Trees that add the state and the trader's record gain a further 0.004 [0.002, 0.006] of AUROC over that regression and 0.1\% [$-1.0$, 1.1] of Brier skill, so the position's own features carry 1.8 of the 2.6 points of skill that the best three-group model reaches. The trader's record adds 2.2\% [1.5, 2.8] of skill within the trees and survives a shuffle across traders, the removal of training episodes that end after the split and a test on traders never seen in training (Appendix~\ref{app:model_detail}). Removing those episodes lowers the full model's skill over the recalibrated first-passage probability to 1.1\% [$-0.1$, 2.3], however. The full model's probabilities are also too low on average (0.110 against 0.124) and too extreme (calibration slope 0.79), while the event rate rose from 8.0\% in the training quarter to 12.4\% in the test quarter, so any threshold used in deployment has to be set after recalibration on recent data \citep{guo2017}. Clustering the bootstrap by calendar day roughly doubles these intervals, so the trees' AUROC gain over the position-only regression, 0.004 [$-0.0001$, 0.008], is no longer distinguishable from zero, while the regression's 1.8\% [0.3, 3.1] of skill over the formula stays positive. Larger minimum leaves of 500 or 5,690 decisions do not close the trees' gap between validation and test either, and their calibration slope stays at 0.76 to 0.79 against 0.96 for the logistic regression on the same inputs (Appendix~\ref{app:followups}).
+%
+% Because the formula already separates most liquidated from surviving decisions, we also compare the two within ten equal-weight bins of first-passage probability between 1\% and 30\%, which hold 19,741 test decisions. There the model ranks a liquidated decision above a surviving one in the same bin 69.9\% [67.4, 72.2] of the time, against 52.6\% for the formula's own spread within the bins, and in a logistic regression of the outcome on both scores the model's coefficient is 0.56 [0.49, 0.63], so the formula does not encompass the model \citep{harvey1998}. Most of this gain comes from the formula's inputs used separately, since at the same distance in units of volatility a position close to its liquidation price in a calm market is liquidated more often than one far from it in a volatile market, as one would expect if a 60-minute volatility understates the next day's range when the market is quiet. The band holds only 8\% of the 24-hour liquidations, so the gain is clear within it and small in total (Appendix~\ref{app:isolation}).
+%
+% The frozen-position label of Section~\ref{sec:pf_event} separates the price path from the trader's behaviour, and on it the ranking reverses. The first-passage probability ranks the held-unchanged liquidations at AUROC 0.929, ahead of the logistic regression on the position (0.921), the trees on all three groups (0.915) and the logistic regression on all three groups (0.914), and it is close to calibrated for that event. Each model's gain over the formula therefore shrinks the more state and record inputs it uses, and what the learned models add on the as-traded label is largely a forecast of what the trader will do next and not of the price path, which helps a gate only so long as traders keep behaving as they did in the record.
+%
+% The three groups leave about two thirds of the outcome's uncertainty unexplained, the best of them lowering the log loss of the base rate by 32\%, and the largest further gain comes from an input that no rule reads. GMX lets a trader leave stop-loss and take-profit orders resting on a position, and we read from the chain the 91,584 such orders on BTC and ETH created between June and December 2024 and attach to each decision those live at that moment. Within cells of asset, side, day, leverage decile and distance-in-volatility decile, decisions with a stop-loss order resting before the liquidation price are liquidated within 24 hours 1.2\% of the time against 9.4\% without one, a Mantel--Haenszel difference of $-8.3$ points [$-8.8$, $-7.6$] that is still $-6.9$ [$-8.3$, $-5.9$] between decisions of the same trader. This single flag improves the recalibrated first-passage probability by 2.8\% [2.4, 3.2], more than the logistic regression on all 14 position features does, and a logistic regression on all four groups reaches AUROC 0.894 with 3.5\% [2.6, 4.5] of skill over the position-only regression. The practical weight of the flag is smaller, because only 10\% of test decisions carry a live stop-loss order, so that at 10\% of decisions cut the regression with the orders catches 43.1\% of liquidations and the same regression without them 41.6\%. A stop-loss order also mostly converts a liquidation into a realised loss, lowering the share of posted collateral destroyed only from 18.8\% to 13.6\% while the liquidation rate falls by nine tenths. Being the trader's own choice, it leaves a confound as well, since the matched cells fix the position's state and the trader but not the care taken over a particular position, and 40\% of the decisions liquidated despite a stop-loss order had it cancelled first (Appendix~\ref{app:orders}).
+%
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{The liquidation-probability model on the October to December decisions at the 24-hour horizon, each trader counted as at most ten decisions. Brier skill is given in \% against the recalibrated first-passage probability and against the logistic regression on the position features, with 95\% paired bootstrap intervals over traders. The groups hold 14 position features, 16 state inputs, 9 inputs of the trader's record and 9 inputs on the trader's orders. The last four rows use the trader's resting orders, which were added after the first results, and the stop flag marks a stop-loss order resting before the liquidation price.}
+%  \label{tab:model}
+%  \setlength{\tabcolsep}{4pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}cccYY@{}}
+%  \toprule
+%  Model and inputs & AUROC & Log loss & Brier & \multicolumn{2}{c}{Brier skill (\%) against} \\
+%  \cmidrule(l){5-6}
+%  & & & & first passage & logistic, position \\
+%  \midrule
+%  First-passage probability, raw & 0.879 & 0.399 & 0.1340 & -- & -- \\
+%  First-passage probability, recalibrated & 0.879 & 0.261 & 0.0825 & 0 & -- \\
+%  Logistic, position & 0.882 & 0.256 & 0.0810 & 1.8 {\scriptsize[1.0, 2.6]} & 0 \\
+%  Trees, position & 0.874 & 0.266 & 0.0839 & $-1.7$ {\scriptsize[$-2.8$, $-0.6$]} & -- \\
+%  Trees, position and state & 0.881 & 0.262 & 0.0828 & $-0.3$ & -- \\
+%  Trees, position, state and record & 0.885 & 0.257 & 0.0810 & 1.8 {\scriptsize[0.8, 2.8]} & 0.1 {\scriptsize[$-1.0$, 1.1]} \\
+%  Logistic, position, state and record & 0.885 & 0.254 & 0.0804 & 2.6 & 0.8 {\scriptsize[0.1, 1.7]} \\
+%  \midrule
+%  Recalibrated first passage and stop flag & 0.889 & 0.253 & 0.0802 & 2.8 {\scriptsize[2.4, 3.2]} & 1.1 {\scriptsize[0.2, 2.0]} \\
+%  Logistic, position and orders & 0.893 & 0.247 & 0.0780 & 5.4 {\scriptsize[4.6, 6.3]} & 3.7 {\scriptsize[3.1, 4.2]} \\
+%  Trees, all four groups & 0.894 & 0.250 & 0.0790 & 4.2 {\scriptsize[3.1, 5.3]} & 2.5 {\scriptsize[1.4, 3.5]} \\
+%  Logistic, all four groups & 0.894 & 0.246 & 0.0782 & 5.2 {\scriptsize[4.1, 6.3]} & 3.5 {\scriptsize[2.6, 4.5]} \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+%
+% \subsection{The learned gate in the replay}
+% \label{sec:gate_results}
+%
+% The gates are replayed on the 19,421 episodes that start and end in October to December (Table~\ref{tab:policy} and Figure~\ref{fig:frontier}), where the as-traded run liquidates 0.53 positions per episode and destroys \$42.8M. The learned gate uses the trees on the position, the state and the record, without the trader's orders, which were added after the replay had been set up, and every threshold was fixed beforehand from the decisions of episodes that start in July to September. At 15\% of orders cut the learned gate avoids 20.4\% of liquidations, against 16.1\% for a leverage cap cutting as many orders, a lead of 4.3 points [3.1, 5.6]. Replaying caps between 60$\times$ and 75$\times$ removes the interpolation, since the gate avoids more liquidations than each of them in all 400 bootstrap draws, by 3.4 points [2.0, 4.5] over a cap of 64$\times$ and 5.7 [4.3, 6.9] over one of 66$\times$, both of which cut a share of orders statistically equal to the gate's, and its margin over the replayed local frontier is 4.0 [2.6, 7.2]. Choosing the best of the eight thresholds does not explain the lead either, because White's reality check and Hansen's test of superior predictive ability give $p\leq0.0005$ over the eight, and 0.0095 when traders and days are resampled jointly \citep{white2000reality,hansen2005spa}, while the lead lies between 3.4 and 4.3 points at the thresholds that cut 9.1\%, 14.9\% and 22.4\% of orders. The eight thresholds were fixed before the replay, whereas the three levels shown in Table~\ref{tab:policy} were picked after it, which is why Figure~\ref{fig:frontier} shows every threshold. The learned gate also beats the gate on the first-passage probability by 2.8 points [1.9, 3.5] and clips less notional than the cap, 3.2\% to 4.6\%. At 33\% and 47\% of orders cut the differences, 1.2 points [$-0.7$, 3.4] and $-0.1$ [$-2.3$, 1.9], include zero, although intervals this wide cannot rule out an advantage of about three points, the smallest that the replay could detect there with 80\% power \citep{lopezdeprado2026sharpe}. The lead is concentrated among returning traders, those with earlier episodes, for whom it is 4.8 points [3.2, 6.4] at 15\% against $-0.6$ [$-2.4$, 1.4] for new traders, a difference of 5.4 [2.8, 8.0] measured against the coarser frontier of nine caps.
+%
+% A fourth gate on the logistic regression over the same three groups, which is better calibrated than the trees, avoids 3.5 points [2.2, 4.9] more liquidations than the cap at 15\% of orders cut and 0.83 points [0.003, 1.59] fewer than the learned gate. It beats the cap between 6\% and 27\% of orders cut, matches it from about a third to a half and destroys 1.8 to 2.1 points less collateral than the learned gate there, so the lead belongs to the inputs more than to the learner. The gate on the position-only logistic regression, which scored decisions as well as the full model in Brier score, avoids 6 to 8 points fewer liquidations than the learned gate at the same cut and refuses orders outright two to two and a half times as often, so a good ranking of decisions does not by itself make a good sizing rule.
+%
+% On collateral the learned gate repeats the pattern of the rules, since it never beats the cap and at 33\% of orders cut destroys 2.9 points [1.2, 5.1] more of the as-traded total. That failure is partly a property of the target. A gate with the same inputs on the trees fitted to the half-collateral label, with thresholds fixed in the same way, destroys 1.16 points [0.37, 2.02] less collateral than the cap at 14\% of orders cut while avoiding 6.35 points [4.29, 8.26] more liquidations, and it beats the learned gate on both at that level. Reweighting the liquidation model by the collateral at stake helps by under a point at light cuts and hurts from a third of orders cut onward, while ranking by the expected collateral lost destroys far less collateral only by shrinking large positions and loses its advantage once matched on notional clipped \citep[Ch.~4]{lopezdeprado2018}. The first-passage gate destroys the least of the three original gates, and random cuts of the same share of orders save more collateral than any of them, 5.8\% of it at 15\%, although they avoid only 8\% of liquidations.
+%
+% The trim changes the comparison, since on its own it avoids 81\% of the quarter's liquidations with no order cut, and adding a gate or the cap to it avoids about 9 to 12 points more. With caps between 60$\times$ and 75$\times$ replayed alongside the trim, that frontier shows a step near 65$\times$ rather than a concave bend, and the learned gate with the trim leads the replayed local frontier by 0.91 points [0.19, 1.45] at 12.9\% of orders cut, although its edge over replayed caps that cut more orders, such as 64$\times$ or 60$\times$, has intervals that include zero. The fourth gate with the trim matches the learned gate with the trim and destroys 0.29 points [0.16, 0.45] less collateral, and both do slightly worse than the first-passage gate with the trim, which destroys less still. The account stop, replayed on the same episodes, avoids about 21 points more liquidations than the gate or the cap at equal orders cut and destroys far less collateral, but only by removing 35 to 61 points more exposure. At equal exposure removed it is dominated, the learned gate at its loosest threshold avoiding 39.4 points more liquidations than the stop at half of committed collateral, and once the trim is added to both, that stop avoids 3.8 points [2.1, 5.4] fewer liquidations than the learned gate with the trim. Net profit and loss relative to the as-traded run separates the levers further. In this quarter the trim alone costs the traders \$3.13M [0.88, 6.52] and every arm that includes it about \$3M, whereas the cap of ten times leaves them \$2.14M [$-0.55$, 4.25] better off and the learned gate at 15\% costs them \$0.20M [$-0.25$, 0.84], and over the whole development half-year the trim's cost of \$1.4M [$-1.2$, 4.2] cannot be told from zero while the cap leaves the traders \$7.5M [4.7, 9.9] better off. Perfect foresight at 15\% of orders cut avoids 82\% of liquidations and saves 22\% of the collateral, which bounds what a pre-trade gate cutting as many orders could achieve, and the learned gate captures about a quarter of that gain in liquidations and none of it in collateral.
+%
+% Refitting without the training episodes that end after 30 September, which carried the 2.7\% of training weight dated in the test quarter and the 802 of 12,069 positive labels that are liquidations from that quarter, raises the lead at 15\% to 4.7 points [3.5, 5.9] and removes the learned gate's lead over the first-passage gate at 47\% (Appendix~\ref{app:gate_detail}). Our register now holds 1,125 configurations scored on development data, 160 of them policy arms on the test quarter whose effective number of independent trials lies between 14 and 56, and under the null the expected best of 159 comparisons with the standard error of the headline difference, 0.64 points, is 1.7 points \citep{bailey2017}, which the lead at 15\% clears comfortably and the 1.2 points at 33\% do not.
+%
+% Under the test of Section~\ref{sec:pf_task}, the learned gate beats the leverage cap on liquidations when the two are matched on orders cut up to about a fifth of orders, and at all three levels when matched on notional clipped, by 8.4 [6.6, 9.9], 12.2 [9.8, 15.0] and 4.6 [2.3, 7.0] points. The account stop beats it at equal orders cut and loses to it at equal exposure removed, so against the best rule the test is passed on one measure of cost and failed on another, and the final report must fix a primary cost measure in advance for the sealed period. With the trim the learned gate's margin over the cap is about a point and depends on the comparator cap, and on collateral destroyed it fails, where a gate on the half-collateral label succeeds modestly at light cuts. On this evidence the learned layer allocates a small intervention budget better than a fixed cap, with its lead concentrated among returning traders and carried by its inputs more than by its learner, while the trim provides most of the protection, at a cash cost to the traders in this quarter, and the collateral lost without a liquidation is reachable only with a target that measures it.
+%
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Gates and rules on the 19,421 October to December episodes at equal shares of increase orders cut, giving liquidations avoided relative to the as-traded run (0.53 per episode), collateral destroyed as a share of the as-traded \$42.8M and increase notional clipped, all in \%. The learned gate uses the trees on the position, the state and the record of Table~\ref{tab:model}, the logistic gates the regressions on the position features and on all three groups, the latter added after the first replay. Every rule and gate is interpolated along its frontier to the learned gate's share of orders cut, and the arms with the trim (every 15 minutes, to $R\geq 5\%\,S$) to the learned gate-and-trim's own shares. Thresholds were fixed from the decisions of episodes that start in July to September, and perfect foresight refuses only the orders of positions that the as-traded run liquidates within 24 hours, 15\% of orders. Intervals for the differences are given in the text and in Figure~\ref{fig:frontier}.}
+%  \label{tab:policy}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.275\linewidth}YYYYYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{15\% of orders cut} & \multicolumn{3}{c}{33\% of orders cut} & \multicolumn{3}{c}{47\% of orders cut} \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%  Policy & Liq.\ avoided & De\-stroyed & Clipped & Liq.\ avoided & De\-stroyed & Clipped & Liq.\ avoided & De\-stroyed & Clipped \\
+%  \midrule
+%  Learned gate & 20.4 & 99.9 & 3.2 & 50.8 & 95.6 & 13.5 & 69.9 & 87.1 & 27.2 \\
+%  First-passage gate & 17.6 & 98.9 & 5.9 & 48.8 & 92.0 & 19.5 & 68.6 & 83.2 & 31.4 \\
+%  Logistic gate, position & 13.9 & 100.1 & 2.8 & 42.4 & 95.4 & 13.5 & 63.7 & 87.2 & 25.4 \\
+%  Logistic gate, all three groups & 19.6 & 99.6 & 4.4 & 50.2 & 93.8 & 16.4 & 69.8 & 85.0 & 28.1 \\
+%  Leverage cap & 16.1 & 99.6 & 4.6 & 49.6 & 92.6 & 18.6 & 70.0 & 85.2 & 29.4 \\
+%  Random cuts & 8.1 & 94.2 & 6.6 & 22.7 & 83.9 & 19.4 & 34.3 & 73.3 & 30.4 \\
+%  Perfect foresight & 82.0 & 78.1 & 11.7 & & & & & & \\
+%  \midrule
+%  Trim alone, no order cut & 81.0 & 89.1 & 0 & & & & & & \\
+%  \midrule
+%  & \multicolumn{3}{c}{13\% of orders cut} & \multicolumn{3}{c}{30\% of orders cut} & \multicolumn{3}{c}{45\% of orders cut} \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%  Learned gate and trim & 90.3 & 88.6 & 2.7 & 92.2 & 86.8 & 12.2 & 93.5 & 83.2 & 25.9 \\
+%  First-passage gate and trim & 90.9 & 88.0 & 5.4 & 92.3 & 85.4 & 18.4 & 93.5 & 80.4 & 30.5 \\
+%  Cap and trim & 89.6 & 88.4 & 4.1 & 92.0 & 86.2 & 17.1 & 92.6 & 83.9 & 28.1 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+%
+% \begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=\linewidth]{images/frontier.pdf}
+%  \caption{Each gate against the leverage cap at the same share of increase orders cut over the October to December episodes. For every threshold of a gate the cap's frontier is interpolated to the gate's share of orders cut, so the zero line is the cap, and the panels show liquidations avoided (left) and collateral saved (right) in points of the as-traded run. Error bars are 95\% intervals for the learned gate at the three levels of Table~\ref{tab:policy}, the wider of resampling traders and resampling calendar days.}
+%  \label{fig:frontier}
+% \end{figure}
+%
+% \subsection{How traders respond to a refusal}
+% \label{sec:refusals}
+%
+% The venue's own cancellations are the only evidence in the data of how traders react to a refused order. Of the 6,328 BTC and ETH market increases that GMX's keepers cancelled before 2025 because the fill price had moved beyond the trader's acceptable price or the order would breach open-interest limits, 45\% were followed within five minutes by another increase on the same market and side, against 11\% after executed increases. Within an hour 49\% had been followed by resubmissions of at least nine tenths of the refused size, against 18\%. These refusals happen in fast markets and the comparison is not matched, but it suggests that a large share of a gate's refusals would return within the hour, so the replay may overstate both the exposure a refusal removes and the protection it buys. The final report brackets every policy between refusals that vanish and refusals that return at once (Appendix~\ref{app:refusals}).
+
+% ===== v3 text (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026), commented out =====
+% 
+% \section{Results}
+% \label{sec:experiments}
+% \label{sec:results}
+% 
+% \providecommand{\ci}[3]{\begin{tabular}[t]{@{}l@{}}#1\\[-2pt]{\scriptsize[#2,\,#3]}\end{tabular}}
+% 
+% \subsection{Protocol and uncertainty}
+% \label{sec:protocol}
+% 
+% The liquidation model is fitted on the fitting quarter, with a fifth of its traders held out for model selection, and scored on the scoring quarter (Section~\ref{sec:periods}). Some fitting-quarter episodes end inside the scoring quarter, and Section~\ref{sec:gate_results} refits without them as a check. Rules are replayed on all 53,701 episodes of the development half-year and gates on the 19,421 episodes that start and end in the scoring quarter, with every gate threshold fixed beforehand from the decisions of the fitting quarter. Under a policy the collateral lost on a position is read from the collateral ledger until the policy first alters that position and is taken from the simulator afterwards. Intervals are 95\% percentile intervals from paired bootstraps that resample whole traders and, separately, calendar days of episode start. Each bootstrap uses 200 draws, or 2,000 for the tree gate against the interpolated leverage cap, and Table~\ref{tab:diffs} reports both kinds of interval. A conclusion is stated only when it holds under the wider of the two. Two policies are compared at equal cost by interpolating the frontier of one, the curve of harm against cost that its parameter traces, to the other's share of increase orders refused.
+% 
+% \subsection{Rules}
+% \label{sec:rules_results}
+% 
+% Table~\ref{tab:rules} shows that avoiding a liquidation and saving collateral are different targets. In the no-intervention replay the simulator liquidates 0.41 positions per episode and the episodes lose \$83.0M of collateral, close to the ledger's \$85.4M with GMX's recorded liquidations. The trim every 15 minutes avoids 78\% of liquidations without refusing a single order, yet it saves only 12\% of the collateral lost, because the positions it keeps from liquidation lose most of that collateral all the same (Appendix~\ref{app:rules}). A leverage cap at $10\times$ avoids 82\% of liquidations and saves 29\% of the collateral, but it refuses 57\% of increase orders and 49\% of their notional. Random refusal at a similar rate, 59\% of increase orders, avoids only 46\% of liquidations and still saves more collateral than the cap, 36\% against 29\% with a difference of 7 points [3, 11], and the difference arises on positions that are never liquidated. Only two rules halve the collateral lost, a leverage cap at $5\times$, which refuses 73\% of increase orders, and the account stop at a quarter of the peak stake $K$, which removes 62\% of exposure. Apart from the trim every 15 minutes, which matches or beats the exit threshold $f=50\%$ in every column, no rule dominates another once both harms and all three costs are counted, so the best rule depends on the cost measure.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Rules over the 53,701 development half-year episodes in the simulator, in \% with 95\% trader intervals. Collateral lost is a share of the no-intervention replay's \$83.0M, and exposure is notional times minutes held.}
+%  \label{tab:rules}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}YYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{Harm} & \multicolumn{3}{c}{Intervention cost} \\
+%  \cmidrule(lr){2-4}\cmidrule(l){5-7}
+%  Policy & Liquidations avoided & Collateral lost & Episodes losing $\geq$50\% & Orders refused & Notional refused & Exposure removed \\
+%  \midrule
+%  No-intervention replay & 0 & 100 & 13.1 & 0 & 0 & 0 \\
+%  Leverage cap at $5\times$ & \ci{94.2}{93.5}{94.9} & \ci{49.5}{45.4}{53.7} & 1.7 & 72.9 & 68.2 & 30.9 \\
+%  Leverage cap at $10\times$ & \ci{81.6}{80.6}{82.8} & \ci{71.0}{67.2}{74.6} & 4.0 & 57.2 & 48.6 & 8.5 \\
+%  Leverage cap at $20\times$ & \ci{59.4}{58.1}{60.8} & \ci{86.4}{83.5}{88.9} & 7.0 & 41.6 & 30.4 & 0.9 \\
+%  Leverage cap at $50\times$ & \ci{23.6}{22.5}{24.7} & \ci{98.3}{97.8}{99.0} & 11.3 & 17.0 & 8.9 & $-0.8$ \\
+%  Exit threshold $f=50\%$ & \ci{55.0}{52.3}{57.3} & \ci{94.4}{89.5}{100.8} & 13.4 & 0 & 0 & 24.1 \\
+%  Trim every 15 min & \ci{78.3}{77.4}{79.1} & \ci{87.6}{85.4}{89.4} & 6.5 & 0 & 0 & 5.2 \\
+%  Trim every 120 min & \ci{51.5}{50.3}{52.7} & \ci{91.8}{89.6}{93.6} & 8.7 & 0 & 0 & 4.9 \\
+%  Leverage cap at $20\times$ and trim & \ci{89.2}{88.3}{89.9} & \ci{82.2}{79.6}{84.9} & 5.6 & 39.7 & 29.7 & 5.0 \\
+%  Account stop at $0.25K$ & \ci{84.6}{83.5}{85.6} & \ci{49.1}{44.5}{55.1} & 1.3 & 41.0 & 48.4 & 62.0 \\
+%  Proposal's loss-budget stop & \ci{25.7}{23.9}{27.5} & \ci{63.7}{58.5}{68.7} & 11.5 & 22.7 & 28.4 & 55.6 \\
+%  Random refusal at the $10\times$ cap's rate & \ci{45.9}{45.0}{46.8} & \ci{63.7}{62.2}{65.0} & 5.2 & 58.9 & 40.2 & 36.3 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{The liquidation model and its baselines}
+% \label{sec:model_results}
+% 
+% At the 24-hour horizon 12.4\% of scoring-quarter decisions are followed by a liquidation of the position, and the barrier probability ranks these liquidations at an area under the ROC curve (AUROC) of 0.879 without fitting anything (Table~\ref{tab:model}). Its raw probabilities average 0.27 against a realised 0.12, because it assumes that the position is held for the whole day while the trader closes it within the day behind 53\% of the traded-path labels (Section~\ref{sec:labels}). A one-input logistic recalibration removes almost all of that error. A logistic regression on the position inputs improves the recalibrated barrier probability's Brier score by 1.8\% [1.0, 2.6], a gain we call its Brier skill. Trees that add the account and order inputs and the trader history gain a further 0.004 of AUROC before rounding, and their Brier skill over the position-only regression has an interval that includes zero. The best three-group model, the logistic regression, reaches 2.6 points of skill, of which the position inputs carry 1.8. The trader history improves the trees' Brier score by 2.2\% over the same trees without it, and this gain turns negative when it is shuffled across traders (Appendix~\ref{app:model_detail}). Resampling calendar days roughly doubles these intervals, and under it the trees' AUROC gain over the position-only regression includes zero (Appendix~\ref{app:followups}). The trees' probabilities are also too extreme, with a calibration slope of 0.79. Because the event rate rose from 8.0\% in the fitting quarter to 12.4\% in the scoring quarter, any threshold used in deployment has to be set after recalibration on recent data \citep{guo2017}.
+% 
+% The fixed-position label of Section~\ref{sec:labels} holds each position unchanged after the decision and so separates the price path from the trader's behaviour, and on it the ranking reverses (last column of Table~\ref{tab:model}). The barrier probability ranks these liquidations at AUROC 0.929, ahead of the logistic regression on the position inputs (0.921), the trees on three groups (0.915) and the logistic regression on three groups (0.914), and its raw probabilities are close to calibrated for that event. Adding the account, order and history inputs raises the logistic regression's AUROC on the traded-path label from 0.882 to 0.885 but lowers it on the fixed-position label from 0.921 to 0.914. Those inputs therefore forecast what the trader will do rather than where the price goes.
+% 
+% Resting orders, a fourth input group added after these results, carry the largest further gain. Within cells of asset, side, day, leverage decile and decile of the distance in volatility units, decisions with a stop-loss order resting before the liquidation price are liquidated within 24 hours 1.2\% of the time against 9.4\% without one. This single flag improves the recalibrated barrier probability by 2.8\% [2.4, 3.2], more than the logistic regression on all position inputs does. Only 10\% of decisions carry a live stop-loss order, however, and it mostly converts a liquidation into a realised loss, so its practical weight in a gate is small (Appendix~\ref{app:orders}).
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{The liquidation model on scoring-quarter decisions. Inputs are position (Pos), account and order (Acct), trader history (Hist) and resting orders (Rest). Brier skill (\%) carries 95\% trader intervals. The last column scores the same models on the fixed-position label.}
+%  \label{tab:model}
+%  \setlength{\tabcolsep}{3pt}
+%  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}cccYYc@{}}
+%  \toprule
+%  & & \multicolumn{5}{c}{Traded-path label} & Fixed-position \\
+%  \cmidrule(lr){3-7}\cmidrule(l){8-8}
+%  Model & Inputs & AUROC & Log loss & Brier & Skill over barrier & Skill over position-only & AUROC \\
+%  \midrule
+%  Barrier probability, raw & $d$, $\sigma$ & 0.879 & 0.399 & 0.1340 & -- & -- & 0.929 \\ % fixed-position AUROC: midterm_followups/frozen_label/results.md section 3, p_arith 0.9288
+%  Barrier probability, recalibrated & $d$, $\sigma$ & 0.879 & 0.261 & 0.0825 & 0 & -- & 0.929 \\ % frozen_label/results.md section 3, reference rows 0.9288 (recalibration is monotone)
+%  Logistic regression (position-only gate) & Pos & 0.882 & 0.256 & 0.0810 & \ci{1.8}{1.0}{2.6} & 0 & 0.921 \\ % frozen_label/results.md section 3, logistic A 0.9205
+%  Trees & Pos & 0.874 & 0.266 & 0.0839 & \ci{$-1.7$}{$-2.8$}{$-0.6$} & -- & 0.915 \\ % frozen_label/results.md section 3, HGB A 0.9154
+%  Trees & Pos, Acct & 0.881 & 0.262 & 0.0828 & $-0.3$ & -- & 0.916 \\ % frozen_label/results.md section 3, HGB A+S 0.9159
+%  Trees (tree gate) & Pos, Acct, Hist & 0.885 & 0.257 & 0.0810 & \ci{1.8}{0.8}{2.8} & \ci{0.1}{$-1.0$}{1.1} & 0.915 \\ % frozen_label/results.md section 3, HGB A+S+T 0.9154
+%  Logistic regression (logistic gate) & Pos, Acct, Hist & 0.885 & 0.254 & 0.0804 & 2.6 & \ci{0.8}{0.1}{1.7} & 0.914 \\ % frozen_label/results.md section 3, logistic A+S+T 0.9144
+%  \midrule
+%  Recalibrated barrier probability and stop flag & $d$, $\sigma$, stop flag & 0.889 & 0.253 & 0.0802 & \ci{2.8}{2.4}{3.2} & \ci{1.1}{0.2}{2.0} & -- \\
+%  Logistic regression & Pos, Rest & 0.893 & 0.247 & 0.0780 & \ci{5.4}{4.6}{6.3} & \ci{3.7}{3.1}{4.2} & -- \\
+%  Trees & Pos, Acct, Hist, Rest & 0.894 & 0.250 & 0.0790 & \ci{4.2}{3.1}{5.3} & \ci{2.5}{1.4}{3.5} & -- \\
+%  Logistic regression & Pos, Acct, Hist, Rest & 0.894 & 0.246 & 0.0782 & \ci{5.2}{4.1}{6.3} & \ci{3.5}{2.6}{4.5} & -- \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{Gates against rules at equal cost}
+% \label{sec:gate_results}
+% 
+% Table~\ref{tab:policy} and Figure~\ref{fig:frontier} replay the gates on the scoring quarter, where the no-intervention replay liquidates 0.53 positions per episode and loses \$42.8M of collateral, and Table~\ref{tab:diffs} gives the key differences with both intervals. At 15\% of orders refused the tree gate avoids 20.4\% of liquidations against 16.1\% for a leverage cap that refuses as many, a lead of 4.3 points [3.1, 5.6]. The lead also holds against caps replayed at multiples between 60$\times$ and 75$\times$, which need no interpolation, and the gate beats each of them in all 400 draws of the two bootstraps. Choosing the best of the eight thresholds fixed in advance does not explain it either, since White's reality check and Hansen's test of superior predictive ability give $p\leq0.0005$ over the eight and 0.0095 when traders and days are resampled jointly \citep{white2000reality,hansen2005spa}. The three levels in Table~\ref{tab:policy} were picked after the replay, which is why Figure~\ref{fig:frontier} shows every threshold. The lead fades as more orders are refused, and at a third and at nearly half of orders refused its intervals include zero, although the design can only detect differences of about three points there \citep{lopezdeprado2026sharpe}. It is concentrated among returning traders, those with earlier episodes, for whom it is 4.8 points at 15\% against $-0.6$ for new traders (Appendix~\ref{app:gate_detail}).
+% 
+% The logistic gate on the same three groups nearly matches the tree gate. It avoids 3.5 points more liquidations than the cap at 15\% of orders refused and 0.83 fewer than the tree gate. From about a third to a half of orders refused it loses 1.8 to 2.1 points less collateral than the tree gate. The position-only gate, whose score matched the tree gate's model in Brier score, avoids 6 to 8 points fewer liquidations than the tree gate at the same share of orders refused.
+% 
+% On collateral the tree gate repeats the pattern of the rules, since it never saves more than the cap and at a third of orders refused loses 2.9 points more of the no-intervention total (Table~\ref{tab:diffs}). The half-loss gate, its thresholds fixed in the same way, loses 1.16 points less collateral than the cap at 14\% of orders refused and avoids 6.35 points more liquidations. Random refusal of 15\% of orders saves 5.8\% of the collateral, more than any gate without the trim in Table~\ref{tab:policy}, although it avoids only 8\% of liquidations. The perfect-foresight bound at that share avoids 82\% of liquidations and saves 22\% of the collateral, and the tree gate captures about a quarter of that gain in liquidations and none of it in collateral.
+% 
+% The trim changes the comparison, since on its own it avoids 81\% of the scoring quarter's liquidations with no order refused, and adding a gate or the cap to it avoids about 9 to 12 points more. With the trim in place the tree gate leads the replayed caps by 0.91 points [0.19, 1.45] at 12.9\% of orders refused, but its edge over caps that refuse more orders has intervals that include zero. The barrier gate with the trim loses less collateral than either the tree gate or the cap with the trim. The account stop avoids about 21 points more liquidations than the tree gate or the cap at equal orders refused and loses far less collateral, but only by removing 35 to 61 points more exposure. Once the trim is added to both, the stop at half of the peak stake avoids 3.8 points fewer liquidations than the tree gate. In this quarter the trim alone also costs the traders \$3.13M in net profit and loss relative to the no-intervention replay, whereas the effects of the tree gate at 15\% and of the leverage cap at $10\times$ have intervals that include zero (Appendix~\ref{app:gate_detail}).
+% 
+% Against the test of Section~\ref{sec:pf_task}, the tree gate beats the leverage cap on liquidations at equal orders refused up to about a fifth of orders. Matched on notional refused, it beats the cap at all three levels, by 8.4, 12.2 and 4.6 points. The account stop beats it at equal orders refused and loses to it at equal exposure removed, so against the best rule the test is passed on one cost measure and failed on another. Refitting without the fitting-quarter episodes that end in the scoring quarter raises the lead at 15\% to 4.7 points (Appendix~\ref{app:gate_detail}). The experiment log holds 1,125 configurations scored on development data, 160 of them policy arms on the scoring quarter. Under the null the expected best of the 159 comparisons among those arms is 1.7 points, which the lead at 15\% clears and the 1.2 points at a third of orders refused do not \citep{bailey2017}.
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Gates and rules on the 19,421 scoring-quarter episodes at equal shares of increase orders refused, in \% of the no-intervention replay. Each policy is interpolated to the tree gate's share, or in the lower block to that of the tree gate with the trim.}
+%  \label{tab:policy}
+%  \setlength{\tabcolsep}{2pt}
+%  \begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}YYYYYYYYY@{}}
+%  \toprule
+%  & \multicolumn{3}{c}{15\% of orders refused} & \multicolumn{3}{c}{33\% of orders refused} & \multicolumn{3}{c}{47\% of orders refused} \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%  Policy & Liq.\ avoided & Coll.\ lost & Notl.\ refused & Liq.\ avoided & Coll.\ lost & Notl.\ refused & Liq.\ avoided & Coll.\ lost & Notl.\ refused \\
+%  \midrule
+%  Tree gate & 20.4 & 99.9 & 3.2 & 50.8 & 95.6 & 13.5 & 69.9 & 87.1 & 27.2 \\
+%  Barrier gate & 17.6 & 98.9 & 5.9 & 48.8 & 92.0 & 19.5 & 68.6 & 83.2 & 31.4 \\
+%  Position-only gate & 13.9 & 100.1 & 2.8 & 42.4 & 95.4 & 13.5 & 63.7 & 87.2 & 25.4 \\
+%  Logistic gate & 19.6 & 99.6 & 4.4 & 50.2 & 93.8 & 16.4 & 69.8 & 85.0 & 28.1 \\
+%  Leverage cap & 16.1 & 99.6 & 4.6 & 49.6 & 92.6 & 18.6 & 70.0 & 85.2 & 29.4 \\
+%  Random refusal & 8.1 & 94.2 & 6.6 & 22.7 & 83.9 & 19.4 & 34.3 & 73.3 & 30.4 \\
+%  Perfect-foresight bound & 82.0 & 78.1 & 11.7 & & & & & & \\
+%  \midrule
+%  Trim alone, no order refused & 81.0 & 89.1 & 0 & & & & & & \\
+%  \midrule
+%  & \multicolumn{3}{c}{13\% of orders refused} & \multicolumn{3}{c}{30\% of orders refused} & \multicolumn{3}{c}{45\% of orders refused} \\
+%  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%  Tree gate and trim & 90.3 & 88.6 & 2.7 & 92.2 & 86.8 & 12.2 & 93.5 & 83.2 & 25.9 \\
+%  Barrier gate and trim & 90.9 & 88.0 & 5.4 & 92.3 & 85.4 & 18.4 & 93.5 & 80.4 & 30.5 \\
+%  Leverage cap and trim & 89.6 & 88.4 & 4.1 & 92.0 & 86.2 & 17.1 & 92.6 & 83.9 & 28.1 \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \begin{table}[htbp]
+%  \centering\small
+%  \caption{Key differences at equal orders refused on the scoring quarter, in points of the no-intervention replay, with 95\% trader and day intervals. Each row is the first policy minus the second, so a positive collateral difference means the first loses more.}
+%  \label{tab:diffs}
+%  \setlength{\tabcolsep}{3pt}
+%  \begin{tabularx}{\linewidth}{@{}Ycccc@{}}
+%  \toprule
+%  Comparison & Orders refused (\%) & Difference & Traders & Days \\
+%  \midrule
+%  \multicolumn{5}{@{}l}{\emph{Liquidations avoided}} \\
+%  Tree gate minus leverage cap & 9.1 & 3.43 & [2.60, 4.25] & [2.56, 4.35] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 9.1%, trader and day columns (2,000 draws)
+%  Tree gate minus leverage cap & 14.9 & 4.33 & [3.06, 5.66] & [3.17, 5.45] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 14.9%
+%  Tree gate minus leverage cap & 22.4 & 4.09 & [2.90, 5.25] & [2.83, 5.35] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 22.4%
+%  Tree gate minus leverage cap & 33.5 & 1.18 & [$-0.89$, 3.27] & [$-0.72$, 3.15] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 33.5%
+%  Tree gate minus leverage cap & 47.2 & $-0.09$ & [$-2.15$, 1.86] & [$-2.00$, 1.89] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 47.2%
+%  Tree gate minus replayed cap at $64\times$ & 14.9 & 3.43 & [2.38, 4.45] & [2.02, 4.52] \\ % midterm_followups/dense_caps/results.json, headline.g1.vs_cap_above.liq_avoided (results.md section 2)
+%  Tree gate minus barrier gate & 14.9 & 2.8 & [1.9, 3.5] & [1.9, 3.5] \\ % liquidation_policy/results.md, section 4.3, G1 - G3 matched on orders cut 14.9%
+%  Logistic gate minus leverage cap & 14.9 & 3.50 & [2.16, 4.85] & [2.37, 4.58] \\ % midterm_followups/g4_gate/results.json, at_g1_levels.g1_q0.1.g4_minus_cap_dense.liq_avoided (results.md section C)
+%  Logistic gate minus tree gate & 14.9 & $-0.83$ & [$-1.59$, $-0.003$] & [$-1.60$, $-0.03$] \\ % midterm_followups/g4_gate/results.json, at_g1_levels.g1_q0.1.g4_minus_g1.liq_avoided (results.md section C)
+%  Half-loss gate minus leverage cap & 14.3 & 6.35 & [4.29, 8.26] & [4.90, 7.73] \\ % midterm_followups/collateral_gate/tables_cgate.md, gh_q0.1 minus dense cap on orders cut (results.md section 1)
+%  Tree gate and trim minus replayed caps with trim & 12.9 & 0.91 & [0.19, 1.45] & [0.23, 1.39] \\ % midterm_followups/dense_caps/results.json, headline.g1mon.matched.liq_avoided.margin_vs_real (results.md section 3)
+%  Account stop at $0.25K$ minus tree gate & 42.8 & 20.59 & [17.64, 23.59] & [16.63, 24.01] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut (results.md short answer, +20.6)
+%  Account stop at $0.5K$ and trim minus tree gate and trim & 12.2 & $-3.84$ & [$-5.03$, $-2.49$] & [$-5.41$, $-2.06$] \\ % midterm_followups/account_stop/work/tables.md, acctmon_phi50 vs g1mon on orders cut (results.md short answer, -3.8)
+%  \midrule
+%  \multicolumn{5}{@{}l}{\emph{Collateral lost}} \\
+%  Tree gate minus leverage cap & 14.9 & 0.37 & [$-0.44$, 1.68] & [$-0.52$, 1.53] \\ % midterm_followups/inference/results.md, other harms table, G1 - cap at 14.9%, trader and day
+%  Tree gate minus leverage cap & 33.5 & 2.94 & [1.33, 5.18] & [1.23, 5.17] \\ % midterm_followups/inference/results.md, other harms table, G1 - cap at 33.5%, trader and day
+%  Half-loss gate minus leverage cap & 14.3 & $-1.16$ & [$-1.93$, $-0.47$] & [$-2.02$, $-0.37$] \\ % midterm_followups/collateral_gate/tables_cgate.md, gh_q0.1 minus dense cap on orders cut, destroyed
+%  Account stop at $0.25K$ minus tree gate & 42.8 & $-40.50$ & [$-49.19$, $-30.50$] & [$-46.33$, $-31.86$] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut, destroyed (results.md, -40.5)
+%  \midrule
+%  \multicolumn{5}{@{}l}{\emph{Exposure removed}} \\
+%  Account stop at $0.25K$ minus tree gate & 42.8 & 60.76 & [49.69, 67.88] & [49.14, 69.66] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut, exposure removed (results.md, +60.8)
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=\linewidth]{images/frontier.pdf}
+%  \caption{Each gate minus the leverage cap at equal orders refused in the scoring quarter, for liquidations avoided (left) and collateral saved (right), so positive values favour the gate. Error bars are the tree gate's wider 95\% interval at the levels of Table~\ref{tab:policy}.}
+%  \label{fig:frontier}
+% \end{figure}
+% 
+% \subsection{How traders respond to a refused order}
+% \label{sec:refusals}
+% 
+% GMX's own cancellations are the only evidence in the data of how traders react to a refused order. GMX cancelled 6,328 BTC and ETH market increase orders before 2025 because the fill price had moved beyond the trader's acceptable price or the order would breach open-interest limits. Of these, 45\% were followed within five minutes by another increase order on the same market and side, against 11\% after executed increase orders. These refusals happen in fast markets and the comparison is not matched, but it suggests that a large share of a gate's refusals would return within the hour. The final report brackets every policy between refusals that vanish and refusals that return at once (Appendix~\ref{app:refusals}).
+% ===== v3.2 text (23 Oct 2026) =====
+
+\section{Results}
+\label{sec:experiments}
+\label{sec:results}
+
+\providecommand{\ci}[3]{\begin{tabular}[t]{@{}l@{}}#1\\[-2pt]{\scriptsize[#2,\,#3]}\end{tabular}}
+
+\subsection{Protocol and uncertainty}
+\label{sec:protocol}
+
+The liquidation model is fitted on the fitting quarter, with a fifth of its traders held out for model selection, and scored on the scoring quarter (Section~\ref{sec:periods}). Some fitting-quarter episodes end inside the scoring quarter, and Section~\ref{sec:gate_results} refits the model without them. Rules are replayed on all 53,701 episodes of the development half-year and gates on the 19,421 that start and end in the scoring quarter, with every gate threshold fixed in advance from fitting-quarter decisions. Under a policy the collateral lost on a position is read from the collateral ledger until the policy first alters that position and from the simulator afterwards. Intervals are 95\% percentile intervals from paired bootstraps that resample whole traders and, separately, calendar days of episode start, each with 200 draws, or 2,000 for the tree gate against the interpolated leverage cap. Table~\ref{tab:diffs} reports both kinds of interval, and a conclusion is stated only when it holds under the wider of the two. Two policies are compared at equal cost by interpolating the frontier of one, the curve of harm against cost that its parameter traces, to the other's share of increase orders refused.
+
+\subsection{Rules}
+\label{sec:rules_results}
+
+Avoiding a liquidation and saving collateral are different targets, and Table~\ref{tab:rules} separates them. In the no-intervention replay the simulator liquidates 0.41 positions per episode and the episodes lose \$83.0M of collateral, close to the ledger's \$85.4M with GMX's recorded liquidations. The trim every 15 minutes avoids 78\% of liquidations without refusing an order yet saves only 12\% of the collateral lost, since the positions it keeps from liquidation lose most of that collateral all the same (Appendix~\ref{app:rules}). A leverage cap at $10\times$ avoids 82\% of liquidations and saves 29\% of the collateral but refuses 57\% of increase orders and 49\% of their notional. Random refusal at a similar rate, 59\% of increase orders, avoids only 46\% of liquidations yet saves 36\% of the collateral, 7 points [3, 11] more than the cap, and the difference arises on positions that are never liquidated. Only the leverage cap at $5\times$, which refuses 73\% of increase orders, and the account stop at a quarter of the peak stake $K$, which removes 62\% of exposure, halve the collateral lost. Apart from the trim every 15 minutes, which matches or beats the exit threshold $f=50\%$ in every column, no rule dominates another once both harms and all three costs are counted, so the best rule depends on the cost measure.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Rules over the 53,701 development half-year episodes in the simulator, in \% with 95\% trader intervals. Collateral lost is a share of the no-intervention replay's \$83.0M, and exposure is notional times minutes held.}
+ \label{tab:rules}
+ \setlength{\tabcolsep}{2pt}
+ \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}YYYYYY@{}}
+ \toprule
+ & \multicolumn{3}{c}{Harm} & \multicolumn{3}{c}{Intervention cost} \\
+ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+ Policy & Liquidations avoided & Collateral lost & Episodes losing $\geq$50\% & Orders refused & Notional refused & Exposure removed \\
+ \midrule
+ No-intervention replay & 0 & 100 & 13.1 & 0 & 0 & 0 \\
+ Leverage cap at $5\times$ & \ci{94.2}{93.5}{94.9} & \ci{49.5}{45.4}{53.7} & 1.7 & 72.9 & 68.2 & 30.9 \\
+ Leverage cap at $10\times$ & \ci{81.6}{80.6}{82.8} & \ci{71.0}{67.2}{74.6} & 4.0 & 57.2 & 48.6 & 8.5 \\
+ Leverage cap at $20\times$ & \ci{59.4}{58.1}{60.8} & \ci{86.4}{83.5}{88.9} & 7.0 & 41.6 & 30.4 & 0.9 \\
+ Leverage cap at $50\times$ & \ci{23.6}{22.5}{24.7} & \ci{98.3}{97.8}{99.0} & 11.3 & 17.0 & 8.9 & $-0.8$ \\
+ Exit threshold $f=50\%$ & \ci{55.0}{52.3}{57.3} & \ci{94.4}{89.5}{100.8} & 13.4 & 0 & 0 & 24.1 \\
+ Trim every 15 min & \ci{78.3}{77.4}{79.1} & \ci{87.6}{85.4}{89.4} & 6.5 & 0 & 0 & 5.2 \\
+ Trim every 120 min & \ci{51.5}{50.3}{52.7} & \ci{91.8}{89.6}{93.6} & 8.7 & 0 & 0 & 4.9 \\
+ Leverage cap at $20\times$ and trim & \ci{89.2}{88.3}{89.9} & \ci{82.2}{79.6}{84.9} & 5.6 & 39.7 & 29.7 & 5.0 \\
+ Account stop at $0.25K$ & \ci{84.6}{83.5}{85.6} & \ci{49.1}{44.5}{55.1} & 1.3 & 41.0 & 48.4 & 62.0 \\
+ Proposal's loss-budget stop & \ci{25.7}{23.9}{27.5} & \ci{63.7}{58.5}{68.7} & 11.5 & 22.7 & 28.4 & 55.6 \\
+ Random refusal at the $10\times$ cap's rate & \ci{45.9}{45.0}{46.8} & \ci{63.7}{62.2}{65.0} & 5.2 & 58.9 & 40.2 & 36.3 \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{The liquidation model and its baselines}
+\label{sec:model_results}
+
+At the 24-hour horizon 12.4\% of scoring-quarter decisions are followed by a liquidation of the position, and the barrier probability ranks these liquidations at an area under the ROC curve (AUROC) of 0.879 with nothing fitted (Table~\ref{tab:model}). Its raw probabilities average 0.27 against a realised 0.12, because it assumes that the position is held for the whole day while the trader closes it within the day behind 53\% of the traded-path labels (Section~\ref{sec:labels}). A one-input logistic recalibration removes almost all of that error. A logistic regression on the position inputs improves the recalibrated barrier probability's Brier score by 1.8\% [1.0, 2.6], a gain we call its Brier skill. Trees that add the account and order inputs and the trader history gain a further 0.004 of AUROC before rounding, and the interval on their Brier skill over the position-only regression includes zero. The best three-group model, the logistic regression, reaches 2.6 points of skill, of which the position inputs carry 1.8. The trader history improves the trees' Brier score by 2.2\% over the same trees without it, a gain that turns negative when the history is shuffled across traders (Appendix~\ref{app:model_detail}). Resampling calendar days roughly doubles these intervals, and the interval on the trees' AUROC gain over the position-only regression then includes zero (Appendix~\ref{app:followups}). The trees' probabilities are also too extreme, with a calibration slope of 0.79. Because the event rate rose from 8.0\% in the fitting quarter to 12.4\% in the scoring quarter, any threshold used in deployment has to be set after recalibration on recent data \citep{guo2017}.
+
+The fixed-position label of Section~\ref{sec:labels} holds each position unchanged after the decision, and on it the ranking reverses (last column of Table~\ref{tab:model}). The barrier probability ranks these liquidations at AUROC 0.929, ahead of the logistic regression on the position inputs at 0.921, the three-group trees at 0.915 and the three-group logistic regression at 0.914, and its raw probabilities are close to calibrated for that event. Adding the account, order and history inputs raises the logistic regression's AUROC on the traded-path label from 0.882 to 0.885 but lowers it on the fixed-position label from 0.921 to 0.914. Those inputs therefore forecast what the trader will do rather than where the price goes.
+
+Resting orders, a fourth input group added after these results, carry the largest further gain. Within cells of asset, side, day, leverage decile and decile of the distance in volatility units, decisions with a stop-loss order resting before the liquidation price are liquidated within 24 hours 1.2\% of the time against 9.4\% without one. This single flag improves the recalibrated barrier probability by 2.8\% [2.4, 3.2], more than the logistic regression on all position inputs does. Only 10\% of decisions carry a live stop-loss order, and it mostly converts a liquidation into a realised loss, so its practical weight in a gate is small (Appendix~\ref{app:orders}).
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{The liquidation model on scoring-quarter decisions. Inputs are position (Pos), account and order (Acct), trader history (Hist) and resting orders (Rest). Brier skill (\%) carries 95\% trader intervals. The last column scores the same models on the fixed-position label.}
+ \label{tab:model}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}cccYYc@{}}
+ \toprule
+ & & \multicolumn{5}{c}{Traded-path label} & Fixed-position \\
+ \cmidrule(lr){3-7}\cmidrule(l){8-8}
+ Model & Inputs & AUROC & Log loss & Brier & Skill over barrier & Skill over position-only & AUROC \\
+ \midrule
+ Barrier probability, raw & $d$, $\sigma$ & 0.879 & 0.399 & 0.1340 & -- & -- & 0.929 \\ % fixed-position AUROC: midterm_followups/frozen_label/results.md section 3, p_arith 0.9288
+ Barrier probability, recalibrated & $d$, $\sigma$ & 0.879 & 0.261 & 0.0825 & 0 & -- & 0.929 \\ % frozen_label/results.md section 3, reference rows 0.9288 (recalibration is monotone)
+ Logistic regression (position-only gate) & Pos & 0.882 & 0.256 & 0.0810 & \ci{1.8}{1.0}{2.6} & 0 & 0.921 \\ % frozen_label/results.md section 3, logistic A 0.9205
+ Trees & Pos & 0.874 & 0.266 & 0.0839 & \ci{$-1.7$}{$-2.8$}{$-0.6$} & -- & 0.915 \\ % frozen_label/results.md section 3, HGB A 0.9154
+ Trees & Pos, Acct & 0.881 & 0.262 & 0.0828 & $-0.3$ & -- & 0.916 \\ % frozen_label/results.md section 3, HGB A+S 0.9159
+ Trees (tree gate) & Pos, Acct, Hist & 0.885 & 0.257 & 0.0810 & \ci{1.8}{0.8}{2.8} & \ci{0.1}{$-1.0$}{1.1} & 0.915 \\ % frozen_label/results.md section 3, HGB A+S+T 0.9154
+ Logistic regression (logistic gate) & Pos, Acct, Hist & 0.885 & 0.254 & 0.0804 & 2.6 & \ci{0.8}{0.1}{1.7} & 0.914 \\ % frozen_label/results.md section 3, logistic A+S+T 0.9144
+ \midrule
+ Recalibrated barrier probability and stop flag & $d$, $\sigma$, stop flag & 0.889 & 0.253 & 0.0802 & \ci{2.8}{2.4}{3.2} & \ci{1.1}{0.2}{2.0} & -- \\
+ Logistic regression & Pos, Rest & 0.893 & 0.247 & 0.0780 & \ci{5.4}{4.6}{6.3} & \ci{3.7}{3.1}{4.2} & -- \\
+ Trees & Pos, Acct, Hist, Rest & 0.894 & 0.250 & 0.0790 & \ci{4.2}{3.1}{5.3} & \ci{2.5}{1.4}{3.5} & -- \\
+ Logistic regression & Pos, Acct, Hist, Rest & 0.894 & 0.246 & 0.0782 & \ci{5.2}{4.1}{6.3} & \ci{3.5}{2.6}{4.5} & -- \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{Gates against rules at equal cost}
+\label{sec:gate_results}
+
+% ===== previous text (23 Oct 2026, consistency pass), commented out =====
+% Table~\ref{tab:policy} and Figure~\ref{fig:frontier} replay the gates on the scoring quarter, where the no-intervention replay liquidates 0.53 positions per episode and loses \$42.8M of collateral, and Table~\ref{tab:diffs} gives the key differences. At 15\% of orders refused the tree gate avoids 20.4\% of liquidations against 16.1\% for a leverage cap that refuses as many, a lead of 4.3 points [3.1, 5.6]. The lead also holds against caps replayed at multiples between 60$\times$ and 75$\times$, which need no interpolation, and the gate beats each of them in all 400 draws of the two bootstraps. Choosing the best of the eight thresholds fixed in advance does not explain it, since White's reality check and Hansen's test of superior predictive ability give $p\leq0.0005$ over the eight and 0.0095 when traders and days are resampled jointly \citep{white2000reality,hansen2005spa}. The three levels of Table~\ref{tab:policy} were picked after the replay, so Figure~\ref{fig:frontier} shows every threshold. The lead fades as more orders are refused, and at a third and at nearly half of orders refused its intervals include zero, although the design can only detect differences of about three points there \citep{lopezdeprado2026sharpe}. It is concentrated among returning traders, those with earlier episodes, for whom it is 4.8 points at 15\% against $-0.6$ for new traders (Appendix~\ref{app:gate_detail}).
+% ===== v3.3 text (23 Oct 2026) =====
+Table~\ref{tab:policy} and Figure~\ref{fig:frontier} replay the gates on the scoring quarter, where the no-intervention replay liquidates 0.53 positions per episode and loses \$42.8M of collateral, and Table~\ref{tab:diffs} gives the key differences. At 15\% of orders refused the tree gate avoids 20.4\% of liquidations against 16.1\% for a leverage cap that refuses as many, a lead of 4.3 points [3.1, 5.6]. The lead also holds against caps replayed at multiples between 60$\times$ and 75$\times$, which need no interpolation, and the gate beats each of them in all 400 draws of the two bootstraps. Choosing the best of the eight thresholds fixed in advance does not explain it, since White's reality check and Hansen's test of superior predictive ability give $p\leq0.0005$ over the eight, although the reality check gives 0.0095 when traders and days are resampled jointly \citep{white2000reality,hansen2005spa}. The three levels of Table~\ref{tab:policy} were picked after the replay, so Figure~\ref{fig:frontier} shows every threshold. The lead fades as more orders are refused, and at a third and at nearly half of orders refused its intervals include zero, although the design can only detect differences of about three points there \citep{lopezdeprado2026sharpe}. It is concentrated among returning traders, those with earlier episodes, for whom it is 4.8 points at 15\% against $-0.6$ for new traders (Appendix~\ref{app:gate_detail}).
+
+The logistic gate on the same three groups nearly matches the tree gate. At 15\% of orders refused it avoids 3.5 points more liquidations than the cap and 0.83 fewer than the tree gate, and from about a third to a half of orders refused it loses 1.8 to 2.1 points less collateral than the tree gate. The position-only gate, whose score matched the tree gate's model in Brier score, avoids 6 to 8 points fewer liquidations than the tree gate at the same share of orders refused.
+
+On collateral the tree gate repeats the pattern of the rules, never saving more than the cap and losing 2.9 points more of the no-intervention total at a third of orders refused (Table~\ref{tab:diffs}). The half-loss gate, its thresholds fixed in the same way, loses 1.16 points less collateral than the cap at 14\% of orders refused and avoids 6.35 points more liquidations. Random refusal of 15\% of orders saves 5.8\% of the collateral, more than any gate without the trim in Table~\ref{tab:policy}, although it avoids only 8\% of liquidations. The perfect-foresight bound at that share avoids 82\% of liquidations and saves 22\% of the collateral, and the tree gate captures about a quarter of that gain in liquidations and none of it in collateral.
+
+The trim changes the comparison, since on its own it avoids 81\% of the scoring quarter's liquidations with no order refused, and adding a gate or the cap to it avoids about 9 to 12 points more. With the trim in place the tree gate leads the replayed caps by 0.91 points [0.19, 1.45] at 12.9\% of orders refused, though its edge over caps that refuse more orders has intervals that include zero. The barrier gate with the trim loses less collateral than either the tree gate or the cap with the trim. The account stop avoids about 21 points more liquidations than the tree gate or the cap at equal orders refused and loses far less collateral, but only by removing 35 to 61 points more exposure. Once the trim is added to both, the stop at half of the peak stake avoids 3.8 points fewer liquidations than the tree gate. In this quarter the trim alone costs the traders \$3.13M in net profit and loss relative to the no-intervention replay, whereas the effects of the tree gate at 15\% and of the leverage cap at $10\times$ have intervals that include zero (Appendix~\ref{app:gate_detail}).
+
+Against the test of Section~\ref{sec:pf_task}, the tree gate beats the leverage cap on liquidations at equal orders refused up to about a fifth of orders. Matched on notional refused, it beats the cap at all three levels, by 8.4, 12.2 and 4.6 points. The account stop beats it at equal orders refused and loses to it at equal exposure removed, so against the best rule the test is passed on one cost measure and failed on another. Refitting without the fitting-quarter episodes that end in the scoring quarter raises the lead at 15\% to 4.7 points (Appendix~\ref{app:gate_detail}). The experiment log holds 1,125 configurations scored on development data, 160 of them policy arms on the scoring quarter. Under the null the expected best of the 159 comparisons among those arms is 1.7 points, which the lead at 15\% clears and the 1.2 points at a third of orders refused do not \citep{bailey2017}.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Gates and rules on the 19,421 scoring-quarter episodes at equal shares of increase orders refused, in \% of the no-intervention replay. Policies are interpolated to the tree gate's share, or in the lower block to its share with the trim.}
+ \label{tab:policy}
+ \setlength{\tabcolsep}{2pt}
+ \begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}YYYYYYYYY@{}}
+ \toprule
+ & \multicolumn{3}{c}{15\% of orders refused} & \multicolumn{3}{c}{33\% of orders refused} & \multicolumn{3}{c}{47\% of orders refused} \\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+ Policy & Liq.\ avoided & Coll.\ lost & Notl.\ refused & Liq.\ avoided & Coll.\ lost & Notl.\ refused & Liq.\ avoided & Coll.\ lost & Notl.\ refused \\
+ \midrule
+ Tree gate & 20.4 & 99.9 & 3.2 & 50.8 & 95.6 & 13.5 & 69.9 & 87.1 & 27.2 \\
+ Barrier gate & 17.6 & 98.9 & 5.9 & 48.8 & 92.0 & 19.5 & 68.6 & 83.2 & 31.4 \\
+ Position-only gate & 13.9 & 100.1 & 2.8 & 42.4 & 95.4 & 13.5 & 63.7 & 87.2 & 25.4 \\
+ Logistic gate & 19.6 & 99.6 & 4.4 & 50.2 & 93.8 & 16.4 & 69.8 & 85.0 & 28.1 \\
+ Leverage cap & 16.1 & 99.6 & 4.6 & 49.6 & 92.6 & 18.6 & 70.0 & 85.2 & 29.4 \\
+ Random refusal & 8.1 & 94.2 & 6.6 & 22.7 & 83.9 & 19.4 & 34.3 & 73.3 & 30.4 \\
+ Perfect-foresight bound & 82.0 & 78.1 & 11.7 & & & & & & \\
+ \midrule
+ Trim alone, no order refused & 81.0 & 89.1 & 0 & & & & & & \\
+ \midrule
+ & \multicolumn{3}{c}{13\% of orders refused} & \multicolumn{3}{c}{30\% of orders refused} & \multicolumn{3}{c}{45\% of orders refused} \\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+ Tree gate and trim & 90.3 & 88.6 & 2.7 & 92.2 & 86.8 & 12.2 & 93.5 & 83.2 & 25.9 \\
+ Barrier gate and trim & 90.9 & 88.0 & 5.4 & 92.3 & 85.4 & 18.4 & 93.5 & 80.4 & 30.5 \\
+ Leverage cap and trim & 89.6 & 88.4 & 4.1 & 92.0 & 86.2 & 17.1 & 92.6 & 83.9 & 28.1 \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Key differences at equal orders refused in the scoring quarter, in points of the no-intervention replay, with 95\% trader and day intervals. Each row subtracts the second policy from the first, so a positive collateral difference means the first loses more.}
+ \label{tab:diffs}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabularx}{\linewidth}{@{}Ycccc@{}}
+ \toprule
+ Comparison & Orders refused (\%) & Difference & Traders & Days \\
+ \midrule
+ \multicolumn{5}{@{}l}{\emph{Liquidations avoided}} \\
+ Tree gate minus leverage cap & 9.1 & 3.43 & [2.60, 4.25] & [2.56, 4.35] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 9.1%, trader and day columns (2,000 draws)
+ Tree gate minus leverage cap & 14.9 & 4.33 & [3.06, 5.66] & [3.17, 5.45] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 14.9%
+ Tree gate minus leverage cap & 22.4 & 4.09 & [2.90, 5.25] & [2.83, 5.35] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 22.4%
+ Tree gate minus leverage cap & 33.5 & 1.18 & [$-0.89$, 3.27] & [$-0.72$, 3.15] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 33.5%
+ Tree gate minus leverage cap & 47.2 & $-0.09$ & [$-2.15$, 1.86] & [$-2.00$, 1.89] \\ % midterm_followups/inference/results.md, part (1), G1 - cap at 47.2%
+ Tree gate minus replayed cap at $64\times$ & 14.9 & 3.43 & [2.38, 4.45] & [2.02, 4.52] \\ % midterm_followups/dense_caps/results.json, headline.g1.vs_cap_above.liq_avoided (results.md section 2)
+ Tree gate minus barrier gate & 14.9 & 2.8 & [1.9, 3.5] & [1.9, 3.5] \\ % liquidation_policy/results.md, section 4.3, G1 - G3 matched on orders cut 14.9%
+ Logistic gate minus leverage cap & 14.9 & 3.50 & [2.16, 4.85] & [2.37, 4.58] \\ % midterm_followups/g4_gate/results.json, at_g1_levels.g1_q0.1.g4_minus_cap_dense.liq_avoided (results.md section C)
+ Logistic gate minus tree gate & 14.9 & $-0.83$ & [$-1.59$, $-0.003$] & [$-1.60$, $-0.03$] \\ % midterm_followups/g4_gate/results.json, at_g1_levels.g1_q0.1.g4_minus_g1.liq_avoided (results.md section C)
+ Half-loss gate minus leverage cap & 14.3 & 6.35 & [4.29, 8.26] & [4.90, 7.73] \\ % midterm_followups/collateral_gate/tables_cgate.md, gh_q0.1 minus dense cap on orders cut (results.md section 1)
+ Tree gate and trim minus replayed caps with trim & 12.9 & 0.91 & [0.19, 1.45] & [0.23, 1.39] \\ % midterm_followups/dense_caps/results.json, headline.g1mon.matched.liq_avoided.margin_vs_real (results.md section 3)
+ Account stop at $0.25K$ minus tree gate & 42.8 & 20.59 & [17.64, 23.59] & [16.63, 24.01] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut (results.md short answer, +20.6)
+ Account stop at $0.5K$ and trim minus tree gate and trim & 12.2 & $-3.84$ & [$-5.03$, $-2.49$] & [$-5.41$, $-2.06$] \\ % midterm_followups/account_stop/work/tables.md, acctmon_phi50 vs g1mon on orders cut (results.md short answer, -3.8)
+ \midrule
+ \multicolumn{5}{@{}l}{\emph{Collateral lost}} \\
+ Tree gate minus leverage cap & 14.9 & 0.37 & [$-0.44$, 1.68] & [$-0.52$, 1.53] \\ % midterm_followups/inference/results.md, other harms table, G1 - cap at 14.9%, trader and day
+ Tree gate minus leverage cap & 33.5 & 2.94 & [1.33, 5.18] & [1.23, 5.17] \\ % midterm_followups/inference/results.md, other harms table, G1 - cap at 33.5%, trader and day
+ Half-loss gate minus leverage cap & 14.3 & $-1.16$ & [$-1.93$, $-0.47$] & [$-2.02$, $-0.37$] \\ % midterm_followups/collateral_gate/tables_cgate.md, gh_q0.1 minus dense cap on orders cut, destroyed
+ Account stop at $0.25K$ minus tree gate & 42.8 & $-40.50$ & [$-49.19$, $-30.50$] & [$-46.33$, $-31.86$] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut, destroyed (results.md, -40.5)
+ \midrule
+ \multicolumn{5}{@{}l}{\emph{Exposure removed}} \\
+ Account stop at $0.25K$ minus tree gate & 42.8 & 60.76 & [49.69, 67.88] & [49.14, 69.66] \\ % midterm_followups/account_stop/work/tables.md, acct_phi25 vs g1 on orders cut, exposure removed (results.md, +60.8)
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{images/frontier.pdf}
+ \caption{Each gate minus the leverage cap at equal orders refused in the scoring quarter, for liquidations avoided (left) and collateral saved (right), so positive values favour the gate. Error bars are the tree gate's wider 95\% interval at the levels of Table~\ref{tab:policy}.}
+ \label{fig:frontier}
+\end{figure}
+
+\subsection{How traders respond to a refused order}
+\label{sec:refusals}
+
+GMX's own cancellations are the only evidence in the data of how traders react to a refused order. GMX cancelled 6,328 BTC and ETH market increase orders before 2025 because the fill price had moved beyond the trader's acceptable price or the order would breach open-interest limits. Of these, 45\% were followed within five minutes by another increase order on the same market and side, against 11\% after executed increase orders. These refusals happen in fast markets and the comparison is not matched, but it suggests that a large share of a gate's refusals would return within the hour. The final report brackets every policy between refusals that vanish and refusals that return at once (Appendix~\ref{app:refusals}).

@@ -1,0 +1,466 @@
+{
+ "n_episodes_R0": 19421,
+ "coverage_all_arms_19421": true,
+ "coverage_failures": [],
+ "coverage_by_stage": {
+  "main": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "team": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "match": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "extra": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "capmonx": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "g4main": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "g4team": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "dense": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "acct": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "cgate_gc": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  },
+  "cgate_ghge": {
+   "shards": 107,
+   "min_start": 1727741580000,
+   "max_end": 1735688520000,
+   "starts_in_q": true,
+   "ends_in_q": true
+  }
+ },
+ "arm_episode_counts": [
+  19421
+ ],
+ "distinct_arms": 160,
+ "distinct_builder": 104,
+ "distinct_followup": 56,
+ "followup_by_stage": {
+  "cgate_ghge": 16,
+  "dense": 12,
+  "g4main": 8,
+  "g4team": 8,
+  "cgate_gc": 8,
+  "acct": 4
+ },
+ "repeat_arms": {
+  "cap_N100": [
+   "g4main"
+  ],
+  "cap_N75": [
+   "g4main"
+  ],
+  "cap_N60": [
+   "g4main"
+  ],
+  "cap_N50": [
+   "g4main"
+  ],
+  "cap_N40": [
+   "g4main"
+  ],
+  "cap_N30": [
+   "g4main"
+  ],
+  "cap_N25": [
+   "g4main"
+  ],
+  "cap_N20": [
+   "g4main"
+  ],
+  "cap_N17": [
+   "g4main"
+  ],
+  "cap_N15": [
+   "g4main"
+  ],
+  "cap_N12": [
+   "g4main"
+  ],
+  "cap_N10": [
+   "g4main"
+  ],
+  "cap_N7": [
+   "g4main"
+  ],
+  "cap_N5": [
+   "g4main"
+  ],
+  "g1_q0.1": [
+   "g4main"
+  ],
+  "R0": [
+   "acct:R0chk"
+  ]
+ },
+ "rescore_max_abs_liq_diff": {
+  "cap_N100@g4main": 0.0,
+  "cap_N75@g4main": 0.0,
+  "cap_N60@g4main": 0.0,
+  "cap_N50@g4main": 0.0,
+  "cap_N40@g4main": 0.0,
+  "cap_N30@g4main": 0.0,
+  "cap_N25@g4main": 0.0,
+  "cap_N20@g4main": 0.0,
+  "cap_N17@g4main": 0.0,
+  "cap_N15@g4main": 0.0,
+  "cap_N12@g4main": 0.0,
+  "cap_N10@g4main": 0.0,
+  "cap_N7@g4main": 0.0,
+  "cap_N5@g4main": 0.0,
+  "g1_q0.1@g4main": 0.0,
+  "R0@acct:R0chk": 0.0
+ },
+ "R0_liq_per_episode": 0.5334327342863112,
+ "R0_destroyed_musd_weighted": 42.77034279356215,
+ "comparisons": {
+  "frontier_builder": {
+   "n": 104,
+   "max_liq": 9.46465128492946e-15,
+   "max_oc": 9.658940314238862e-15
+  },
+  "dense": {
+   "n": 58,
+   "max_liq": 6.38378239159465e-16,
+   "max_oc": 1.6653345369377348e-15
+  },
+  "cgate": {
+   "n": 47,
+   "max_liq": 1.2212453270876722e-15,
+   "max_oc": 2.4424906541753444e-15
+  },
+  "builder_headlines": {
+   "n": 160,
+   "n_builder_file": 160,
+   "max_liq": 9.46465128492946e-15,
+   "max_oc": 9.658940314238862e-15,
+   "max_lo": 1.7763568394002505e-15,
+   "max_hi": 4.260480856999038e-15,
+   "max_oclo": 1.1102230246251565e-15,
+   "max_ochi": 2.275957200481571e-15,
+   "stage_mismatch": []
+  }
+ },
+ "n_policy_arms": 159,
+ "n_builder_policy_arms": 103,
+ "effective": {
+  "all": {
+   "M": 158,
+   "dropped": [
+    "cap_N100"
+   ],
+   "point": {
+    "nyholt": 55.80408343904439,
+    "li_ji": 18.000000000000064,
+    "galwey": 14.05584331545636,
+    "simpleM_995": 52,
+    "cl0.99": 80,
+    "cl0.95": 50,
+    "cl0.9": 33,
+    "cl0.8": 20,
+    "cl0.5": 3
+   },
+   "ci": {
+    "nyholt": [
+     47.65,
+     63.79,
+     "trader"
+    ],
+    "li_ji": [
+     17.0,
+     23.0,
+     "trader"
+    ],
+    "galwey": [
+     11.83,
+     16.21,
+     "trader"
+    ],
+    "simpleM_995": [
+     45.0,
+     58.0,
+     "trader"
+    ],
+    "cl0.99": [
+     76.0,
+     84.03,
+     "trader"
+    ],
+    "cl0.95": [
+     42.0,
+     54.03,
+     "trader"
+    ],
+    "cl0.9": [
+     26.98,
+     39.0,
+     "trader"
+    ],
+    "cl0.8": [
+     14.0,
+     24.0,
+     "trader"
+    ],
+    "cl0.5": [
+     2.0,
+     5.0,
+     "trader"
+    ]
+   }
+  },
+  "no_chance_oracle": {
+   "M": 149,
+   "dropped": [
+    "cap_N100"
+   ],
+   "point": {
+    "nyholt": 53.34959163456585,
+    "li_ji": 18.999999999999957,
+    "galwey": 13.432268155969533,
+    "simpleM_995": 49,
+    "cl0.99": 75,
+    "cl0.95": 47,
+    "cl0.9": 30,
+    "cl0.8": 19,
+    "cl0.5": 3
+   },
+   "ci": {
+    "nyholt": [
+     45.56,
+     61.01,
+     "trader"
+    ],
+    "li_ji": [
+     16.0,
+     21.0,
+     "day"
+    ],
+    "galwey": [
+     11.32,
+     15.47,
+     "trader"
+    ],
+    "simpleM_995": [
+     42.0,
+     54.0,
+     "trader"
+    ],
+    "cl0.99": [
+     71.0,
+     79.0,
+     "trader"
+    ],
+    "cl0.95": [
+     39.0,
+     51.03,
+     "trader"
+    ],
+    "cl0.9": [
+     24.98,
+     36.0,
+     "trader"
+    ],
+    "cl0.8": [
+     13.0,
+     22.03,
+     "trader"
+    ],
+    "cl0.5": [
+     2.0,
+     5.0,
+     "trader"
+    ]
+   }
+  },
+  "gates": {
+   "M": 72,
+   "dropped": [],
+   "point": {
+    "nyholt": 33.85620603524018,
+    "li_ji": 14.999999999999973,
+    "galwey": 13.549474621133825,
+    "simpleM_995": 41,
+    "cl0.99": 55,
+    "cl0.95": 38,
+    "cl0.9": 27,
+    "cl0.8": 15,
+    "cl0.5": 3
+   },
+   "ci": {
+    "nyholt": [
+     28.85,
+     38.7,
+     "trader"
+    ],
+    "li_ji": [
+     13.0,
+     17.03,
+     "trader"
+    ],
+    "galwey": [
+     11.44,
+     15.73,
+     "trader"
+    ],
+    "simpleM_995": [
+     36.98,
+     45.0,
+     "trader"
+    ],
+    "cl0.99": [
+     53.0,
+     59.0,
+     "trader"
+    ],
+    "cl0.95": [
+     33.0,
+     41.0,
+     "trader"
+    ],
+    "cl0.9": [
+     21.0,
+     32.0,
+     "trader"
+    ],
+    "cl0.8": [
+     11.0,
+     20.0,
+     "trader"
+    ],
+    "cl0.5": [
+     2.0,
+     5.0,
+     "trader"
+    ]
+   }
+  },
+  "builder": {
+   "M": 102,
+   "dropped": [
+    "cap_N100"
+   ],
+   "point": {
+    "nyholt": 29.396334563723613,
+    "li_ji": 11.00000000000002,
+    "galwey": 8.633043910730953,
+    "simpleM_995": 30,
+    "cl0.99": 45,
+    "cl0.95": 25,
+    "cl0.9": 17,
+    "cl0.8": 10,
+    "cl0.5": 1
+   },
+   "ci": {
+    "nyholt": [
+     24.12,
+     34.65,
+     "trader"
+    ],
+    "li_ji": [
+     9.97,
+     14.0,
+     "trader"
+    ],
+    "galwey": [
+     7.28,
+     10.04,
+     "trader"
+    ],
+    "simpleM_995": [
+     26.0,
+     34.0,
+     "trader"
+    ],
+    "cl0.99": [
+     43.0,
+     48.0,
+     "trader"
+    ],
+    "cl0.95": [
+     22.0,
+     29.03,
+     "trader"
+    ],
+    "cl0.9": [
+     14.0,
+     22.0,
+     "trader"
+    ],
+    "cl0.8": [
+     6.0,
+     12.0,
+     "trader"
+    ],
+    "cl0.5": [
+     1.0,
+     3.0,
+     "trader"
+    ]
+   }
+  },
+  "all_unweighted_point": {
+   "nyholt": 54.8746417115253,
+   "li_ji": 19.99999999999994,
+   "galwey": 13.813827474801428,
+   "simpleM_995": 52,
+   "cl0.99": 80,
+   "cl0.95": 49,
+   "cl0.9": 32,
+   "cl0.8": 20,
+   "cl0.5": 3
+  }
+ },
+ "mean_offdiag_builder": 0.8310059790814976
+}

@@ -1,0 +1,98 @@
+{
+ "lock": {
+  "stopped_episodes": 7751,
+  "stops_total": 7751,
+  "max_stops": 1,
+  "share_by_count": {
+   "1": 1.0,
+   "2": 0.0,
+   "3-5": 0.0,
+   "6+": 0.0
+  }
+ },
+ "restart": {
+  "stopped_episodes": 7751,
+  "stops_total": 14665,
+  "max_stops": 107,
+  "share_by_count": {
+   "1": 0.7520926854756702,
+   "2": 0.11521122334286452,
+   "3-5": 0.0858452301218844,
+   "6+": 0.04685086105958104
+  },
+  "share_of_stopped_with_new_risk_after_stop": 0.43549220011966083,
+  "held_after_stop_vs_as_traded_after_stop": 0.29095504277948003
+ },
+ "cooloff_60": {
+  "stopped_episodes": 7751,
+  "stops_total": 13790,
+  "max_stops": 121,
+  "share_by_count": {
+   "1": 0.7606086650435153,
+   "2": 0.114866531343752,
+   "3-5": 0.08379132754724607,
+   "6+": 0.04073347606548671
+  },
+  "share_of_stopped_with_new_risk_after_stop": 0.4154306963322222,
+  "held_after_stop_vs_as_traded_after_stop": 0.2837440582615143
+ },
+ "cooloff_1440": {
+  "stopped_episodes": 7751,
+  "stops_total": 11192,
+  "max_stops": 58,
+  "share_by_count": {
+   "1": 0.8084013144046739,
+   "2": 0.10578024731948459,
+   "3-5": 0.06628948189227774,
+   "6+": 0.019528956383563886
+  },
+  "share_of_stopped_with_new_risk_after_stop": 0.3219028795269653,
+  "held_after_stop_vs_as_traded_after_stop": 0.2337839257366751
+ },
+ "cppi_gm_d120": {
+  "stopped_episodes": 4148,
+  "stops_total": 4148,
+  "max_stops": 1,
+  "share_by_count": {
+   "1": 1.0,
+   "2": 0.0,
+   "3-5": 0.0,
+   "6+": 0.0
+  }
+ },
+ "cppi_gm_d120_restart": {
+  "stopped_episodes": 4148,
+  "stops_total": 5131,
+  "max_stops": 9,
+  "share_by_count": {
+   "1": 0.8589548101401803,
+   "2": 0.0895088410370053,
+   "3-5": 0.04499535922582654,
+   "6+": 0.0065409895969879605
+  }
+ },
+ "cppi_mon_d120": {
+  "stopped_episodes": 5401,
+  "stops_total": 5401,
+  "max_stops": 1,
+  "share_by_count": {
+   "1": 1.0,
+   "2": 0.0,
+   "3-5": 0.0,
+   "6+": 0.0
+  }
+ },
+ "cppi_mon_d120_restart": {
+  "stopped_episodes": 5401,
+  "stops_total": 9824,
+  "max_stops": 85,
+  "share_by_count": {
+   "1": 0.7615046962133185,
+   "2": 0.11287270578090784,
+   "3-5": 0.08464599366481936,
+   "6+": 0.040976604340954355
+  }
+ },
+ "as_traded_exposure_after_first_breach_share": 0.4935543078930831,
+ "reaching_share_of_as_traded_exposure": 0.7062534029203144
+}

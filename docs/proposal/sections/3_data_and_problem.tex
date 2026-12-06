@@ -1,0 +1,180 @@
+\section{Data and Problem Formulation}
+\label{sec:data-problem}
+
+\subsection{Market records and experimental scope}
+\label{sec:market-data}
+
+The current project inventory reports approximately five years of Binance USD-margined futures data, comprising five-minute klines and aggregate trades. The instrument list, coverage dates and usable record counts will be established by an integrity audit before experiments begin. These quantities are not yet verified in this proposal. Binance's public data documentation specifies the price, volume and taker-buy fields supplied by futures klines \citep{binancepublicdata}. Aggregate-trade records supply execution prices, quantities and buyer-maker information \citep{binanceaggregate}.
+
+The records describe market activity without identifying the opening and closing transactions of a particular trader's position, its collateral or the other positions held in the same account. We therefore construct simulated \emph{trade episodes} from the observed market paths. The initial study uses separately accounted, equal-notional positions in a restricted set of linear USDT-quoted contracts. Portfolio aggregation, maintenance margin and liquidation modelling require additional information and are outside this initial specification.
+
+Candidate entry times are sampled by a fixed chronological rule chosen using the training period. Both long and short proposals may be constructed at an eligible time, with the paired directions retained as a group in data splitting and uncertainty analysis. We will register the sampling interval, instrument universe and risk configurations before inspecting held-out outcomes. The first experiment will use one primary horizon and risk boundary; a small predefined grid will be used for the sensitivity study in Section~\ref{sec:ablations}.
+
+\subsection{Information available at a decision}
+\label{sec:timing}
+
+Let $k$ index completed five-minute bars of a single instrument. Bar $k$ has opening, high, low and closing prices $O_k,H_k,L_k,C_k$. Its base volume, quote volume, trade count and taker-buy base volume are denoted by $V_k,Q_k,N_k,B_k$. Features computed at the close of bar $k$ may use that bar and its predecessors. The simulated order is executed at the next bar's open under the fill assumptions in Section~\ref{sec:replay}. Consequently, $O_{k+1}$ is an outcome-side price and is not supplied to the model making the decision at the preceding close.
+
+For candidate episode $i$, let $k_i$ be its decision bar, $d_i\in\{-1,+1\}$ its direction and $h\geq1$ its horizon in five-minute bars. Here $+1$ denotes a long position. The gross reference entry price is $p_i^0=O_{k_i+1}$ and the unmodified position is observed through bar $k_i+h$. Actual simulated fills may differ from this reference through slippage. All proposals in one risk configuration share $h$ and a permitted adverse-movement fraction $\delta>0$; distinct configurations are trained and evaluated separately. 
+
+\subsection{Reference risk outcome}
+\label{sec:risk-label}
+
+We define a reference outcome before applying any risk policy. For the $j$th bar after entry, the adverse price is its low for a long position and its high for a short position. With $[z]_+=\max(z,0)$, define
+\begin{equation}
+ A_{i,j}=
+ \begin{cases}
+ L_{k_i+j}, & d_i=+1,\\
+ H_{k_i+j}, & d_i=-1,
+ \end{cases}
+ \qquad
+ a_{i,j}=\pos{-d_i\left(\frac{A_{i,j}}{p_i^0}-1\right)}.
+ \label{eq:adverse}
+\end{equation}
+The reference maximum adverse excursion and binary risk label are
+\begin{equation}
+ \MAE_i^{\mathrm{ref}}=\max_{1\leq j\leq h}a_{i,j},
+ \qquad
+ y_i^{\mathrm{ref}}=\ind\!\left[\MAE_i^{\mathrm{ref}}\geq\delta\right].
+ \label{eq:reference-label}
+\end{equation}
+Thus a positive label means that an unchanged position would encounter the chosen gross adverse-movement boundary within its horizon. This label records neither final profitability nor a probability of liquidation. Its definition also does not depend on which model later accepts the proposal.
+
+The reference path continues to its original horizon when a risk policy rejects or closes a trade. Otherwise, successful intervention would change the target used to judge whether the original warning was justified. Such reference outcomes are available in historical replay because the subsequent market path is recorded, subject to the price-taking assumption in Section~\ref{sec:replay}. During a sequential experiment, however, an outcome enters the learning or reflection store only after its full horizon has elapsed. A record requiring a later execution outcome also waits for that fill. An early simulated exit does not make future observations available early.
+
+\subsection{Candidate feature engineering}
+\label{sec:features}
+
+We retain the six feature groups developed for the project and make their construction explicit below. They provide a compact collection of hypotheses about the information relevant to a trade's subsequent adverse movement. Their usefulness will be tested by feature-group experiments, with selection confined to past training and validation periods. Table~\ref{tab:features} lists the 25 candidate definitions. One exact duplicate is removed before the initial model is fitted, leaving 24 market variables before missingness indicators and trade-state covariates are appended.
+
+\begin{table}[htbp]
+ \centering
+ \small
+ \renewcommand{\arraystretch}{1.12}
+ \caption{Candidate market variables. Counts describe the definitions retained
+ for inspection; the taker-buy ratio and current signed imbalance contain
+ exactly the same information.}
+ \label{tab:features}
+ \begin{tabularx}{\linewidth}{@{}p{0.20\linewidth}cY@{}}
+ \toprule
+ Group & Count & Candidate definitions \\
+ \midrule
+ Returns and momentum & 6 & Log returns over 1, 3, 6 and 12 bars; distance
+ from the six-bar EMA; normalised six-to-24-bar EMA spread. \\
+ Candle structure & 5 & Normalised range, signed body, upper wick,
+ lower wick and closing location. \\
+ Volatility & 5 & Normalised true range, 12-bar average true range and
+ return standard deviations over 6, 12 and 72 bars. \\
+ Market activity & 4 & Log quote volume, log trade count, mean trade value
+ and a trailing-volume standardised score. \\
+ Taker-flow proxies & 3 & Taker-buy proportion, current signed imbalance
+ and mean signed imbalance over 12 bars. \\
+ Time of day & 2 & Sine and cosine of fractional UTC hour. \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\paragraph{Returns and momentum.}
+For $\ell\in\{1,3,6,12\}$, the logarithmic return is
+$r_k^{(\ell)}=\log(C_k/C_{k-\ell})$.
+These windows cover five minutes to one hour. For an EMA span $w$, use
+$\alpha_w=2/(w+1)$ and
+\begin{equation}
+ \EMA_{w,k}=\alpha_w C_k+(1-\alpha_w)\EMA_{w,k-1},
+ \qquad
+ e_k=\frac{C_k}{\EMA_{6,k}}-1,
+ \qquad
+ s_k=\frac{\EMA_{6,k}}{\EMA_{24,k}}-1.
+ \label{eq:ema}
+\end{equation}
+The normalised distance $e_k$ replaces the raw EMA level in the earlier feature list, avoiding a direct dependence on the nominal price scale. EMA states are initialised using past observations, with the warm-up convention fixed in the implementation.
+
+\paragraph{Candle structure.}
+The five geometric descriptors are
+\begin{align}
+ c_k^{\mathrm{range}}&=\frac{H_k-L_k}{O_k}, &
+ c_k^{\mathrm{body}}&=\frac{C_k-O_k}{O_k}, &
+ c_k^{\mathrm{location}}&=\frac{C_k-L_k}{H_k-L_k}, \label{eq:candle-one}\\
+ c_k^{\mathrm{upper}}&=\frac{H_k-\max(O_k,C_k)}{O_k}, &
+ c_k^{\mathrm{lower}}&=\frac{\min(O_k,C_k)-L_k}{O_k}. &&
+ \label{eq:candle-two}
+\end{align}
+They describe observed geometry. An interpretation such as buying pressure or price rejection would require evidence beyond the shape of the candle and is not assigned as a label.
+
+\paragraph{Volatility.}
+Let the unnormalised true range be
+$\TR_k=\max\{H_k-L_k,|H_k-C_{k-1}|,|L_k-C_{k-1}|\}$.
+The two range variables are $\TR_k/C_k$ and
+\begin{equation}
+ \ATR_{12,k}^{\mathrm{norm}}=\frac{1}{12C_k}\sum_{j=0}^{11}\TR_{k-j}.
+ \label{eq:atr}
+\end{equation}
+Equation~\eqref{eq:atr} specifies a simple rolling average, removing any
+ambiguity about the smoothing convention. For $w\in\{6,12,72\}$, define
+\begin{equation}
+ \bar r_k^{(w)}=\frac{1}{w}\sum_{j=0}^{w-1}r_{k-j}^{(1)},
+ \qquad
+ \sigma_k^{(w)}=
+ \sqrt{\frac{1}{w-1}\sum_{j=0}^{w-1}
+ \left(r_{k-j}^{(1)}-\bar r_k^{(w)}\right)^2}.
+ \label{eq:volatility}
+\end{equation}
+These are rolling return standard deviations over 30 minutes, one hour and six hours. Corsi's multi-horizon construction motivates investigating several scales, although neither these windows nor this estimator is claimed to reproduce the HAR-RV model \citep{corsi2009}.
+
+\paragraph{Market activity.}
+The first three activity features are $\widetilde Q_k=\log(1+Q_k)$,
+$\widetilde N_k=\log(1+N_k)$ and $Q_k/N_k$, with quote amounts expressed in a
+fixed USDT unit. To compare current activity with preceding activity, let
+$\mu^Q_{k,-}$ and $s^Q_{k,-}$ be the mean and sample standard deviation of
+$\{\widetilde Q_{k-12},\ldots,\widetilde Q_{k-1}\}$. The fourth feature is
+\begin{equation}
+ z_k^Q=\frac{\widetilde Q_k-\mu^Q_{k,-}}{s^Q_{k,-}}.
+ \label{eq:volume-score}
+\end{equation}
+The baseline window excludes the current bar; the current volume itself is available because decisions occur after that bar closes.
+
+\paragraph{Taker-flow proxies and time.}
+The candidate taker-buy proportion and signed imbalance are
+\begin{equation}
+ \rho_k=\frac{B_k}{V_k},
+ \qquad I_k=2\rho_k-1,
+ \qquad \bar I_k^{(12)}=\frac{1}{12}\sum_{j=0}^{11}I_{k-j}.
+ \label{eq:taker-flow}
+\end{equation}
+Since $I_k$ is an affine transformation of $\rho_k$, the initial fitted models retain $I_k$ and $\bar I_k^{(12)}$ and omit $\rho_k$. These variables summarise executed taker activity; they cannot recover the limit-order submissions or cancellations used in order-book imbalance measures \citep{cont2014}. For fractional UTC hour $u_k\in[0,24)$, we use $\sin(2\pi u_k/24)$ and $\cos(2\pi u_k/24)$. This encoding lets adjacent times around midnight remain close. Empirical cryptocurrency periodicity motivates its inclusion as a candidate \citep{hansen2024}.
+
+\paragraph{Preprocessing and the granular-data extension.} Prices must be positive and satisfy the kline high--low constraints. We audit duplicates, timestamp units, missing intervals and volume consistency separately for each instrument. Rolling features do not bridge an unrecorded interval. Rows lacking the required history are excluded. Zero candle range, volume, trade count or baseline variance makes the corresponding ratio undefined; the pipeline records this condition and uses training-fitted imputation with a missingness indicator. Scaling and any clipping parameters are also fitted without later-period data, following the leakage concerns described by \citet{kapoor2023}.
+
+Aggregate trades are an extension after the kline pipeline is established. They can describe within-bar concentration of executed volume and variation in transaction sizes beyond the bar totals. We will predefine a small additional group, using the same decision timestamps and market periods as the kline-only comparison. We will not infer order-book depth or trader leverage from these records. Exact definitions will depend on the fields and coverage confirmed by the audit in Section~\ref{sec:market-data}.
+
+\subsection{Prediction tasks and controlled outcomes}
+\label{sec:controlled-outcomes}
+Let $\phi_k$ be the available market feature vector. For each registered $(h,\delta)$ configuration, the entry model estimates
+\begin{equation}
+ \hat p_i=f_\theta(\phi_{k_i},d_i)
+ \approx \Pr(y_i^{\mathrm{ref}}=1\mid\phi_{k_i},d_i).
+ \label{eq:entry-model}
+\end{equation}
+Monitoring needs information about a position that has already moved. For $1\leq j<h$, let $\xi_{i,j}$ contain the current closed-bar features, direction, elapsed and remaining time, reference return so far and reference adverse excursion so far. Among prefixes that have not yet crossed $\delta$, define
+\begin{equation}
+ b_{i,j}=\ind\!\left[\max_{j<\ell\leq h}a_{i,\ell}\geq\delta\right],
+ \qquad
+ \hat p_{i,j}^{\mathrm{rem}}=g_\psi(\xi_{i,j}).
+ \label{eq:continuation}
+\end{equation}
+The continuation model is trained on position prefixes and their remaining horizons, since an entry-only estimate need not remain valid as a position ages. After a reference breach has already occurred, the event is supplied as an observed flag and no continuation probability is interpreted for that prefix. Both predictors refer to the unchanged reference position; the monitor also receives the remaining quantity and the actual loss account.
+
+Reducing quantity changes monetary exposure but leaves the underlying price path and Equation~\eqref{eq:reference-label} unchanged. We therefore evaluate control using realised plus unrealised profit and loss, including declared costs. Write $N_0$ for initial notional, $q_i^0$ for initial quantity and $p_i^{\mathrm{fill}}$ for the simulated entry fill. If fraction $v_m$ of the initial quantity is closed at price $e_m$, let $u_i(t)=1-\sum_{m\leq t}v_m$ be the remaining fraction. For policy $\pi$,
+\begin{equation}
+ \Pi_i^\pi(t)=d_iq_i^0\left[
+ \sum_{m\leq t}v_m(e_m-p_i^{\mathrm{fill}})
+ +u_i(t)(P_t-p_i^{\mathrm{fill}})\right]-\mathcal C_i(t),
+ \quad N_0=q_i^0p_i^{\mathrm{fill}},
+ \label{eq:pnl}
+\end{equation}
+where $P_t$ is the observed marking price and $\mathcal C_i(t)$ records execution fees, slippage charges if not already represented in fills and any included funding cash flows. No cost is counted twice. The controlled maximum loss is
+\begin{equation}
+ \ML_i^\pi=\max_t\pos{-\Pi_i^\pi(t)/N_0}.
+ \label{eq:controlled-loss}
+\end{equation}
+Let $\beta>0$ be the policy's net loss budget as a fraction of $N_0$. The budget $\beta N_0$ remains fixed after a quantity reduction. The initial configuration may set $\beta=\delta$, but the quantities retain different meanings: $\delta$ defines a gross reference-price event and $\beta$ constrains the cost-adjusted position account. Gross reference events and net controlled losses are reported separately.

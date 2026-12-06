@@ -1,0 +1,26 @@
+kind,terminal,n,accounts,size_musd
+collateral deposit only,executed,18469,3434,0.0
+collateral deposit only,cancelled,63,34,0.0
+collateral deposit only,created only,5,2,0.0
+collateral withdrawal only,executed,28548,3071,0.0
+collateral withdrawal only,cancelled,5447,1459,0.0
+collateral withdrawal only,created only,1,1,0.0
+limit decrease (take profit),cancelled,50320,7206,7554.2
+limit decrease (take profit),executed,21195,5077,1497.8
+limit decrease (take profit),created only,2800,2188,174.4
+limit increase,executed,48015,6389,2304.9
+limit increase,cancelled,39432,6283,2977.2
+limit increase,created only,405,222,12.7
+limit increase,frozen only,4,4,0.0
+liquidation,executed,53551,17931,3245.4
+market decrease,executed,318329,89052,20952.1
+market decrease,cancelled,6709,3444,2.782763621434463e+27
+market decrease,created only,27,21,0.2
+market increase,executed,526002,101224,28259.5
+market increase,cancelled,6328,2383,717.3
+market increase,created only,29,12,0.0
+stop-loss decrease,executed,54035,6463,4812.9
+stop-loss decrease,cancelled,37922,5516,5130.8
+stop-loss decrease,created only,1220,1031,65.5
+stop-loss decrease,frozen only,12,10,0.0
+swap,cancelled,13,3,0.0

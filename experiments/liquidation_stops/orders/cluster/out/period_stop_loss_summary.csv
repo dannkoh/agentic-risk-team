@@ -1,0 +1,5 @@
+terminal,n,accounts,mean_hours_to_cancel,median_hours_to_cancel
+executed,31025,3297,,
+cancelled,20303,2972,35.2,2.53
+created only,550,467,,
+frozen only,4,3,,

@@ -1,0 +1,36 @@
+P1 non-dust pairs: 22,496 (6,467 traders)
+      < -30%: pairs   507  collateral next/prev 1.36 [1.15, 1.66]  vs ref 1.26 [1.07, 1.53]
+   -30..-10%: pairs   919  collateral next/prev 0.71 [0.65, 0.79]  vs ref 0.66 [0.60, 0.73]
+    -10..-3%: pairs  2397  collateral next/prev 0.77 [0.73, 0.81]  vs ref 0.71 [0.67, 0.76]
+      -3..0%: pairs  8944  collateral next/prev 1.09 [1.05, 1.11]  vs ref 1.00 [0.95, 1.05]
+      0..+3%: pairs  6107  collateral next/prev 1.08 [1.05, 1.11]  vs ref 1.00 [1.00, 1.00]
+    +3..+10%: pairs  2223  collateral next/prev 1.06 [1.01, 1.10]  vs ref 0.98 [0.92, 1.02]
+      > +10%: pairs  1399  collateral next/prev 1.43 [1.32, 1.54]  vs ref 1.32 [1.22, 1.44]
+P1b non-dust triplets (collateral, step-adjusted, vs 0..+3%): 15,998
+      < -30%: n   222  0.80 [0.61, 1.01]
+   -30..-10%: n   544  0.67 [0.58, 0.74]
+    -10..-3%: n  1620  0.74 [0.69, 0.79]
+      -3..0%: n  6576  0.94 [0.89, 0.98]
+    +3..+10%: n  1480  1.02 [0.97, 1.09]
+      > +10%: n   815  1.39 [1.28, 1.50]
+P1b non-dust triplets (leverage, step-adjusted, vs 0..+3%): 15,998
+      < -30%: n   222  1.14 [1.04, 1.25]
+   -30..-10%: n   544  1.10 [1.04, 1.17]
+    -10..-3%: n  1620  1.02 [0.98, 1.06]
+      -3..0%: n  6576  0.95 [0.93, 0.97]
+    +3..+10%: n  1480  1.11 [1.07, 1.15]
+      > +10%: n   815  1.08 [1.03, 1.13]
+P2 non-dust single-decision sample with a non-dust previous episode: 9,910 episodes, 4,733 traders
+         bad -> reached : exposed/controls in cells 1253/1506  MH 9.8% vs 7.8%  RD +2.0 [-0.6, +4.7]  RR 1.26 [0.93, 1.70]
+         bad -> liq     : exposed/controls in cells 1253/1506  MH 31.2% vs 18.1%  RD +13.1 [+9.0, +15.8]  RR 1.72 [1.44, 1.94]
+  reach_prev -> reached : exposed/controls in cells 693/1083  MH 12.5% vs 8.5%  RD +4.0 [+0.8, +8.0]  RR 1.47 [1.07, 2.11]
+  reach_prev -> liq     : exposed/controls in cells 693/1083  MH 22.7% vs 19.1%  RD +3.6 [-0.5, +7.0]  RR 1.19 [0.97, 1.40]
+    liq_prev -> reached : exposed/controls in cells 922/1131  MH 6.8% vs 6.9%  RD -0.1 [-3.3, +2.3]  RR 0.99 [0.59, 1.38]
+    liq_prev -> liq     : exposed/controls in cells 922/1131  MH 42.2% vs 22.9%  RD +19.3 [+13.9, +22.4]  RR 1.84 [1.55, 2.09]
+P2b on non-dust sequences (previous = previous non-dust episode): observed MH RD, null mean, order-dependent, p
+         bad -> reached : +0.8  null +2.6 [+1.2, +4.2]  order-dependent -1.7  p 0.020  trait share 316%
+         bad -> liq     : +13.2  null +11.3 [+9.4, +13.0]  order-dependent +1.9  p 0.045  trait share 85%
+  reach_prev -> reached : +3.0  null +3.9 [+2.2, +6.0]  order-dependent -0.9  p 0.303  trait share 131%
+  reach_prev -> liq     : +3.8  null +3.6 [+1.3, +5.7]  order-dependent +0.3  p 0.786  trait share 93%
+    liq_prev -> reached : -1.1  null +0.3 [-1.2, +2.0]  order-dependent -1.4  p 0.100  trait share -31%
+    liq_prev -> liq     : +18.5  null +15.0 [+12.7, +17.4]  order-dependent +3.5  p 0.005  trait share 81%

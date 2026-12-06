@@ -1,0 +1,51 @@
+# Python and editor files
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credentials and local settings. Copy .env.example to .env for the language-model monitor.
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+credentials.*
+*.pem
+*.key
+auth.json
+.local/
+.claude/
+
+# Data, models and run outputs stay outside source control. DATA_ROOT defaults to data/,
+# and each experiment writes its large intermediate files to its own work/ folder.
+/data/
+/logs/*
+!/logs/.gitkeep
+work/
+*.parquet
+*.pkl
+*.npz
+*.npy
+*.jsonl
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.err
+*.done
+*.zip
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Large tables that the split-scores scripts rebuild
+/experiments/midterm_followups/split_scores/out_table.json
+/experiments/midterm_followups/split_scores/scores_long.csv
+/experiments/midterm_followups/split_scores/verify/scores_check.csv

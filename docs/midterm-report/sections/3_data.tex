@@ -1,0 +1,279 @@
+% ===== Pre-condense version (23 Oct 2026), commented out =====
+% \section{Data}
+% \label{sec:data}
+% 
+% \subsection{Market data}
+% \label{sec:market_data}
+% 
+% Prices are the one-minute candles of the BTCUSDT and ETHUSDT USDT-margined perpetual futures on Binance \citep{binancepublicdata}. They run from 1~January 2021 to 31~August 2026, 2,979,360 candles per instrument. Each candle records open, high, low and close prices, base and quote volume, trade count and taker-buy volume. Both series are validated minute by minute. Rather than filling or dropping a candle, the extraction fails on any missing, duplicated, out-of-order or internally inconsistent candle. Neither published series contains one, so none is imputed or interpolated. All timestamps are in UTC. A candle is identified by its opening timestamp and becomes usable only after it has closed. Anything decided during bar $t$ therefore sees bars up to $t$ and is filled at the open of bar $t+1$. Binance's funding settlements for both contracts are read with the candles. The market features computed from the candles are the market state $m_t$ of Section~\ref{sec:pf_task} and are listed in Appendix~\ref{app:features}.
+% 
+% \subsection{Order histories and account replay}
+% \label{sec:orders}
+% 
+% The proposals are the public order histories of GMX, a decentralised perpetual exchange on Arbitrum \citep{gmxdocs}. GMX~V1 (2021--2023) records position changes as vault events, and GMX~V2 (from 2023) records them as position changes in its markets. We read both. A trader is one wallet. The BTC and ETH histories of 232,338 traders contain 2,072,029 accepted risk-increasing orders. The risk-increasing orders placed by one trader in one minute form one \emph{decision}; there are 1,996,099 decisions. A trader's history is divided into \emph{episodes}. An episode starts with a risk-increasing order and ends once the trader has held no position and placed no order for 24 hours, or after 30 days without an order. The histories form 530,985 episodes.
+% 
+% The replay engine applies one set of accounting rules to every history. An order is filled at the open of the first minute after it appears on chain, with a commission of 5 basis points and no slippage. Funding is applied to every held position at Binance's settlement times, and every held position is marked at every minute. These charges apply to the equity of the replayed account. The collateral behind each position is valued by the venue's own charges in the ledger of Section~\ref{sec:ledger}. The chain does not reveal a wallet's balance. The diagnosis of Section~\ref{sec:diagnosis} therefore assigns each episode a \emph{declared capital}, the trader's typical position size. It is the median, over the trader's episodes that ended in the previous 30 days, of the largest position held in each. When there are none, it is the size of the episode's first order. Every harm measure in this report instead uses the collateral the trader posted on each position, which the chain does record. The declared capital enters only that diagnosis.
+% 
+% \subsection{The collateral ledger}
+% \label{sec:ledger}
+% 
+% Every GMX position is margined in isolation, and every record of a position change carries the position's collateral before and after the change. GMX~V1 stores collateral in USD, fixed at deposit. GMX~V2 stores a token amount, which we value at the collateral token's execution price recorded in the same event. Between records, a non-stable collateral token (WETH, wstETH, WBTC, tBTC) is moved with the Binance price of its underlying. From these records we keep a ledger for each position from its opening order to its full close or liquidation.
+% 
+% The ledger has two sides, wallet in and wallet out. \emph{Wallet in} is the money the trader put into the position: the input of every increase, before the fees the venue deducts from it, plus any top-up made between records. A top-up is revealed by a gap between a record's collateral before the change and the previous record's collateral after it. \emph{Wallet out} is what the trader got back. At each reduction it is the collateral released plus realised profit and loss, less charges, floored at zero, together with any withdrawal revealed in the same way. A V1 liquidation returns nothing. A V2 liquidation is taken to return the remainder after the venue's charges. The collateral \emph{destroyed} on a position is $\max(0,\ \text{wallet in}-\text{wallet out})$. An episode's harm is the sum over its positions, since a loss on one position is not offset by a gain on another. The \emph{posted collateral} of an episode is the sum of wallet in over its positions. Its \emph{committed collateral} $K$ is the running peak, over the episode's records, of wallet in less wallet out: the least bankroll the trader needed. In the development period (July to December 2024, Section~\ref{sec:periods}), traders posted \$872.5M and destroyed \$85.4M [71.9, 98.0] of it, 9.8\%. That figure sums each losing position's loss; netted against gains on the same episode's other positions it is \$60.1M, and it would be \$89.6M if the remainder a V2 liquidation leaves were lost rather than returned. Of the collateral destroyed, 29.2\% was on positions the venue liquidated, and 18.6\% of episodes contain a liquidation. Intervals here and throughout are 95\% bootstrap intervals that resample whole traders, with each trader counted as at most ten episodes.
+% 
+% The replay engine re-simulates liquidations rather than replaying the venue's recorded ones, because a policy changes the positions traders hold. Every position is liquidated from its own state, so a policy that shrinks a position can avoid a liquidation. Each record leaves the position in a state: size $S_\ell$, average entry $E_\ell$ and collateral $C_\ell$. From that state, every later minute is marked with the remaining collateral $R_{\ell,t}$ of Equation~\eqref{eq:remaining}. This is the collateral, plus profit and loss at the Binance price, less the closing fee and the borrowing and funding accrued since the record. A position the team closes under a policy is valued in the same way at the minute of the close. The closing fee is 7 basis points of size on V2 and 10 on V1. The holding-cost rates are calibrated from the charges GMX itself settled at every record. On V1 the rate is the cumulative funding rate each record carries. On V2 it is a per-market, per-side hourly rate fitted to the borrowing and funding fees settled over the interval since the position's previous record. Its in-sample rank correlation with the settled charges is 0.92; longs pay about 10 basis points of size a day, shorts about 1. A V2 position is liquidated at the first minute at which the remaining collateral is at most $\max(0.5\%\,S_\ell,\ \$1)$ (Equation~\eqref{eq:liquidation}), tested at the minute's adverse extreme. The records do not state the minimum collateral factor, so it is read from the venue's own liquidations: at the 19,344 V2 liquidations, remaining collateral over size has median 0.46\% and quartiles 0.40--0.49\%. The \$1 floor is the protocol's minimum collateral. A V1 position follows V1's rule and is liquidated once its collateral less loss and margin fees falls below \$5.
+% 
+% The re-simulation is validated against the venue's own record on the development period. The acceptance gate, 70\% of recorded liquidations reproduced within 60 minutes, was fixed before the reproduction rates were known. Of the 19,595 liquidations GMX recorded in the period on positions the ledger tracks, 72.0\% are reproduced within 5 minutes of the recorded minute and 86.7\% [86.2, 87.3] within 60 minutes. The simulation also liquidates 2.43\% of the positions the venue did not liquidate. Two fifths of these fire within five minutes of the trader's own close, consistent with a trader or a stop-loss closing at the liquidation price. The residual error grows with the time since the position's last record. It comes from the holding costs and from the difference between Binance's price and the venue's oracle over long holds. Top-ups made between records are revealed in full at the next record, so the ledger misses none of them, but on V2 their timing within the interval is unknown.
+% 
+% \subsection{Periods}
+% \label{sec:periods}
+% 
+% Decisions are divided by the start of their episode into four chronological periods (Table~\ref{tab:periods}). No outcome path crosses a period boundary. Model selection, early stopping and calibration use only the validation period. The sealed period is reserved for one final scoring, and no label statistic is computed on it before then. Preprocessing fitted on the training period is kept fixed when later periods are evaluated, which addresses leakage through both labels and model selection \citep{kapoor2023}. Every result in this report is on the development period. Its 53,701 episodes that start and end inside the period, from 29,672 traders, are the episodes replayed under each policy. The collateral ledger of Section~\ref{sec:ledger} exists for this period only, so the liquidation-probability model of this report is trained and tested inside it by time (Section~\ref{sec:protocol}). Training on the full training period, with the ledger extended to it, is remaining work (Section~\ref{sec:feasibility}).
+% 
+% \begin{table}[t]
+%  \centering
+%  \small
+%  \caption{Chronological periods by episode start. Traders are those with at least one decision in the period, so a trader active in several periods is counted in each. The decision counts are those of the earlier mandate's pipeline (Section~\ref{sec:diagnosis}): they exclude the 15.4\% of decisions made on a declared account already past that mandate's line, and the decisions that left no net position. The development period's replay uses the 53,701 episodes of 29,672 traders that start and end inside it.}
+%  \label{tab:periods}
+%  \begin{tabular}{@{}llrrl@{}}
+%  \toprule
+%  Period & Dates & Decisions & Traders & Use \\
+%  \midrule
+%  Training & Jan 2021 -- Dec 2023 & 903,100 & 162,706 & Parameter fitting (remaining work) \\
+%  Validation & Jan -- Jun 2024 & 173,100 & 36,127 & Model selection and calibration \\
+%  Development test & Jul -- Dec 2024 & 176,144 & 30,188 & Every result in this report \\
+%  Sealed test & Jan 2025 -- Aug 2026 & 436,708 & 23,036 & One final scoring \\
+%  \bottomrule
+%  \end{tabular}
+% \end{table}
+% ===== Condensed version (23 Oct 2026) =====
+% ===== v2 text (23 Oct 2026), commented out =====
+%
+% \section{Data and the Collateral Ledger}
+% \label{sec:data}
+%
+% \subsection{Orders, episodes and periods}
+% \label{sec:orders}
+% \label{sec:market_data}
+% \label{sec:periods}
+%
+% Prices are the one-minute candles of the BTCUSDT and ETHUSDT perpetual futures on Binance from January 2021 to August 2026, validated minute by minute and used without imputation \citep{binancepublicdata}. A candle becomes usable only once it has closed, so a decision taken during bar $t$ is filled at the open of bar $t+1$. The orders are the public histories of GMX~V1 (2021--2023) and GMX~V2 (from 2023) on Arbitrum \citep{gmxdocs}, in which the BTC and ETH positions of 232,338 wallets carry 2,072,029 accepted risk-increasing orders, or \emph{increase orders} for short. We identify a trader with a wallet and call the increase orders that one trader places within a minute a \emph{decision}, which gives 1,996,099 decisions. An \emph{episode} begins with an increase order and ends after 24 hours without a position or an order, or after 30 days without an order, and the histories form 530,985 episodes.
+%
+% Episodes are assigned by their start to a training period (2021--2023), a validation period (January to June 2024), a development period (July to December 2024) and a sealed period (January 2025 to August 2026) that is scored once at the end, with the counts for each period in Appendix~\ref{app:ledger}. The collateral ledger so far covers only the development period, so every model and replay result in this report comes from its 53,701 episodes of 29,672 traders that start and end inside it, with the model trained on the episodes that start in July to September and tested on those that start in October to December (Section~\ref{sec:protocol}).
+%
+% \subsection{The collateral ledger and the liquidation engine}
+% \label{sec:ledger}
+%
+% GMX margins every position in isolation and records the position's collateral before and after every change, so each position can be followed from its opening order to its full close or liquidation. We say that the \emph{wallet in} of a position is the money the trader put into it, including top-ups revealed between records, and that its \emph{wallet out} is what the trader received back from reductions and withdrawals after charges. The collateral \emph{destroyed} on the position is then $\max(0,\ \text{wallet in}-\text{wallet out})$, and an episode's harm is the sum over its positions, so a loss on one position is never offset by a gain on another. Totals and replay rates count each trader as at most ten episodes, and the model of Section~\ref{sec:model_results} counts each trader as at most ten decisions, so that a few very active traders do not dominate. From here on, two numbers in square brackets after an estimate give its 95\% bootstrap interval, obtained by resampling whole traders unless stated otherwise. On that basis traders posted \$872.5M in the development period and destroyed \$85.4M [71.9, 98.0] of it, or 9.8\%, and 29.2\% of the collateral destroyed was on positions the venue liquidated.
+%
+% The chain records what happened to each position as traded, but a policy that refuses or shrinks an order leaves behind a position the trader never held, and only a simulation can say when the venue would have liquidated it, which is what the liquidation engine provides. From the position's state after each recorded change it computes the remaining collateral at every minute on Binance prices (Equation~\eqref{eq:remaining}), with closing fees and borrowing and funding rates calibrated to the charges GMX itself settled, and it declares a liquidation at the first minute at which GMX's rule would fire. We validated it on the history as traded, where nothing is changed and the venue's own liquidations are known. An exact match is not possible, because GMX liquidates on its own oracle price, which differs slightly from Binance's, and because our holding costs are estimates, so we counted a recorded liquidation as reproduced when the engine liquidates the same position within an hour of it, a short window next to the 24-hour horizon of our label, and fixed before running the comparison that at least 70\% should be reproduced. The engine reproduces 86.7\% [86.2, 87.3] of the 19,595 liquidations GMX recorded in the period within an hour, and 72.0\% within five minutes. It also liquidates 2.43\% of the positions the venue left open, so that 77.0\% of the liquidations it declares match a recorded one within the hour, and two fifths of these false liquidations fall within five minutes of the trader's own close, which is what a trader or a stop-loss order closing at the liquidation price would produce (Appendix~\ref{app:ledger}).
+% ===== v3 text (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026), commented out =====
+%
+% \section{Data and measurement}
+% \label{sec:data}
+%
+% \subsection{Orders, episodes and periods}
+% \label{sec:orders}
+% \label{sec:market_data}
+% \label{sec:periods}
+%
+% Prices are the one-minute candles, or bars, of the BTCUSDT and ETHUSDT perpetual futures on Binance, validated minute by minute and used without imputation \citep{binancepublicdata}. A bar becomes usable only once it has closed, so an order placed during bar $t$ is filled at the open of bar $t+1$. The orders come from the public histories of GMX on the Arbitrum blockchain, in its first version (GMX~V1, 2021 to 2023) and its second (GMX~V2, from 2023) \citep{gmxdocs}. We identify a trader with a wallet and call every accepted order that opens or enlarges a BTC or ETH position an \emph{increase order}. The increase orders that one trader places within one minute form a \emph{decision}. Each trader's history is cut into \emph{episodes}, which begin with an increase order and end after 24 hours with no position and no order or after 30 days with no order (Table~\ref{tab:data} gives the counts).
+%
+% Episodes are assigned by their start to a training period, a validation period, the \emph{development half-year} (July to December 2024) and a \emph{sealed period} that is scored once at the end of the project. This report uses only the development half-year, because the collateral ledger so far covers it alone, and the training and validation periods stay unused until the ledger is extended to them. The liquidation model is fitted on decisions in episodes that start in the \emph{fitting quarter} (July to September 2024) and scored on decisions in episodes that start in the \emph{scoring quarter} (October to December 2024). Every replay uses the episodes that start and end inside the period it covers. The trader history that the models read comes only from the trader's earlier episodes in the half-year, so it starts cold on 1 July 2024.
+%
+% \begin{table}[t]
+%  \centering
+%  \footnotesize
+%  \caption{Data and measurement for BTC and ETH on GMX. Rates and totals weight each trader as at most ten episodes or ten decisions, and brackets give 95\% trader intervals. The simulator is checked on the no-intervention replay of the development half-year.}
+%  \label{tab:data}
+%  \begin{minipage}[t]{0.485\linewidth}
+%  \centering
+%  \begin{tabular}{@{}lr@{}}
+%  \toprule
+%  \multicolumn{2}{@{}l}{\emph{Full histories, January 2021 to August 2026}} \\
+%  Traders (wallets) & 232,338 \\
+%  Increase orders & 2,072,029 \\
+%  Decisions & 1,996,099 \\
+%  Episodes & 530,985 \\
+%  Median leverage of an order before 2025 & 18$\times$ \\
+%  Orders at 10$\times$ or more before 2025 & two thirds \\
+%  \midrule
+%  \multicolumn{2}{@{}l}{\emph{Periods by episode start}} \\
+%  Training, 2021 to 2023 & unused \\
+%  Validation, January to June 2024 & unused \\
+%  Development, July to December 2024 & this report \\
+%  Sealed, January 2025 to August 2026 & final report \\
+%  \midrule
+%  \multicolumn{2}{@{}l}{\emph{Development half-year}} \\
+%  Episodes that start and end inside it & 53,701 \\
+%  Traders with such an episode & 29,672 \\
+%  Fitting quarter, traders & 23,344 \\
+%  \quad decisions & 50,434 \\
+%  \quad liquidated within 24 hours & 8.0\% \\
+%  Scoring quarter, episodes & 19,421 \\
+%  \quad traders & 9,176 \\
+%  \quad decisions & 35,056 \\
+%  \quad liquidated within 24 hours & 12.4\% \\
+%  \quad with no trader history & 37\% \\
+%  \bottomrule
+%  \end{tabular}
+%  \end{minipage}\hfill
+%  \begin{minipage}[t]{0.485\linewidth}
+%  \centering
+%  \begin{tabular}{@{}lr@{}}
+%  \toprule
+%  \multicolumn{2}{@{}l}{\emph{Collateral ledger, development half-year}} \\
+%  Posted collateral & \$872.5M \\
+%  Collateral lost & \$85.4M [71.9, 98.0] \\
+%  \quad share of posted collateral & 9.8\% \\
+%  \quad netted within the episode & \$60.1M \\
+%  \quad with the V2 remainder counted lost & \$89.6M \\
+%  \quad share on positions GMX liquidated & 29.2\% \\
+%  Episodes with a liquidation & 18.6\% \\
+%  \midrule
+%  \multicolumn{2}{@{}l}{\emph{Simulator against GMX's record}} \\
+%  Liquidations GMX recorded & 19,595 \\
+%  Reproduced within 60 minutes & 86.7\% [86.2, 87.3] \\
+%  \quad bar fixed in advance & 70\% \\
+%  Reproduced within 5 minutes & 72.0\% \\
+%  Fired more than an hour early & 11.4\% \\
+%  Fired over an hour late or never & 1.9\% \\
+%  Liquidated though GMX left open & 2.43\% \\
+%  Declared liquidations that match & 77.0\% \\
+%  No-intervention replay, liquidations & 0.41 per episode \\
+%  \quad collateral lost & \$83.0M \\
+%  \midrule
+%  \multicolumn{2}{@{}l}{\emph{Maintenance margin rate $\mu$}} \\
+%  GMX~V2 liquidations read & 19,344 \\
+%  Remaining collateral over size, median & 0.46\% \\
+%  Rate used by the simulator & 0.5\% \\
+%  \bottomrule
+%  \end{tabular}
+%  \end{minipage}
+% \end{table}
+%
+% \subsection{The collateral ledger}
+% \label{sec:ledger}
+%
+% Each position update on chain carries the position's collateral before and after the change, so a position can be followed from its opening order to its full close or liquidation (Appendix~\ref{app:ledger}). The \emph{collateral paid in} to a position is the collateral deposited with every increase order before GMX's fees, together with any top-up, which shows as a gap between the collateral before one update and the collateral after the previous one. The \emph{collateral returned} is what the trader receives after charges at each reduction or withdrawal, and a liquidation returns nothing on GMX~V1 and the remainder after charges on GMX~V2. The \emph{collateral lost} on a position is $\max(0,\ \text{paid in}-\text{returned})$, and an episode's collateral lost is the sum over its positions, so a loss on one position is never offset by a gain on another. Netted against gains on the same episode's other positions the total would be \$60.1M, and counting as lost the remainder that a GMX~V2 liquidation returns would raise it to \$89.6M (Table~\ref{tab:data}). An episode's \emph{posted collateral} is the sum of the collateral paid in to its positions, and its \emph{peak stake} $K$ is the running peak over its position updates of collateral paid in less collateral returned, which is the least bankroll the trader needed.
+%
+% Totals and rates weight each episode so that no trader counts as more than ten episodes, which keeps a few very active traders from dominating them. Two numbers in square brackets after an estimate give its 95\% bootstrap interval from resampling whole traders unless stated otherwise. In the development half-year 18.6\% of episodes contain a liquidation and traders lost 9.8\% of the collateral they posted (Table~\ref{tab:data}). Positions that GMX liquidated carry only 29.2\% of that loss, so most of it goes on positions closed at an ordinary loss, which a policy that only avoids liquidations does not reach.
+%
+% \subsection{The simulator and its validation}
+% \label{sec:simulator}
+%
+% The chain records what happened to each position as traded, but a policy that refuses or shrinks an order leaves a position the trader never held, and only a simulation can say whether and when GMX would have liquidated it. The simulator starts from the state that each position update leaves and marks the position's remaining collateral at every later minute on Binance prices (Equation~\eqref{eq:remaining}). It does so at the minute's adverse extreme and net of GMX's closing fee and of borrowing and funding charges fitted to those GMX itself settled, which they match with an in-sample rank correlation of 0.92 (Appendix~\ref{app:ledger}). The position is liquidated at the first minute at which GMX's rule fires (Equation~\eqref{eq:liquidation}), with the maintenance margin rate read from GMX's own liquidations (Table~\ref{tab:data}).
+%
+% We checked the simulator on the no-intervention replay, in which every recorded order is applied unchanged and GMX's liquidations are known. An exact match is out of reach, because GMX liquidates on its own oracle price, which differs slightly from Binance's, and because the charges are estimates. We therefore counted a recorded liquidation as reproduced when the simulator liquidates the same position within an hour of it, a short window beside the 24-hour horizon of the label, and fixed a bar of 70\% in advance. The simulator reproduces 86.7\% [86.2, 87.3] of GMX's recorded liquidations within the hour and 72.0\% within five minutes, and it fires most of the rest more than an hour early. It also liquidates 2.43\% of the positions GMX left open, often next to the trader's own close at the liquidation price, so 77.0\% of the liquidations it declares match a recorded one (Appendix~\ref{app:ledger}). Because every policy is scored against the no-intervention replay of the same simulator, comparisons between policies share the simulator's error, although under a policy it also judges smaller and resized positions on which it was never checked.
+%
+% \subsection{Why the liquidation is the risk event}
+% \label{sec:why_liquidation}
+% \label{sec:diagnosis}
+%
+% The project proposal set a loss budget of 10\% below the running peak of an account's equity, with the account's capital declared from the trader's typical position size because the chain does not reveal a wallet's balance (Appendix~\ref{app:diagnosis}). The ledger shows that the loss budget measures the wrong quantity, since 13.2\% of the episodes of the development half-year contain a liquidation but never reach it, and these episodes carry 41\% of the collateral GMX liquidated. Leverage is high, with a median of 18$\times$ per increase order before 2025 and two thirds of orders at 10$\times$ or more (Table~\ref{tab:data}). The share of episodes that reach the loss budget also falls as leverage rises while liquidations per episode rise, so the loss budget rates as safest the accounts that lose their stake most often. We therefore take GMX's liquidation as the risk event, since it is the outcome through which leverage turns into the loss of a whole stake and a risk process can act on it by sizing and trimming positions without judging the direction of a trade.
+% ===== v3.2 text (23 Oct 2026) =====
+
+\section{Data and measurement}
+\label{sec:data}
+
+\subsection{Orders, episodes and periods}
+\label{sec:orders}
+\label{sec:market_data}
+\label{sec:periods}
+
+Prices are the one-minute bars of the BTCUSDT and ETHUSDT perpetual futures on Binance, validated minute by minute and used without imputation \citep{binancepublicdata}. A bar becomes usable only once it has closed, so an order placed during bar $t$ is filled at the open of bar $t+1$. The orders come from the public histories of GMX~V1 (2021 to 2023) and GMX~V2 (from 2023) on the Arbitrum blockchain \citep{gmxdocs}. We identify a trader with a wallet and call every accepted order that opens or enlarges a BTC or ETH position an \emph{increase order}. The increase orders that one trader places within one minute form a \emph{decision}. Each trader's history is cut into \emph{episodes}, which begin with an increase order and end after 24 hours with no position and no order, or after 30 days with no order (Table~\ref{tab:data}).
+
+Episodes are assigned by their start to a training period, a validation period, the \emph{development half-year} (July to December 2024) and a \emph{sealed period} that is scored once at the end of the project. This report uses only the development half-year, because the collateral ledger so far covers it alone, and the training and validation periods stay unused until the ledger is extended to them. The liquidation model is fitted on decisions in episodes that start in the \emph{fitting quarter} (July to September 2024) and scored on those in episodes that start in the \emph{scoring quarter} (October to December 2024). Every replay uses the episodes that start and end inside the period it covers. The trader history that the models read comes only from the trader's earlier episodes in the half-year, so it starts cold on 1 July 2024.
+
+\begin{table}[t]
+ \centering
+ \footnotesize
+ \caption{Data and measurement for BTC and ETH on GMX. Rates and totals weight each trader as at most ten episodes or ten decisions, and brackets give 95\% trader intervals. The simulator is checked on the no-intervention replay of the development half-year.}
+ \label{tab:data}
+ \setlength{\tabcolsep}{4pt}
+ \begin{minipage}[t]{0.47\linewidth}
+ \centering
+ \begin{tabular}{@{}lr@{}}
+ \toprule
+ \multicolumn{2}{@{}l}{\emph{Full histories, January 2021 to August 2026}} \\
+ Traders (wallets) & 232,338 \\
+ Increase orders & 2,072,029 \\
+ Decisions & 1,996,099 \\
+ Episodes & 530,985 \\
+ Median leverage of an order before 2025 & 18$\times$ \\
+ Orders at 10$\times$ or more before 2025 & two thirds \\
+ \midrule
+ \multicolumn{2}{@{}l}{\emph{Periods by episode start}} \\
+ Training, 2021 to 2023 & unused \\
+ Validation, January to June 2024 & unused \\
+ Development, July to December 2024 & this report \\
+ Sealed, January 2025 to August 2026 & final report \\
+ \midrule
+ \multicolumn{2}{@{}l}{\emph{Development half-year}} \\
+ Episodes that start and end inside it & 53,701 \\
+ Traders with such an episode & 29,672 \\
+ Fitting quarter, traders & 23,344 \\
+ \quad decisions & 50,434 \\
+ \quad liquidated within 24 hours & 8.0\% \\
+ Scoring quarter, episodes & 19,421 \\
+ \quad traders & 9,176 \\
+ \quad decisions & 35,056 \\
+ \quad liquidated within 24 hours & 12.4\% \\
+ \quad with no trader history & 37\% \\
+ \bottomrule
+ \end{tabular}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{0.51\linewidth}
+ \centering
+ \begin{tabular}{@{}lr@{}}
+ \toprule
+ \multicolumn{2}{@{}l}{\emph{Collateral ledger, development half-year}} \\
+ Posted collateral & \$872.5M \\
+ Collateral lost & \$85.4M [71.9, 98.0] \\
+ \quad share of posted collateral & 9.8\% \\
+ \quad netted within the episode & \$60.1M \\
+ \quad with the V2 remainder counted lost & \$89.6M \\
+ \quad share on positions GMX liquidated & 29.2\% \\
+ Episodes with a liquidation & 18.6\% \\
+ \midrule
+ \multicolumn{2}{@{}l}{\emph{Simulator against GMX's record}} \\
+ Liquidations GMX recorded & 19,595 \\
+ Reproduced within 60 minutes & 86.7\% [86.2, 87.3] \\
+ \quad bar fixed in advance & 70\% \\
+ Reproduced within 5 minutes & 72.0\% \\
+ Fired more than an hour early & 11.4\% \\
+ Fired over an hour late or never & 1.9\% \\
+ Liquidated though GMX left open & 2.43\% \\
+ Declared liquidations that match & 77.0\% \\
+ No-intervention replay, liquidations & 0.41 per episode \\
+ \quad collateral lost & \$83.0M \\
+ \midrule
+ \multicolumn{2}{@{}l}{\emph{Maintenance margin rate $\mu$}} \\
+ GMX~V2 liquidations read & 19,344 \\
+ Remaining collateral over size, median & 0.46\% \\
+ Rate used by the simulator & 0.5\% \\
+ \bottomrule
+ \end{tabular}
+ \end{minipage}
+\end{table}
+
+\subsection{The collateral ledger}
+\label{sec:ledger}
+
+Each position update on chain carries the position's collateral before and after the change, so a position can be followed from its opening order to its full close or liquidation (Appendix~\ref{app:ledger}). The \emph{collateral paid in} to a position is what the trader deposits with each increase order before GMX's fees, together with any top-up, which shows as a gap between the collateral before one update and the collateral after the previous one. The \emph{collateral returned} is what the trader receives after charges at each reduction or withdrawal, and a liquidation returns nothing on GMX~V1 and the remainder after charges on GMX~V2. The \emph{collateral lost} on a position is $\max(0,\ \text{paid in}-\text{returned})$, and an episode's collateral lost is the sum over its positions, so a gain on one position never offsets a loss on another. An episode's \emph{posted collateral} is the sum of the collateral paid in to its positions. Its \emph{peak stake} $K$ is the running peak over its position updates of collateral paid in less collateral returned, which is the least bankroll the trader needed.
+
+Totals and rates count each trader as at most ten episodes, and two numbers in square brackets after an estimate give its 95\% bootstrap interval from resampling whole traders unless stated otherwise. In the development half-year 18.6\% of episodes contain a liquidation and traders lost 9.8\% of the collateral they posted (Table~\ref{tab:data}). Positions that GMX liquidated carry only 29.2\% of that loss, so most of it goes on positions closed at an ordinary loss, which a policy that only avoids liquidations does not reach.
+
+\subsection{The simulator and its validation}
+\label{sec:simulator}
+
+A policy that refuses or shrinks an order leaves a position the trader never held, so only a simulation can say whether and when GMX would have liquidated it. The simulator starts from the state that each position update leaves and marks the remaining collateral at every later minute on Binance prices (Equation~\eqref{eq:remaining}), at the minute's adverse extreme and net of GMX's closing fee and of borrowing and funding charges. These charges are fitted to those GMX itself settled, which they match with an in-sample rank correlation of 0.92 (Appendix~\ref{app:ledger}). The position is liquidated at the first minute at which GMX's rule fires (Equation~\eqref{eq:liquidation}), with the maintenance margin rate read from GMX's own liquidations (Table~\ref{tab:data}).
+
+We checked the simulator on the no-intervention replay, in which every recorded order is applied unchanged and GMX's liquidations are known. An exact match is out of reach, because GMX liquidates on its own oracle price, which differs slightly from Binance's, and because the borrowing and funding charges are estimates. We therefore counted a recorded liquidation as reproduced when the simulator liquidates the same position within an hour of it, a short window beside the 24-hour horizon of the label, and fixed a bar of 70\% in advance. The simulator reproduces 86.7\% [86.2, 87.3] of GMX's 19,595 recorded liquidations within the hour and 72.0\% within five minutes, and it fires most of the rest more than an hour early. It also liquidates 2.43\% of the positions GMX left open, often next to the trader's own close at the liquidation price, so 77.0\% of the liquidations it declares match a recorded one (Appendix~\ref{app:ledger}). Because every policy is scored against the no-intervention replay of the same simulator, comparisons between policies share the simulator's error, although under a policy it also judges smaller and resized positions on which it was never checked.
+
+\subsection{Why the liquidation is the risk event}
+\label{sec:why_liquidation}
+\label{sec:diagnosis}
+
+The project proposal set a loss budget of 10\% below the running peak of an account's equity, with the account's capital declared from the trader's typical position size because the chain does not reveal a wallet's balance. The ledger shows that this loss budget measures the wrong quantity, since 13.2\% of the episodes of the development half-year contain a liquidation but never reach the budget, and these episodes carry 41\% of the collateral GMX liquidated. Leverage is high, with a median of 18$\times$ per increase order before 2025 and two thirds of orders at 10$\times$ or more (Table~\ref{tab:data}). The share of episodes that reach the loss budget falls as leverage rises while liquidations per episode rise, so the loss budget rates as safest the accounts that lose their stake most often (Appendix~\ref{app:diagnosis}). We therefore take GMX's liquidation as the risk event, since it is where leverage turns into the loss of a whole stake and where a risk process can act on it by sizing and trimming positions without judging the direction of a trade.

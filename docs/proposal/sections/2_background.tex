@@ -1,0 +1,20 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+\subsection{Path-dependent risk and learned assessment}
+\label{sec:background-risk}
+
+A risk measure is meaningful only with respect to the loss it describes. Conditional Value-at-Risk, for example, concerns the upper tail of a specified loss distribution \citep{rockafellar2002}. The largest adverse movement during an individual position describes a different object: the path followed before its observation horizon ends. We use this latter quantity to define the initial prediction target, then evaluate the actual loss of the position under each control policy. This distinction becomes important when a monitor changes the position size, as discussed in Section~\ref{sec:controlled-outcomes}.
+
+\citet{kaminski2014} study when a stop-loss overlay can improve the behaviour of an existing investment strategy. Their analysis motivates treating the decision to intervene as an empirical question whose answer depends on the setting. \citet{hwang2023} incorporate a stop-loss condition into labels for learning to trade risky assets. We adopt a related concern with path-aware supervision, but our target is the occurrence of a specified risk event for an externally supplied position. Profitability is recorded separately in the evaluation.
+
+Several established observations motivate the candidate inputs. Corsi's heterogeneous autoregressive model combines volatility information across multiple horizons \citep{corsi2009}. Hansen and colleagues document periodicity in cryptocurrency volatility and liquidity \citep{hansen2024}. These findings give reasons to investigate several look-back windows and cyclical time features; they do not establish that our particular five-minute variables predict future risk. Likewise, the order-flow imbalance studied by \citet{cont2014} uses order-book events. The taker-volume measures available in our kline data are more limited proxies and will be described accordingly.
+
+\subsection{Agentic control and feedback}
+\label{sec:background-agents}
+
+FinCon uses a manager--analyst hierarchy for financial decision-making. Its risk-control mechanism includes within-episode assessment and over-episode reflection that updates investment beliefs during training \citep{yu2024fincon}. TradingAgents assigns specialised roles to analysts, researchers and traders, with risk perspectives informing a final trading decision \citep{xiao2025tradingagents}. These systems provide architectural precedents for the proposed team. Our evaluation fixes the source of proposed trades so that changes in risk control can be examined without also changing the investment strategy.
+
+ReAct provides a general precedent for interleaving model reasoning with tool observations and actions \citep{yao2023react}. Reflexion uses feedback and linguistic memory to influence later attempts without updating the language model's weights \citep{shinn2023reflexion}. The latter distinction matters here: adding a remembered trade to an agent's context and fitting a numerical risk model on another labelled example are different update mechanisms. The proposed feedback experiments in Section~\ref{sec:feedback} keep these mechanisms separate. Neither paper establishes that verbal reflection improves financial risk prediction, which remains a question for our experiments.
+
+The contribution we seek is an independently evaluated risk architecture with a clear boundary between prediction, intervention and retrospective evidence. Every component receives timestamped information from the same replayed market. The comparisons in Section~\ref{sec:baselines} include a numerical monitoring policy with access to the same refreshed estimates, so any benefit attributed to an agent must exceed the benefit of receiving new information alone.

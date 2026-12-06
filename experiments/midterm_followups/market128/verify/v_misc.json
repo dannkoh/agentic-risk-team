@@ -1,0 +1,77 @@
+{
+ "frozen_columns": [
+  "account",
+  "episode",
+  "leg_id",
+  "item",
+  "decision_id",
+  "t_src",
+  "state_matches_row",
+  "frozen_ok",
+  "leg_simulable",
+  "censored",
+  "t_frozen_hl",
+  "t_frozen_open",
+  "engine_agrees",
+  "y_frozen24",
+  "y_frozen24_open",
+  "protocol",
+  "under",
+  "t_next",
+  "next_kind",
+  "inc_before",
+  "dec_before",
+  "liq_record_before",
+  "closed_before",
+  "topup_before",
+  "withdraw_before"
+ ],
+ "frozen_rows": 199850,
+ "rows_rows": 199850,
+ "frozen_key_unique": true,
+ "frozen_t_src_matches": true,
+ "frozen_missing": 0,
+ "frozen_ok_all": true,
+ "prev_train": {
+  "y24": 0.080223715301059,
+  "y_frozen24": 0.19066998896448892
+ },
+ "censored_train": 0,
+ "prev_test": {
+  "y24": 0.12353411086109249,
+  "y_frozen24": 0.26006175843710627
+ },
+ "censored_test": 164,
+ "period_t_src_range": {
+  "test": [
+   "2024-10-01 00:12:13",
+   "2024-12-31 22:04:27"
+  ],
+  "train": [
+   "2024-07-01 00:00:06",
+   "2024-12-28 19:25:27"
+  ]
+ },
+ "period_start_range": {
+  "test": [
+   "2024-10-01 00:13:00",
+   "2024-12-31 21:51:00"
+  ],
+  "train": [
+   "2024-07-01 00:01:00",
+   "2024-09-30 23:51:00"
+  ]
+ },
+ "traders_in_both_periods": 2848,
+ "train_rows_with_t_src_in_Q4": 7463,
+ "test_rows_with_t_src_before_Q4": 0,
+ "timesplit_fit_rows_with_decision_in_September": 7296,
+ "timesplit_sept_rows_on_a_day_also_in_fit_rows": 0.9990588235294118,
+ "timesplit_sept_rows": 34000,
+ "range_shift_spot": {
+  "settled_funding_std_30d": 0.4573530779244932,
+  "log_slope_90d": 0.4474846568718616,
+  "close_1m": 0.3463594941417147,
+  "eth_btc_correlation_30d": 0.3840315231541752
+ }
+}

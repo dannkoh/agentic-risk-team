@@ -1,0 +1,19 @@
+kind,terminal,reason_class,n,accounts
+collateral deposit only,cancelled,other: ,62,34
+collateral deposit only,cancelled,user cancelled,1,1
+collateral withdrawal only,cancelled,other: ,5446,1458
+collateral withdrawal only,cancelled,user cancelled,1,1
+limit decrease (take profit),cancelled,user cancelled,43304,6536
+limit decrease (take profit),cancelled,other: AUTO_CANCEL,6994,1673
+limit decrease (take profit),cancelled,other: ,22,20
+limit increase,cancelled,user cancelled,39083,6214
+limit increase,cancelled,other: ,349,235
+limit increase,frozen only,other: ,4,4
+market decrease,cancelled,other: ,6699,3444
+market decrease,cancelled,user cancelled,10,2
+market increase,cancelled,other: ,6328,2383
+stop-loss decrease,cancelled,user cancelled,33341,5042
+stop-loss decrease,cancelled,other: AUTO_CANCEL,4484,1172
+stop-loss decrease,cancelled,other: ,97,76
+stop-loss decrease,frozen only,other: ,12,10
+swap,cancelled,other: ,13,3

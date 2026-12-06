@@ -1,0 +1,8 @@
+what,kind,n,accounts,next_within_1m,next_within_5m,next_within_60m,next_within_24h,quiet_7d,median_size_ratio_within_60m,resubmitted_at_90pct_within_60m
+created only,limit increase,405,222,0.1333,0.2593,0.3086,0.3827,0.5432,1.0,0.2296
+created only,market increase,29,12,0.0345,0.0345,0.0345,0.2759,0.5517,1.0,0.0345
+executed increase (control),limit increase,48015,6389,0.0235,0.0832,0.2643,0.6169,0.2011,1.0,0.1661
+executed increase (control),market increase,526002,101224,0.0445,0.1146,0.2693,0.5252,0.3311,1.0,0.175
+user-cancelled increase,limit increase,39083,6214,0.1217,0.2877,0.433,0.6667,0.1779,1.0,0.3164
+venue-refused increase: other: ,limit increase,353,239,0.1926,0.3994,0.5354,0.6629,0.2408,1.0,0.4051
+venue-refused increase: other: ,market increase,6328,2383,0.2857,0.4539,0.568,0.6318,0.2241,1.0,0.4918

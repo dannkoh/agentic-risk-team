@@ -1,0 +1,12 @@
+{
+ "v2_counts": {
+  "executed": 526002,
+  "refused by GMX": 6328
+ },
+ "v2_accounts": {
+  "executed": 101224,
+  "refused by GMX": 2383
+ },
+ "matched_cells": 2075,
+ "refusals_in_matched_cells": 4122
+}

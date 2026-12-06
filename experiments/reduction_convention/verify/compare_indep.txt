@@ -1,0 +1,7 @@
+rows a 10728 rows b 1933236 merged 10728
+reached          n_diff=      0
+max_drawdown     n_diff=    158 max_abs=4.88e-15 max_rel=4.88e-15
+final_equity     n_diff=    142 max_abs=9.31e-10 max_rel=3.52e-14
+exposure         n_diff=    220 max_abs=9.54e-07 max_rel=1.95e-13
+increases        n_diff=      0 max_abs=0 max_rel=0
+cut_orders       n_diff=      0 max_abs=0 max_rel=0

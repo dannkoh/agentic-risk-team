@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "format": "minute_aligned_shared_market_features",
+  "start_ms": 1567965480000,
+  "end_ms": 1789344060000,
+  "end_exclusive": true,
+  "observation_interval_ms": 60000,
+  "per_symbol_ranges": {
+    "BTCUSDT": {
+      "start_ms": 1567965480000,
+      "end_ms": 1789344060000
+    },
+    "ETHUSDT": {
+      "start_ms": 1574840760000,
+      "end_ms": 1789344060000
+    }
+  },
+  "feature_count": 128,
+  "availability_delay_ms": 0,
+  "source_store_manifest": {
+    "sha256": "937b6526bc0d848c3d3d9acc94b045a3c162023156396a7c0a72e9da4a67cf27",
+    "path": "source-manifest.json"
+  },
+  "source_store_original_path": "/Users/daniel/Datasets/gmx-arbitrum/market_data/features/shared_market_128",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "files": [
+    {
+      "symbol": "BTCUSDT",
+      "kind": "features",
+      "path": "BTCUSDT-features.parquet",
+      "rows": 3689643,
+      "bytes": 217305979,
+      "sha256": "5755256f9634bb0b8296ca875b7feb8bfbc736fde48a2bb27be5723202a787de",
+      "null_feature_cells": 5761380
+    },
+    {
+      "symbol": "BTCUSDT",
+      "kind": "missing",
+      "path": "BTCUSDT-missing.parquet",
+      "rows": 3689643,
+      "bytes": 19747773,
+      "sha256": "8bb98359dff05c3aa35ecf3ad11abba910749d12cb5f247206538da50f4ed489",
+      "null_feature_cells": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "kind": "features",
+      "path": "ETHUSDT-features.parquet",
+      "rows": 3575055,
+      "bytes": 207181049,
+      "sha256": "075df36d1ed4a95b190ae7378c2820980d0dff8e51629d838165e9d438530152",
+      "null_feature_cells": 4860730
+    },
+    {
+      "symbol": "ETHUSDT",
+      "kind": "missing",
+      "path": "ETHUSDT-missing.parquet",
+      "rows": 3575055,
+      "bytes": 19154287,
+      "sha256": "d7a185fa141ec21cece05ed1fded5f114f7afd0c8406bf8827cc6199d2caf51f",
+      "null_feature_cells": null
+    }
+  ],
+  "semantics": "timestamp_ms is the observation time. Completed cadence values require end_ms + delay <= observation. Missing cadence rows remain null; no prices or rates are imputed.",
+  "compatibility": "Names, formulas and units are defined by this copied catalogue; width 128 does not imply compatibility with a different 128-feature bundle.",
+  "pair_mapping": "The same ETH_BTC relationship values appear in both asset files for a 128-column per-asset matrix; the native store retains them once.",
+  "missingness": "Each *-missing.parquet mirrors feature columns; null reason means available, non-null reason accompanies a null numeric value.",
+  "elapsed_seconds": 34.75360129099863,
+  "peak_process_rss_bytes": 1117405184,
+  "calculation": "Native stored columns joined by completed cadence; funding uses the unchanged shared FundingHistory helper.",
+  "export_code": {
+    "path": "/Users/daniel/Documents/Codex/2026-09-14/files-pasted-by-the-user-gmx/work/agentic-risk-team/scripts/gmx_pilot/market_feature_export.py",
+    "sha256": "6282157e54b557cb9eb9d94b84ee84923e232c48021c512d0a7d0d6ceb9e6c94"
+  }
+}

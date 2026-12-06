@@ -1,0 +1,183 @@
+\section{Experimental Plan}
+\label{sec:experiments}
+
+% \subsection{Chronological evaluation and label maturity}
+% \label{sec:splits}
+
+% Initial development uses consecutive training, validation and held-out test periods. Episodes whose reference horizons cross a partition boundary are excluded from the earlier partition. Prefix rows inherit their parent episode's assignment, as do paired long and short proposals. Training-fitted preprocessing, feature selection and calibration are preserved when evaluating later periods. These restrictions address information leakage through both labels and model selection \citep{kapoor2023}.
+
+% A second experiment uses walk-forward blocks to evaluate adaptation. Predictions
+% for a block are recorded before its outcomes may be used for updates. At the next
+% update, only episodes whose full reference horizons have ended are eligible.
+% The update schedule, validation procedure and retrieval budget are fixed before
+% this sequential run. Frozen-model testing and adaptive testing will be reported
+% as separate protocols.
+
+% We will register the candidate features, risk configurations and tuning budgets,
+% including unsuccessful trials. Financial backtests are particularly susceptible
+% to selecting an attractive result after testing many alternatives
+% \citep{bailey2017}. The sensitivity analysis therefore uses a limited declared
+% grid and reports the complete grid. Calendar ranges and instrument selection are
+% published with the dataset manifest so that the experiment's coverage is visible.
+
+% \subsection{Replay and execution assumptions}
+% \label{sec:replay}
+
+% All methods receive the same eligible proposals and the same chronological
+% observations. The base replay applies an action selected at a bar close at the
+% next bar open, with explicit per-fill costs and adverse slippage assumptions.
+% This pricing convention assumes zero computation delay. We will also replay
+% one-bar actuation delays and record agent response times; a latency-aware
+% variant can apply an action only at an opening after the response is available,
+% or use its declared fallback. These variants are reported separately from the
+% base replay. The scheduled horizon exit is executed at $O_{k_i+h+1}$ after the last
+% observation bar closes. Any move between the last close and that fill affects
+% the controlled account, while the reference label retains its declared
+% $h$-bar observation window. Every episode's
+% record retains its original reference horizon even when the controlled position
+% has already closed. After closure its realised account remains fixed, while the
+% reference market path continues solely for later evaluation.
+
+% Kline extremes reveal whether a boundary was crossed within a bar, but they do
+% not reveal the ordering of all prices inside it. We use these extremes for
+% reference labels and for the worst marked loss of a position whose quantity is
+% constant during that bar. An extreme observed after the bar closes cannot be
+% used to claim an earlier stop fill within that same bar. All compared policies
+% obey this convention. A granular-trade replay, if implemented, will be a
+% separately identified experiment with its execution assumptions stated.
+
+% The primary simulation is price-taking, with no feedback from our orders into
+% the market path. Fees and slippage are configurable experimental assumptions,
+% not estimates recovered from klines. Funding will be included only when the
+% relevant historical rates and timestamps have been obtained; otherwise the
+% reported outcome is explicitly fee-and-slippage adjusted but excludes funding.
+% We vary cost assumptions and report the omissions. Historical replay supplies
+% model-based counterfactual outcomes conditional on these assumptions, not
+% observations of what a real trader would necessarily have obtained.
+
+% \subsection{Baseline methods and controlled comparisons}
+% \label{sec:baselines}
+
+% Three external model classes establish the initial prediction comparisons.
+% A static rule baseline admits proposals under a validation-selected volatility
+% threshold and applies the common mandatory risk policy. Logistic regression uses
+% the same entry variables as the proposed neural model. XGBoost supplies a
+% nonlinear tree-based comparison \citep{chen2016}; the broader tabular benchmark
+% of \citet{grinsztajn2022} gives a reason to include a competitive tree model
+% without presuming which model will work best on these data. All learned methods
+% use the same labels, chronological splits and feature availability.
+
+% For the monitoring experiment, we hold the admitted set fixed and compare the
+% common mandatory policy, a deterministic adaptive monitor and the agentic
+% monitor. The adaptive baseline receives the same continuation probabilities,
+% loss budget and exposure state as the agent. Validation-selected thresholds
+% determine when it continues, reduces or closes, under the same action and fill
+% rules. This comparison tests the agent's decision-making contribution beyond
+% numerical risk refreshes.
+
+% The reflection experiment then compares four update configurations: a frozen
+% system; scheduled numerical retraining with no memory; the same retraining with
+% retrieved raw episode records; and the same retraining with reflected records.
+% The controlled comparison of the last two uses the common matured history
+% specified in Section~\ref{sec:feedback} and matched retrieval budgets. Table~\ref{tab:comparisons} summarises the main controls. FinCon and
+% TradingAgents remain related-work comparisons because their complete systems
+% also generate investment decisions. A direct reproduction would require a
+% separate harmonisation of trade proposals and resource budgets, which is beyond
+% the initial coursework scope.
+
+% \begin{table}[htbp]
+%  \centering
+%  \small
+%  \renewcommand{\arraystretch}{1.12}
+%  \caption{Comparisons used to isolate contributions. Mandatory constraints,
+%  observation timing and execution assumptions are shared.}
+%  \label{tab:comparisons}
+%  \begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}YY@{}}
+%  \toprule
+%  Question & Comparison & What is held fixed \\
+%  \midrule
+%  Entry prediction & Static rule, logistic regression, XGBoost and the
+%  proposed neural gate & Proposal set, risk labels, features and time splits. \\
+%  Monitoring & Mandatory policy, adaptive numerical monitor and agentic
+%  monitor & Accepted positions, continuation estimates and action space. \\
+%  Reflection & Frozen system, rolling retraining, raw memory and reflected
+%  memory & Matured data; matched update and retrieval budgets where applicable. \\
+%  Feature value & Individual-group and group-removal studies; granular
+%  extension if feasible & Target, eligible periods, model selection budget
+%  and decision timestamps. \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+
+% \subsection{Prediction and risk-control metrics}
+% \label{sec:metrics}
+
+% For the entry task we report AUROC, average precision, risk-event recall and
+% false rejection at the selected operating points. Event prevalence accompanies
+% these results. Precision--recall analysis is useful when the risk class is
+% unbalanced \citep{saito2015}; we specify average precision as the area-summary
+% convention used in the implementation. Brier score and log loss assess
+% probabilistic forecasts, while reliability diagrams examine calibration
+% \citep{gneiting2007,guo2017}. Brier score is not treated as a pure measure of
+% calibration. Entry and continuation probabilities are evaluated separately.
+
+% For each gate we report the admitted fraction and the reference breach rate
+% among admitted proposals. For each monitoring policy we report
+% $\ML_i^\pi$, net boundary breaches of $\beta$, the size of any overshoot and intervention
+% frequency. Terminal profit and loss, execution costs and foregone reference
+% returns are secondary outcomes. They reveal whether a reduction in measured
+% risk was obtained by abandoning almost all exposure. We also report time-weighted
+% exposure, defined as the sum of remaining quantity fractions over observation
+% intervals divided by the full-horizon exposure of the original proposals.
+% Reject-all and immediate-close policies provide limiting checks on these
+% metrics, not competitive solutions to the task.
+
+% Entry comparisons include matched admission-rate operating points selected on
+% validation data. Monitoring comparisons use a common admitted set and report
+% loss against retained exposure, preventing differences in the entry gate from
+% being credited to later intervention. An intervention followed by a reference
+% path with no breach is reported as a hindsight conservatism indicator. Its
+% frequency is considered alongside cost and risk reduction, without assuming
+% that the original decision was prospectively incorrect.
+
+% Where the sample supports it, the empirical upper-tail average of terminal
+% loss is reported at a predeclared tail level, using the general CVaR formulation
+% of \citet{rockafellar2002}. This distributional summary complements the
+% within-episode path measure in Equation~\eqref{eq:controlled-loss}. It is not
+% used as another name for maximum adverse excursion.
+
+% \subsection{Ablations, variability and failure analysis}
+% \label{sec:ablations}
+
+% Feature experiments retain the seven groups in Figure~\ref{fig:features}. We first
+% compare each group with a simple returns-and-volatility reference, then remove
+% one group at a time from the combined model. Since correlated groups can mask
+% one another's contribution, removal results are interpreted with the
+% corresponding group-only or group-addition experiments. All subset choices are
+% made using development data. The aggregate-trade extension uses a common
+% coverage subset so that a change in available periods is not confused with a
+% change in features.
+
+% The parameter study varies the registered horizon, adverse-movement boundary
+% and admission threshold. Agent experiments fix a provider model identifier,
+% prompt version and tool budget, then repeat runs to measure variability.
+% Request failures, invalid outputs and fallback interventions are retained in
+% the evaluation. We record runtime, call counts and model-access cost alongside
+% risk outcomes.
+
+% Nearby episodes can share much of the same price path. Paired comparisons are
+% therefore summarised by contiguous time blocks with simultaneous instrument and
+% direction groups kept together, rather than by treating every episode as an
+% independent observation. We will use block resampling for uncertainty estimates
+% when there are enough blocks; the stationary bootstrap is one established
+% approach for dependent observations \citep{politis1994}. Block length and the
+% limits of its stationarity assumptions will be stated, and results across
+% chronological folds will be shown even when a confidence interval would be
+% misleading.
+
+% Failure analysis examines missed reference breaches, late interventions,
+% excessive closures and unsupported agent explanations. It also checks whether
+% a reflected record improves a later decision or simply restates the numerical
+% warning already supplied. The optional weighting experiment from
+% Section~\ref{sec:feedback} is attempted only after these main comparisons are
+% reproducible.

@@ -1,0 +1,681 @@
+{
+ "scope": "development H2 2024, 53,701 episodes, 29,672 traders; weights min(1, 10 / trader episodes); 95% trader bootstrap, 200 draws",
+ "engine": {
+  "ledger_destroyed_musd": 85.415,
+  "r0r_recorded_destroyed_musd": 85.3842,
+  "r0_simulated_destroyed_musd": 82.9182,
+  "r0_simulated_destroyed_ci": [
+   69.7333,
+   95.6039
+  ],
+  "r0_over_ledger": 0.9708,
+  "r0_over_ledger_ci": [
+   0.9435,
+   0.9963
+  ],
+  "reproduction": {
+   "within5": 0.7199,
+   "within60": 0.867,
+   "within60_ci": [
+    0.8613,
+    0.8726
+   ],
+   "early": 0.1137,
+   "late_or_never": 0.0192,
+   "false_share": 0.0244,
+   "precision": 0.7702
+  },
+  "same_minute_as_legs_simulate": "22060 of 22060",
+  "liq_events_per_episode": 0.4063,
+  "recorded_per_episode": 0.3494,
+  "episodes_with_liq": 0.202,
+  "recorded_episodes_with_liq": 0.186,
+  "difference_decomposition_musd": {
+   "reproduced (within 60 min)": -1.0906,
+   "simulated > 60 min early": -1.4956,
+   "simulated > 60 min late or never": -0.0275,
+   "false liquidation": -1.7789,
+   "no liquidation either way": -0.034,
+   "second lifetimes": 1.9298
+  }
+ },
+ "arms": {
+  "R0_as_traded": {
+   "label": "R0 as traded (simulated liquidations)",
+   "destroyed_musd": 82.9182,
+   "destroyed_pct_of_R0": 1.0,
+   "destroyed_pct_ci": [
+    1.0,
+    1.0
+   ],
+   "liq_avoided": 0.0,
+   "liq_avoided_ci": [
+    0.0,
+    0.0
+   ],
+   "episodes_with_liq": 0.202,
+   "half_lost": 0.1313,
+   "mean_share": 0.1477,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.0,
+   "net_vs_R0_musd": 0.0,
+   "net_vs_R0_ci": null
+  },
+  "R0r_recorded": {
+   "label": "R0r as traded, recorded liquidations (the ledger)",
+   "destroyed_musd": 85.3842,
+   "destroyed_pct_of_R0": 1.0297,
+   "destroyed_pct_ci": [
+    1.0036,
+    1.0597
+   ],
+   "liq_avoided": 0.1411,
+   "liq_avoided_ci": [
+    0.1316,
+    0.1503
+   ],
+   "episodes_with_liq": 0.1857,
+   "half_lost": 0.1303,
+   "mean_share": 0.1491,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": -0.0515,
+   "net_vs_R0_musd": -1.3385,
+   "net_vs_R0_ci": [
+    -4.1063,
+    0.9607
+   ]
+  },
+  "R1_leg_f50": {
+   "label": "R1 leg stop: close at 50% of its collateral",
+   "destroyed_musd": 78.272,
+   "destroyed_pct_of_R0": 0.944,
+   "destroyed_pct_ci": [
+    0.8949,
+    1.008
+   ],
+   "liq_avoided": 0.549,
+   "liq_avoided_ci": [
+    0.5218,
+    0.5717
+   ],
+   "episodes_with_liq": 0.0805,
+   "half_lost": 0.1339,
+   "mean_share": 0.1293,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.2234,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.2412,
+   "net_vs_R0_musd": -6.538,
+   "net_vs_R0_ci": [
+    -23.6333,
+    2.8047
+   ]
+  },
+  "R1_leg_f25": {
+   "label": "R1 leg stop: close at 25% of its collateral",
+   "destroyed_musd": 82.6598,
+   "destroyed_pct_of_R0": 0.9969,
+   "destroyed_pct_ci": [
+    0.9575,
+    1.0399
+   ],
+   "liq_avoided": 0.2488,
+   "liq_avoided_ci": [
+    0.2347,
+    0.2626
+   ],
+   "episodes_with_liq": 0.1362,
+   "half_lost": 0.1316,
+   "mean_share": 0.144,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.1044,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.0876,
+   "net_vs_R0_musd": -1.2812,
+   "net_vs_R0_ci": [
+    -6.4063,
+    2.8467
+   ]
+  },
+  "R1_acct_phi25": {
+   "label": "R1 account stop and lock: lost 25% of committed K",
+   "destroyed_musd": 40.7239,
+   "destroyed_pct_of_R0": 0.4911,
+   "destroyed_pct_ci": [
+    0.4453,
+    0.5516
+   ],
+   "liq_avoided": 0.8457,
+   "liq_avoided_ci": [
+    0.8348,
+    0.8564
+   ],
+   "episodes_with_liq": 0.0395,
+   "half_lost": 0.0129,
+   "mean_share": 0.1132,
+   "orders_cut": 0.4096,
+   "notional_clipped": 0.4836,
+   "stopped": 0.3197,
+   "episodes_policy_closed": 0.3197,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.6199,
+   "net_vs_R0_musd": 4.641,
+   "net_vs_R0_ci": [
+    -11.598,
+    13.7861
+   ]
+  },
+  "R2_leg_N5": {
+   "label": "R2 leg cap S <= 5 x collateral",
+   "destroyed_musd": 40.2106,
+   "destroyed_pct_of_R0": 0.4849,
+   "destroyed_pct_ci": [
+    0.4458,
+    0.5269
+   ],
+   "liq_avoided": 0.9414,
+   "liq_avoided_ci": [
+    0.9357,
+    0.9476
+   ],
+   "episodes_with_liq": 0.0181,
+   "half_lost": 0.0164,
+   "mean_share": 0.0438,
+   "orders_cut": 0.7297,
+   "notional_clipped": 0.6834,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.3134,
+   "net_vs_R0_musd": 9.1002,
+   "net_vs_R0_ci": [
+    0.3756,
+    14.6736
+   ]
+  },
+  "R2_leg_N10": {
+   "label": "R2 leg cap S <= 10 x collateral",
+   "destroyed_musd": 59.1229,
+   "destroyed_pct_of_R0": 0.713,
+   "destroyed_pct_ci": [
+    0.6716,
+    0.7552
+   ],
+   "liq_avoided": 0.812,
+   "liq_avoided_ci": [
+    0.8023,
+    0.8234
+   ],
+   "episodes_with_liq": 0.0498,
+   "half_lost": 0.0403,
+   "mean_share": 0.0741,
+   "orders_cut": 0.5743,
+   "notional_clipped": 0.4879,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.0947,
+   "net_vs_R0_musd": 7.4691,
+   "net_vs_R0_ci": [
+    4.6757,
+    9.8885
+   ]
+  },
+  "R2_leg_N20": {
+   "label": "R2 leg cap S <= 20 x collateral",
+   "destroyed_musd": 71.4121,
+   "destroyed_pct_of_R0": 0.8612,
+   "destroyed_pct_ci": [
+    0.8296,
+    0.8886
+   ],
+   "liq_avoided": 0.5879,
+   "liq_avoided_ci": [
+    0.5739,
+    0.6017
+   ],
+   "episodes_with_liq": 0.0986,
+   "half_lost": 0.0703,
+   "mean_share": 0.1053,
+   "orders_cut": 0.4179,
+   "notional_clipped": 0.3064,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.0104,
+   "net_vs_R0_musd": 5.136,
+   "net_vs_R0_ci": [
+    3.119,
+    7.0716
+   ]
+  },
+  "R2_leg_N50": {
+   "label": "R2 leg cap S <= 50 x collateral",
+   "destroyed_musd": 81.5059,
+   "destroyed_pct_of_R0": 0.983,
+   "destroyed_pct_ci": [
+    0.9773,
+    0.9886
+   ],
+   "liq_avoided": 0.2318,
+   "liq_avoided_ci": [
+    0.2216,
+    0.2429
+   ],
+   "episodes_with_liq": 0.1686,
+   "half_lost": 0.1132,
+   "mean_share": 0.1392,
+   "orders_cut": 0.1718,
+   "notional_clipped": 0.0895,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": -0.0067,
+   "net_vs_R0_musd": 0.9619,
+   "net_vs_R0_ci": [
+    0.2571,
+    1.7215
+   ]
+  },
+  "R3_g75": {
+   "label": "R3 no adds when remaining / collateral < 75%",
+   "destroyed_musd": 75.1948,
+   "destroyed_pct_of_R0": 0.9069,
+   "destroyed_pct_ci": [
+    0.8691,
+    0.9373
+   ],
+   "liq_avoided": -0.0617,
+   "liq_avoided_ci": [
+    -0.0677,
+    -0.0549
+   ],
+   "episodes_with_liq": 0.2079,
+   "half_lost": 0.1308,
+   "mean_share": 0.1477,
+   "orders_cut": 0.0561,
+   "notional_clipped": 0.0297,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.1015,
+   "net_vs_R0_musd": 14.7849,
+   "net_vs_R0_ci": [
+    10.5621,
+    20.5982
+   ]
+  },
+  "R3_g50": {
+   "label": "R3 no adds when remaining / collateral < 50%",
+   "destroyed_musd": 79.7626,
+   "destroyed_pct_of_R0": 0.9619,
+   "destroyed_pct_ci": [
+    0.9242,
+    0.9892
+   ],
+   "liq_avoided": -0.0324,
+   "liq_avoided_ci": [
+    -0.0357,
+    -0.0289
+   ],
+   "episodes_with_liq": 0.2061,
+   "half_lost": 0.1314,
+   "mean_share": 0.1482,
+   "orders_cut": 0.0156,
+   "notional_clipped": 0.0066,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.0437,
+   "net_vs_R0_musd": 5.1591,
+   "net_vs_R0_ci": [
+    1.8217,
+    9.0831
+   ]
+  },
+  "R4_m2_15": {
+   "label": "R4 distance monitor: remaining / S >= 2%, every 15 min",
+   "destroyed_musd": 80.2511,
+   "destroyed_pct_of_R0": 0.9678,
+   "destroyed_pct_ci": [
+    0.9554,
+    0.98
+   ],
+   "liq_avoided": 0.5465,
+   "liq_avoided_ci": [
+    0.537,
+    0.5592
+   ],
+   "episodes_with_liq": 0.1041,
+   "half_lost": 0.1038,
+   "mean_share": 0.1344,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0001,
+   "episodes_trimmed": 0.241,
+   "exposure_removed": 0.0079,
+   "net_vs_R0_musd": -1.7858,
+   "net_vs_R0_ci": [
+    -4.5539,
+    0.0336
+   ]
+  },
+  "R4_m5_15": {
+   "label": "R4 remaining / S >= 5%, every 15 min",
+   "destroyed_musd": 72.092,
+   "destroyed_pct_of_R0": 0.8694,
+   "destroyed_pct_ci": [
+    0.8494,
+    0.8875
+   ],
+   "liq_avoided": 0.7763,
+   "liq_avoided_ci": [
+    0.7679,
+    0.784
+   ],
+   "episodes_with_liq": 0.0577,
+   "half_lost": 0.0647,
+   "mean_share": 0.107,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0001,
+   "episodes_trimmed": 0.3452,
+   "exposure_removed": 0.0575,
+   "net_vs_R0_musd": -1.4329,
+   "net_vs_R0_ci": [
+    -4.1913,
+    1.232
+   ]
+  },
+  "R4_m5_120": {
+   "label": "R4 remaining / S >= 5%, every 120 min",
+   "destroyed_musd": 75.937,
+   "destroyed_pct_of_R0": 0.9158,
+   "destroyed_pct_ci": [
+    0.8962,
+    0.9335
+   ],
+   "liq_avoided": 0.5076,
+   "liq_avoided_ci": [
+    0.4959,
+    0.5185
+   ],
+   "episodes_with_liq": 0.1077,
+   "half_lost": 0.0869,
+   "mean_share": 0.1197,
+   "orders_cut": 0.0,
+   "notional_clipped": 0.0,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.2727,
+   "exposure_removed": 0.0539,
+   "net_vs_R0_musd": -1.8405,
+   "net_vs_R0_ci": [
+    -4.5756,
+    0.6753
+   ]
+  },
+  "R5_first_book": {
+   "label": "R5 first book: only the first decision minute",
+   "destroyed_musd": 17.306,
+   "destroyed_pct_of_R0": 0.2087,
+   "destroyed_pct_ci": [
+    0.1806,
+    0.2512
+   ],
+   "liq_avoided": 0.6656,
+   "liq_avoided_ci": [
+    0.6474,
+    0.6822
+   ],
+   "episodes_with_liq": 0.1354,
+   "half_lost": 0.1468,
+   "mean_share": 0.1367,
+   "orders_cut": 0.7214,
+   "notional_clipped": 0.8282,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.7324,
+   "net_vs_R0_musd": 65.5728,
+   "net_vs_R0_ci": [
+    46.7242,
+    81.1034
+   ]
+  },
+  "R6_chance": {
+   "label": "R6 chance cuts matched to R2 10x",
+   "destroyed_musd": 52.4967,
+   "destroyed_pct_of_R0": 0.6331,
+   "destroyed_pct_ci": [
+    0.619,
+    0.6459
+   ],
+   "liq_avoided": 0.445,
+   "liq_avoided_ci": [
+    0.4359,
+    0.4547
+   ],
+   "episodes_with_liq": 0.204,
+   "half_lost": 0.052,
+   "mean_share": 0.0938,
+   "orders_cut": 0.5889,
+   "notional_clipped": 0.4017,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.3671,
+   "net_vs_R0_musd": -0.9097,
+   "net_vs_R0_ci": [
+    -9.8059,
+    3.9939
+   ]
+  },
+  "R7a_N10_g50_f50": {
+   "label": "R7a: cap 10x + no adds < 50% + leg stop 50%",
+   "destroyed_musd": 56.2912,
+   "destroyed_pct_of_R0": 0.6789,
+   "destroyed_pct_ci": [
+    0.6348,
+    0.7337
+   ],
+   "liq_avoided": 0.9905,
+   "liq_avoided_ci": [
+    0.9886,
+    0.9922
+   ],
+   "episodes_with_liq": 0.0032,
+   "half_lost": 0.0478,
+   "mean_share": 0.0692,
+   "orders_cut": 0.5741,
+   "notional_clipped": 0.4877,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.1167,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.3007,
+   "net_vs_R0_musd": 2.0741,
+   "net_vs_R0_ci": [
+    -15.3123,
+    11.1435
+   ]
+  },
+  "R7b_N20_m5_15": {
+   "label": "R7b: cap 20x + distance 5% every 15 min",
+   "destroyed_musd": 67.6299,
+   "destroyed_pct_of_R0": 0.8156,
+   "destroyed_pct_ci": [
+    0.787,
+    0.8417
+   ],
+   "liq_avoided": 0.8854,
+   "liq_avoided_ci": [
+    0.8755,
+    0.8931
+   ],
+   "episodes_with_liq": 0.0318,
+   "half_lost": 0.0562,
+   "mean_share": 0.0934,
+   "orders_cut": 0.3993,
+   "notional_clipped": 0.2998,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.3072,
+   "exposure_removed": 0.0547,
+   "net_vs_R0_musd": 3.3302,
+   "net_vs_R0_ci": [
+    -0.1438,
+    5.8483
+   ]
+  },
+  "R8_declared_stop": {
+   "label": "R8 declared 10% stop with lock (old mandate)",
+   "destroyed_musd": 52.799,
+   "destroyed_pct_of_R0": 0.6368,
+   "destroyed_pct_ci": [
+    0.5846,
+    0.6874
+   ],
+   "liq_avoided": 0.2578,
+   "liq_avoided_ci": [
+    0.2397,
+    0.2752
+   ],
+   "episodes_with_liq": 0.162,
+   "half_lost": 0.1148,
+   "mean_share": 0.138,
+   "orders_cut": 0.2266,
+   "notional_clipped": 0.2841,
+   "stopped": 0.1423,
+   "episodes_policy_closed": 0.1423,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.5555,
+   "net_vs_R0_musd": 1.6468,
+   "net_vs_R0_ci": [
+    -13.3395,
+    11.4132
+   ]
+  },
+  "R8_declared_stop_cppi1": {
+   "label": "R8 declared stop + CPPI monitor gamma = 1%",
+   "destroyed_musd": 52.4038,
+   "destroyed_pct_of_R0": 0.632,
+   "destroyed_pct_ci": [
+    0.5918,
+    0.6856
+   ],
+   "liq_avoided": 0.2728,
+   "liq_avoided_ci": [
+    0.2538,
+    0.2909
+   ],
+   "episodes_with_liq": 0.1574,
+   "half_lost": 0.1084,
+   "mean_share": 0.132,
+   "orders_cut": 0.1891,
+   "notional_clipped": 0.2326,
+   "stopped": 0.0823,
+   "episodes_policy_closed": 0.086,
+   "episodes_trimmed": 0.1745,
+   "exposure_removed": 0.5574,
+   "net_vs_R0_musd": 0.9909,
+   "net_vs_R0_ci": [
+    -14.1956,
+    10.8764
+   ]
+  },
+  "R2_leg_N10_scaled": {
+   "label": "R2 leg cap 10x, scaled",
+   "destroyed_musd": 40.5233,
+   "destroyed_pct_of_R0": 0.4887,
+   "destroyed_pct_ci": [
+    0.4394,
+    0.5353
+   ],
+   "liq_avoided": 0.9036,
+   "liq_avoided_ci": [
+    0.8954,
+    0.9125
+   ],
+   "episodes_with_liq": 0.0332,
+   "half_lost": 0.028,
+   "mean_share": 0.041,
+   "orders_cut": 0.5821,
+   "notional_clipped": 0.698,
+   "stopped": 0.0,
+   "episodes_policy_closed": 0.0,
+   "episodes_trimmed": 0.0,
+   "exposure_removed": 0.2764,
+   "net_vs_R0_musd": 15.5518,
+   "net_vs_R0_ci": [
+    9.2913,
+    21.2267
+   ]
+  }
+ },
+ "r2_10x_vs_chance": {
+  "destroyed": [
+   0.07991146894796136,
+   [
+    0.03583194314192587,
+    0.1233622262151436
+   ]
+  ],
+  "liq": [
+   -0.36702487007887274,
+   [
+    -0.3794436225747547,
+    -0.3573420884501035
+   ]
+  ],
+  "notional_clipped_r2": 0.48787429863043125,
+  "notional_clipped_chance": 0.40172123022488876,
+  "orders_cut_r2": 0.5743204295452496,
+  "orders_cut_chance": 0.5889394524771311
+ },
+ "open_sensitivity": {
+  "R0_as_traded": {
+   "destroyed_pct_hl": 1.0,
+   "destroyed_pct_open": 1.0,
+   "liq_avoided_hl": 0.0,
+   "liq_avoided_open": 0.0
+  },
+  "R1_leg_f50": {
+   "destroyed_pct_hl": 0.977,
+   "destroyed_pct_open": 0.9602,
+   "liq_avoided_hl": 0.5689,
+   "liq_avoided_open": 0.9828
+  },
+  "R2_leg_N10": {
+   "destroyed_pct_hl": 0.6627,
+   "destroyed_pct_open": 0.616,
+   "liq_avoided_hl": 0.7936,
+   "liq_avoided_open": 0.7847
+  },
+  "R4_m5_15": {
+   "destroyed_pct_hl": 0.8669,
+   "destroyed_pct_open": 0.8281,
+   "liq_avoided_hl": 0.776,
+   "liq_avoided_open": 0.8307
+  },
+  "R7a_N10_g50_f50": {
+   "destroyed_pct_hl": 0.6158,
+   "destroyed_pct_open": 0.6029,
+   "liq_avoided_hl": 0.9903,
+   "liq_avoided_open": 0.9925
+  }
+ }
+}

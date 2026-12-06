@@ -1,0 +1,98 @@
+{
+ "BTCUSDT_by_symbol": {
+  "rows": 269281,
+  "first": "2024-06-28 00:00:00+00:00",
+  "last": "2025-01-01 00:00:00+00:00",
+  "unique": true,
+  "gaps": 0,
+  "rows_with_any_missing": 110
+ },
+ "BTCUSDT_shared": {
+  "rows": 269281,
+  "gaps": 0,
+  "aligned_with_by_symbol": true
+ },
+ "ETHUSDT_by_symbol": {
+  "rows": 269281,
+  "first": "2024-06-28 00:00:00+00:00",
+  "last": "2025-01-01 00:00:00+00:00",
+  "unique": true,
+  "gaps": 0,
+  "rows_with_any_missing": 110
+ },
+ "ETHUSDT_shared": {
+  "rows": 269281,
+  "gaps": 0,
+  "aligned_with_by_symbol": true
+ },
+ "btc_eth_aligned": true,
+ "nothing_after_2025_01_01": true,
+ "BTCUSDT_vs_klines": {
+  "max_abs_log_return_1": 0.0,
+  "max_abs_candle_body": 0.0,
+  "max_abs_taker_imbalance_1": 0.0,
+  "max_abs_shared_close": 0.0,
+  "zero_volume_minutes": 89
+ },
+ "ETHUSDT_vs_klines": {
+  "max_abs_log_return_1": 0.0,
+  "max_abs_candle_body": 0.0,
+  "max_abs_taker_imbalance_1": 0.0,
+  "max_abs_shared_close": 0.0,
+  "zero_volume_minutes": 89
+ },
+ "BTC_up2_min_20": 0.0,
+ "BTC_up2_min_rel_20": 0.005291179031727155,
+ "BTC_up2_min_80": 4.01757178768362e-09,
+ "BTC_up2_min_rel_80": 0.01583557289947968,
+ "ETH_up2_min_20": 0.0,
+ "ETH_up2_min_rel_20": 0.0017393644326209729,
+ "ETH_up2_min_80": 1.1571207001282588e-08,
+ "ETH_up2_min_rel_80": 0.034495549207675814,
+ "rows": 199850,
+ "rows_t_src_on_minute_boundary": 3283,
+ "t_dec_minus_candle_end_minutes": {
+  "1": 196567,
+  "2": 3283
+ },
+ "t_src_minus_candle_end_seconds_quantiles": [
+  1.0,
+  1.0,
+  31.0,
+  60.0,
+  60.0
+ ],
+ "max_candle_end_minus_t_src_ms": -1000,
+ "shift7_rows_missing": 8212,
+ "shift7_rows_missing_by_period": {
+  "test": 0,
+  "train": 8212
+ },
+ "shift7_last_missing_t_src": "2024-07-04 23:59:00+00:00",
+ "dayopen_age_hours_quantiles": [
+  0.0002777777777777778,
+  6.983611111111111,
+  14.100833333333334,
+  18.495833333333334,
+  24.0
+ ],
+ "frozen24_train": {
+  "rows": 113818,
+  "censored": 0,
+  "rate_w": 0.1890156658247759,
+  "mean_p_arith_w": 0.18834978537846994,
+  "y24_rate_w": 0.080223715301059,
+  "share_y24_rows_touched": 0.9758886403181706
+ },
+ "frozen24_test": {
+  "rows": 85868,
+  "censored": 164,
+  "rate_w": 0.25507437406503874,
+  "mean_p_arith_w": 0.2692508329666012,
+  "y24_rate_w": 0.12354664203209986,
+  "share_y24_rows_touched": 0.9590648434053816
+ },
+ "missing_share_by_symbol_cols_rows": 0.00034525894420815614,
+ "missing_share_shared_used_rows": 0.005464098073555166,
+ "elapsed_s": 9.86571216583252
+}

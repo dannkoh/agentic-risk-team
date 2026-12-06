@@ -1,0 +1,15 @@
+{
+  "code_commit": "40a75d6aa9d58bcbb72097e84b965c1450d6018e",
+  "repository": "dannkoh/agentic-risk-team",
+  "branch": "codex/gmx-mac-studio-handoff",
+  "native_manifest_sha256": "937b6526bc0d848c3d3d9acc94b045a3c162023156396a7c0a72e9da4a67cf27",
+  "minute_export_manifest_sha256": "b7eb8a55b8c55c57f4532fd8ba714f263dc7dc9ea7aca4edd9ffc28eeb755dc7",
+  "observed_feature_count_per_symbol": 128,
+  "minute_rows_by_symbol": {
+    "BTCUSDT": 3689643,
+    "ETHUSDT": 3575055
+  },
+  "upload_status": "not_attempted_unresolved_ciai_hostname",
+  "intended_parent": "/l/users/arham.riaz/ML815/Dataset/MarketData/features",
+  "preservation": "Extract into a new shared_market_128 directory; preserve market_128_by_symbol."
+}

@@ -1,0 +1,197 @@
+{
+ "weight_formula_reproduces_train": 0.0,
+ "early_rows_weight_changed": 0.3462627477511338,
+ "early_weight_share_changed": 0.12289152241284071,
+ "points": {
+  "logistic|perm0|0.25": {
+   "q_base": {
+    "hyper": 0.1,
+    "rows": 21296,
+    "all": 0.8839179516050562,
+    "in_band": 0.7128480122006873
+   },
+   "q_drop_decisions_reaching_q4": {
+    "hyper": 0.1,
+    "rows": 19653,
+    "all": 0.8832274910962639,
+    "in_band": 0.7098717195022188
+   },
+   "s_base": {
+    "hyper": 0.1,
+    "rows": 15597,
+    "all": 0.9203093590010941,
+    "in_band": 0.7054273430382434
+   },
+   "s_drop_decisions_reaching_sept": {
+    "hyper": 0.1,
+    "rows": 14196,
+    "all": 0.9190387918035621,
+    "in_band": 0.6974531032168603
+   },
+   "s_drop_and_weights_from_july_august": {
+    "hyper": 0.1,
+    "rows": 14196,
+    "all": 0.918898719135719,
+    "in_band": 0.69708847245566
+   }
+  },
+  "hgb|perm2|0.5": {
+   "q_base": {
+    "hyper": 244,
+    "rows": 42659,
+    "all": 0.8837398746729355,
+    "in_band": 0.745295449133146
+   },
+   "q_drop_decisions_reaching_q4": {
+    "hyper": 187,
+    "rows": 39877,
+    "all": 0.8836515611015265,
+    "in_band": 0.7313368102889248
+   },
+   "s_base": {
+    "hyper": 155,
+    "rows": 29832,
+    "all": 0.9206485224529057,
+    "in_band": 0.7379149147610891
+   },
+   "s_drop_decisions_reaching_sept": {
+    "hyper": 136,
+    "rows": 26767,
+    "all": 0.9204377880327783,
+    "in_band": 0.7403701858814172
+   },
+   "s_drop_and_weights_from_july_august": {
+    "hyper": 199,
+    "rows": 26767,
+    "all": 0.9193160906173019,
+    "in_band": 0.7213437267920138
+   }
+  },
+  "logistic|perm0|1.0": {
+   "q_base": {
+    "hyper": 0.1,
+    "rows": 90203,
+    "all": 0.8842311351596931,
+    "in_band": 0.7057962224203972
+   },
+   "q_drop_decisions_reaching_q4": {
+    "hyper": 0.1,
+    "rows": 82756,
+    "all": 0.8842148392109016,
+    "in_band": 0.7059055421727812
+   },
+   "s_base": {
+    "hyper": 0.1,
+    "rows": 62877,
+    "all": 0.9237896576740205,
+    "in_band": 0.7300601621531643
+   },
+   "s_drop_decisions_reaching_sept": {
+    "hyper": 1.0,
+    "rows": 56707,
+    "all": 0.922769206551611,
+    "in_band": 0.7298044178418633
+   },
+   "s_drop_and_weights_from_july_august": {
+    "hyper": 10.0,
+    "rows": 56707,
+    "all": 0.9227710266290506,
+    "in_band": 0.7301407951613414
+   }
+  },
+  "hgb|perm0|1.0": {
+   "q_base": {
+    "hyper": 490,
+    "rows": 90203,
+    "all": 0.8841673633405089,
+    "in_band": 0.7489801001721245
+   },
+   "q_drop_decisions_reaching_q4": {
+    "hyper": 513,
+    "rows": 82756,
+    "all": 0.8816517641314251,
+    "in_band": 0.725998460029346
+   },
+   "s_base": {
+    "hyper": 547,
+    "rows": 62877,
+    "all": 0.9193361167588124,
+    "in_band": 0.7329531721371148
+   },
+   "s_drop_decisions_reaching_sept": {
+    "hyper": 419,
+    "rows": 56707,
+    "all": 0.9191797558861514,
+    "in_band": 0.7361962700375309
+   },
+   "s_drop_and_weights_from_july_august": {
+    "hyper": 421,
+    "rows": 56707,
+    "all": 0.9184661017388873,
+    "in_band": 0.734384979523016
+   }
+  }
+ },
+ "barrier": {
+  "q": 0.8785435834341752,
+  "s": 0.919383445250517
+ },
+ "at_iteration_cap": {
+  "y24__A+S+T+O__hgb": [],
+  "y24__A+S+T__hgb": [],
+  "y24__A__hgb": [],
+  "y_frozen24__A+S+T__hgb": [
+   [
+    "traders",
+    0.5,
+    0
+   ],
+   [
+    "traders",
+    0.75,
+    1
+   ],
+   [
+    "traders",
+    0.5,
+    2
+   ],
+   [
+    "traders",
+    0.75,
+    2
+   ],
+   [
+    "traders",
+    0.75,
+    4
+   ],
+   [
+    "traders_sept",
+    0.75,
+    4
+   ],
+   [
+    "traders",
+    1.0,
+    0
+   ],
+   [
+    "traders",
+    1.25,
+    0
+   ]
+  ],
+  "y_half__A+S+T__hgb": [
+   [
+    "traders",
+    0.75,
+    1
+   ]
+  ]
+ },
+ "barrier_draws_equal_across_configs": true,
+ "barrier_draws_shape": [
+  401
+ ]
+}

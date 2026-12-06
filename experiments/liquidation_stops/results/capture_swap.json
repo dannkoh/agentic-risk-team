@@ -1,0 +1,80 @@
+{
+ "hgb A+S+T+O vs hgb A+S+T": {
+  "clipped by both": {
+   "weighted_decisions": 3004.4605075279815,
+   "share_of_clipped": 0.8569052838764669,
+   "y24_rate": 0.5442636076196568,
+   "share_with_live_stop_before_liq": 0.0005956056602264593,
+   "mean_p_arith": 0.8515308744462736
+  },
+  "only hgb A+S+T (taken out by hgb A+S+T+O)": {
+   "weighted_decisions": 501.2287648448241,
+   "share_of_clipped": 0.14295597360998255,
+   "y24_rate": 0.3182648367769337,
+   "share_with_live_stop_before_liq": 0.30377338806715,
+   "mean_p_arith": 0.7863925462366743
+  },
+  "only hgb A+S+T+O (put in)": {
+   "weighted_decisions": 501.71522047827773,
+   "share_of_clipped": 0.14309471612353314,
+   "y24_rate": 0.3963783208509906,
+   "share_with_live_stop_before_liq": 0.0,
+   "mean_p_arith": 0.7381953989452096
+  }
+ },
+ "logistic A+S+T+O vs logistic A+S+T": {
+  "clipped by both": {
+   "weighted_decisions": 3267.642772001091,
+   "share_of_clipped": 0.9319165232044974,
+   "y24_rate": 0.5394024569133614,
+   "share_with_live_stop_before_liq": 7.855857385594862e-05,
+   "mean_p_arith": 0.8550942607290469
+  },
+  "only logistic A+S+T (taken out by logistic A+S+T+O)": {
+   "weighted_decisions": 238.03203558537697,
+   "share_of_clipped": 0.06788562963942608,
+   "y24_rate": 0.15591994158658265,
+   "share_with_live_stop_before_liq": 0.6470393077121854,
+   "mean_p_arith": 0.8150550653768635
+  },
+  "only logistic A+S+T+O (put in)": {
+   "weighted_decisions": 238.725760627714,
+   "share_of_clipped": 0.06808347679550267,
+   "y24_rate": 0.43409202765881305,
+   "share_with_live_stop_before_liq": 0.0,
+   "mean_p_arith": 0.7508322190517835
+  }
+ },
+ "hgb A+O vs logistic A": {
+  "clipped by both": {
+   "weighted_decisions": 2459.3222543435613,
+   "share_of_clipped": 0.7014950829177986,
+   "y24_rate": 0.5638190662958108,
+   "share_with_live_stop_before_liq": 0.0002647449768142741,
+   "mean_p_arith": 0.8982170080901452
+  },
+  "only logistic A (taken out by hgb A+O)": {
+   "weighted_decisions": 1046.3538040245185,
+   "share_of_clipped": 0.2984611094455594,
+   "y24_rate": 0.35618392899298107,
+   "share_with_live_stop_before_liq": 0.18427589666062,
+   "mean_p_arith": 0.8195416906042059
+  },
+  "only hgb A+O (put in)": {
+   "weighted_decisions": 1046.5073861355377,
+   "share_of_clipped": 0.2985049170822015,
+   "y24_rate": 0.38528256592597476,
+   "share_with_live_stop_before_liq": 0.0,
+   "mean_p_arith": 0.7566054692500763
+  }
+ },
+ "stop-protected decisions in the A+S+T clipped set": {
+  "share": 0.04394269480522673,
+  "y24_rate_with_stop": 0.050940655566077936,
+  "y24_rate_without_stop": 0.5331404067007565
+ },
+ "test decisions with a live stop before liq": {
+  "weighted_share": 0.10135681212906339,
+  "share_of_y24_positives": 0.010081712851529636
+ }
+}

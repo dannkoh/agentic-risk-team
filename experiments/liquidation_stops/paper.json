@@ -1,0 +1,3716 @@
+{
+ "question": "Does adding what the trader has already committed to do (resting GMX V2 stop-loss / take-profit orders on the position, and the trader's earlier use of stops and top-ups), known at the decision, improve the liquidation-probability model beyond leg arithmetic, state and trader history?",
+ "data": {
+  "period": "development H2 2024, episodes starting 2024-07-01..2024-12-31",
+  "rows": 199850,
+  "v2_rows": 189956,
+  "orders_table": "orders/stop_orders.parquet: 91,584 GMX V2 BTC/ETH type-5/6 orders created 2024-06-01..2024-12-31",
+  "live_order_pairs": 48488,
+  "rows_with_live_stop": 22303,
+  "weighted_share_with_order_data": {
+   "all": 0.9593,
+   "train": 0.9534,
+   "test": 0.9679
+  },
+  "weighted_share_with_live_stop": {
+   "all": 0.0859,
+   "train": 0.0741,
+   "test": 0.1029
+  },
+  "weighted_share_with_live_stop_before_liq": {
+   "all": 0.0846,
+   "train": 0.0729,
+   "test": 0.1014
+  },
+  "weighted_share_with_live_take_profit": {
+   "all": 0.0838,
+   "train": 0.0755,
+   "test": 0.0957
+  },
+  "weighted_share_with_trader_stop_history": {
+   "all": 0.4373,
+   "train": 0.3151,
+   "test": 0.6131
+  },
+  "ambiguous_v2_rows_without_collateral_token": 271,
+  "live_stop_share_before_liq": 0.9817,
+  "live_stop_share_stale_key": 0.1337,
+  "live_stop_nearest_full_size_share": 0.7298,
+  "live_stop_ratio_quantiles_5_25_50_75_95": [
+   0.008,
+   0.0707,
+   0.2189,
+   0.5512,
+   0.9769
+  ]
+ },
+ "sanity": {
+  "hazard_reproduction_max_abs_diff": {
+   "scores": 0.0,
+   "gains": 0.0,
+   "calibration": 0.0,
+   "calibration_bins": 0.0,
+   "importance_hgb_A+S+T": 0.0,
+   "trait_placebo": 0.0,
+   "capture_rows_hazard_rankings": 0.0,
+   "capture_per_leg_hazard_rankings": 0.0,
+   "model_selection": 0.0
+  },
+  "hazard_headline_reproduced": {
+   "auroc_hgb_AST": 0.8855,
+   "auroc_first_passage": 0.8785,
+   "brier_skill_full_over_calibrated_arith": 0.0184,
+   "y24_caught_at_10pct_decisions": 0.4144,
+   "test_prevalence_y24": 0.1235
+  },
+  "independent_o_recomputation": {
+   "mismatches": {
+    "o_sl_live": 0,
+    "o_tp_live": 0,
+    "o_n_live_dec": 0,
+    "o_sl_before_liq": 0,
+    "o_sl_trig_dist": 0
+   },
+   "rows_with_live_stop_in_sample": 343
+  },
+  "no_event_dated_2025": true,
+  "live_pairs_created_after_decision": 0,
+  "live_pairs_terminal_before_decision": 0
+ },
+ "matched_cells": {
+  "stop_before_liq_y24_development": {
+   "rd_mh": [
+    -0.0833,
+    -0.0884,
+    -0.0757
+   ],
+   "p_exposed": 0.0122,
+   "p_control_standardised": [
+    0.094,
+    0.0859,
+    0.1012
+   ],
+   "crude": [
+    0.0127,
+    0.1097
+   ],
+   "exposed_rows": 21894,
+   "exposed_share_in_informative_cells": 0.96
+  },
+  "stop_before_liq_y24_development_unweighted": {
+   "rd_mh": [
+    -0.0875,
+    -0.1025,
+    -0.0746
+   ],
+   "p_exposed": 0.0262,
+   "p_control_standardised": [
+    0.1095,
+    0.0944,
+    0.1289
+   ],
+   "crude": [
+    0.0315,
+    0.1344
+   ],
+   "exposed_rows": 21894,
+   "exposed_share_in_informative_cells": 0.937
+  },
+  "stop_before_liq_y24_train": {
+   "rd_mh": [
+    -0.0725,
+    -0.0801,
+    -0.0624
+   ],
+   "p_exposed": 0.0123,
+   "p_control_standardised": [
+    0.0835,
+    0.0726,
+    0.0932
+   ],
+   "crude": [
+    0.0131,
+    0.0888
+   ],
+   "exposed_rows": 11459,
+   "exposed_share_in_informative_cells": 0.953
+  },
+  "stop_before_liq_y24_test": {
+   "rd_mh": [
+    -0.0948,
+    -0.1039,
+    -0.0839
+   ],
+   "p_exposed": 0.0122,
+   "p_control_standardised": [
+    0.1054,
+    0.0936,
+    0.1173
+   ],
+   "crude": [
+    0.0123,
+    0.1403
+   ],
+   "exposed_rows": 10435,
+   "exposed_share_in_informative_cells": 0.954
+  },
+  "stop_before_liq_y_ep_development": {
+   "rd_mh": [
+    -0.1425,
+    -0.1473,
+    -0.1315
+   ],
+   "p_exposed": 0.0257,
+   "p_control_standardised": [
+    0.1649,
+    0.1536,
+    0.1728
+   ],
+   "crude": [
+    0.027,
+    0.1637
+   ],
+   "exposed_rows": 21894,
+   "exposed_share_in_informative_cells": 0.96
+  },
+  "any_stop_y24_development": {
+   "rd_mh": [
+    -0.0838,
+    -0.0892,
+    -0.0758
+   ],
+   "p_exposed": 0.0136,
+   "p_control_standardised": [
+    0.0963,
+    0.0878,
+    0.103
+   ],
+   "crude": [
+    0.014,
+    0.1097
+   ],
+   "exposed_rows": 22303,
+   "exposed_share_in_informative_cells": 0.959
+  },
+  "within_trader_stop_before_liq_y24_development": {
+   "rd_mh": [
+    -0.069,
+    -0.0825,
+    -0.0587
+   ],
+   "p_exposed": 0.0185,
+   "p_control_standardised": [
+    0.0814,
+    0.0699,
+    0.0958
+   ],
+   "crude": [
+    0.0127,
+    0.1097
+   ],
+   "exposed_rows": 21894,
+   "exposed_share_in_informative_cells": 0.263
+  },
+  "within_trader_stop_before_liq_y24_test": {
+   "rd_mh": [
+    -0.0608,
+    -0.0775,
+    -0.0464
+   ],
+   "p_exposed": 0.0198,
+   "p_control_standardised": [
+    0.0728,
+    0.0565,
+    0.091
+   ],
+   "crude": [
+    0.0123,
+    0.1403
+   ],
+   "exposed_rows": 10435,
+   "exposed_share_in_informative_cells": 0.235
+  },
+  "by_ratio_y24_development": {
+   "< 0.25": {
+    "rd_mh": [
+     -0.049,
+     -0.0539,
+     -0.0421
+    ],
+    "p_exposed": 0.0052,
+    "p_control_standardised": [
+     0.0523,
+     0.0446,
+     0.0579
+    ],
+    "crude": [
+     0.0055,
+     0.1097
+    ],
+    "exposed_rows": 11909,
+    "exposed_share_in_informative_cells": 0.962
+   },
+   "0.25-0.5": {
+    "rd_mh": [
+     -0.1191,
+     -0.1334,
+     -0.1065
+    ],
+    "p_exposed": 0.0101,
+    "p_control_standardised": [
+     0.1276,
+     0.112,
+     0.1449
+    ],
+    "crude": [
+     0.0105,
+     0.1097
+    ],
+    "exposed_rows": 4187,
+    "exposed_share_in_informative_cells": 0.967
+   },
+   "0.5-1": {
+    "rd_mh": [
+     -0.1375,
+     -0.1506,
+     -0.1216
+    ],
+    "p_exposed": 0.0314,
+    "p_control_standardised": [
+     0.168,
+     0.1486,
+     0.1822
+    ],
+    "crude": [
+     0.032,
+     0.1097
+    ],
+    "exposed_rows": 5793,
+    "exposed_share_in_informative_cells": 0.95
+   }
+  }
+ },
+ "test_scores_y24": {
+  "arith_raw/formula": {
+   "auroc": [
+    0.8785,
+    0.873,
+    0.8839
+   ],
+   "logloss": [
+    0.3991,
+    0.3859,
+    0.4115
+   ],
+   "brier": [
+    0.134,
+    0.1296,
+    0.1382
+   ],
+   "info_explained": [
+    -0.0675,
+    -0.1042,
+    -0.0371
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "arith_cal/logistic": {
+   "auroc": [
+    0.8785,
+    0.873,
+    0.8839
+   ],
+   "logloss": [
+    0.2612,
+    0.2525,
+    0.2698
+   ],
+   "brier": [
+    0.0825,
+    0.0793,
+    0.0855
+   ],
+   "info_explained": [
+    0.3014,
+    0.2912,
+    0.3113
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A/logistic": {
+   "auroc": [
+    0.8818,
+    0.8771,
+    0.8865
+   ],
+   "logloss": [
+    0.2562,
+    0.2482,
+    0.2638
+   ],
+   "brier": [
+    0.081,
+    0.0783,
+    0.0838
+   ],
+   "info_explained": [
+    0.3147,
+    0.3032,
+    0.3246
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A/hgb": {
+   "auroc": [
+    0.8742,
+    0.8693,
+    0.8797
+   ],
+   "logloss": [
+    0.2663,
+    0.257,
+    0.2753
+   ],
+   "brier": [
+    0.0839,
+    0.0808,
+    0.0868
+   ],
+   "info_explained": [
+    0.2878,
+    0.2746,
+    0.3007
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+S+T/logistic": {
+   "auroc": [
+    0.885,
+    0.8802,
+    0.8902
+   ],
+   "logloss": [
+    0.2537,
+    0.2452,
+    0.262
+   ],
+   "brier": [
+    0.0804,
+    0.0773,
+    0.0831
+   ],
+   "info_explained": [
+    0.3214,
+    0.309,
+    0.3324
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+S+T/hgb": {
+   "auroc": [
+    0.8855,
+    0.8806,
+    0.8904
+   ],
+   "logloss": [
+    0.257,
+    0.2476,
+    0.2656
+   ],
+   "brier": [
+    0.081,
+    0.0779,
+    0.084
+   ],
+   "info_explained": [
+    0.3126,
+    0.3009,
+    0.3255
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+O/logistic": {
+   "auroc": [
+    0.8934,
+    0.8885,
+    0.8983
+   ],
+   "logloss": [
+    0.2465,
+    0.2387,
+    0.2543
+   ],
+   "brier": [
+    0.078,
+    0.0753,
+    0.0808
+   ],
+   "info_explained": [
+    0.3407,
+    0.3294,
+    0.3512
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+O/hgb": {
+   "auroc": [
+    0.8897,
+    0.8851,
+    0.8948
+   ],
+   "logloss": [
+    0.2521,
+    0.243,
+    0.2611
+   ],
+   "brier": [
+    0.0801,
+    0.0771,
+    0.0831
+   ],
+   "info_explained": [
+    0.3259,
+    0.3143,
+    0.3382
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+S+T+O/logistic": {
+   "auroc": [
+    0.8937,
+    0.8887,
+    0.8989
+   ],
+   "logloss": [
+    0.2465,
+    0.238,
+    0.2546
+   ],
+   "brier": [
+    0.0782,
+    0.0752,
+    0.0811
+   ],
+   "info_explained": [
+    0.3408,
+    0.3277,
+    0.3535
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  },
+  "A+S+T+O/hgb": {
+   "auroc": [
+    0.8942,
+    0.8897,
+    0.8991
+   ],
+   "logloss": [
+    0.2502,
+    0.2409,
+    0.2592
+   ],
+   "brier": [
+    0.079,
+    0.0759,
+    0.0821
+   ],
+   "info_explained": [
+    0.331,
+    0.3189,
+    0.3439
+   ],
+   "rows": 86032,
+   "prevalence": 0.1235,
+   "h0": 0.3739
+  }
+ },
+ "test_scores_y_ep": {
+  "arith_cal/logistic": {
+   "auroc": [
+    0.7952,
+    0.786,
+    0.8034
+   ],
+   "logloss": [
+    0.384,
+    0.3745,
+    0.3937
+   ],
+   "brier": [
+    0.1215,
+    0.1179,
+    0.1251
+   ],
+   "info_explained": [
+    0.1639,
+    0.1541,
+    0.1737
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A/logistic": {
+   "auroc": [
+    0.7757,
+    0.7676,
+    0.7817
+   ],
+   "logloss": [
+    0.4209,
+    0.4133,
+    0.4285
+   ],
+   "brier": [
+    0.1367,
+    0.1338,
+    0.1398
+   ],
+   "info_explained": [
+    0.0835,
+    0.0665,
+    0.1001
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A/hgb": {
+   "auroc": [
+    0.7851,
+    0.7767,
+    0.7925
+   ],
+   "logloss": [
+    0.3834,
+    0.3749,
+    0.3929
+   ],
+   "brier": [
+    0.1215,
+    0.1182,
+    0.1249
+   ],
+   "info_explained": [
+    0.1653,
+    0.1532,
+    0.1756
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+S+T/logistic": {
+   "auroc": [
+    0.7916,
+    0.7828,
+    0.7988
+   ],
+   "logloss": [
+    0.4042,
+    0.3945,
+    0.4134
+   ],
+   "brier": [
+    0.1306,
+    0.1271,
+    0.134
+   ],
+   "info_explained": [
+    0.12,
+    0.104,
+    0.1367
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+S+T/hgb": {
+   "auroc": [
+    0.809,
+    0.8005,
+    0.8157
+   ],
+   "logloss": [
+    0.3691,
+    0.3592,
+    0.3781
+   ],
+   "brier": [
+    0.1172,
+    0.1136,
+    0.1206
+   ],
+   "info_explained": [
+    0.1963,
+    0.183,
+    0.2079
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+O/logistic": {
+   "auroc": [
+    0.7977,
+    0.7904,
+    0.8043
+   ],
+   "logloss": [
+    0.4044,
+    0.3968,
+    0.4129
+   ],
+   "brier": [
+    0.1316,
+    0.1285,
+    0.135
+   ],
+   "info_explained": [
+    0.1195,
+    0.102,
+    0.1351
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+O/hgb": {
+   "auroc": [
+    0.809,
+    0.8015,
+    0.8165
+   ],
+   "logloss": [
+    0.3676,
+    0.3586,
+    0.3774
+   ],
+   "brier": [
+    0.1175,
+    0.1143,
+    0.1207
+   ],
+   "info_explained": [
+    0.1997,
+    0.1874,
+    0.2104
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+S+T+O/logistic": {
+   "auroc": [
+    0.8078,
+    0.7999,
+    0.815
+   ],
+   "logloss": [
+    0.3929,
+    0.3841,
+    0.4015
+   ],
+   "brier": [
+    0.1273,
+    0.1239,
+    0.1309
+   ],
+   "info_explained": [
+    0.1446,
+    0.1283,
+    0.1597
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  },
+  "A+S+T+O/hgb": {
+   "auroc": [
+    0.8249,
+    0.8172,
+    0.8315
+   ],
+   "logloss": [
+    0.3579,
+    0.3487,
+    0.3671
+   ],
+   "brier": [
+    0.1143,
+    0.1108,
+    0.1176
+   ],
+   "info_explained": [
+    0.2208,
+    0.2088,
+    0.2328
+   ],
+   "rows": 86032,
+   "prevalence": 0.1722,
+   "h0": 0.4593
+  }
+ },
+ "test_scores_y_half": {
+  "arith_cal/logistic": {
+   "auroc": [
+    0.7817,
+    0.7733,
+    0.7895
+   ],
+   "logloss": [
+    0.4196,
+    0.4108,
+    0.4292
+   ],
+   "brier": [
+    0.1349,
+    0.1316,
+    0.1384
+   ],
+   "info_explained": [
+    0.1545,
+    0.1452,
+    0.1623
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A/logistic": {
+   "auroc": [
+    0.7519,
+    0.743,
+    0.7585
+   ],
+   "logloss": [
+    0.4668,
+    0.4599,
+    0.4742
+   ],
+   "brier": [
+    0.1546,
+    0.1518,
+    0.1576
+   ],
+   "info_explained": [
+    0.0593,
+    0.0439,
+    0.0732
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A/hgb": {
+   "auroc": [
+    0.7613,
+    0.7524,
+    0.7687
+   ],
+   "logloss": [
+    0.4277,
+    0.4186,
+    0.4376
+   ],
+   "brier": [
+    0.138,
+    0.1345,
+    0.1413
+   ],
+   "info_explained": [
+    0.138,
+    0.1261,
+    0.1484
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+S+T/logistic": {
+   "auroc": [
+    0.7679,
+    0.7586,
+    0.7755
+   ],
+   "logloss": [
+    0.4525,
+    0.4449,
+    0.4612
+   ],
+   "brier": [
+    0.1492,
+    0.1461,
+    0.1528
+   ],
+   "info_explained": [
+    0.0881,
+    0.0721,
+    0.1046
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+S+T/hgb": {
+   "auroc": [
+    0.7872,
+    0.7804,
+    0.794
+   ],
+   "logloss": [
+    0.4124,
+    0.4042,
+    0.4213
+   ],
+   "brier": [
+    0.1333,
+    0.1304,
+    0.1366
+   ],
+   "info_explained": [
+    0.1689,
+    0.1574,
+    0.1794
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+O/logistic": {
+   "auroc": [
+    0.7679,
+    0.7597,
+    0.7742
+   ],
+   "logloss": [
+    0.4531,
+    0.4466,
+    0.4604
+   ],
+   "brier": [
+    0.1506,
+    0.1478,
+    0.1537
+   ],
+   "info_explained": [
+    0.087,
+    0.0718,
+    0.1019
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+O/hgb": {
+   "auroc": [
+    0.7845,
+    0.7769,
+    0.7916
+   ],
+   "logloss": [
+    0.412,
+    0.4038,
+    0.4221
+   ],
+   "brier": [
+    0.1337,
+    0.1305,
+    0.1371
+   ],
+   "info_explained": [
+    0.1697,
+    0.1576,
+    0.1804
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+S+T+O/logistic": {
+   "auroc": [
+    0.7791,
+    0.7704,
+    0.7864
+   ],
+   "logloss": [
+    0.4456,
+    0.4377,
+    0.4546
+   ],
+   "brier": [
+    0.1477,
+    0.1445,
+    0.1514
+   ],
+   "info_explained": [
+    0.102,
+    0.086,
+    0.1184
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  },
+  "A+S+T+O/hgb": {
+   "auroc": [
+    0.7995,
+    0.7933,
+    0.806
+   ],
+   "logloss": [
+    0.4027,
+    0.3945,
+    0.4113
+   ],
+   "brier": [
+    0.1307,
+    0.1277,
+    0.1337
+   ],
+   "info_explained": [
+    0.1885,
+    0.1771,
+    0.199
+   ],
+   "rows": 86032,
+   "prevalence": 0.197,
+   "h0": 0.4962
+  }
+ },
+ "gains_y24": {
+  "O_over_AST_hgb": {
+   "brier_skill": [
+    0.0244,
+    0.0187,
+    0.0301
+   ],
+   "d_auroc": [
+    0.0087,
+    0.0073,
+    0.0104
+   ],
+   "d_logloss": [
+    -0.0069,
+    -0.0084,
+    -0.0056
+   ]
+  },
+  "O_over_AST_lr": {
+   "brier_skill": [
+    0.027,
+    0.022,
+    0.0314
+   ],
+   "d_auroc": [
+    0.0087,
+    0.0072,
+    0.0099
+   ],
+   "d_logloss": [
+    -0.0073,
+    -0.0084,
+    -0.0061
+   ]
+  },
+  "O_over_A_hgb": {
+   "brier_skill": [
+    0.0463,
+    0.0399,
+    0.0526
+   ],
+   "d_auroc": [
+    0.0156,
+    0.0135,
+    0.0172
+   ],
+   "d_logloss": [
+    -0.0143,
+    -0.0158,
+    -0.0125
+   ]
+  },
+  "O_over_A_lr": {
+   "brier_skill": [
+    0.0369,
+    0.031,
+    0.0423
+   ],
+   "d_auroc": [
+    0.0116,
+    0.0098,
+    0.0131
+   ],
+   "d_logloss": [
+    -0.0097,
+    -0.0109,
+    -0.0082
+   ]
+  },
+  "full_O_hgb_over_arith_cal": {
+   "brier_skill": [
+    0.0424,
+    0.0306,
+    0.0531
+   ],
+   "d_auroc": [
+    0.0157,
+    0.0129,
+    0.019
+   ],
+   "d_logloss": [
+    -0.0111,
+    -0.0138,
+    -0.0086
+   ]
+  },
+  "full_O_lr_over_arith_cal": {
+   "brier_skill": [
+    0.0521,
+    0.041,
+    0.0631
+   ],
+   "d_auroc": [
+    0.0151,
+    0.0126,
+    0.0179
+   ],
+   "d_logloss": [
+    -0.0147,
+    -0.0174,
+    -0.0125
+   ]
+  },
+  "AO_lr_over_arith_cal": {
+   "brier_skill": [
+    0.054,
+    0.0457,
+    0.0631
+   ],
+   "d_auroc": [
+    0.0148,
+    0.0124,
+    0.0171
+   ],
+   "d_logloss": [
+    -0.0147,
+    -0.0166,
+    -0.0127
+   ]
+  },
+  "AO_hgb_over_arith_cal": {
+   "brier_skill": [
+    0.0296,
+    0.0194,
+    0.0388
+   ],
+   "d_auroc": [
+    0.0112,
+    0.0086,
+    0.0142
+   ],
+   "d_logloss": [
+    -0.0092,
+    -0.0116,
+    -0.0067
+   ]
+  },
+  "full_O_hgb_over_logistic_A": {
+   "brier_skill": [
+    0.0252,
+    0.014,
+    0.0353
+   ],
+   "d_auroc": [
+    0.0124,
+    0.0099,
+    0.015
+   ],
+   "d_logloss": [
+    -0.0061,
+    -0.0093,
+    -0.0027
+   ]
+  },
+  "full_O_lr_over_logistic_A": {
+   "brier_skill": [
+    0.0351,
+    0.0263,
+    0.0446
+   ],
+   "d_auroc": [
+    0.0119,
+    0.0094,
+    0.0141
+   ],
+   "d_logloss": [
+    -0.0098,
+    -0.0117,
+    -0.0077
+   ]
+  },
+  "full_hgb_over_logistic_A": {
+   "brier_skill": [
+    0.0008,
+    -0.0097,
+    0.0112
+   ],
+   "d_auroc": [
+    0.0037,
+    0.0014,
+    0.006
+   ],
+   "d_logloss": [
+    0.0008,
+    -0.0022,
+    0.0038
+   ]
+  },
+  "ST_over_AO_hgb": {
+   "brier_skill": [
+    0.0131,
+    0.0025,
+    0.0216
+   ],
+   "d_auroc": [
+    0.0045,
+    0.0021,
+    0.0062
+   ],
+   "d_logloss": [
+    -0.0019,
+    -0.004,
+    0.0006
+   ]
+  },
+  "ST_over_AO_lr": {
+   "brier_skill": [
+    -0.0019,
+    -0.0099,
+    0.0059
+   ],
+   "d_auroc": [
+    0.0003,
+    -0.0013,
+    0.0019
+   ],
+   "d_logloss": [
+    -0.0001,
+    -0.0016,
+    0.0014
+   ]
+  },
+  "O_over_AST_hgb_v2": {
+   "brier_skill": [
+    0.0253,
+    0.0195,
+    0.0308
+   ],
+   "d_auroc": [
+    0.0093,
+    0.0078,
+    0.0109
+   ],
+   "d_logloss": [
+    -0.0073,
+    -0.0089,
+    -0.006
+   ]
+  },
+  "O_over_AST_hgb_in_band": {
+   "brier_skill": [
+    0.0106,
+    0.0042,
+    0.0194
+   ],
+   "d_auroc": [
+    0.0135,
+    0.0059,
+    0.0209
+   ],
+   "d_logloss": [
+    -0.0027,
+    -0.0044,
+    -0.0008
+   ]
+  },
+  "O_over_AST_hgb_rows_with_live_stop": {
+   "brier_skill": [
+    0.5627,
+    0.4745,
+    0.657
+   ],
+   "d_auroc": [
+    0.0381,
+    0.0158,
+    0.0674
+   ],
+   "d_logloss": [
+    -0.0556,
+    -0.0666,
+    -0.0456
+   ]
+  },
+  "O_over_AST_hgb_v2_rows_without_live_stop": {
+   "brier_skill": [
+    0.0039,
+    -0.0005,
+    0.0078
+   ],
+   "d_auroc": [
+    0.0002,
+    -0.0007,
+    0.0011
+   ],
+   "d_logloss": [
+    -0.0016,
+    -0.0027,
+    -0.0007
+   ]
+  },
+  "O_over_AST_lr_rows_with_live_stop": {
+   "brier_skill": [
+    0.5922,
+    0.5061,
+    0.6772
+   ],
+   "d_auroc": [
+    0.0082,
+    -0.0082,
+    0.0256
+   ],
+   "d_logloss": [
+    -0.0665,
+    -0.0767,
+    -0.0556
+   ]
+  },
+  "O_over_AST_lr_v2_rows_without_live_stop": {
+   "brier_skill": [
+    0.0015,
+    -0.0006,
+    0.0039
+   ],
+   "d_auroc": [
+    0.0006,
+    0.0002,
+    0.001
+   ],
+   "d_logloss": [
+    -0.0006,
+    -0.0012,
+    -0.0001
+   ]
+  }
+ },
+ "gains_y_ep": {
+  "O_over_AST_hgb": {
+   "brier_skill": [
+    0.0249,
+    0.0197,
+    0.0301
+   ],
+   "d_auroc": [
+    0.0158,
+    0.0138,
+    0.0183
+   ],
+   "d_logloss": [
+    -0.0113,
+    -0.0129,
+    -0.0091
+   ]
+  },
+  "O_over_AST_lr": {
+   "brier_skill": [
+    0.0252,
+    0.019,
+    0.0306
+   ],
+   "d_auroc": [
+    0.0162,
+    0.014,
+    0.0182
+   ],
+   "d_logloss": [
+    -0.0113,
+    -0.0132,
+    -0.0091
+   ]
+  },
+  "full_O_hgb_over_arith_cal": {
+   "brier_skill": [
+    0.0595,
+    0.0487,
+    0.0722
+   ],
+   "d_auroc": [
+    0.0297,
+    0.0238,
+    0.0356
+   ],
+   "d_logloss": [
+    -0.0261,
+    -0.0308,
+    -0.022
+   ]
+  }
+ },
+ "gains_y_half": {
+  "O_over_AST_hgb": {
+   "brier_skill": [
+    0.0193,
+    0.0159,
+    0.0224
+   ],
+   "d_auroc": [
+    0.0123,
+    0.0105,
+    0.014
+   ],
+   "d_logloss": [
+    -0.0097,
+    -0.0111,
+    -0.0081
+   ]
+  },
+  "O_over_AST_lr": {
+   "brier_skill": [
+    0.01,
+    0.0057,
+    0.0141
+   ],
+   "d_auroc": [
+    0.0112,
+    0.0097,
+    0.0127
+   ],
+   "d_logloss": [
+    -0.0069,
+    -0.0086,
+    -0.0051
+   ]
+  },
+  "full_O_hgb_over_arith_cal": {
+   "brier_skill": [
+    0.0307,
+    0.0185,
+    0.0424
+   ],
+   "d_auroc": [
+    0.0179,
+    0.0119,
+    0.0238
+   ],
+   "d_logloss": [
+    -0.0169,
+    -0.0211,
+    -0.0116
+   ]
+  }
+ },
+ "in_band_scores_y24": {
+  "arith_cal/logistic": {
+   "auroc": [
+    0.6618,
+    0.636,
+    0.6871
+   ],
+   "logloss": [
+    0.1875,
+    0.1762,
+    0.1994
+   ],
+   "brier": [
+    0.0449,
+    0.0413,
+    0.0491
+   ],
+   "info_explained": [
+    0.0168,
+    -0.001,
+    0.0312
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A/logistic": {
+   "auroc": [
+    0.7005,
+    0.6764,
+    0.7231
+   ],
+   "logloss": [
+    0.1845,
+    0.1741,
+    0.1964
+   ],
+   "brier": [
+    0.0447,
+    0.0411,
+    0.0484
+   ],
+   "info_explained": [
+    0.0327,
+    0.0086,
+    0.0515
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A/hgb": {
+   "auroc": [
+    0.7063,
+    0.6866,
+    0.7282
+   ],
+   "logloss": [
+    0.1831,
+    0.1693,
+    0.1971
+   ],
+   "brier": [
+    0.045,
+    0.0412,
+    0.0492
+   ],
+   "info_explained": [
+    0.0399,
+    0.0179,
+    0.0628
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+S+T/logistic": {
+   "auroc": [
+    0.7126,
+    0.6891,
+    0.7332
+   ],
+   "logloss": [
+    0.1818,
+    0.1707,
+    0.1948
+   ],
+   "brier": [
+    0.0449,
+    0.0414,
+    0.049
+   ],
+   "info_explained": [
+    0.0469,
+    0.0269,
+    0.0658
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+S+T/hgb": {
+   "auroc": [
+    0.7478,
+    0.7268,
+    0.7679
+   ],
+   "logloss": [
+    0.1794,
+    0.1653,
+    0.1943
+   ],
+   "brier": [
+    0.0452,
+    0.0416,
+    0.0494
+   ],
+   "info_explained": [
+    0.0594,
+    0.0348,
+    0.0835
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+O/logistic": {
+   "auroc": [
+    0.7286,
+    0.7026,
+    0.7487
+   ],
+   "logloss": [
+    0.1801,
+    0.1695,
+    0.1924
+   ],
+   "brier": [
+    0.0443,
+    0.0408,
+    0.0481
+   ],
+   "info_explained": [
+    0.0555,
+    0.0291,
+    0.0756
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+O/hgb": {
+   "auroc": [
+    0.7383,
+    0.716,
+    0.7585
+   ],
+   "logloss": [
+    0.1766,
+    0.1633,
+    0.1898
+   ],
+   "brier": [
+    0.0442,
+    0.0405,
+    0.0483
+   ],
+   "info_explained": [
+    0.0742,
+    0.0507,
+    0.0978
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+S+T+O/logistic": {
+   "auroc": [
+    0.7345,
+    0.7095,
+    0.7556
+   ],
+   "logloss": [
+    0.1785,
+    0.1683,
+    0.1913
+   ],
+   "brier": [
+    0.0446,
+    0.0411,
+    0.0486
+   ],
+   "info_explained": [
+    0.064,
+    0.0376,
+    0.0845
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  },
+  "A+S+T+O/hgb": {
+   "auroc": [
+    0.7614,
+    0.7419,
+    0.7818
+   ],
+   "logloss": [
+    0.1767,
+    0.1635,
+    0.191
+   ],
+   "brier": [
+    0.0448,
+    0.0411,
+    0.049
+   ],
+   "info_explained": [
+    0.0734,
+    0.0473,
+    0.1012
+   ],
+   "rows": 19741,
+   "prevalence": 0.0474,
+   "h0": 0.1907
+  }
+ },
+ "calibration": {
+  "y24/arith_raw/formula": {
+   "ece": 0.1487,
+   "slope": 0.591,
+   "intercept": -1.449,
+   "mean_pred": 0.2694,
+   "base_rate": 0.1235
+  },
+  "y24/arith_cal/logistic": {
+   "ece": 0.0197,
+   "slope": 1.173,
+   "intercept": 0.326,
+   "mean_pred": 0.1139,
+   "base_rate": 0.1235
+  },
+  "y24/A/hgb": {
+   "ece": 0.0214,
+   "slope": 0.776,
+   "intercept": -0.098,
+   "mean_pred": 0.1109,
+   "base_rate": 0.1235
+  },
+  "y24/A+S+T/logistic": {
+   "ece": 0.0097,
+   "slope": 0.962,
+   "intercept": -0.111,
+   "mean_pred": 0.1292,
+   "base_rate": 0.1235
+  },
+  "y24/A+S+T/hgb": {
+   "ece": 0.0196,
+   "slope": 0.789,
+   "intercept": -0.058,
+   "mean_pred": 0.1103,
+   "base_rate": 0.1235
+  },
+  "y_ep/A+S+T/hgb": {
+   "ece": 0.0241,
+   "slope": 0.866,
+   "intercept": -0.313,
+   "mean_pred": 0.194,
+   "base_rate": 0.1722
+  },
+  "y_half/A+S+T/hgb": {
+   "ece": 0.0287,
+   "slope": 0.847,
+   "intercept": -0.318,
+   "mean_pred": 0.2224,
+   "base_rate": 0.197
+  },
+  "y24/A/logistic": {
+   "ece": 0.009,
+   "slope": 1.054,
+   "intercept": -0.032,
+   "mean_pred": 0.1309,
+   "base_rate": 0.1235
+  },
+  "y24/A+S+T+O/logistic": {
+   "ece": 0.0081,
+   "slope": 0.961,
+   "intercept": -0.096,
+   "mean_pred": 0.128,
+   "base_rate": 0.1235
+  },
+  "y24/A+S+T+O/hgb": {
+   "ece": 0.0211,
+   "slope": 0.794,
+   "intercept": -0.02,
+   "mean_pred": 0.1089,
+   "base_rate": 0.1235
+  },
+  "y24/A+O/logistic": {
+   "ece": 0.0065,
+   "slope": 1.064,
+   "intercept": -0.012,
+   "mean_pred": 0.1296,
+   "base_rate": 0.1235
+  },
+  "y24/A+O/hgb": {
+   "ece": 0.018,
+   "slope": 0.843,
+   "intercept": 0.009,
+   "mean_pred": 0.1099,
+   "base_rate": 0.1235
+  },
+  "y_ep/A+S+T+O/hgb": {
+   "ece": 0.026,
+   "slope": 0.922,
+   "intercept": -0.281,
+   "mean_pred": 0.197,
+   "base_rate": 0.1722
+  },
+  "y_half/A+S+T+O/hgb": {
+   "ece": 0.028,
+   "slope": 0.863,
+   "intercept": -0.296,
+   "mean_pred": 0.2217,
+   "base_rate": 0.197
+  }
+ },
+ "importance_groups_hgb_ASTO": {
+  "y24": {
+   "A": 0.35009,
+   "S": 0.01079,
+   "T": 0.0056,
+   "O": 0.04079,
+   "O_position": 0.03747,
+   "O_trader": 0.00122
+  },
+  "y_ep": {
+   "A": 0.17811,
+   "S": 0.00961,
+   "T": 0.01473,
+   "O": 0.05158,
+   "O_position": 0.05216,
+   "O_trader": -0.00152
+  },
+  "y_half": {
+   "A": 0.19775,
+   "S": 0.02016,
+   "T": 0.00982,
+   "O": 0.04788,
+   "O_position": 0.04765,
+   "O_trader": -0.00245
+  }
+ },
+ "importance_top_features_y24_hgb_ASTO": {
+  "log_dist_sigma": 0.09424,
+  "log_rem_S": 0.05898,
+  "log_dist": 0.01553,
+  "o_sl_ratio": 0.0092,
+  "o_sl_live": 0.0063,
+  "weekday": 0.00404,
+  "o_sl_before_liq": 0.00358,
+  "logit_p_arith": 0.00325,
+  "log_acct_coll": 0.00257,
+  "t_share_liq": 0.0024,
+  "log_notional": 0.002,
+  "log_lev": 0.00173
+ },
+ "placebo_orders": {
+  "y24/logistic/all": {
+   "brier_skill_true": [
+    0.027,
+    0.022,
+    0.0314
+   ],
+   "brier_skill_shuffled": [
+    -0.0003,
+    -0.001,
+    0.0006
+   ],
+   "d_auroc_true": [
+    0.0087,
+    0.0072,
+    0.0099
+   ],
+   "d_auroc_shuffled": [
+    -0.0001,
+    -0.0003,
+    0.0001
+   ]
+  },
+  "y24/logistic/v2": {
+   "brier_skill_true": [
+    0.0273,
+    0.0222,
+    0.0318
+   ],
+   "brier_skill_shuffled": [
+    -0.0003,
+    -0.0011,
+    0.0005
+   ],
+   "d_auroc_true": [
+    0.009,
+    0.0074,
+    0.0102
+   ],
+   "d_auroc_shuffled": [
+    -0.0001,
+    -0.0003,
+    0.0001
+   ]
+  },
+  "y24/hgb/all": {
+   "brier_skill_true": [
+    0.0244,
+    0.0187,
+    0.0301
+   ],
+   "brier_skill_shuffled": [
+    0.0053,
+    0.0021,
+    0.0083
+   ],
+   "d_auroc_true": [
+    0.0087,
+    0.0073,
+    0.0104
+   ],
+   "d_auroc_shuffled": [
+    0.0009,
+    0.0002,
+    0.0017
+   ]
+  },
+  "y24/hgb/v2": {
+   "brier_skill_true": [
+    0.0253,
+    0.0195,
+    0.0308
+   ],
+   "brier_skill_shuffled": [
+    0.0054,
+    0.002,
+    0.0084
+   ],
+   "d_auroc_true": [
+    0.0093,
+    0.0078,
+    0.0109
+   ],
+   "d_auroc_shuffled": [
+    0.0009,
+    0.0001,
+    0.0016
+   ]
+  },
+  "y_ep/logistic/all": {
+   "brier_skill_true": [
+    0.0252,
+    0.019,
+    0.0306
+   ],
+   "brier_skill_shuffled": [
+    -0.0001,
+    -0.0005,
+    0.0005
+   ],
+   "d_auroc_true": [
+    0.0162,
+    0.014,
+    0.0182
+   ],
+   "d_auroc_shuffled": [
+    -0.0004,
+    -0.0006,
+    -0.0001
+   ]
+  },
+  "y_ep/logistic/v2": {
+   "brier_skill_true": [
+    0.0256,
+    0.0193,
+    0.031
+   ],
+   "brier_skill_shuffled": [
+    -0.0,
+    -0.0005,
+    0.0006
+   ],
+   "d_auroc_true": [
+    0.0165,
+    0.0144,
+    0.0186
+   ],
+   "d_auroc_shuffled": [
+    -0.0003,
+    -0.0006,
+    -0.0001
+   ]
+  },
+  "y_ep/hgb/all": {
+   "brier_skill_true": [
+    0.0249,
+    0.0197,
+    0.0301
+   ],
+   "brier_skill_shuffled": [
+    0.0047,
+    0.0025,
+    0.0069
+   ],
+   "d_auroc_true": [
+    0.0158,
+    0.0138,
+    0.0183
+   ],
+   "d_auroc_shuffled": [
+    0.002,
+    0.0011,
+    0.0029
+   ]
+  },
+  "y_ep/hgb/v2": {
+   "brier_skill_true": [
+    0.0256,
+    0.0203,
+    0.0311
+   ],
+   "brier_skill_shuffled": [
+    0.0048,
+    0.0024,
+    0.007
+   ],
+   "d_auroc_true": [
+    0.0166,
+    0.0144,
+    0.0188
+   ],
+   "d_auroc_shuffled": [
+    0.002,
+    0.0011,
+    0.003
+   ]
+  },
+  "y_half/logistic/all": {
+   "brier_skill_true": [
+    0.01,
+    0.0057,
+    0.0141
+   ],
+   "brier_skill_shuffled": [
+    0.0019,
+    0.0013,
+    0.0025
+   ],
+   "d_auroc_true": [
+    0.0112,
+    0.0097,
+    0.0127
+   ],
+   "d_auroc_shuffled": [
+    -0.0002,
+    -0.0004,
+    0.0002
+   ]
+  },
+  "y_half/logistic/v2": {
+   "brier_skill_true": [
+    0.0104,
+    0.0061,
+    0.0146
+   ],
+   "brier_skill_shuffled": [
+    0.0019,
+    0.0014,
+    0.0026
+   ],
+   "d_auroc_true": [
+    0.0115,
+    0.0099,
+    0.0131
+   ],
+   "d_auroc_shuffled": [
+    -0.0001,
+    -0.0004,
+    0.0002
+   ]
+  },
+  "y_half/hgb/all": {
+   "brier_skill_true": [
+    0.0193,
+    0.0159,
+    0.0224
+   ],
+   "brier_skill_shuffled": [
+    0.0008,
+    -0.0012,
+    0.0025
+   ],
+   "d_auroc_true": [
+    0.0123,
+    0.0105,
+    0.014
+   ],
+   "d_auroc_shuffled": [
+    0.0007,
+    -0.0002,
+    0.0014
+   ]
+  },
+  "y_half/hgb/v2": {
+   "brier_skill_true": [
+    0.0203,
+    0.0168,
+    0.0233
+   ],
+   "brier_skill_shuffled": [
+    0.0007,
+    -0.0012,
+    0.0024
+   ],
+   "d_auroc_true": [
+    0.0128,
+    0.011,
+    0.0145
+   ],
+   "d_auroc_shuffled": [
+    0.0006,
+    -0.0002,
+    0.0014
+   ]
+  }
+ },
+ "capture_decisions": {
+  "hgb A+S+T+O@5%": {
+   "y24": [
+    0.2388,
+    0.2273,
+    0.2504
+   ],
+   "liq_legs": [
+    0.2119,
+    0.2031,
+    0.2209
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1233,
+    0.076,
+    0.1844
+   ],
+   "notional_clipped": 0.0368,
+   "decisions_clipped": 0.05
+  },
+  "logistic A+S+T+O@5%": {
+   "y24": [
+    0.236,
+    0.2243,
+    0.2505
+   ],
+   "liq_legs": [
+    0.2012,
+    0.1922,
+    0.2122
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1598,
+    0.1007,
+    0.2163
+   ],
+   "notional_clipped": 0.0485,
+   "decisions_clipped": 0.05
+  },
+  "hgb A+S+T@5%": {
+   "y24": [
+    0.2309,
+    0.2204,
+    0.2446
+   ],
+   "liq_legs": [
+    0.2056,
+    0.1968,
+    0.2152
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1097,
+    0.0629,
+    0.1764
+   ],
+   "notional_clipped": 0.0449,
+   "decisions_clipped": 0.05
+  },
+  "logistic A@5%": {
+   "y24": [
+    0.2282,
+    0.2182,
+    0.2408
+   ],
+   "liq_legs": [
+    0.1895,
+    0.1811,
+    0.1992
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1305,
+    0.0758,
+    0.1845
+   ],
+   "notional_clipped": 0.0351,
+   "decisions_clipped": 0.05
+  },
+  "first passage (distance/sigma, closest first)@5%": {
+   "y24": [
+    0.2267,
+    0.2146,
+    0.2383
+   ],
+   "liq_legs": [
+    0.2002,
+    0.1915,
+    0.2093
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1733,
+    0.1026,
+    0.2524
+   ],
+   "notional_clipped": 0.0893,
+   "decisions_clipped": 0.05
+  },
+  "leverage S/C (highest first)@5%": {
+   "y24": [
+    0.2009,
+    0.189,
+    0.214
+   ],
+   "liq_legs": [
+    0.1814,
+    0.1711,
+    0.1935
+   ],
+   "liq_coll_usd_per_leg": [
+    0.0991,
+    0.0507,
+    0.1688
+   ],
+   "notional_clipped": 0.0545,
+   "decisions_clipped": 0.05
+  },
+  "random@5%": {
+   "y24": [
+    0.05,
+    0.0448,
+    0.0548
+   ],
+   "liq_legs": [
+    0.0638,
+    0.0583,
+    0.0693
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1103,
+    0.0682,
+    0.179
+   ],
+   "notional_clipped": 0.046,
+   "decisions_clipped": 0.05
+  },
+  "oracle (y24)@5%": {
+   "y24": [
+    0.4048,
+    0.3874,
+    0.4251
+   ],
+   "liq_legs": [
+    0.2705,
+    0.2563,
+    0.2865
+   ],
+   "liq_coll_usd_per_leg": [
+    0.6683,
+    0.5608,
+    0.7551
+   ],
+   "notional_clipped": 0.1062,
+   "decisions_clipped": 0.05
+  },
+  "hgb A+S+T+O@10%": {
+   "y24": [
+    0.4235,
+    0.4083,
+    0.4407
+   ],
+   "liq_legs": [
+    0.3655,
+    0.3536,
+    0.38
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1969,
+    0.139,
+    0.2536
+   ],
+   "notional_clipped": 0.0811,
+   "decisions_clipped": 0.1
+  },
+  "logistic A+S+T+O@10%": {
+   "y24": [
+    0.4309,
+    0.4156,
+    0.4467
+   ],
+   "liq_legs": [
+    0.3626,
+    0.3489,
+    0.3764
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2569,
+    0.1858,
+    0.325
+   ],
+   "notional_clipped": 0.109,
+   "decisions_clipped": 0.1
+  },
+  "hgb A+S+T@10%": {
+   "y24": [
+    0.4144,
+    0.4003,
+    0.4316
+   ],
+   "liq_legs": [
+    0.3584,
+    0.3462,
+    0.3735
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1858,
+    0.1356,
+    0.249
+   ],
+   "notional_clipped": 0.0876,
+   "decisions_clipped": 0.1
+  },
+  "logistic A@10%": {
+   "y24": [
+    0.4062,
+    0.3916,
+    0.4209
+   ],
+   "liq_legs": [
+    0.3349,
+    0.3224,
+    0.3469
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1963,
+    0.1394,
+    0.2527
+   ],
+   "notional_clipped": 0.071,
+   "decisions_clipped": 0.1
+  },
+  "first passage (distance/sigma, closest first)@10%": {
+   "y24": [
+    0.403,
+    0.3873,
+    0.4186
+   ],
+   "liq_legs": [
+    0.3461,
+    0.3339,
+    0.3586
+   ],
+   "liq_coll_usd_per_leg": [
+    0.246,
+    0.1785,
+    0.336
+   ],
+   "notional_clipped": 0.1535,
+   "decisions_clipped": 0.1
+  },
+  "leverage S/C (highest first)@10%": {
+   "y24": [
+    0.386,
+    0.3718,
+    0.4007
+   ],
+   "liq_legs": [
+    0.3417,
+    0.3302,
+    0.3551
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1969,
+    0.129,
+    0.2838
+   ],
+   "notional_clipped": 0.1237,
+   "decisions_clipped": 0.1
+  },
+  "random@10%": {
+   "y24": [
+    0.1005,
+    0.0927,
+    0.1073
+   ],
+   "liq_legs": [
+    0.126,
+    0.1178,
+    0.1345
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1649,
+    0.1176,
+    0.2315
+   ],
+   "notional_clipped": 0.0942,
+   "decisions_clipped": 0.1
+  },
+  "oracle (y24)@10%": {
+   "y24": [
+    0.8096,
+    0.7749,
+    0.8504
+   ],
+   "liq_legs": [
+    0.5993,
+    0.5737,
+    0.6314
+   ],
+   "liq_coll_usd_per_leg": [
+    0.6849,
+    0.5786,
+    0.7737
+   ],
+   "notional_clipped": 0.1099,
+   "decisions_clipped": 0.1
+  },
+  "hgb A+S+T+O@20%": {
+   "y24": [
+    0.7032,
+    0.6883,
+    0.7196
+   ],
+   "liq_legs": [
+    0.6006,
+    0.5854,
+    0.6144
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3742,
+    0.2948,
+    0.4546
+   ],
+   "notional_clipped": 0.187,
+   "decisions_clipped": 0.2
+  },
+  "logistic A+S+T+O@20%": {
+   "y24": [
+    0.7004,
+    0.6853,
+    0.7182
+   ],
+   "liq_legs": [
+    0.5888,
+    0.5743,
+    0.6031
+   ],
+   "liq_coll_usd_per_leg": [
+    0.4303,
+    0.3451,
+    0.5185
+   ],
+   "notional_clipped": 0.2147,
+   "decisions_clipped": 0.2
+  },
+  "hgb A+S+T@20%": {
+   "y24": [
+    0.6758,
+    0.6607,
+    0.6913
+   ],
+   "liq_legs": [
+    0.5765,
+    0.5608,
+    0.5901
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3727,
+    0.2859,
+    0.4588
+   ],
+   "notional_clipped": 0.1827,
+   "decisions_clipped": 0.2
+  },
+  "logistic A@20%": {
+   "y24": [
+    0.665,
+    0.6482,
+    0.6827
+   ],
+   "liq_legs": [
+    0.5461,
+    0.5312,
+    0.5613
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3901,
+    0.3052,
+    0.4743
+   ],
+   "notional_clipped": 0.1898,
+   "decisions_clipped": 0.2
+  },
+  "first passage (distance/sigma, closest first)@20%": {
+   "y24": [
+    0.6559,
+    0.6411,
+    0.6719
+   ],
+   "liq_legs": [
+    0.5453,
+    0.5317,
+    0.5602
+   ],
+   "liq_coll_usd_per_leg": [
+    0.412,
+    0.3307,
+    0.4974
+   ],
+   "notional_clipped": 0.2626,
+   "decisions_clipped": 0.2
+  },
+  "leverage S/C (highest first)@20%": {
+   "y24": [
+    0.633,
+    0.617,
+    0.649
+   ],
+   "liq_legs": [
+    0.548,
+    0.5344,
+    0.5601
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3401,
+    0.2627,
+    0.4133
+   ],
+   "notional_clipped": 0.2553,
+   "decisions_clipped": 0.2
+  },
+  "random@20%": {
+   "y24": [
+    0.206,
+    0.1956,
+    0.2159
+   ],
+   "liq_legs": [
+    0.2503,
+    0.2405,
+    0.2612
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2988,
+    0.2306,
+    0.38
+   ],
+   "notional_clipped": 0.2125,
+   "decisions_clipped": 0.2
+  },
+  "oracle (y24)@20%": {
+   "y24": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "liq_legs": [
+    0.7942,
+    0.7837,
+    0.8051
+   ],
+   "liq_coll_usd_per_leg": [
+    0.7717,
+    0.6937,
+    0.8269
+   ],
+   "notional_clipped": 0.1878,
+   "decisions_clipped": 0.2
+  }
+ },
+ "capture_notional": {
+  "hgb A+S+T+O@5%": {
+   "y24": [
+    0.3009,
+    0.1962,
+    0.4047
+   ],
+   "liq_legs": [
+    0.2631,
+    0.1763,
+    0.3466
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1433,
+    0.1153,
+    0.1843
+   ],
+   "notional_clipped": 0.05,
+   "decisions_clipped": 0.0663
+  },
+  "logistic A+S+T+O@5%": {
+   "y24": [
+    0.256,
+    0.1491,
+    0.3701
+   ],
+   "liq_legs": [
+    0.2182,
+    0.1296,
+    0.3111
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1659,
+    0.1052,
+    0.2168
+   ],
+   "notional_clipped": 0.05,
+   "decisions_clipped": 0.0542
+  },
+  "hgb A+S+T@5%": {
+   "y24": [
+    0.2552,
+    0.1617,
+    0.3842
+   ],
+   "liq_legs": [
+    0.2257,
+    0.1419,
+    0.3309
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1216,
+    0.0958,
+    0.164
+   ],
+   "notional_clipped": 0.0502,
+   "decisions_clipped": 0.0558
+  },
+  "logistic A@5%": {
+   "y24": [
+    0.2954,
+    0.215,
+    0.4274
+   ],
+   "liq_legs": [
+    0.2433,
+    0.1787,
+    0.3501
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1509,
+    0.1257,
+    0.1991
+   ],
+   "notional_clipped": 0.0507,
+   "decisions_clipped": 0.0671
+  },
+  "first passage (distance/sigma, closest first)@5%": {
+   "y24": [
+    0.1227,
+    0.0665,
+    0.2317
+   ],
+   "liq_legs": [
+    0.1103,
+    0.063,
+    0.2037
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1268,
+    0.0865,
+    0.1987
+   ],
+   "notional_clipped": 0.0504,
+   "decisions_clipped": 0.0246
+  },
+  "leverage S/C (highest first)@5%": {
+   "y24": [
+    0.1689,
+    0.1526,
+    0.2338
+   ],
+   "liq_legs": [
+    0.1537,
+    0.1388,
+    0.211
+   ],
+   "liq_coll_usd_per_leg": [
+    0.0946,
+    0.058,
+    0.1417
+   ],
+   "notional_clipped": 0.0506,
+   "decisions_clipped": 0.0429
+  },
+  "random@5%": {
+   "y24": [
+    0.0536,
+    0.0449,
+    0.0663
+   ],
+   "liq_legs": [
+    0.0688,
+    0.0565,
+    0.0843
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1125,
+    0.0712,
+    0.1776
+   ],
+   "notional_clipped": 0.0507,
+   "decisions_clipped": 0.0538
+  },
+  "hgb A+S+T+O@10%": {
+   "y24": [
+    0.4813,
+    0.3643,
+    0.6065
+   ],
+   "liq_legs": [
+    0.4141,
+    0.3161,
+    0.5217
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2322,
+    0.1912,
+    0.3083
+   ],
+   "notional_clipped": 0.1031,
+   "decisions_clipped": 0.1167
+  },
+  "logistic A+S+T+O@10%": {
+   "y24": [
+    0.4143,
+    0.31,
+    0.535
+   ],
+   "liq_legs": [
+    0.3483,
+    0.263,
+    0.4454
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2535,
+    0.1928,
+    0.3134
+   ],
+   "notional_clipped": 0.104,
+   "decisions_clipped": 0.0951
+  },
+  "hgb A+S+T@10%": {
+   "y24": [
+    0.457,
+    0.3174,
+    0.5783
+   ],
+   "liq_legs": [
+    0.3939,
+    0.276,
+    0.4973
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2309,
+    0.1711,
+    0.2951
+   ],
+   "notional_clipped": 0.1021,
+   "decisions_clipped": 0.1136
+  },
+  "logistic A@10%": {
+   "y24": [
+    0.496,
+    0.3835,
+    0.5733
+   ],
+   "liq_legs": [
+    0.4094,
+    0.3053,
+    0.4736
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2514,
+    0.1969,
+    0.3125
+   ],
+   "notional_clipped": 0.1,
+   "decisions_clipped": 0.1309
+  },
+  "first passage (distance/sigma, closest first)@10%": {
+   "y24": [
+    0.2699,
+    0.1642,
+    0.3904
+   ],
+   "liq_legs": [
+    0.2357,
+    0.1485,
+    0.3404
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1871,
+    0.1493,
+    0.2317
+   ],
+   "notional_clipped": 0.1028,
+   "decisions_clipped": 0.0614
+  },
+  "leverage S/C (highest first)@10%": {
+   "y24": [
+    0.3314,
+    0.2668,
+    0.4169
+   ],
+   "liq_legs": [
+    0.2982,
+    0.2395,
+    0.3705
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1754,
+    0.1306,
+    0.2263
+   ],
+   "notional_clipped": 0.1,
+   "decisions_clipped": 0.0825
+  },
+  "random@10%": {
+   "y24": [
+    0.1088,
+    0.0931,
+    0.1244
+   ],
+   "liq_legs": [
+    0.136,
+    0.1181,
+    0.1532
+   ],
+   "liq_coll_usd_per_leg": [
+    0.1723,
+    0.1244,
+    0.2426
+   ],
+   "notional_clipped": 0.1007,
+   "decisions_clipped": 0.1084
+  },
+  "hgb A+S+T+O@20%": {
+   "y24": [
+    0.7335,
+    0.6411,
+    0.8208
+   ],
+   "liq_legs": [
+    0.626,
+    0.5429,
+    0.6965
+   ],
+   "liq_coll_usd_per_leg": [
+    0.397,
+    0.3242,
+    0.469
+   ],
+   "notional_clipped": 0.2,
+   "decisions_clipped": 0.2159
+  },
+  "logistic A+S+T+O@20%": {
+   "y24": [
+    0.6668,
+    0.5555,
+    0.7625
+   ],
+   "liq_legs": [
+    0.5591,
+    0.4601,
+    0.6351
+   ],
+   "liq_coll_usd_per_leg": [
+    0.4107,
+    0.3311,
+    0.507
+   ],
+   "notional_clipped": 0.2,
+   "decisions_clipped": 0.1845
+  },
+  "hgb A+S+T@20%": {
+   "y24": [
+    0.7024,
+    0.6248,
+    0.7966
+   ],
+   "liq_legs": [
+    0.5976,
+    0.5267,
+    0.675
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3852,
+    0.3224,
+    0.4716
+   ],
+   "notional_clipped": 0.2,
+   "decisions_clipped": 0.2133
+  },
+  "logistic A@20%": {
+   "y24": [
+    0.6883,
+    0.6184,
+    0.7764
+   ],
+   "liq_legs": [
+    0.5652,
+    0.5073,
+    0.6423
+   ],
+   "liq_coll_usd_per_leg": [
+    0.405,
+    0.3293,
+    0.4871
+   ],
+   "notional_clipped": 0.2005,
+   "decisions_clipped": 0.2101
+  },
+  "first passage (distance/sigma, closest first)@20%": {
+   "y24": [
+    0.5293,
+    0.4086,
+    0.643
+   ],
+   "liq_legs": [
+    0.4458,
+    0.3479,
+    0.5395
+   ],
+   "liq_coll_usd_per_leg": [
+    0.3263,
+    0.2571,
+    0.4139
+   ],
+   "notional_clipped": 0.2003,
+   "decisions_clipped": 0.1448
+  },
+  "leverage S/C (highest first)@20%": {
+   "y24": [
+    0.5258,
+    0.4399,
+    0.652
+   ],
+   "liq_legs": [
+    0.4491,
+    0.3873,
+    0.5638
+   ],
+   "liq_coll_usd_per_leg": [
+    0.299,
+    0.2361,
+    0.3508
+   ],
+   "notional_clipped": 0.2,
+   "decisions_clipped": 0.1487
+  },
+  "random@20%": {
+   "y24": [
+    0.198,
+    0.1761,
+    0.2216
+   ],
+   "liq_legs": [
+    0.2417,
+    0.2188,
+    0.2654
+   ],
+   "liq_coll_usd_per_leg": [
+    0.2935,
+    0.2194,
+    0.3676
+   ],
+   "notional_clipped": 0.2002,
+   "decisions_clipped": 0.1927
+  }
+ },
+ "capture_diffs_decisions": {
+  "hgb A+S+T+O - hgb A+S+T@5%": {
+   "d_y24": [
+    0.0079,
+    0.002,
+    0.0125
+   ],
+   "d_liq_legs": [
+    0.0062,
+    0.0013,
+    0.0117
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0136,
+    -0.0024,
+    0.0351
+   ]
+  },
+  "hgb A+S+T+O - logistic A@5%": {
+   "d_y24": [
+    0.0106,
+    0.0012,
+    0.0185
+   ],
+   "d_liq_legs": [
+    0.0223,
+    0.0149,
+    0.0293
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0072,
+    -0.0305,
+    0.0123
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@5%": {
+   "d_y24": [
+    0.0121,
+    0.0047,
+    0.0215
+   ],
+   "d_liq_legs": [
+    0.0117,
+    0.004,
+    0.02
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.05,
+    -0.1005,
+    -0.0124
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@5%": {
+   "d_y24": [
+    0.0379,
+    0.0268,
+    0.0494
+   ],
+   "d_liq_legs": [
+    0.0304,
+    0.0204,
+    0.0401
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0242,
+    -0.0537,
+    0.0987
+   ]
+  },
+  "hgb A+S+T+O - random@5%": {
+   "d_y24": [
+    0.1888,
+    0.1761,
+    0.2019
+   ],
+   "d_liq_legs": [
+    0.1481,
+    0.1368,
+    0.1577
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.013,
+    -0.0802,
+    0.0899
+   ]
+  },
+  "hgb A+S+T+O - hgb A+S+T@10%": {
+   "d_y24": [
+    0.0091,
+    0.0041,
+    0.0163
+   ],
+   "d_liq_legs": [
+    0.0071,
+    0.002,
+    0.013
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0112,
+    -0.0113,
+    0.046
+   ]
+  },
+  "hgb A+S+T+O - logistic A@10%": {
+   "d_y24": [
+    0.0173,
+    0.0071,
+    0.0298
+   ],
+   "d_liq_legs": [
+    0.0306,
+    0.0216,
+    0.0395
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0007,
+    -0.0351,
+    0.0396
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@10%": {
+   "d_y24": [
+    0.0206,
+    0.011,
+    0.0306
+   ],
+   "d_liq_legs": [
+    0.0194,
+    0.0104,
+    0.0282
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.049,
+    -0.1115,
+    0.0025
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@10%": {
+   "d_y24": [
+    0.0375,
+    0.0264,
+    0.0494
+   ],
+   "d_liq_legs": [
+    0.0238,
+    0.0141,
+    0.0331
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0,
+    -0.059,
+    0.0568
+   ]
+  },
+  "hgb A+S+T+O - random@10%": {
+   "d_y24": [
+    0.323,
+    0.307,
+    0.3438
+   ],
+   "d_liq_legs": [
+    0.2395,
+    0.2242,
+    0.2546
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.032,
+    -0.0796,
+    0.1201
+   ]
+  },
+  "hgb A+S+T+O - hgb A+S+T@20%": {
+   "d_y24": [
+    0.0275,
+    0.0204,
+    0.0348
+   ],
+   "d_liq_legs": [
+    0.0242,
+    0.0178,
+    0.0301
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0015,
+    -0.0271,
+    0.0225
+   ]
+  },
+  "hgb A+S+T+O - logistic A@20%": {
+   "d_y24": [
+    0.0382,
+    0.0262,
+    0.0494
+   ],
+   "d_liq_legs": [
+    0.0546,
+    0.0455,
+    0.0633
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0159,
+    -0.057,
+    0.0199
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@20%": {
+   "d_y24": [
+    0.0473,
+    0.0354,
+    0.0571
+   ],
+   "d_liq_legs": [
+    0.0554,
+    0.0447,
+    0.0619
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0378,
+    -0.079,
+    -0.002
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@20%": {
+   "d_y24": [
+    0.0703,
+    0.0578,
+    0.0838
+   ],
+   "d_liq_legs": [
+    0.0527,
+    0.0411,
+    0.0628
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0341,
+    -0.0025,
+    0.0765
+   ]
+  },
+  "hgb A+S+T+O - random@20%": {
+   "d_y24": [
+    0.4972,
+    0.4783,
+    0.5158
+   ],
+   "d_liq_legs": [
+    0.3503,
+    0.3333,
+    0.3683
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0754,
+    -0.0437,
+    0.1846
+   ]
+  }
+ },
+ "capture_diffs_decisions_logistic": {
+  "logistic A+S+T+O - logistic A+S+T@5%": {
+   "d_y24": [
+    0.0069,
+    0.0034,
+    0.0126
+   ],
+   "d_liq_legs": [
+    0.005,
+    0.0021,
+    0.0095
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0169,
+    0.0027,
+    0.0371
+   ]
+  },
+  "logistic A+S+T+O - logistic A@5%": {
+   "d_y24": [
+    0.0078,
+    -0.0007,
+    0.0165
+   ],
+   "d_liq_legs": [
+    0.0117,
+    0.0045,
+    0.018
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0294,
+    -0.0019,
+    0.0632
+   ]
+  },
+  "logistic A+S+T+O - first passage (distance/sigma, closest first)@5%": {
+   "d_y24": [
+    0.0093,
+    0.0015,
+    0.0188
+   ],
+   "d_liq_legs": [
+    0.001,
+    -0.0066,
+    0.0089
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0135,
+    -0.0722,
+    0.0419
+   ]
+  },
+  "logistic A+S+T+O - logistic A+S+T@10%": {
+   "d_y24": [
+    0.0154,
+    0.0096,
+    0.0187
+   ],
+   "d_liq_legs": [
+    0.0127,
+    0.0073,
+    0.0156
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0316,
+    0.0039,
+    0.0646
+   ]
+  },
+  "logistic A+S+T+O - logistic A@10%": {
+   "d_y24": [
+    0.0247,
+    0.0154,
+    0.0342
+   ],
+   "d_liq_legs": [
+    0.0277,
+    0.0197,
+    0.0356
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0607,
+    0.0218,
+    0.1115
+   ]
+  },
+  "logistic A+S+T+O - first passage (distance/sigma, closest first)@10%": {
+   "d_y24": [
+    0.028,
+    0.019,
+    0.039
+   ],
+   "d_liq_legs": [
+    0.0165,
+    0.0074,
+    0.0253
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.011,
+    -0.0396,
+    0.0529
+   ]
+  },
+  "logistic A+S+T+O - logistic A+S+T@20%": {
+   "d_y24": [
+    0.0254,
+    0.0197,
+    0.0318
+   ],
+   "d_liq_legs": [
+    0.0235,
+    0.0184,
+    0.0291
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.017,
+    0.0001,
+    0.0355
+   ]
+  },
+  "logistic A+S+T+O - logistic A@20%": {
+   "d_y24": [
+    0.0354,
+    0.0254,
+    0.0486
+   ],
+   "d_liq_legs": [
+    0.0428,
+    0.034,
+    0.0526
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0403,
+    0.017,
+    0.077
+   ]
+  },
+  "logistic A+S+T+O - first passage (distance/sigma, closest first)@20%": {
+   "d_y24": [
+    0.0445,
+    0.0342,
+    0.0537
+   ],
+   "d_liq_legs": [
+    0.0436,
+    0.0347,
+    0.0513
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0184,
+    -0.0092,
+    0.0568
+   ]
+  }
+ },
+ "capture_diffs_notional": {
+  "hgb A+S+T+O - hgb A+S+T@5%": {
+   "d_y24": [
+    0.0457,
+    -0.0165,
+    0.0921
+   ],
+   "d_liq_legs": [
+    0.0374,
+    -0.0153,
+    0.0769
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0217,
+    -0.0104,
+    0.0449
+   ]
+  },
+  "hgb A+S+T+O - logistic A@5%": {
+   "d_y24": [
+    0.0055,
+    -0.0752,
+    0.0333
+   ],
+   "d_liq_legs": [
+    0.0198,
+    -0.0497,
+    0.0416
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0076,
+    -0.052,
+    0.0069
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@5%": {
+   "d_y24": [
+    0.1782,
+    0.1181,
+    0.2286
+   ],
+   "d_liq_legs": [
+    0.1528,
+    0.1046,
+    0.1933
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0166,
+    -0.0203,
+    0.047
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@5%": {
+   "d_y24": [
+    0.1321,
+    0.0076,
+    0.217
+   ],
+   "d_liq_legs": [
+    0.1094,
+    0.0079,
+    0.1808
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0487,
+    0.0141,
+    0.0962
+   ]
+  },
+  "hgb A+S+T+O - hgb A+S+T@10%": {
+   "d_y24": [
+    0.0243,
+    -0.0081,
+    0.0911
+   ],
+   "d_liq_legs": [
+    0.0202,
+    -0.0078,
+    0.0772
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0013,
+    -0.022,
+    0.0555
+   ]
+  },
+  "hgb A+S+T+O - logistic A@10%": {
+   "d_y24": [
+    -0.0147,
+    -0.0593,
+    0.0516
+   ],
+   "d_liq_legs": [
+    0.0048,
+    -0.031,
+    0.062
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.0192,
+    -0.0639,
+    0.039
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@10%": {
+   "d_y24": [
+    0.2114,
+    0.1707,
+    0.3138
+   ],
+   "d_liq_legs": [
+    0.1784,
+    0.1421,
+    0.2631
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0451,
+    0.008,
+    0.1029
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@10%": {
+   "d_y24": [
+    0.1499,
+    0.0761,
+    0.2351
+   ],
+   "d_liq_legs": [
+    0.1159,
+    0.0537,
+    0.1856
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0569,
+    0.0179,
+    0.122
+   ]
+  },
+  "hgb A+S+T+O - hgb A+S+T@20%": {
+   "d_y24": [
+    0.0311,
+    0.004,
+    0.0424
+   ],
+   "d_liq_legs": [
+    0.0284,
+    0.0033,
+    0.0388
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0119,
+    -0.0235,
+    0.0262
+   ]
+  },
+  "hgb A+S+T+O - logistic A@20%": {
+   "d_y24": [
+    0.0452,
+    0.0042,
+    0.0765
+   ],
+   "d_liq_legs": [
+    0.0608,
+    0.0266,
+    0.0891
+   ],
+   "d_liq_coll_usd_per_leg": [
+    -0.008,
+    -0.0514,
+    0.0314
+   ]
+  },
+  "hgb A+S+T+O - first passage (distance/sigma, closest first)@20%": {
+   "d_y24": [
+    0.2042,
+    0.157,
+    0.259
+   ],
+   "d_liq_legs": [
+    0.1802,
+    0.1451,
+    0.2223
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.0707,
+    0.0191,
+    0.1178
+   ]
+  },
+  "hgb A+S+T+O - leverage S/C (highest first)@20%": {
+   "d_y24": [
+    0.2077,
+    0.146,
+    0.2393
+   ],
+   "d_liq_legs": [
+    0.1769,
+    0.1227,
+    0.2038
+   ],
+   "d_liq_coll_usd_per_leg": [
+    0.098,
+    0.0566,
+    0.1532
+   ]
+  }
+ },
+ "capture_swap_at_10pct": {
+  "hgb A+S+T+O vs hgb A+S+T": {
+   "clipped by both": {
+    "weighted_decisions": 3004.4605075279815,
+    "share_of_clipped": 0.8569052838764669,
+    "y24_rate": 0.5442636076196568,
+    "share_with_live_stop_before_liq": 0.0005956056602264593,
+    "mean_p_arith": 0.8515308744462736
+   },
+   "only hgb A+S+T (taken out by hgb A+S+T+O)": {
+    "weighted_decisions": 501.2287648448241,
+    "share_of_clipped": 0.14295597360998255,
+    "y24_rate": 0.3182648367769337,
+    "share_with_live_stop_before_liq": 0.30377338806715,
+    "mean_p_arith": 0.7863925462366743
+   },
+   "only hgb A+S+T+O (put in)": {
+    "weighted_decisions": 501.71522047827773,
+    "share_of_clipped": 0.14309471612353314,
+    "y24_rate": 0.3963783208509906,
+    "share_with_live_stop_before_liq": 0.0,
+    "mean_p_arith": 0.7381953989452096
+   }
+  },
+  "logistic A+S+T+O vs logistic A+S+T": {
+   "clipped by both": {
+    "weighted_decisions": 3267.642772001091,
+    "share_of_clipped": 0.9319165232044974,
+    "y24_rate": 0.5394024569133614,
+    "share_with_live_stop_before_liq": 7.855857385594862e-05,
+    "mean_p_arith": 0.8550942607290469
+   },
+   "only logistic A+S+T (taken out by logistic A+S+T+O)": {
+    "weighted_decisions": 238.03203558537697,
+    "share_of_clipped": 0.06788562963942608,
+    "y24_rate": 0.15591994158658265,
+    "share_with_live_stop_before_liq": 0.6470393077121854,
+    "mean_p_arith": 0.8150550653768635
+   },
+   "only logistic A+S+T+O (put in)": {
+    "weighted_decisions": 238.725760627714,
+    "share_of_clipped": 0.06808347679550267,
+    "y24_rate": 0.43409202765881305,
+    "share_with_live_stop_before_liq": 0.0,
+    "mean_p_arith": 0.7508322190517835
+   }
+  },
+  "hgb A+O vs logistic A": {
+   "clipped by both": {
+    "weighted_decisions": 2459.3222543435613,
+    "share_of_clipped": 0.7014950829177986,
+    "y24_rate": 0.5638190662958108,
+    "share_with_live_stop_before_liq": 0.0002647449768142741,
+    "mean_p_arith": 0.8982170080901452
+   },
+   "only logistic A (taken out by hgb A+O)": {
+    "weighted_decisions": 1046.3538040245185,
+    "share_of_clipped": 0.2984611094455594,
+    "y24_rate": 0.35618392899298107,
+    "share_with_live_stop_before_liq": 0.18427589666062,
+    "mean_p_arith": 0.8195416906042059
+   },
+   "only hgb A+O (put in)": {
+    "weighted_decisions": 1046.5073861355377,
+    "share_of_clipped": 0.2985049170822015,
+    "y24_rate": 0.38528256592597476,
+    "share_with_live_stop_before_liq": 0.0,
+    "mean_p_arith": 0.7566054692500763
+   }
+  },
+  "stop-protected decisions in the A+S+T clipped set": {
+   "share": 0.04394269480522673,
+   "y24_rate_with_stop": 0.050940655566077936,
+   "y24_rate_without_stop": 0.5331404067007565
+  },
+  "test decisions with a live stop before liq": {
+   "weighted_share": 0.10135681212906339,
+   "share_of_y24_positives": 0.010081712851529636
+  }
+ },
+ "stop_failures_descriptive": {
+  "decisions_with_stop_before_liq": 21894,
+  "of_which_y24": 690,
+  "y24_rate_unweighted": 0.03151548369416279,
+  "classes": {
+   "cancelled before the liquidation": {
+    "rows": 204,
+    "weighted_share": 0.4011571566670698
+   },
+   "executed before the liquidation (partial; the rest liquidated)": {
+    "rows": 363,
+    "weighted_share": 0.44145309327826215
+   },
+   "frozen before the liquidation": {
+    "rows": 75,
+    "weighted_share": 0.07168305125436959
+   },
+   "resting with the trigger before the liquidation level at the liquidation": {
+    "rows": 40,
+    "weighted_share": 0.08294133630201506
+   },
+   "resting, trigger moved beyond the liquidation level": {
+    "rows": 8,
+    "weighted_share": 0.0027653624982834826
+   }
+  },
+  "nearest_stop_full_size_share": 0.18115942028985507,
+  "frozen_reasons": {
+   "LiquidatablePosition": 70,
+   "OrderNotFulfillableAtAcceptablePrice": 5
+  },
+  "cancel_reasons": {
+   "USER_INITIATED_CANCEL": 177,
+   "AUTO_CANCEL": 27
+  },
+  "hours_decision_to_liq_median": 4.220694444444444
+ },
+ "illustration_test": {
+  "note": "weighted means on test decisions; stop = a live stop-loss before the liquidation level at the decision",
+  "stop_before_liq": {
+   "rows": 10435,
+   "weighted_share": 0.1014,
+   "realised_y24": 0.0123,
+   "p_arith_cal_logistic": 0.0924,
+   "p_A_logistic": 0.1057,
+   "p_A+S+T_hgb": 0.0741,
+   "p_A+S+T_logistic": 0.0918,
+   "p_A+S+T+O_hgb": 0.0125,
+   "p_A+S+T+O_logistic": 0.018,
+   "p_A+O_logistic": 0.0182
+  },
+  "v2_no_stop_before_liq": {
+   "rows": 72989,
+   "weighted_share": 0.8665,
+   "realised_y24": 0.1403,
+   "p_arith_cal_logistic": 0.1174,
+   "p_A_logistic": 0.1376,
+   "p_A+S+T_hgb": 0.118,
+   "p_A+S+T_logistic": 0.1373,
+   "p_A+S+T+O_hgb": 0.1235,
+   "p_A+S+T+O_logistic": 0.1445,
+   "p_A+O_logistic": 0.1463
+  },
+  "stop_before_liq_and_p_arith_over_half": {
+   "rows": 2962,
+   "weighted_share": 0.0218,
+   "realised_y24": 0.0376,
+   "p_arith_cal_logistic": 0.2842,
+   "p_A_logistic": 0.3301,
+   "p_A+S+T_hgb": 0.2591,
+   "p_A+S+T_logistic": 0.2953,
+   "p_A+S+T+O_hgb": 0.0374,
+   "p_A+S+T+O_logistic": 0.0641,
+   "p_A+O_logistic": 0.0645
+  },
+  "v2_no_stop_and_p_arith_over_half": {
+   "rows": 26200,
+   "weighted_share": 0.2482,
+   "realised_y24": 0.3917,
+   "p_arith_cal_logistic": 0.3121,
+   "p_A_logistic": 0.3712,
+   "p_A+S+T_hgb": 0.3431,
+   "p_A+S+T_logistic": 0.3752,
+   "p_A+S+T+O_hgb": 0.3567,
+   "p_A+S+T+O_logistic": 0.392,
+   "p_A+O_logistic": 0.3918
+  }
+ },
+ "decides": [
+  "A stop-loss resting before the liquidation price at the decision is the one piece of trader intent the venue records that changes the outcome: within cells of identical arithmetic (asset x side x day x leverage decile x distance/sigma decile) the 24 h liquidation rate is 1.2% with one and 9.4% without (Mantel-Haenszel risk difference -8.3 points [-8.8, -7.6]); comparing the same trader with and without a stop gives -6.9 [-8.3, -5.9].",
+  "Added to the hazard model it is the largest learned gain so far: Brier skill +2.4% [+1.9, +3.0] (HGB) / +2.7% [+2.2, +3.1] (logistic) over A+S+T, AUROC 0.885 -> 0.894; the full model with orders beats the calibrated first-passage score by +4.2% (HGB) / +5.2% (logistic) skill and +0.015 AUROC, and beats the arithmetic-only logistic by +2.5% / +3.5% (A+S+T alone: +0.1%). A logistic on arithmetic + orders (23 columns) does as well as everything (+5.4% [+4.6, +6.3] over the formula). Placebo: orders shuffled within leverage-decile x day cells give -0.0% (logistic) / +0.5% (HGB).",
+  "The gain is concentrated: on the 10% of decisions with a live stop the models were badly wrong (A+S+T predicted 7.4% on average, 25.9% where p_arith > 0.5, against 1.2% / 3.8% realised) and the orders fix that (+56% skill on those rows); on the 90% without a stop they add nothing (+0.4% [-0.1, +0.8]). Only 1.0% of 24 h liquidations had a stop before the level at the decision, so the orders remove false alarms rather than find liquidations.",
+  "At fixed budgets the ranking improves modestly: at 10% of decisions 42.4% [40.8, 44.1] (HGB) / 43.1% [41.6, 44.7] (logistic) of 24 h liquidations caught, against 41.4% (A+S+T), 40.3% (first passage), 38.6% (leverage), 10% random and 81% for perfect foresight; +0.9 [+0.4, +1.6] / +1.5 [+1.0, +1.9] points over A+S+T, +2.1 [+1.1, +3.1] / +2.8 [+1.9, +3.9] over the first passage; at 20%: 70.3% / 70.0% against 67.6% and 65.6% (+2.7, +4.7 points). In USD of liquidated collateral per leg there is no significant gain over A+S+T.",
+  "The share of the outcome uncertainty explained, (H0 - log loss)/H0 with H0 = 0.374 nats for y24, rises from 30.1% (calibrated formula) and 31.3-32.1% (A+S+T) to 34.1% (logistic A+S+T+O or A+O). About two thirds remain: for decisions without a recorded commitment, what decides the outcome is the price path and the trader's later choices, which no information at the decision reveals. The ceiling is information, not model capacity: with orders, a logistic regression equals the trees.",
+  "For a gate: rewarding a resting stop is gameable (of the decisions liquidated within 24 h despite a stop before the level, the nearest stop was cancelled first in 40% (weighted), executed and the remainder liquidated in 44%, and only 18% had a stop as large as the position); the evidence supports requiring a full-size stop before the liquidation price above a leverage threshold, and watching cancellations, more than lowering the score for a stop that can be withdrawn."
+ ]
+}

@@ -1,0 +1,21 @@
+liquidated leg lifetimes: 10412 of 56644 lifetimes; weighted share 18.48 %
+
+h_from_open: weighted % of liquidations (cumulative)
+     <1h:  36.4   cum  36.4
+    1-6h:  26.1   cum  62.5
+   6-24h:  19.4   cum  81.9
+    1-3d:  10.0   cum  91.9
+    3-7d:   4.7   cum  96.6
+     >7d:   3.4   cum 100.0
+  median hours 2.45  weighted median 2.55
+
+h_from_last: weighted % of liquidations (cumulative)
+     <1h:  39.9   cum  39.9
+    1-6h:  26.7   cum  66.5
+   6-24h:  18.5   cum  85.1
+    1-3d:   8.7   cum  93.8
+    3-7d:   3.7   cum  97.5
+     >7d:   2.5   cum 100.0
+  median hours 1.9  weighted median 1.97
+
+orders: weighted % with leg liquidated within 24h: 14.96  later in episode: 4.25

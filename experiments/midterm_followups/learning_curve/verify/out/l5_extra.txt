@@ -1,0 +1,161 @@
+[    11s] last14 none fit 9438 val rows 2338 val traders 439 val pos 242 C wins in 500 draws of validation traders {0.01: 245, 0.1: 248, 1.0: 1, 10.0: 6} val ll {0.01: 0.17988, 0.1: 0.17992, 1.0: 0.18753, 10.0: 0.19287} test all {0.001: 0.8838, 0.01: 0.8834, 0.1: 0.8786, 1.0: 0.8729, 10.0: 0.8712} test band {0.001: 0.7288, 0.01: 0.7261, 0.1: 0.7112, 1.0: 0.6987, 10.0: 0.7021}
+[    21s] last28 none fit 25675 val rows 6210 val traders 1479 val pos 660 C wins in 500 draws of validation traders {0.01: 167, 0.1: 206, 1.0: 2, 10.0: 125} val ll {0.01: 0.14249, 0.1: 0.14191, 1.0: 0.14256, 10.0: 0.1426} test all {0.001: 0.8849, 0.01: 0.8859, 0.1: 0.8834, 1.0: 0.8816, 10.0: 0.881} test band {0.001: 0.7388, 0.01: 0.7327, 0.1: 0.7177, 1.0: 0.715, 10.0: 0.7166}
+[    32s] last56 none fit 48925 val rows 12774 val traders 2370 val pos 1364 C wins in 500 draws of validation traders {0.01: 242, 0.1: 247, 1.0: 11, 10.0: 0} val ll {0.01: 0.15974, 0.1: 0.15966, 1.0: 0.16026, 10.0: 0.16047} test all {0.001: 0.887, 0.01: 0.887, 0.1: 0.885, 1.0: 0.8839, 10.0: 0.8837} test band {0.001: 0.7458, 0.01: 0.7354, 0.1: 0.7274, 1.0: 0.7291, 10.0: 0.7301}
+[    46s] last92 none fit 90203 val rows 23615 val traders 4668 val pos 2421 C wins in 500 draws of validation traders {0.01: 20, 0.1: 387, 1.0: 23, 10.0: 70} val ll {0.01: 0.16971, 0.1: 0.16904, 1.0: 0.16927, 10.0: 0.16936} test all {0.001: 0.8876, 0.01: 0.886, 0.1: 0.8842, 1.0: 0.8836, 10.0: 0.8837} test band {0.001: 0.7256, 0.01: 0.7098, 0.1: 0.7058, 1.0: 0.7073, 10.0: 0.709}
+[    56s] first28 none fit 31976 val rows 8680 val traders 2397 val pos 743 C wins in 500 draws of validation traders {0.01: 3, 0.1: 203, 1.0: 282, 10.0: 12} val ll {0.01: 0.15435, 0.1: 0.15202, 1.0: 0.15195, 10.0: 0.1523} test all {0.001: 0.8852, 0.01: 0.8851, 0.1: 0.8798, 1.0: 0.8776, 10.0: 0.8765} test band {0.001: 0.7218, 0.01: 0.7084, 0.1: 0.6898, 1.0: 0.6875, 10.0: 0.6832}
+[    69s] first56 none fit 58443 val rows 15554 val traders 3330 val pos 1589 C wins in 500 draws of validation traders {0.01: 8, 0.1: 242, 1.0: 48, 10.0: 202} val ll {0.01: 0.1751, 0.1: 0.17354, 1.0: 0.17358, 10.0: 0.17359} test all {0.001: 0.8874, 0.01: 0.8855, 0.1: 0.8818, 1.0: 0.8809, 10.0: 0.8809} test band {0.001: 0.7283, 0.01: 0.7104, 0.1: 0.6995, 1.0: 0.6993, 10.0: 0.7015}
+[    77s] last14 episode fit 4503 val rows 1560 val traders 350 val pos 158 C wins in 500 draws of validation traders {0.01: 169, 0.1: 314, 1.0: 4, 10.0: 13} val ll {0.01: 0.18991, 0.1: 0.1875, 1.0: 0.19953, 10.0: 0.20816} test all {0.001: 0.8833, 0.01: 0.8817, 0.1: 0.8779, 1.0: 0.8712, 10.0: 0.8688} test band {0.001: 0.7294, 0.01: 0.7211, 0.1: 0.7074, 1.0: 0.6939, 10.0: 0.7011}
+[    86s] last28 episode fit 15733 val rows 4654 val traders 1344 val pos 551 C wins in 500 draws of validation traders {0.01: 21, 0.1: 228, 1.0: 15, 10.0: 236} val ll {0.01: 0.14355, 0.1: 0.14127, 1.0: 0.14146, 10.0: 0.14129} test all {0.001: 0.8841, 0.01: 0.8855, 0.1: 0.8825, 1.0: 0.8799, 10.0: 0.8791} test band {0.001: 0.7264, 0.01: 0.7257, 0.1: 0.7077, 1.0: 0.7015, 10.0: 0.7027}
+[    97s] last56 episode fit 36205 val rows 10902 val traders 2242 val pos 1233 C wins in 500 draws of validation traders {0.01: 193, 0.1: 229, 1.0: 54, 10.0: 24} val ll {0.01: 0.16453, 0.1: 0.16432, 1.0: 0.16471, 10.0: 0.16488} test all {0.001: 0.8866, 0.01: 0.8867, 0.1: 0.8845, 1.0: 0.8833, 10.0: 0.883} test band {0.001: 0.7384, 0.01: 0.7305, 0.1: 0.7219, 1.0: 0.7231, 10.0: 0.7233}
+[   111s] last92 episode fit 75433 val rows 21297 val traders 4562 val pos 2279 C wins in 500 draws of validation traders {0.01: 9, 0.1: 117, 1.0: 247, 10.0: 127} val ll {0.01: 0.17252, 0.1: 0.17171, 1.0: 0.17159, 10.0: 0.17173} test all {0.001: 0.8868, 0.01: 0.8853, 0.1: 0.8832, 1.0: 0.8829, 10.0: 0.8828} test band {0.001: 0.7208, 0.01: 0.7058, 0.1: 0.7003, 1.0: 0.7037, 10.0: 0.7032}
+[   121s] first28 episode fit 30442 val rows 8237 val traders 2393 val pos 732 C wins in 500 draws of validation traders {0.01: 2, 0.1: 180, 1.0: 88, 10.0: 230} val ll {0.01: 0.1553, 0.1: 0.15295, 1.0: 0.1529, 10.0: 0.15285} test all {0.001: 0.8848, 0.01: 0.8848, 0.1: 0.8795, 1.0: 0.8773, 10.0: 0.8769} test band {0.001: 0.7193, 0.01: 0.7068, 0.1: 0.6883, 1.0: 0.6844, 10.0: 0.6846}
+[   132s] first56 episode fit 54010 val rows 14951 val traders 3321 val pos 1575 C wins in 500 draws of validation traders {0.01: 4, 0.1: 148, 1.0: 177, 10.0: 171} val ll {0.01: 0.17674, 0.1: 0.17525, 1.0: 0.17516, 10.0: 0.17523} test all {0.001: 0.8869, 0.01: 0.885, 0.1: 0.8813, 1.0: 0.8802, 10.0: 0.8803} test band {0.001: 0.726, 0.01: 0.7083, 0.1: 0.6971, 1.0: 0.6971, 10.0: 0.6995}
+[   141s] last14 horizon fit 6066 val rows 1812 val traders 410 val pos 178 C wins in 500 draws of validation traders {0.01: 319, 0.1: 171, 1.0: 0, 10.0: 10} val ll {0.01: 0.18458, 0.1: 0.1868, 1.0: 0.19815, 10.0: 0.20422} test all {0.001: 0.8836, 0.01: 0.8805, 0.1: 0.8762, 1.0: 0.8694, 10.0: 0.8658} test band {0.001: 0.7341, 0.01: 0.7266, 0.1: 0.7155, 1.0: 0.7013, 10.0: 0.7016}
+[   151s] last28 horizon fit 19787 val rows 5316 val traders 1456 val pos 576 C wins in 500 draws of validation traders {0.01: 146, 0.1: 265, 1.0: 52, 10.0: 37} val ll {0.01: 0.13866, 0.1: 0.13785, 1.0: 0.13867, 10.0: 0.13895} test all {0.001: 0.8847, 0.01: 0.8847, 0.1: 0.8819, 1.0: 0.8797, 10.0: 0.8788} test band {0.001: 0.7404, 0.01: 0.7334, 0.1: 0.7177, 1.0: 0.714, 10.0: 0.7121}
+[   161s] last56 horizon fit 42093 val rows 11791 val traders 2348 val pos 1280 C wins in 500 draws of validation traders {0.01: 271, 0.1: 202, 1.0: 22, 10.0: 5} val ll {0.01: 0.1601, 0.1: 0.16019, 1.0: 0.1607, 10.0: 0.16095} test all {0.001: 0.8871, 0.01: 0.8871, 0.1: 0.8849, 1.0: 0.8837, 10.0: 0.8834} test band {0.001: 0.7481, 0.01: 0.739, 0.1: 0.7296, 1.0: 0.7301, 10.0: 0.7303}
+[   176s] last92 horizon fit 82756 val rows 22410 val traders 4648 val pos 2335 C wins in 500 draws of validation traders {0.01: 20, 0.1: 271, 1.0: 55, 10.0: 154} val ll {0.01: 0.17, 0.1: 0.16925, 1.0: 0.1693, 10.0: 0.16932} test all {0.001: 0.8873, 0.01: 0.886, 0.1: 0.8842, 1.0: 0.8838, 10.0: 0.8837} test band {0.001: 0.7255, 0.01: 0.7111, 0.1: 0.7059, 1.0: 0.7074, 10.0: 0.708}
+[   186s] first28 horizon fit 31608 val rows 8458 val traders 2397 val pos 741 C wins in 500 draws of validation traders {0.01: 3, 0.1: 159, 1.0: 151, 10.0: 187} val ll {0.01: 0.15476, 0.1: 0.15241, 1.0: 0.15224, 10.0: 0.15227} test all {0.001: 0.8851, 0.01: 0.8849, 0.1: 0.8796, 1.0: 0.8774, 10.0: 0.8773} test band {0.001: 0.721, 0.01: 0.7072, 0.1: 0.689, 1.0: 0.6866, 10.0: 0.6877}
+[   199s] first56 horizon fit 57017 val rows 15291 val traders 3330 val pos 1587 C wins in 500 draws of validation traders {0.01: 8, 0.1: 104, 1.0: 332, 10.0: 56} val ll {0.01: 0.17573, 0.1: 0.17417, 1.0: 0.17401, 10.0: 0.17424} test all {0.001: 0.8872, 0.01: 0.8853, 0.1: 0.8817, 1.0: 0.8807, 10.0: 0.8806} test band {0.001: 0.7277, 0.01: 0.7098, 0.1: 0.6993, 1.0: 0.7007, 10.0: 0.7008}
+
+fixed C pairs
+last14-first28 emb=none C=0.001 all: -0.0014 trader [-0.0033,+0.0007] P>0 0.07 | day [-0.0049,+0.0022] P>0 0.28
+last14-first28 emb=none C=0.001 in_band: +0.0069 trader [-0.0126,+0.0307] P>0 0.73 | day [-0.0117,+0.0317] P>0 0.72
+last14-first28 emb=none C=0.01 all: -0.0017 trader [-0.0044,+0.0009] P>0 0.10 | day [-0.0077,+0.0041] P>0 0.38
+last14-first28 emb=none C=0.01 in_band: +0.0178 trader [-0.0023,+0.0439] P>0 0.95 | day [-0.0151,+0.0538] P>0 0.88
+last14-first28 emb=none C=0.1 all: -0.0012 trader [-0.0041,+0.0022] P>0 0.29 | day [-0.0107,+0.0066] P>0 0.48
+last14-first28 emb=none C=0.1 in_band: +0.0214 trader [-0.0025,+0.0494] P>0 0.96 | day [-0.0266,+0.0663] P>0 0.84
+last14-first28 emb=episode C=0.001 all: -0.0015 trader [-0.0035,+0.0005] P>0 0.05 | day [-0.0048,+0.0017] P>0 0.27
+last14-first28 emb=episode C=0.001 in_band: +0.0101 trader [-0.0066,+0.0304] P>0 0.86 | day [-0.0101,+0.0323] P>0 0.88
+last14-first28 emb=episode C=0.01 all: -0.0031 trader [-0.0058,-0.0002] P>0 0.01 | day [-0.0087,+0.0019] P>0 0.16
+last14-first28 emb=episode C=0.01 in_band: +0.0143 trader [-0.0109,+0.0395] P>0 0.92 | day [-0.0150,+0.0470] P>0 0.83
+last14-first28 emb=episode C=0.1 all: -0.0015 trader [-0.0044,+0.0023] P>0 0.25 | day [-0.0105,+0.0054] P>0 0.43
+last14-first28 emb=episode C=0.1 in_band: +0.0192 trader [-0.0116,+0.0492] P>0 0.92 | day [-0.0200,+0.0616] P>0 0.82
+last14-first28 emb=horizon C=0.001 all: -0.0014 trader [-0.0034,+0.0010] P>0 0.11 | day [-0.0050,+0.0024] P>0 0.30
+last14-first28 emb=horizon C=0.001 in_band: +0.0130 trader [-0.0070,+0.0359] P>0 0.88 | day [-0.0065,+0.0410] P>0 0.87
+last14-first28 emb=horizon C=0.01 all: -0.0044 trader [-0.0072,-0.0012] P>0 0.00 | day [-0.0108,+0.0019] P>0 0.08
+last14-first28 emb=horizon C=0.01 in_band: +0.0193 trader [-0.0064,+0.0498] P>0 0.95 | day [-0.0135,+0.0592] P>0 0.88
+last14-first28 emb=horizon C=0.1 all: -0.0034 trader [-0.0064,+0.0005] P>0 0.04 | day [-0.0132,+0.0043] P>0 0.28
+last14-first28 emb=horizon C=0.1 in_band: +0.0265 trader [-0.0049,+0.0598] P>0 0.95 | day [-0.0213,+0.0705] P>0 0.89
+last14-last92 emb=none C=0.001 all: -0.0038 trader [-0.0056,-0.0020] P>0 0.00 | day [-0.0071,-0.0004] P>0 0.01
+last14-last92 emb=none C=0.001 in_band: +0.0032 trader [-0.0125,+0.0203] P>0 0.70 | day [-0.0178,+0.0274] P>0 0.69
+last14-last92 emb=none C=0.01 all: -0.0027 trader [-0.0048,-0.0006] P>0 0.01 | day [-0.0079,+0.0024] P>0 0.18
+last14-last92 emb=none C=0.01 in_band: +0.0164 trader [-0.0012,+0.0354] P>0 0.96 | day [-0.0135,+0.0428] P>0 0.88
+last14-last92 emb=none C=0.1 all: -0.0056 trader [-0.0080,-0.0031] P>0 0.00 | day [-0.0133,+0.0010] P>0 0.06
+last14-last92 emb=none C=0.1 in_band: +0.0054 trader [-0.0126,+0.0263] P>0 0.76 | day [-0.0274,+0.0374] P>0 0.71
+last14-last92 emb=episode C=0.001 all: -0.0034 trader [-0.0051,-0.0019] P>0 0.00 | day [-0.0069,-0.0002] P>0 0.03
+last14-last92 emb=episode C=0.001 in_band: +0.0086 trader [-0.0046,+0.0221] P>0 0.90 | day [-0.0112,+0.0295] P>0 0.83
+last14-last92 emb=episode C=0.01 all: -0.0036 trader [-0.0061,-0.0012] P>0 0.01 | day [-0.0088,+0.0013] P>0 0.08
+last14-last92 emb=episode C=0.01 in_band: +0.0153 trader [-0.0032,+0.0369] P>0 0.94 | day [-0.0083,+0.0425] P>0 0.89
+last14-last92 emb=episode C=0.1 all: -0.0053 trader [-0.0077,-0.0025] P>0 0.00 | day [-0.0121,+0.0001] P>0 0.04
+last14-last92 emb=episode C=0.1 in_band: +0.0071 trader [-0.0131,+0.0315] P>0 0.77 | day [-0.0190,+0.0379] P>0 0.70
+last14-last92 emb=horizon C=0.001 all: -0.0037 trader [-0.0055,-0.0019] P>0 0.00 | day [-0.0075,+0.0001] P>0 0.03
+last14-last92 emb=horizon C=0.001 in_band: +0.0086 trader [-0.0111,+0.0268] P>0 0.85 | day [-0.0138,+0.0357] P>0 0.81
+last14-last92 emb=horizon C=0.01 all: -0.0055 trader [-0.0081,-0.0028] P>0 0.00 | day [-0.0114,+0.0001] P>0 0.03
+last14-last92 emb=horizon C=0.01 in_band: +0.0155 trader [-0.0042,+0.0387] P>0 0.92 | day [-0.0186,+0.0465] P>0 0.84
+last14-last92 emb=horizon C=0.1 all: -0.0080 trader [-0.0107,-0.0048] P>0 0.00 | day [-0.0160,-0.0013] P>0 0.01
+last14-last92 emb=horizon C=0.1 in_band: +0.0096 trader [-0.0117,+0.0359] P>0 0.81 | day [-0.0261,+0.0467] P>0 0.74
+last56-last14 emb=none C=0.001 all: +0.0033 trader [+0.0023,+0.0041] P>0 1.00 | day [+0.0021,+0.0044] P>0 1.00
+last56-last14 emb=none C=0.001 in_band: +0.0170 trader [+0.0056,+0.0272] P>0 1.00 | day [+0.0056,+0.0289] P>0 1.00
+last56-last14 emb=none C=0.01 all: +0.0037 trader [+0.0025,+0.0049] P>0 1.00 | day [+0.0020,+0.0051] P>0 1.00
+last56-last14 emb=none C=0.01 in_band: +0.0092 trader [-0.0022,+0.0201] P>0 0.93 | day [-0.0027,+0.0245] P>0 0.94
+last56-last14 emb=none C=0.1 all: +0.0064 trader [+0.0048,+0.0077] P>0 1.00 | day [+0.0039,+0.0092] P>0 1.00
+last56-last14 emb=none C=0.1 in_band: +0.0161 trader [+0.0041,+0.0264] P>0 0.99 | day [+0.0004,+0.0280] P>0 0.98
+last56-last14 emb=episode C=0.001 all: +0.0033 trader [+0.0023,+0.0043] P>0 1.00 | day [+0.0019,+0.0046] P>0 1.00
+last56-last14 emb=episode C=0.001 in_band: +0.0090 trader [-0.0004,+0.0189] P>0 0.95 | day [-0.0027,+0.0204] P>0 0.91
+last56-last14 emb=episode C=0.01 all: +0.0051 trader [+0.0036,+0.0066] P>0 1.00 | day [+0.0032,+0.0070] P>0 1.00
+last56-last14 emb=episode C=0.01 in_band: +0.0094 trader [-0.0035,+0.0254] P>0 0.91 | day [-0.0074,+0.0264] P>0 0.87
+last56-last14 emb=episode C=0.1 all: +0.0066 trader [+0.0046,+0.0081] P>0 1.00 | day [+0.0041,+0.0086] P>0 1.00
+last56-last14 emb=episode C=0.1 in_band: +0.0145 trader [+0.0014,+0.0317] P>0 0.97 | day [-0.0020,+0.0277] P>0 0.96
+last56-last14 emb=horizon C=0.001 all: +0.0034 trader [+0.0023,+0.0044] P>0 1.00 | day [+0.0020,+0.0049] P>0 1.00
+last56-last14 emb=horizon C=0.001 in_band: +0.0140 trader [+0.0017,+0.0252] P>0 0.99 | day [+0.0020,+0.0267] P>0 0.98
+last56-last14 emb=horizon C=0.01 all: +0.0066 trader [+0.0049,+0.0081] P>0 1.00 | day [+0.0045,+0.0088] P>0 1.00
+last56-last14 emb=horizon C=0.01 in_band: +0.0125 trader [-0.0003,+0.0277] P>0 0.97 | day [-0.0043,+0.0279] P>0 0.94
+last56-last14 emb=horizon C=0.1 all: +0.0087 trader [+0.0065,+0.0103] P>0 1.00 | day [+0.0060,+0.0113] P>0 1.00
+last56-last14 emb=horizon C=0.1 in_band: +0.0141 trader [+0.0006,+0.0289] P>0 0.97 | day [-0.0024,+0.0271] P>0 0.94
+last28-last14 emb=none C=0.001 all: +0.0011 trader [+0.0002,+0.0021] P>0 0.99 | day [+0.0003,+0.0022] P>0 0.99
+last28-last14 emb=none C=0.001 in_band: +0.0100 trader [-0.0009,+0.0201] P>0 0.96 | day [+0.0001,+0.0226] P>0 0.97
+last28-last14 emb=none C=0.01 all: +0.0025 trader [+0.0016,+0.0034] P>0 1.00 | day [+0.0016,+0.0034] P>0 1.00
+last28-last14 emb=none C=0.01 in_band: +0.0066 trader [-0.0016,+0.0140] P>0 0.96 | day [+0.0000,+0.0147] P>0 0.97
+last28-last14 emb=none C=0.1 all: +0.0048 trader [+0.0036,+0.0060] P>0 1.00 | day [+0.0031,+0.0069] P>0 1.00
+last28-last14 emb=none C=0.1 in_band: +0.0065 trader [-0.0018,+0.0148] P>0 0.94 | day [-0.0040,+0.0145] P>0 0.88
+last28-last14 emb=episode C=0.001 all: +0.0008 trader [-0.0002,+0.0018] P>0 0.94 | day [-0.0002,+0.0019] P>0 0.92
+last28-last14 emb=episode C=0.001 in_band: -0.0031 trader [-0.0145,+0.0085] P>0 0.34 | day [-0.0136,+0.0094] P>0 0.33
+last28-last14 emb=episode C=0.01 all: +0.0038 trader [+0.0028,+0.0048] P>0 1.00 | day [+0.0027,+0.0052] P>0 1.00
+last28-last14 emb=episode C=0.01 in_band: +0.0046 trader [-0.0037,+0.0148] P>0 0.86 | day [-0.0058,+0.0164] P>0 0.82
+last28-last14 emb=episode C=0.1 all: +0.0046 trader [+0.0030,+0.0058] P>0 1.00 | day [+0.0029,+0.0062] P>0 1.00
+last28-last14 emb=episode C=0.1 in_band: +0.0003 trader [-0.0087,+0.0116] P>0 0.54 | day [-0.0121,+0.0119] P>0 0.51
+last28-last14 emb=horizon C=0.001 all: +0.0011 trader [+0.0001,+0.0020] P>0 0.97 | day [+0.0001,+0.0022] P>0 0.97
+last28-last14 emb=horizon C=0.001 in_band: +0.0064 trader [-0.0053,+0.0169] P>0 0.90 | day [-0.0044,+0.0179] P>0 0.87
+last28-last14 emb=horizon C=0.01 all: +0.0042 trader [+0.0032,+0.0051] P>0 1.00 | day [+0.0030,+0.0055] P>0 1.00
+last28-last14 emb=horizon C=0.01 in_band: +0.0069 trader [-0.0008,+0.0151] P>0 0.94 | day [-0.0022,+0.0175] P>0 0.93
+last28-last14 emb=horizon C=0.1 all: +0.0057 trader [+0.0043,+0.0068] P>0 1.00 | day [+0.0037,+0.0074] P>0 1.00
+last28-last14 emb=horizon C=0.1 in_band: +0.0021 trader [-0.0071,+0.0123] P>0 0.69 | day [-0.0081,+0.0104] P>0 0.68
+last56-first56 emb=none C=0.001 all: -0.0004 trader [-0.0015,+0.0008] P>0 0.28 | day [-0.0040,+0.0025] P>0 0.53
+last56-first56 emb=none C=0.001 in_band: +0.0175 trader [+0.0079,+0.0297] P>0 1.00 | day [-0.0015,+0.0365] P>0 0.96
+last56-first56 emb=none C=0.01 all: +0.0016 trader [-0.0000,+0.0033] P>0 0.97 | day [-0.0043,+0.0063] P>0 0.74
+last56-first56 emb=none C=0.01 in_band: +0.0249 trader [+0.0107,+0.0415] P>0 1.00 | day [-0.0034,+0.0540] P>0 0.95
+last56-first56 emb=none C=0.1 all: +0.0032 trader [+0.0011,+0.0055] P>0 1.00 | day [-0.0038,+0.0093] P>0 0.85
+last56-first56 emb=none C=0.1 in_band: +0.0279 trader [+0.0128,+0.0476] P>0 1.00 | day [-0.0042,+0.0622] P>0 0.94
+last56-first56 emb=episode C=0.001 all: -0.0003 trader [-0.0013,+0.0006] P>0 0.33 | day [-0.0032,+0.0021] P>0 0.52
+last56-first56 emb=episode C=0.001 in_band: +0.0124 trader [+0.0050,+0.0215] P>0 0.99 | day [-0.0015,+0.0259] P>0 0.96
+last56-first56 emb=episode C=0.01 all: +0.0017 trader [+0.0001,+0.0032] P>0 0.98 | day [-0.0033,+0.0061] P>0 0.79
+last56-first56 emb=episode C=0.01 in_band: +0.0222 trader [+0.0111,+0.0380] P>0 1.00 | day [-0.0021,+0.0444] P>0 0.96
+last56-first56 emb=episode C=0.1 all: +0.0032 trader [+0.0009,+0.0053] P>0 1.00 | day [-0.0031,+0.0088] P>0 0.87
+last56-first56 emb=episode C=0.1 in_band: +0.0248 trader [+0.0106,+0.0445] P>0 1.00 | day [-0.0034,+0.0555] P>0 0.94
+last56-first56 emb=horizon C=0.001 all: -0.0002 trader [-0.0013,+0.0009] P>0 0.42 | day [-0.0037,+0.0027] P>0 0.56
+last56-first56 emb=horizon C=0.001 in_band: +0.0204 trader [+0.0105,+0.0317] P>0 1.00 | day [+0.0026,+0.0394] P>0 0.98
+last56-first56 emb=horizon C=0.01 all: +0.0018 trader [-0.0000,+0.0036] P>0 0.97 | day [-0.0039,+0.0068] P>0 0.78
+last56-first56 emb=horizon C=0.01 in_band: +0.0293 trader [+0.0155,+0.0476] P>0 1.00 | day [+0.0009,+0.0577] P>0 0.97
+last56-first56 emb=horizon C=0.1 all: +0.0032 trader [+0.0008,+0.0054] P>0 1.00 | day [-0.0037,+0.0094] P>0 0.85
+last56-first56 emb=horizon C=0.1 in_band: +0.0303 trader [+0.0143,+0.0503] P>0 1.00 | day [-0.0030,+0.0653] P>0 0.96
+last92-first28 emb=none C=0.001 all: +0.0024 trader [+0.0017,+0.0031] P>0 1.00 | day [+0.0016,+0.0033] P>0 1.00
+last92-first28 emb=none C=0.001 in_band: +0.0038 trader [-0.0052,+0.0116] P>0 0.80 | day [-0.0058,+0.0110] P>0 0.77
+last92-first28 emb=none C=0.01 all: +0.0009 trader [-0.0000,+0.0018] P>0 0.97 | day [-0.0003,+0.0022] P>0 0.94
+last92-first28 emb=none C=0.01 in_band: +0.0014 trader [-0.0086,+0.0120] P>0 0.65 | day [-0.0120,+0.0151] P>0 0.61
+last92-first28 emb=none C=0.1 all: +0.0045 trader [+0.0032,+0.0059] P>0 1.00 | day [+0.0024,+0.0064] P>0 1.00
+last92-first28 emb=none C=0.1 in_band: +0.0160 trader [+0.0010,+0.0304] P>0 0.98 | day [-0.0054,+0.0347] P>0 0.94
+last92-first28 emb=episode C=0.001 all: +0.0020 trader [+0.0013,+0.0026] P>0 1.00 | day [+0.0011,+0.0028] P>0 1.00
+last92-first28 emb=episode C=0.001 in_band: +0.0015 trader [-0.0062,+0.0091] P>0 0.65 | day [-0.0079,+0.0080] P>0 0.60
+last92-first28 emb=episode C=0.01 all: +0.0004 trader [-0.0004,+0.0013] P>0 0.87 | day [-0.0006,+0.0015] P>0 0.78
+last92-first28 emb=episode C=0.01 in_band: -0.0011 trader [-0.0098,+0.0085] P>0 0.42 | day [-0.0126,+0.0111] P>0 0.45
+last92-first28 emb=episode C=0.1 all: +0.0038 trader [+0.0025,+0.0052] P>0 1.00 | day [+0.0020,+0.0055] P>0 1.00
+last92-first28 emb=episode C=0.1 in_band: +0.0121 trader [-0.0015,+0.0262] P>0 0.95 | day [-0.0069,+0.0288] P>0 0.88
+last92-first28 emb=horizon C=0.001 all: +0.0023 trader [+0.0017,+0.0029] P>0 1.00 | day [+0.0015,+0.0031] P>0 1.00
+last92-first28 emb=horizon C=0.001 in_band: +0.0045 trader [-0.0031,+0.0119] P>0 0.84 | day [-0.0042,+0.0116] P>0 0.85
+last92-first28 emb=horizon C=0.01 all: +0.0011 trader [+0.0003,+0.0020] P>0 0.99 | day [+0.0000,+0.0022] P>0 0.98
+last92-first28 emb=horizon C=0.01 in_band: +0.0039 trader [-0.0046,+0.0142] P>0 0.79 | day [-0.0095,+0.0160] P>0 0.74
+last92-first28 emb=horizon C=0.1 all: +0.0046 trader [+0.0033,+0.0061] P>0 1.00 | day [+0.0028,+0.0064] P>0 1.00
+last92-first28 emb=horizon C=0.1 in_band: +0.0169 trader [+0.0029,+0.0316] P>0 0.99 | day [-0.0025,+0.0333] P>0 0.95
+last28-first28 emb=none C=0.001 all: -0.0003 trader [-0.0017,+0.0012] P>0 0.38 | day [-0.0034,+0.0029] P>0 0.54
+last28-first28 emb=none C=0.001 in_band: +0.0170 trader [+0.0016,+0.0332] P>0 0.98 | day [-0.0043,+0.0398] P>0 0.95
+last28-first28 emb=none C=0.01 all: +0.0008 trader [-0.0011,+0.0028] P>0 0.81 | day [-0.0050,+0.0058] P>0 0.68
+last28-first28 emb=none C=0.01 in_band: +0.0243 trader [+0.0070,+0.0457] P>0 1.00 | day [-0.0118,+0.0600] P>0 0.92
+last28-first28 emb=none C=0.1 all: +0.0037 trader [+0.0011,+0.0063] P>0 1.00 | day [-0.0039,+0.0104] P>0 0.85
+last28-first28 emb=none C=0.1 in_band: +0.0279 trader [+0.0070,+0.0532] P>0 0.99 | day [-0.0175,+0.0707] P>0 0.91
+last28-first28 emb=episode C=0.001 all: -0.0007 trader [-0.0019,+0.0005] P>0 0.17 | day [-0.0036,+0.0023] P>0 0.42
+last28-first28 emb=episode C=0.001 in_band: +0.0071 trader [-0.0032,+0.0194] P>0 0.92 | day [-0.0106,+0.0245] P>0 0.83
+last28-first28 emb=episode C=0.01 all: +0.0007 trader [-0.0013,+0.0027] P>0 0.79 | day [-0.0049,+0.0053] P>0 0.67
+last28-first28 emb=episode C=0.01 in_band: +0.0189 trader [+0.0008,+0.0383] P>0 0.98 | day [-0.0148,+0.0526] P>0 0.90
+last28-first28 emb=episode C=0.1 all: +0.0031 trader [+0.0004,+0.0059] P>0 0.98 | day [-0.0043,+0.0094] P>0 0.82
+last28-first28 emb=episode C=0.1 in_band: +0.0195 trader [-0.0026,+0.0455] P>0 0.94 | day [-0.0255,+0.0590] P>0 0.83
+last28-first28 emb=horizon C=0.001 all: -0.0004 trader [-0.0017,+0.0010] P>0 0.33 | day [-0.0039,+0.0031] P>0 0.52
+last28-first28 emb=horizon C=0.001 in_band: +0.0194 trader [+0.0046,+0.0367] P>0 0.99 | day [-0.0026,+0.0438] P>0 0.96
+last28-first28 emb=horizon C=0.01 all: -0.0002 trader [-0.0022,+0.0020] P>0 0.49 | day [-0.0062,+0.0053] P>0 0.56
+last28-first28 emb=horizon C=0.01 in_band: +0.0262 trader [+0.0074,+0.0505] P>0 0.99 | day [-0.0102,+0.0651] P>0 0.92
+last28-first28 emb=horizon C=0.1 all: +0.0023 trader [-0.0005,+0.0051] P>0 0.94 | day [-0.0059,+0.0095] P>0 0.75
+last28-first28 emb=horizon C=0.1 in_band: +0.0287 trader [+0.0047,+0.0581] P>0 0.99 | day [-0.0204,+0.0739] P>0 0.92
+
+by month, fixed C
+last14-first28 emb=none C=0.01 oct: +0.0011 trader [-0.0035,+0.0061] P>0 0.69 | day [-0.0028,+0.0046] P>0 0.68
+last14-first28 emb=none C=0.01 nov: +0.0070 trader [+0.0041,+0.0103] P>0 1.00 | day [+0.0030,+0.0116] P>0 1.00
+last14-first28 emb=none C=0.01 dec: -0.0148 trader [-0.0200,-0.0099] P>0 0.00 | day [-0.0244,-0.0015] P>0 0.01
+last14-first28 emb=none C=0.1 oct: +0.0034 trader [-0.0018,+0.0102] P>0 0.90 | day [-0.0016,+0.0070] P>0 0.93
+last14-first28 emb=none C=0.1 nov: +0.0115 trader [+0.0078,+0.0164] P>0 1.00 | day [+0.0062,+0.0167] P>0 1.00
+last14-first28 emb=none C=0.1 dec: -0.0205 trader [-0.0275,-0.0137] P>0 0.00 | day [-0.0360,-0.0027] P>0 0.00
+last14-last92 emb=none C=0.01 oct: -0.0009 trader [-0.0047,+0.0034] P>0 0.33 | day [-0.0044,+0.0024] P>0 0.35
+last14-last92 emb=none C=0.01 nov: +0.0053 trader [+0.0023,+0.0082] P>0 1.00 | day [+0.0018,+0.0087] P>0 1.00
+last14-last92 emb=none C=0.01 dec: -0.0136 trader [-0.0178,-0.0101] P>0 0.00 | day [-0.0220,-0.0017] P>0 0.01
+last14-last92 emb=none C=0.1 oct: -0.0027 trader [-0.0065,+0.0022] P>0 0.13 | day [-0.0066,+0.0011] P>0 0.10
+last14-last92 emb=none C=0.1 nov: +0.0042 trader [+0.0009,+0.0074] P>0 1.00 | day [+0.0004,+0.0076] P>0 0.98
+last14-last92 emb=none C=0.1 dec: -0.0197 trader [-0.0248,-0.0150] P>0 0.00 | day [-0.0327,-0.0044] P>0 0.00
+[   199s] done

@@ -1,0 +1,133 @@
+{
+ "rows": {
+  "hazard_rows": 199850,
+  "stops_rows": 199850,
+  "hazard_columns": 124,
+  "hazard_columns_not_identical": [],
+  "added_columns": [
+   "P_dec",
+   "P_liq",
+   "o_sl_live",
+   "o_sl_trig_dist",
+   "o_sl_before_liq",
+   "o_sl_ratio",
+   "o_tp_live",
+   "o_n_live_dec",
+   "o_n_sl",
+   "o_n_tp",
+   "o_sl_stale",
+   "o_sl_cover_nearest",
+   "o_sl_cover_before_liq",
+   "o_sl_crossed",
+   "o_t_share_sl",
+   "o_t_n_topup",
+   "o_t_share_topup",
+   "o_t_prev_legs"
+  ]
+ },
+ "reproduction_of_liquidation_hazard": {
+  "scores": {
+   "shared_rows": 100,
+   "hazard_rows": 100,
+   "numeric_columns": 11,
+   "max_abs_diff": 0.0
+  },
+  "gains": {
+   "shared_rows": 132,
+   "hazard_rows": 132,
+   "numeric_columns": 12,
+   "max_abs_diff": 0.0
+  },
+  "calibration": {
+   "shared_rows": 7,
+   "hazard_rows": 7,
+   "numeric_columns": 5,
+   "max_abs_diff": 0.0
+  },
+  "calibration_bins": {
+   "shared_rows": 70,
+   "hazard_rows": 70,
+   "numeric_columns": 6,
+   "max_abs_diff": 0.0
+  },
+  "importance_hgb_A+S+T": {
+   "shared_rows": 48,
+   "hazard_rows": 48,
+   "numeric_columns": 2,
+   "max_abs_diff": 0.0
+  },
+  "trait_placebo": {
+   "shared_rows": 12,
+   "hazard_rows": 12,
+   "numeric_columns": 13,
+   "max_abs_diff": 0.0
+  },
+  "capture_rows_hazard_rankings": {
+   "shared_rows": 48,
+   "hazard_rows": 54,
+   "numeric_columns": 22,
+   "max_abs_diff": 0.0
+  },
+  "capture_per_leg_hazard_rankings": {
+   "shared_rows": 42,
+   "hazard_rows": 48,
+   "numeric_columns": 18,
+   "max_abs_diff": 0.0
+  },
+  "model_selection": {
+   "shared_rows": 21,
+   "hazard_rows": 21,
+   "numeric_columns": 4,
+   "max_abs_diff": 0.0
+  }
+ },
+ "hazard_headline_reproduced": {
+  "auroc_hgb_AST": 0.8855,
+  "auroc_first_passage": 0.8785,
+  "brier_skill_full_over_calibrated_arith": 0.0184,
+  "y24_caught_at_10pct_decisions": 0.4144,
+  "test_prevalence_y24": 0.1235
+ },
+ "no_event_dated_2025": true,
+ "live_pairs_created_after_decision": 0,
+ "live_pairs_terminal_before_decision": 0,
+ "independent_o_recomputation_3000_v2_rows": {
+  "mismatches": {
+   "o_sl_live": 0,
+   "o_tp_live": 0,
+   "o_n_live_dec": 0,
+   "o_sl_before_liq": 0,
+   "o_sl_trig_dist": 0
+  },
+  "rows_with_live_stop_in_sample": 343
+ },
+ "predict_helper_max_abs_diff_vs_saved_test_predictions": {
+  "y24|A+S+T+O|hgb": 0.0,
+  "y24|A+S+T+O|logistic": 0.0,
+  "y24|A+O|hgb": 0.0,
+  "y24|A+O|logistic": 0.0,
+  "y24|A+S+T|hgb": 0.0,
+  "y24|A+S+T|logistic": 0.0,
+  "y_ep|A+S+T+O|hgb": 0.0,
+  "y_ep|A+S+T+O|logistic": 0.0,
+  "y_ep|A+O|hgb": 0.0,
+  "y_ep|A+O|logistic": 0.0,
+  "y_ep|A+S+T|hgb": 0.0,
+  "y_ep|A+S+T|logistic": 0.0,
+  "y_half|A+S+T+O|hgb": 0.0,
+  "y_half|A+S+T+O|logistic": 0.0,
+  "y_half|A+O|hgb": 0.0,
+  "y_half|A+O|logistic": 0.0,
+  "y_half|A+S+T|hgb": 0.0,
+  "y_half|A+S+T|logistic": 0.0,
+  "dict_path_vs_frame_path_y24_A+S+T+O_hgb": 0.0
+ },
+ "features_check": {
+  "dist_recomputed_max_abs_diff": 0.0,
+  "pairs_key_consistent_account_market_side_token": true,
+  "live_pairs": 48488,
+  "live_pairs_terminal_at_the_decision_second": 6,
+  "v2_rows": 189956,
+  "v2_rows_ambiguous_without_collateral_token": 271
+ }
+}

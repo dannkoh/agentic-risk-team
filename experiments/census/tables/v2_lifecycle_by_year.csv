@@ -1,0 +1,62 @@
+year,kind,terminal,n
+2023,collateral deposit only,executed,2701
+2023,collateral deposit only,cancelled,18
+2023,collateral deposit only,created only,1
+2023,collateral withdrawal only,executed,2713
+2023,collateral withdrawal only,cancelled,14
+2023,collateral withdrawal only,created only,1
+2023,limit decrease (take profit),cancelled,7739
+2023,limit decrease (take profit),executed,3888
+2023,limit decrease (take profit),created only,441
+2023,limit increase,executed,7309
+2023,limit increase,cancelled,6889
+2023,limit increase,created only,24
+2023,liquidation,executed,10125
+2023,market decrease,executed,80096
+2023,market decrease,cancelled,1173
+2023,market decrease,created only,6
+2023,market increase,executed,116788
+2023,market increase,cancelled,1406
+2023,market increase,created only,9
+2023,stop-loss decrease,executed,7698
+2023,stop-loss decrease,cancelled,6593
+2023,stop-loss decrease,created only,188
+2023,stop-loss decrease,frozen only,2
+2024,collateral deposit only,executed,15764
+2024,collateral deposit only,cancelled,45
+2024,collateral deposit only,created only,4
+2024,collateral withdrawal only,executed,25824
+2024,collateral withdrawal only,cancelled,5433
+2024,limit decrease (take profit),cancelled,42577
+2024,limit decrease (take profit),executed,17306
+2024,limit decrease (take profit),created only,2346
+2024,limit increase,executed,40701
+2024,limit increase,cancelled,32541
+2024,limit increase,created only,373
+2024,limit increase,frozen only,4
+2024,liquidation,executed,43421
+2024,market decrease,executed,238192
+2024,market decrease,cancelled,5536
+2024,market decrease,created only,21
+2024,market increase,executed,409136
+2024,market increase,cancelled,4922
+2024,market increase,created only,20
+2024,stop-loss decrease,executed,46331
+2024,stop-loss decrease,cancelled,31327
+2024,stop-loss decrease,created only,1026
+2024,stop-loss decrease,frozen only,10
+2024,swap,cancelled,13
+2025,collateral deposit only,executed,4
+2025,collateral withdrawal only,executed,11
+2025,limit decrease (take profit),created only,13
+2025,limit decrease (take profit),cancelled,4
+2025,limit decrease (take profit),executed,1
+2025,limit increase,created only,8
+2025,limit increase,executed,5
+2025,limit increase,cancelled,2
+2025,liquidation,executed,5
+2025,market decrease,executed,41
+2025,market increase,executed,78
+2025,stop-loss decrease,created only,6
+2025,stop-loss decrease,executed,6
+2025,stop-loss decrease,cancelled,2

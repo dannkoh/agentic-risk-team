@@ -1,0 +1,56 @@
+                                           reached  depth     p90     p99     usd     cut    ret
+arm                         conv                                                                
+as_traded                   fraction        14.928  2.720  14.865  82.248  50.607   0.000  0.196
+first_book                  fraction         8.011  0.783   8.326  29.648  18.631  72.117  0.315
+gross_1x                    fraction         8.948  0.650   9.373  26.194  34.579  39.970  0.260
+lock_2%                     fraction        11.383  1.478  11.030  44.236  32.682  41.795  0.276
+no_loss_adds                fraction        13.752  2.237  13.551  68.776  41.275  20.650  0.207
+stop                        fraction        14.928  0.101  10.214  11.983  32.984  23.534  0.003
+stop+cppi_gate+monitor γ=1% fraction         5.321  0.018   9.422  10.501  30.818  26.448  0.068
+stop+cppi_gate+monitor γ=5% fraction         8.113  0.029   9.835  10.801  31.660  25.618  0.067
+stop+gross_1x               fraction         8.512  0.028   8.999  10.661  28.059  41.999  0.194
+as_traded                   notional        14.924  2.719  14.855  82.243  50.596   0.000  0.202
+first_book                  notional         7.958  0.777   8.307  29.646  18.450  72.119  0.308
+gross_1x                    notional         8.877  0.646   9.334  26.142  34.311  39.152  0.246
+lock_2%                     notional        11.337  1.470  10.990  44.226  32.477  41.819  0.268
+no_loss_adds                notional        13.730  2.237  13.542  68.880  40.803  19.635  0.174
+stop                        notional        14.924  0.101  10.214  11.983  32.977  23.530  0.003
+stop+cppi_gate+monitor γ=1% notional         5.274  0.018   9.403  10.505  30.802  26.235  0.065
+stop+cppi_gate+monitor γ=5% notional         8.043  0.029   9.828  10.810  31.601  25.476  0.065
+stop+gross_1x               notional         8.431  0.028   8.974  10.661  28.001  41.464  0.191
+as_traded                   notional_mark   14.928  2.721  14.863  82.256  50.629   0.000  0.211
+first_book                  notional_mark    7.960  0.778   8.307  29.646  18.487  72.119  0.309
+gross_1x                    notional_mark    8.889  0.646   9.334  26.153  34.339  39.170  0.247
+lock_2%                     notional_mark   11.338  1.471  11.003  44.325  32.558  41.829  0.268
+no_loss_adds                notional_mark   13.741  2.239  13.552  68.925  40.904  19.658  0.184
+stop                        notional_mark   14.928  0.101  10.214  11.970  32.971  23.554  0.004
+stop+cppi_gate+monitor γ=1% notional_mark    5.276  0.018   9.401  10.501  30.798  26.211  0.066
+stop+cppi_gate+monitor γ=5% notional_mark    8.047  0.029   9.829  10.793  31.606  25.475  0.065
+stop+gross_1x               notional_mark    8.439  0.028   8.977  10.661  28.026  41.486  0.192
+as_traded                   notional_rc     14.928  2.720  14.865  82.248  50.607   0.000  0.196
+first_book                  notional_rc      7.968  0.779   8.311  29.647  18.453  72.119  0.308
+gross_1x                    notional_rc      8.881  0.646   9.334  26.168  34.318  39.156  0.245
+lock_2%                     notional_rc     11.339  1.468  10.995  44.112  32.484  41.823  0.266
+no_loss_adds                notional_rc     13.734  2.239  13.550  68.974  40.811  19.643  0.169
+stop                        notional_rc     14.928  0.101  10.214  11.983  32.984  23.534  0.003
+stop+cppi_gate+monitor γ=1% notional_rc      5.278  0.018   9.403  10.505  30.809  26.238  0.065
+stop+cppi_gate+monitor γ=5% notional_rc      8.039  0.029   9.828  10.804  31.607  25.481  0.065
+stop+gross_1x               notional_rc      8.440  0.028   8.975  10.656  28.007  41.468  0.191
+
+notional - fraction (pp; usd $M)
+                             reached  depth    p90    p99    usd    cut    ret
+arm                                                                           
+as_traded                     -0.004 -0.002 -0.010 -0.005 -0.011  0.000  0.006
+first_book                    -0.054 -0.006 -0.019 -0.002 -0.181  0.001 -0.007
+gross_1x                      -0.071 -0.004 -0.039 -0.052 -0.268 -0.818 -0.014
+lock_2%                       -0.046 -0.008 -0.040 -0.010 -0.205  0.024 -0.009
+no_loss_adds                  -0.022 -0.000 -0.009  0.104 -0.472 -1.015 -0.032
+stop                          -0.004 -0.000  0.000  0.000 -0.007 -0.004 -0.000
+stop+cppi_gate+monitor γ=1%   -0.046 -0.000 -0.020  0.003 -0.016 -0.212 -0.002
+stop+cppi_gate+monitor γ=5%   -0.070 -0.000 -0.006  0.009 -0.059 -0.142 -0.002
+stop+gross_1x                 -0.081 -0.000 -0.025  0.000 -0.058 -0.535 -0.002
+stop+gross_1x reach diff pp -0.0815 [-0.11  -0.056]
+gross_1x reach diff pp -0.0707 [-0.102 -0.046]
+first_book reach diff pp -0.0537 [-0.072 -0.036]
+no_loss_adds orders cut diff pp -1.015 [-1.372 -0.749]
+gross_1x orders cut diff pp -0.818 [-1.032 -0.638]

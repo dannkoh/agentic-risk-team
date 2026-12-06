@@ -1,0 +1,84 @@
+{
+ "episodes": 53701,
+ "traders": 29672,
+ "posted_collateral_musd_w": 872.5308510748482,
+ "destroyed_musd_w": 85.41502968386189,
+ "episodes_with_recorded_liquidation_w": 0.18598885294965442,
+ "recorded_liquidations_on_tracked_legs": 19595,
+ "increase_records": 203107,
+ "decision_leg_rows": 199850,
+ "decisions": 198245,
+ "increase_records_covered_by_rows": 203107,
+ "rows_per_period": {
+  "test": 86032,
+  "train": 113818
+ },
+ "decisions_per_period": {
+  "test": 85274,
+  "train": 112971
+ },
+ "traders_per_period": {
+  "test": 9176,
+  "train": 23344
+ },
+ "weighted_decisions_per_period": {
+  "test": 35056.0,
+  "train": 50434.0
+ },
+ "liquidated_legs_with_a_decision_row": 19595,
+ "liquidated_legs_tracked": 19595,
+ "label_rates_unweighted": {
+  "y24": 0.11724293219914936,
+  "y_ep": 0.1603752814610958,
+  "y_half": 0.17912434325744309,
+  "y_sim24": 0.1322792094070553
+ },
+ "label_rates_weighted": {
+  "y24": 0.09798356120996687,
+  "y_ep": 0.14798669719745733,
+  "y_half": 0.1719052550398124,
+  "y_sim24": 0.1095299406774087
+ },
+ "y24_vs_y_sim24_crosstab": {
+  "y24=0": {
+   "sim=0": 171815,
+   "sim=1": 4604
+  },
+  "y24=1": {
+   "sim=0": 1599,
+   "sim=1": 21832
+  }
+ },
+ "share_of_y24_positives_also_sim24": 0.9317570739618454,
+ "share_of_sim24_positives_also_y24": 0.8258435466787714,
+ "hours_to_recorded_liquidation_quantiles_y24": {
+  "0.1": 0.15,
+  "0.25": 0.5,
+  "0.5": 2.07,
+  "0.75": 6.69,
+  "0.9": 14.34
+ },
+ "trait_episodes_prev_end_after_start": 0,
+ "rows_with_history_share": 0.6275056292219164,
+ "rows_with_history_share_w": 0.45222440169517014,
+ "decision_leverage_S_over_C_quantiles_unweighted": {
+  "0.1": 2.0,
+  "0.25": 5.25,
+  "0.5": 15.87,
+  "0.75": 46.71,
+  "0.9": 82.68,
+  "0.99": 95.25
+ },
+ "decision_leverage_S_over_current_collateral_quantiles_unweighted": {
+  "0.1": 2.0,
+  "0.25": 6.0,
+  "0.5": 18.0,
+  "0.75": 49.94,
+  "0.9": 91.21,
+  "0.99": 99.79
+ },
+ "hidden_carry_in_rows": 849,
+ "rows_already_liquidatable_dist_le_0": 105,
+ "multi_leg_decision_rows": 3202,
+ "multi_order_same_leg_rows": 2883
+}

@@ -1,0 +1,4048 @@
+{
+ "question": "The learned liquidation models rank in-band decisions (first-passage probability 1-30%) better than the first-passage score (AUROC 0.748 vs 0.662) but their in-band probabilities are not more accurate. Is the in-band ranking gain real information, or an artefact of selecting the band with the baseline's own score, of overfitting, or of the evaluation?",
+ "data": {
+  "period": "development H2 2024; train episodes starting Jul-Sep, test Oct-Dec (forward); reversed split as test 6",
+  "test_rows": 86032,
+  "test_traders": 9176,
+  "in_band_rows": 19741,
+  "in_band_positive_rows": 843,
+  "in_band_prevalence_w": 0.0474,
+  "in_band_share_of_positive_weight": 0.083
+ },
+ "sanity": {
+  "headline_reproduced": {
+   "all|first-passage (calibrated)": {
+    "auroc": [
+     0.8785,
+     0.873,
+     0.8839
+    ],
+    "brier": [
+     0.0825,
+     0.0793,
+     0.0855
+    ],
+    "logloss": [
+     0.2612,
+     0.2525,
+     0.2698
+    ]
+   },
+   "all|A+S+T HGB": {
+    "auroc": [
+     0.8855,
+     0.8806,
+     0.8904
+    ],
+    "brier": [
+     0.081,
+     0.0779,
+     0.084
+    ],
+    "logloss": [
+     0.257,
+     0.2476,
+     0.2656
+    ]
+   },
+   "in_band|first-passage (calibrated)": {
+    "auroc": [
+     0.6618,
+     0.636,
+     0.6871
+    ],
+    "brier": [
+     0.0449,
+     0.0413,
+     0.0491
+    ],
+    "logloss": [
+     0.1875,
+     0.1762,
+     0.1994
+    ]
+   },
+   "in_band|A logistic": {
+    "auroc": [
+     0.7005,
+     0.6764,
+     0.7231
+    ],
+    "brier": [
+     0.0447,
+     0.0411,
+     0.0484
+    ],
+    "logloss": [
+     0.1845,
+     0.1741,
+     0.1964
+    ]
+   },
+   "in_band|A HGB": {
+    "auroc": [
+     0.7063,
+     0.6866,
+     0.7282
+    ],
+    "brier": [
+     0.045,
+     0.0412,
+     0.0492
+    ],
+    "logloss": [
+     0.1831,
+     0.1693,
+     0.1971
+    ]
+   },
+   "in_band|A+S logistic": {
+    "auroc": [
+     0.6998,
+     0.6756,
+     0.7188
+    ],
+    "brier": [
+     0.0448,
+     0.0413,
+     0.0488
+    ],
+    "logloss": [
+     0.1832,
+     0.1719,
+     0.1957
+    ]
+   },
+   "in_band|A+S HGB": {
+    "auroc": [
+     0.7431,
+     0.7219,
+     0.7608
+    ],
+    "brier": [
+     0.0456,
+     0.0419,
+     0.0499
+    ],
+    "logloss": [
+     0.1816,
+     0.1681,
+     0.1967
+    ]
+   },
+   "in_band|A+S+T logistic": {
+    "auroc": [
+     0.7126,
+     0.6891,
+     0.7332
+    ],
+    "brier": [
+     0.0449,
+     0.0414,
+     0.049
+    ],
+    "logloss": [
+     0.1818,
+     0.1707,
+     0.1948
+    ]
+   },
+   "in_band|A+S+T HGB": {
+    "auroc": [
+     0.7478,
+     0.7268,
+     0.7679
+    ],
+    "brier": [
+     0.0452,
+     0.0416,
+     0.0494
+    ],
+    "logloss": [
+     0.1794,
+     0.1653,
+     0.1943
+    ]
+   },
+   "in_band|formula rank -dist/sigma": {
+    "auroc": [
+     0.6618,
+     0.636,
+     0.6871
+    ]
+   },
+   "all|A+S+T HGB - first-passage": {
+    "d_auroc": [
+     0.0069,
+     0.0045,
+     0.0097
+    ],
+    "brier_skill": [
+     0.0184,
+     0.0081,
+     0.0279
+    ]
+   },
+   "in_band|A+S+T HGB - first-passage": {
+    "d_auroc": [
+     0.0861,
+     0.0528,
+     0.1157
+    ],
+    "brier_skill": [
+     -0.0078,
+     -0.0253,
+     0.0072
+    ]
+   },
+   "in_band|A+S+T HGB - A HGB": {
+    "d_auroc": [
+     0.0416,
+     0.0197,
+     0.0606
+    ],
+    "brier_skill": [
+     -0.0052,
+     -0.0222,
+     0.0102
+    ]
+   }
+  },
+  "refits_bit_identical": true,
+  "auc_function_checks": [
+   [
+    0.9034025099717975,
+    0.9034025099717966
+   ],
+   [
+    0.9036793618147155,
+    0.903679361814712
+   ]
+  ],
+  "same_minute_leak_rows_in_band": 0
+ },
+ "test1_within_bin": {
+  "in_band_10_bins": {
+   "first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5257,
+     0.4956,
+     0.5534
+    ],
+    "minus_first_passage": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A logistic": {
+    "auroc": [
+     0.6234,
+     0.5935,
+     0.6489
+    ],
+    "minus_first_passage": [
+     0.0977,
+     0.0554,
+     0.1323
+    ]
+   },
+   "A HGB": {
+    "auroc": [
+     0.6533,
+     0.6297,
+     0.6792
+    ],
+    "minus_first_passage": [
+     0.1276,
+     0.0954,
+     0.1696
+    ]
+   },
+   "A+S HGB": {
+    "auroc": [
+     0.6969,
+     0.6734,
+     0.7211
+    ],
+    "minus_first_passage": [
+     0.1711,
+     0.1378,
+     0.21
+    ]
+   },
+   "A+S+T HGB": {
+    "auroc": [
+     0.6985,
+     0.6741,
+     0.7215
+    ],
+    "minus_first_passage": [
+     0.1728,
+     0.1398,
+     0.2118
+    ]
+   },
+   "A+S+T logistic": {
+    "auroc": [
+     0.6509,
+     0.6248,
+     0.6769
+    ],
+    "minus_first_passage": [
+     0.1252,
+     0.0829,
+     0.1636
+    ]
+   }
+  },
+  "all_rows_20_bins": {
+   "first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5368,
+     0.5279,
+     0.5462
+    ],
+    "minus_first_passage": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A logistic": {
+    "auroc": [
+     0.5857,
+     0.5744,
+     0.5977
+    ],
+    "minus_first_passage": [
+     0.0488,
+     0.0351,
+     0.0613
+    ]
+   },
+   "A HGB": {
+    "auroc": [
+     0.5756,
+     0.563,
+     0.5872
+    ],
+    "minus_first_passage": [
+     0.0387,
+     0.0244,
+     0.0524
+    ]
+   },
+   "A+S HGB": {
+    "auroc": [
+     0.6099,
+     0.6006,
+     0.6218
+    ],
+    "minus_first_passage": [
+     0.073,
+     0.0593,
+     0.0862
+    ]
+   },
+   "A+S+T HGB": {
+    "auroc": [
+     0.6295,
+     0.6188,
+     0.64
+    ],
+    "minus_first_passage": [
+     0.0926,
+     0.0793,
+     0.1056
+    ]
+   },
+   "A+S+T logistic": {
+    "auroc": [
+     0.6203,
+     0.6098,
+     0.6306
+    ],
+    "minus_first_passage": [
+     0.0835,
+     0.0695,
+     0.0953
+    ]
+   }
+  },
+  "in_band_bin_x_day": {
+   "first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5526,
+     0.5101,
+     0.594
+    ],
+    "minus_first_passage": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A HGB": {
+    "auroc": [
+     0.6808,
+     0.6443,
+     0.7181
+    ],
+    "minus_first_passage": [
+     0.1282,
+     0.0773,
+     0.1806
+    ]
+   },
+   "A+S HGB": {
+    "auroc": [
+     0.7245,
+     0.6885,
+     0.7545
+    ],
+    "minus_first_passage": [
+     0.1719,
+     0.1131,
+     0.2328
+    ]
+   },
+   "A+S+T HGB": {
+    "auroc": [
+     0.7234,
+     0.6878,
+     0.7517
+    ],
+    "minus_first_passage": [
+     0.1708,
+     0.1206,
+     0.2229
+    ]
+   }
+  },
+  "in_band_bin_x_trader": {
+   "first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5156,
+     0.3647,
+     0.6433
+    ],
+    "minus_first_passage": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A HGB": {
+    "auroc": [
+     0.6059,
+     0.4578,
+     0.7176
+    ],
+    "minus_first_passage": [
+     0.0902,
+     -0.0754,
+     0.2443
+    ]
+   },
+   "A+S HGB": {
+    "auroc": [
+     0.7179,
+     0.5938,
+     0.8304
+    ],
+    "minus_first_passage": [
+     0.2022,
+     0.0317,
+     0.3897
+    ]
+   },
+   "A+S+T HGB": {
+    "auroc": [
+     0.6637,
+     0.5135,
+     0.7997
+    ],
+    "minus_first_passage": [
+     0.1481,
+     -0.0652,
+     0.3483
+    ]
+   }
+  },
+  "contrasts_in_band": {
+   "A+S HGB - A HGB": [
+    0.0435,
+    0.02,
+    0.0653
+   ],
+   "A+S+T HGB - A+S HGB": [
+    0.0017,
+    -0.0081,
+    0.0122
+   ],
+   "A+S+T HGB - A HGB": [
+    0.0452,
+    0.02,
+    0.068
+   ]
+  },
+  "reverse_in_band_bins_of_model": {
+   "first_passage_inside_bins_of_full": [
+    0.5607,
+    0.5326,
+    0.591
+   ],
+   "full_inside_own_bins": [
+    0.5391,
+    0.514,
+    0.5598
+   ],
+   "difference": [
+    0.0215,
+    -0.0155,
+    0.0559
+   ]
+  }
+ },
+ "test2_encompassing": {
+  "all|A logistic": {
+   "beta_model": [
+    0.766,
+    0.6736,
+    0.8446
+   ],
+   "beta_formula": [
+    0.341,
+    0.243,
+    0.4689
+   ],
+   "beta_model_spline_baseline": [
+    0.6882,
+    0.5927,
+    0.7761
+   ],
+   "oof_logloss_gain": [
+    0.0048,
+    0.0035,
+    0.0059
+   ],
+   "oof_logloss_gain_relative": [
+    0.0183,
+    0.0138,
+    0.0224
+   ],
+   "oof_brier_skill": [
+    0.0114,
+    0.007,
+    0.0158
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0034,
+    0.0023,
+    0.0043
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0007,
+    0.0003,
+    0.0012
+   ],
+   "as_shipped_brier_skill": [
+    0.0177,
+    0.0101,
+    0.0257
+   ],
+   "recalibrated_brier_skill": [
+    0.0066,
+    0.0007,
+    0.0125
+   ],
+   "logit_slope": 1.053
+  },
+  "all|A HGB": {
+   "beta_model": [
+    0.3882,
+    0.3442,
+    0.4401
+   ],
+   "beta_formula": [
+    0.6396,
+    0.5548,
+    0.7276
+   ],
+   "beta_model_spline_baseline": [
+    0.3457,
+    0.2927,
+    0.398
+   ],
+   "oof_logloss_gain": [
+    0.0044,
+    0.0034,
+    0.0055
+   ],
+   "oof_logloss_gain_relative": [
+    0.0168,
+    0.0128,
+    0.0213
+   ],
+   "oof_brier_skill": [
+    0.0081,
+    0.0036,
+    0.0126
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0032,
+    0.0022,
+    0.0041
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.006,
+    0.0048,
+    0.007
+   ],
+   "as_shipped_brier_skill": [
+    -0.0174,
+    -0.0281,
+    -0.0058
+   ],
+   "recalibrated_brier_skill": [
+    -0.0176,
+    -0.0264,
+    -0.0089
+   ],
+   "logit_slope": 0.776
+  },
+  "all|A+S HGB": {
+   "beta_model": [
+    0.4724,
+    0.4364,
+    0.5221
+   ],
+   "beta_formula": [
+    0.508,
+    0.4346,
+    0.5768
+   ],
+   "beta_model_spline_baseline": [
+    0.4432,
+    0.3993,
+    0.4911
+   ],
+   "oof_logloss_gain": [
+    0.0082,
+    0.0069,
+    0.0099
+   ],
+   "oof_logloss_gain_relative": [
+    0.0317,
+    0.0269,
+    0.0386
+   ],
+   "oof_brier_skill": [
+    0.0204,
+    0.0149,
+    0.0257
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0068,
+    0.0054,
+    0.0082
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0044,
+    0.0033,
+    0.0054
+   ],
+   "as_shipped_brier_skill": [
+    -0.0032,
+    -0.0124,
+    0.0074
+   ],
+   "recalibrated_brier_skill": [
+    -0.0005,
+    -0.0083,
+    0.0084
+   ],
+   "logit_slope": 0.758
+  },
+  "all|A+S+T logistic": {
+   "beta_model": [
+    0.6749,
+    0.6165,
+    0.7337
+   ],
+   "beta_formula": [
+    0.4018,
+    0.3305,
+    0.4813
+   ],
+   "beta_model_spline_baseline": [
+    0.6349,
+    0.5742,
+    0.695
+   ],
+   "oof_logloss_gain": [
+    0.0082,
+    0.0067,
+    0.0097
+   ],
+   "oof_logloss_gain_relative": [
+    0.0315,
+    0.0263,
+    0.037
+   ],
+   "oof_brier_skill": [
+    0.0262,
+    0.0194,
+    0.0324
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0069,
+    0.0057,
+    0.0082
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0018,
+    0.0012,
+    0.0026
+   ],
+   "as_shipped_brier_skill": [
+    0.0258,
+    0.0141,
+    0.0363
+   ],
+   "recalibrated_brier_skill": [
+    0.0167,
+    0.0073,
+    0.025
+   ],
+   "logit_slope": 0.962
+  },
+  "all|A+S+T HGB": {
+   "beta_model": [
+    0.5467,
+    0.5146,
+    0.5929
+   ],
+   "beta_formula": [
+    0.4171,
+    0.3427,
+    0.4794
+   ],
+   "beta_model_spline_baseline": [
+    0.5202,
+    0.4776,
+    0.5688
+   ],
+   "oof_logloss_gain": [
+    0.0103,
+    0.0089,
+    0.0121
+   ],
+   "oof_logloss_gain_relative": [
+    0.0397,
+    0.0346,
+    0.0461
+   ],
+   "oof_brier_skill": [
+    0.0304,
+    0.0234,
+    0.0358
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0088,
+    0.0072,
+    0.0103
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0029,
+    0.0019,
+    0.0036
+   ],
+   "as_shipped_brier_skill": [
+    0.0184,
+    0.0081,
+    0.0279
+   ],
+   "recalibrated_brier_skill": [
+    0.0174,
+    0.0082,
+    0.0272
+   ],
+   "logit_slope": 0.789
+  },
+  "in_band|A logistic": {
+   "beta_model": [
+    0.9896,
+    0.7586,
+    1.2396
+   ],
+   "beta_formula": [
+    0.3363,
+    0.0502,
+    0.6374
+   ],
+   "beta_model_spline_baseline": [
+    0.974,
+    0.7443,
+    1.2349
+   ],
+   "oof_logloss_gain": [
+    0.0042,
+    0.0021,
+    0.0064
+   ],
+   "oof_logloss_gain_relative": [
+    0.0229,
+    0.0116,
+    0.0351
+   ],
+   "oof_brier_skill": [
+    0.0081,
+    0.0008,
+    0.0159
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0041,
+    0.002,
+    0.0062
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0001,
+    -0.0005,
+    0.0007
+   ],
+   "as_shipped_brier_skill": [
+    0.0043,
+    -0.0057,
+    0.0142
+   ],
+   "recalibrated_brier_skill": [
+    0.0073,
+    -0.0012,
+    0.0163
+   ],
+   "logit_slope": 1.164
+  },
+  "in_band|A HGB": {
+   "beta_model": [
+    0.5063,
+    0.4272,
+    0.5901
+   ],
+   "beta_formula": [
+    0.6203,
+    0.3815,
+    0.8565
+   ],
+   "beta_model_spline_baseline": [
+    0.5013,
+    0.4242,
+    0.5826
+   ],
+   "oof_logloss_gain": [
+    0.0064,
+    0.0043,
+    0.0085
+   ],
+   "oof_logloss_gain_relative": [
+    0.0346,
+    0.0241,
+    0.0456
+   ],
+   "oof_brier_skill": [
+    0.0115,
+    0.0051,
+    0.0188
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0062,
+    0.0042,
+    0.0083
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0016,
+    0.0003,
+    0.0027
+   ],
+   "as_shipped_brier_skill": [
+    -0.0026,
+    -0.0158,
+    0.0102
+   ],
+   "recalibrated_brier_skill": [
+    0.0061,
+    -0.0011,
+    0.0126
+   ],
+   "logit_slope": 0.609
+  },
+  "in_band|A+S HGB": {
+   "beta_model": [
+    0.5198,
+    0.4495,
+    0.5908
+   ],
+   "beta_formula": [
+    0.5394,
+    0.3185,
+    0.7895
+   ],
+   "beta_model_spline_baseline": [
+    0.5183,
+    0.4495,
+    0.5903
+   ],
+   "oof_logloss_gain": [
+    0.0104,
+    0.0074,
+    0.0135
+   ],
+   "oof_logloss_gain_relative": [
+    0.0565,
+    0.0419,
+    0.071
+   ],
+   "oof_brier_skill": [
+    0.0181,
+    0.0087,
+    0.028
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0102,
+    0.0073,
+    0.0133
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0012,
+    0.0001,
+    0.0022
+   ],
+   "as_shipped_brier_skill": [
+    -0.0148,
+    -0.035,
+    0.006
+   ],
+   "recalibrated_brier_skill": [
+    0.0126,
+    0.0017,
+    0.0239
+   ],
+   "logit_slope": 0.581
+  },
+  "in_band|A+S+T logistic": {
+   "beta_model": [
+    0.7623,
+    0.6246,
+    0.909
+   ],
+   "beta_formula": [
+    0.4938,
+    0.2177,
+    0.777
+   ],
+   "beta_model_spline_baseline": [
+    0.755,
+    0.62,
+    0.8996
+   ],
+   "oof_logloss_gain": [
+    0.006,
+    0.0039,
+    0.0085
+   ],
+   "oof_logloss_gain_relative": [
+    0.0327,
+    0.0208,
+    0.0443
+   ],
+   "oof_brier_skill": [
+    0.0097,
+    0.0026,
+    0.0173
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0059,
+    0.0037,
+    0.0082
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.0008,
+    -0.0002,
+    0.0017
+   ],
+   "as_shipped_brier_skill": [
+    -0.0006,
+    -0.0121,
+    0.0132
+   ],
+   "recalibrated_brier_skill": [
+    0.0065,
+    -0.0011,
+    0.016
+   ],
+   "logit_slope": 0.909
+  },
+  "in_band|A+S+T HGB": {
+   "beta_model": [
+    0.5624,
+    0.49,
+    0.6313
+   ],
+   "beta_formula": [
+    0.498,
+    0.249,
+    0.7447
+   ],
+   "beta_model_spline_baseline": [
+    0.5616,
+    0.4872,
+    0.631
+   ],
+   "oof_logloss_gain": [
+    0.0105,
+    0.0075,
+    0.014
+   ],
+   "oof_logloss_gain_relative": [
+    0.0572,
+    0.043,
+    0.0709
+   ],
+   "oof_brier_skill": [
+    0.0169,
+    0.0065,
+    0.0259
+   ],
+   "oof_logloss_gain_spline_baseline": [
+    0.0103,
+    0.0074,
+    0.0138
+   ],
+   "formula_over_model_oof_logloss_gain": [
+    0.001,
+    -0.0001,
+    0.0019
+   ],
+   "as_shipped_brier_skill": [
+    -0.0078,
+    -0.0253,
+    0.0072
+   ],
+   "recalibrated_brier_skill": [
+    0.0122,
+    0.002,
+    0.0229
+   ],
+   "logit_slope": 0.626
+  }
+ },
+ "test3_bands": {
+  "[0.5%, 50%]": {
+   "rows": 30111,
+   "positive_rows": 1821,
+   "auroc_first_passage": 0.7255,
+   "auroc_full": 0.7539,
+   "full_minus_formula": [
+    0.0284,
+    0.0101,
+    0.0457
+   ],
+   "brier_skill_as_shipped": [
+    -0.0044,
+    -0.0187,
+    0.0097
+   ],
+   "brier_skill_recalibrated": [
+    0.0079,
+    -0.0045,
+    0.0192
+   ]
+  },
+  "[1.0%, 30%]": {
+   "rows": 19741,
+   "positive_rows": 843,
+   "auroc_first_passage": 0.6618,
+   "auroc_full": 0.7478,
+   "full_minus_formula": [
+    0.0861,
+    0.0528,
+    0.1157
+   ],
+   "brier_skill_as_shipped": [
+    -0.0078,
+    -0.0253,
+    0.0072
+   ],
+   "brier_skill_recalibrated": [
+    0.0122,
+    0.002,
+    0.0229
+   ]
+  },
+  "[2.0%, 20%]": {
+   "rows": 12935,
+   "positive_rows": 475,
+   "auroc_first_passage": 0.6105,
+   "auroc_full": 0.7488,
+   "full_minus_formula": [
+    0.1383,
+    0.096,
+    0.1803
+   ],
+   "brier_skill_as_shipped": [
+    -0.0055,
+    -0.0284,
+    0.0159
+   ],
+   "brier_skill_recalibrated": [
+    0.0167,
+    0.0043,
+    0.0279
+   ]
+  },
+  "[5.0%, 15%]": {
+   "rows": 6668,
+   "positive_rows": 253,
+   "auroc_first_passage": 0.5243,
+   "auroc_full": 0.7376,
+   "full_minus_formula": [
+    0.2133,
+    0.1363,
+    0.2765
+   ],
+   "brier_skill_as_shipped": [
+    0.0192,
+    -0.0117,
+    0.0524
+   ],
+   "brier_skill_recalibrated": [
+    0.0226,
+    0.0045,
+    0.0412
+   ]
+  },
+  "decile 1 of the first-passage score (p_arith 1e-06 - 1e-06)": {
+   "rows": 5311,
+   "positive_rows": 7,
+   "auroc_first_passage": 0.7918,
+   "auroc_full": 0.1941,
+   "full_minus_formula": [
+    -0.5977,
+    -0.7494,
+    0.199
+   ],
+   "brier_skill_as_shipped": [
+    -0.0006,
+    -0.0028,
+    -0.0004
+   ],
+   "brier_skill_recalibrated": [
+    -0.0006,
+    -0.0086,
+    0.0001
+   ]
+  },
+  "decile 2 of the first-passage score (p_arith 1e-06 - 1e-06)": {
+   "rows": 6100,
+   "positive_rows": 19,
+   "auroc_first_passage": 0.5058,
+   "auroc_full": 0.5951,
+   "full_minus_formula": [
+    0.0893,
+    -0.1345,
+    0.3586
+   ],
+   "brier_skill_as_shipped": [
+    -0.0028,
+    -0.011,
+    0.0
+   ],
+   "brier_skill_recalibrated": [
+    -0.0003,
+    -0.001,
+    0.0001
+   ]
+  },
+  "decile 3 of the first-passage score (p_arith 1e-06 - 1.9e-05)": {
+   "rows": 6853,
+   "positive_rows": 12,
+   "auroc_first_passage": 0.5313,
+   "auroc_full": 0.7824,
+   "full_minus_formula": [
+    0.2511,
+    0.0464,
+    0.4703
+   ],
+   "brier_skill_as_shipped": [
+    -0.0372,
+    -0.1163,
+    -0.0141
+   ],
+   "brier_skill_recalibrated": [
+    -0.002,
+    -0.0085,
+    0.0003
+   ]
+  },
+  "decile 4 of the first-passage score (p_arith 1.9e-05 - 0.0051)": {
+   "rows": 7960,
+   "positive_rows": 78,
+   "auroc_first_passage": 0.6126,
+   "auroc_full": 0.7178,
+   "full_minus_formula": [
+    0.1052,
+    0.0079,
+    0.213
+   ],
+   "brier_skill_as_shipped": [
+    -0.0257,
+    -0.0582,
+    -0.0064
+   ],
+   "brier_skill_recalibrated": [
+    0.0006,
+    -0.0048,
+    0.0053
+   ]
+  },
+  "decile 5 of the first-passage score (p_arith 0.0051 - 0.059)": {
+   "rows": 8597,
+   "positive_rows": 179,
+   "auroc_first_passage": 0.5783,
+   "auroc_full": 0.7623,
+   "full_minus_formula": [
+    0.1841,
+    0.1286,
+    0.2546
+   ],
+   "brier_skill_as_shipped": [
+    -0.0197,
+    -0.0479,
+    0.0043
+   ],
+   "brier_skill_recalibrated": [
+    0.0099,
+    -0.0031,
+    0.0204
+   ]
+  },
+  "decile 6 of the first-passage score (p_arith 0.059 - 0.22)": {
+   "rows": 9246,
+   "positive_rows": 407,
+   "auroc_first_passage": 0.5832,
+   "auroc_full": 0.7265,
+   "full_minus_formula": [
+    0.1433,
+    0.0928,
+    0.1977
+   ],
+   "brier_skill_as_shipped": [
+    0.0004,
+    -0.0232,
+    0.0234
+   ],
+   "brier_skill_recalibrated": [
+    0.0159,
+    0.0014,
+    0.0298
+   ]
+  },
+  "decile 7 of the first-passage score (p_arith 0.22 - 0.45)": {
+   "rows": 9868,
+   "positive_rows": 895,
+   "auroc_first_passage": 0.5718,
+   "auroc_full": 0.6381,
+   "full_minus_formula": [
+    0.0663,
+    0.034,
+    0.1058
+   ],
+   "brier_skill_as_shipped": [
+    -0.0031,
+    -0.0215,
+    0.0186
+   ],
+   "brier_skill_recalibrated": [
+    0.0193,
+    0.0085,
+    0.0322
+   ]
+  },
+  "decile 8 of the first-passage score (p_arith 0.45 - 0.66)": {
+   "rows": 10201,
+   "positive_rows": 1755,
+   "auroc_first_passage": 0.5327,
+   "auroc_full": 0.6386,
+   "full_minus_formula": [
+    0.1059,
+    0.0863,
+    0.1298
+   ],
+   "brier_skill_as_shipped": [
+    0.0167,
+    0.0007,
+    0.0369
+   ],
+   "brier_skill_recalibrated": [
+    0.0408,
+    0.0308,
+    0.0539
+   ]
+  },
+  "decile 9 of the first-passage score (p_arith 0.66 - 0.83)": {
+   "rows": 10863,
+   "positive_rows": 2964,
+   "auroc_first_passage": 0.5509,
+   "auroc_full": 0.615,
+   "full_minus_formula": [
+    0.0641,
+    0.0433,
+    0.0829
+   ],
+   "brier_skill_as_shipped": [
+    0.0109,
+    -0.0084,
+    0.0282
+   ],
+   "brier_skill_recalibrated": [
+    0.0296,
+    0.0175,
+    0.0397
+   ]
+  },
+  "decile 10 of the first-passage score (p_arith 0.83 - 1)": {
+   "rows": 11033,
+   "positive_rows": 5046,
+   "auroc_first_passage": 0.5911,
+   "auroc_full": 0.6252,
+   "full_minus_formula": [
+    0.034,
+    0.0117,
+    0.0547
+   ],
+   "brier_skill_as_shipped": [
+    0.044,
+    0.0207,
+    0.0623
+   ],
+   "brier_skill_recalibrated": [
+    0.023,
+    0.0075,
+    0.0379
+   ]
+  },
+  "mirror band selected on A logistic (weighted quantiles 0.422 - 0.638)": {
+   "rows": 19487,
+   "positive_rows": 720,
+   "auroc_first_passage": 0.6561,
+   "selecting_model": "A logistic",
+   "auroc_selecting_model": 0.6741,
+   "model_minus_formula": [
+    0.018,
+    -0.0087,
+    0.0423
+   ]
+  },
+  "mirror band selected on A HGB (weighted quantiles 0.422 - 0.638)": {
+   "rows": 20237,
+   "positive_rows": 872,
+   "auroc_first_passage": 0.7058,
+   "selecting_model": "A HGB",
+   "auroc_selecting_model": 0.6814,
+   "model_minus_formula": [
+    -0.0244,
+    -0.0515,
+    0.0028
+   ]
+  },
+  "mirror band selected on A+S HGB (weighted quantiles 0.422 - 0.638)": {
+   "rows": 19892,
+   "positive_rows": 822,
+   "auroc_first_passage": 0.6886,
+   "selecting_model": "A+S HGB",
+   "auroc_selecting_model": 0.6911,
+   "model_minus_formula": [
+    0.0025,
+    -0.0214,
+    0.029
+   ]
+  },
+  "mirror band selected on A+S+T logistic (weighted quantiles 0.422 - 0.638)": {
+   "rows": 19828,
+   "positive_rows": 747,
+   "auroc_first_passage": 0.6536,
+   "selecting_model": "A+S+T logistic",
+   "auroc_selecting_model": 0.66,
+   "model_minus_formula": [
+    0.0064,
+    -0.0194,
+    0.0358
+   ]
+  },
+  "mirror band selected on A+S+T HGB (weighted quantiles 0.422 - 0.638)": {
+   "rows": 20012,
+   "positive_rows": 777,
+   "auroc_first_passage": 0.6689,
+   "selecting_model": "A+S+T HGB",
+   "auroc_selecting_model": 0.6649,
+   "model_minus_formula": [
+    -0.0041,
+    -0.0346,
+    0.0255
+   ]
+  }
+ },
+ "test4_placebo": {
+  "A HGB (stored)": {
+   "auroc_band": [
+    0.7063,
+    0.6866,
+    0.7282
+   ],
+   "band_minus_A": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10": [
+    0.6533,
+    0.6297,
+    0.6792
+   ],
+   "within_minus_A": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "A+S HGB (stored)": {
+   "auroc_band": [
+    0.7431,
+    0.7219,
+    0.7608
+   ],
+   "band_minus_A": [
+    0.0368,
+    0.0153,
+    0.0543
+   ],
+   "within_band10": [
+    0.6969,
+    0.6734,
+    0.7211
+   ],
+   "within_minus_A": [
+    0.0435,
+    0.02,
+    0.0653
+   ]
+  },
+  "A+S+T HGB (stored)": {
+   "auroc_band": [
+    0.7478,
+    0.7268,
+    0.7679
+   ],
+   "band_minus_A": [
+    0.0416,
+    0.0197,
+    0.0606
+   ],
+   "within_band10": [
+    0.6985,
+    0.6741,
+    0.7215
+   ],
+   "within_minus_A": [
+    0.0452,
+    0.02,
+    0.068
+   ]
+  },
+  "A logistic (stored)": {
+   "auroc_band": [
+    0.7005,
+    0.6764,
+    0.7231
+   ],
+   "band_minus_A": [
+    -0.0058,
+    -0.032,
+    0.0189
+   ],
+   "within_band10": [
+    0.6234,
+    0.5935,
+    0.6489
+   ],
+   "within_minus_A": [
+    -0.03,
+    -0.0615,
+    0.0046
+   ]
+  },
+  "A+S+T logistic (stored)": {
+   "auroc_band": [
+    0.7126,
+    0.6891,
+    0.7332
+   ],
+   "band_minus_A": [
+    0.0064,
+    -0.022,
+    0.0341
+   ],
+   "within_band10": [
+    0.6509,
+    0.6248,
+    0.6769
+   ],
+   "within_minus_A": [
+    -0.0024,
+    -0.0371,
+    0.0343
+   ]
+  },
+  "first-passage": {
+   "auroc_band": [
+    0.6618,
+    0.636,
+    0.6871
+   ],
+   "band_minus_A": [
+    -0.0445,
+    -0.0676,
+    -0.0178
+   ],
+   "within_band10": [
+    0.5257,
+    0.4956,
+    0.5534
+   ],
+   "within_minus_A": [
+    -0.1276,
+    -0.1696,
+    -0.0954
+   ]
+  },
+  "placebo train-shuffled A+S+T HGB, seed 0": {
+   "auroc_band": [
+    0.7096,
+    0.6897,
+    0.7328
+   ],
+   "band_minus_A": [
+    0.0034,
+    -0.0183,
+    0.023
+   ],
+   "within_band10": [
+    0.6518,
+    0.6285,
+    0.6765
+   ],
+   "within_minus_A": [
+    -0.0015,
+    -0.0283,
+    0.0203
+   ]
+  },
+  "placebo train-shuffled A+S+T logistic, seed 0": {
+   "auroc_band": [
+    0.6838,
+    0.658,
+    0.7076
+   ],
+   "band_minus_A": [
+    -0.0225,
+    -0.0508,
+    0.0026
+   ],
+   "within_band10": [
+    0.6056,
+    0.5787,
+    0.6354
+   ],
+   "within_minus_A": [
+    -0.0477,
+    -0.0812,
+    -0.0152
+   ]
+  },
+  "placebo train-shuffled A+S+T HGB, seed 1": {
+   "auroc_band": [
+    0.7218,
+    0.7041,
+    0.7417
+   ],
+   "band_minus_A": [
+    0.0156,
+    -0.0045,
+    0.0326
+   ],
+   "within_band10": [
+    0.6641,
+    0.6446,
+    0.6877
+   ],
+   "within_minus_A": [
+    0.0107,
+    -0.0121,
+    0.0335
+   ]
+  },
+  "placebo train-shuffled A+S+T HGB, seed 2": {
+   "auroc_band": [
+    0.7205,
+    0.7034,
+    0.7403
+   ],
+   "band_minus_A": [
+    0.0142,
+    -0.0033,
+    0.0323
+   ],
+   "within_band10": [
+    0.6686,
+    0.6469,
+    0.6928
+   ],
+   "within_minus_A": [
+    0.0152,
+    -0.0038,
+    0.0365
+   ]
+  },
+  "test-time shuffle of S+T, A+S+T HGB, seed 0": {
+   "auroc_band": [
+    0.6954,
+    0.6776,
+    0.716
+   ],
+   "band_minus_A": [
+    -0.0109,
+    -0.032,
+    0.0083
+   ],
+   "within_band10": [
+    0.6352,
+    0.6112,
+    0.6636
+   ],
+   "within_minus_A": [
+    -0.0181,
+    -0.0407,
+    0.0036
+   ]
+  },
+  "test-time shuffle of S+T, A+S+T HGB, seed 1": {
+   "auroc_band": [
+    0.7106,
+    0.6884,
+    0.7318
+   ],
+   "band_minus_A": [
+    0.0044,
+    -0.0168,
+    0.0228
+   ],
+   "within_band10": [
+    0.6513,
+    0.6259,
+    0.6765
+   ],
+   "within_minus_A": [
+    -0.0021,
+    -0.026,
+    0.0192
+   ]
+  },
+  "test-time shuffle of S+T, A+S+T HGB, seed 2": {
+   "auroc_band": [
+    0.6999,
+    0.6776,
+    0.7205
+   ],
+   "band_minus_A": [
+    -0.0063,
+    -0.0277,
+    0.0145
+   ],
+   "within_band10": [
+    0.641,
+    0.6192,
+    0.6649
+   ],
+   "within_minus_A": [
+    -0.0123,
+    -0.0346,
+    0.0111
+   ]
+  },
+  "test-time shuffle of S+T, A+S+T HGB, seed 3": {
+   "auroc_band": [
+    0.708,
+    0.6866,
+    0.7276
+   ],
+   "band_minus_A": [
+    0.0018,
+    -0.0216,
+    0.0209
+   ],
+   "within_band10": [
+    0.653,
+    0.6262,
+    0.6791
+   ],
+   "within_minus_A": [
+    -0.0003,
+    -0.0263,
+    0.0207
+   ]
+  },
+  "test-time shuffle of S+T, A+S+T HGB, seed 4": {
+   "auroc_band": [
+    0.7124,
+    0.6885,
+    0.7354
+   ],
+   "band_minus_A": [
+    0.0061,
+    -0.0154,
+    0.0272
+   ],
+   "within_band10": [
+    0.6569,
+    0.6328,
+    0.6799
+   ],
+   "within_minus_A": [
+    0.0036,
+    -0.0226,
+    0.0271
+   ]
+  },
+  "test-time shuffle of S, A+S+T HGB, seed 0": {
+   "auroc_band": [
+    0.7121,
+    0.6897,
+    0.7329
+   ],
+   "band_minus_A": [
+    0.0058,
+    -0.0173,
+    0.0246
+   ],
+   "within_band10": [
+    0.6553,
+    0.6308,
+    0.6826
+   ],
+   "within_minus_A": [
+    0.002,
+    -0.0246,
+    0.0233
+   ]
+  },
+  "test-time shuffle of S, A+S+T HGB, seed 1": {
+   "auroc_band": [
+    0.726,
+    0.7064,
+    0.7463
+   ],
+   "band_minus_A": [
+    0.0198,
+    -0.001,
+    0.0367
+   ],
+   "within_band10": [
+    0.6697,
+    0.6498,
+    0.6949
+   ],
+   "within_minus_A": [
+    0.0164,
+    -0.005,
+    0.0356
+   ]
+  },
+  "test-time shuffle of S, A+S+T HGB, seed 2": {
+   "auroc_band": [
+    0.7116,
+    0.6896,
+    0.7325
+   ],
+   "band_minus_A": [
+    0.0053,
+    -0.017,
+    0.0254
+   ],
+   "within_band10": [
+    0.655,
+    0.6317,
+    0.6783
+   ],
+   "within_minus_A": [
+    0.0016,
+    -0.0238,
+    0.0245
+   ]
+  },
+  "test-time shuffle of S, A+S+T HGB, seed 3": {
+   "auroc_band": [
+    0.7163,
+    0.6941,
+    0.7368
+   ],
+   "band_minus_A": [
+    0.0101,
+    -0.014,
+    0.0265
+   ],
+   "within_band10": [
+    0.6615,
+    0.6363,
+    0.6868
+   ],
+   "within_minus_A": [
+    0.0081,
+    -0.0177,
+    0.0283
+   ]
+  },
+  "test-time shuffle of S, A+S+T HGB, seed 4": {
+   "auroc_band": [
+    0.7316,
+    0.7119,
+    0.7524
+   ],
+   "band_minus_A": [
+    0.0253,
+    0.0042,
+    0.0446
+   ],
+   "within_band10": [
+    0.6792,
+    0.6542,
+    0.7022
+   ],
+   "within_minus_A": [
+    0.0259,
+    0.0009,
+    0.0488
+   ]
+  },
+  "test-time shuffle of T, A+S+T HGB, seed 0": {
+   "auroc_band": [
+    0.7323,
+    0.7099,
+    0.7524
+   ],
+   "band_minus_A": [
+    0.026,
+    0.0061,
+    0.0437
+   ],
+   "within_band10": [
+    0.6798,
+    0.6569,
+    0.7052
+   ],
+   "within_minus_A": [
+    0.0265,
+    0.0017,
+    0.047
+   ]
+  },
+  "test-time shuffle of T, A+S+T HGB, seed 1": {
+   "auroc_band": [
+    0.735,
+    0.7161,
+    0.755
+   ],
+   "band_minus_A": [
+    0.0288,
+    0.0056,
+    0.0476
+   ],
+   "within_band10": [
+    0.6828,
+    0.6573,
+    0.709
+   ],
+   "within_minus_A": [
+    0.0294,
+    0.0028,
+    0.052
+   ]
+  },
+  "test-time shuffle of T, A+S+T HGB, seed 2": {
+   "auroc_band": [
+    0.7348,
+    0.7152,
+    0.7531
+   ],
+   "band_minus_A": [
+    0.0286,
+    0.0061,
+    0.0483
+   ],
+   "within_band10": [
+    0.6865,
+    0.6626,
+    0.7112
+   ],
+   "within_minus_A": [
+    0.0332,
+    0.0076,
+    0.0565
+   ]
+  },
+  "test-time shuffle of T, A+S+T HGB, seed 3": {
+   "auroc_band": [
+    0.7361,
+    0.7148,
+    0.7547
+   ],
+   "band_minus_A": [
+    0.0299,
+    0.0103,
+    0.049
+   ],
+   "within_band10": [
+    0.6854,
+    0.6627,
+    0.7094
+   ],
+   "within_minus_A": [
+    0.0321,
+    0.0113,
+    0.0533
+   ]
+  },
+  "test-time shuffle of T, A+S+T HGB, seed 4": {
+   "auroc_band": [
+    0.7308,
+    0.7092,
+    0.7506
+   ],
+   "band_minus_A": [
+    0.0246,
+    0.0019,
+    0.0467
+   ],
+   "within_band10": [
+    0.6789,
+    0.6557,
+    0.7023
+   ],
+   "within_minus_A": [
+    0.0255,
+    0.0003,
+    0.048
+   ]
+  }
+ },
+ "test5_null": {
+  "A HGB": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    -0.007,
+    -0.013,
+    -0.011,
+    -0.0103,
+    -0.0173
+   ],
+   "within_band10_minus_q": [
+    -0.0114,
+    -0.009,
+    0.0003,
+    0.0014,
+    -0.0201
+   ],
+   "within20_minus_q": [
+    -0.0155,
+    -0.0101,
+    -0.0085,
+    -0.0063,
+    -0.0197
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": [
+    0.152,
+    0.05,
+    -0.019,
+    0.041,
+    -0.207
+   ],
+   "brier_skill_band": [
+    -0.0032,
+    -0.0038,
+    -0.0037,
+    -0.0038,
+    -0.005
+   ]
+  },
+  "A logistic": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    0.0001,
+    -0.0014,
+    -0.0008,
+    0.0013,
+    -0.0028
+   ],
+   "within_band10_minus_q": [
+    -0.0001,
+    -0.0093,
+    -0.0024,
+    0.0052,
+    -0.0107
+   ],
+   "within20_minus_q": [
+    0.0004,
+    -0.0032,
+    -0.0026,
+    -0.0023,
+    -0.004
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": [
+    0.647,
+    -1.567,
+    -0.364,
+    1.543,
+    -0.276
+   ],
+   "brier_skill_band": [
+    -0.0002,
+    -0.0003,
+    -0.0001,
+    -0.0,
+    -0.0008
+   ]
+  },
+  "A+S HGB": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    -0.0045,
+    -0.0123,
+    -0.0137,
+    -0.0146,
+    -0.0144
+   ],
+   "within_band10_minus_q": [
+    -0.0063,
+    -0.0085,
+    0.0001,
+    -0.0028,
+    -0.0104
+   ],
+   "within20_minus_q": [
+    -0.008,
+    -0.0069,
+    -0.0107,
+    -0.0103,
+    -0.016
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": [
+    0.275,
+    0.089,
+    -0.036,
+    0.028,
+    -0.109
+   ],
+   "brier_skill_band": [
+    -0.0021,
+    -0.0031,
+    -0.0048,
+    -0.0046,
+    -0.0046
+   ]
+  },
+  "A+S+T HGB": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    -0.006,
+    -0.0104,
+    -0.0152,
+    -0.0143,
+    -0.0092
+   ],
+   "within_band10_minus_q": [
+    -0.0099,
+    -0.0052,
+    -0.0079,
+    0.0021,
+    0.0018
+   ],
+   "within20_minus_q": [
+    -0.0094,
+    -0.0066,
+    -0.0153,
+    -0.0068,
+    -0.0129
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": [
+    0.247,
+    0.145,
+    -0.157,
+    0.098,
+    0.101
+   ],
+   "brier_skill_band": [
+    -0.0027,
+    -0.0025,
+    -0.0055,
+    -0.0043,
+    -0.003
+   ]
+  },
+  "first-passage recalibrated on y_null": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within20_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": null,
+   "brier_skill_band": [
+    -0.0004,
+    0.0001,
+    0.0001,
+    -0.0002,
+    -0.0002
+   ]
+  },
+  "true probability q (first-passage)": {
+   "seeds": 5,
+   "band_auroc_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within20_minus_q": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10_minus_q_ci_excludes_zero_above": 0,
+   "beta_model_band": null,
+   "brier_skill_band": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "test6_reversed": {
+  "Jul-Sep, straddling episodes dropped (primary)|first-passage (calibrated)": {
+   "auroc_all": [
+    0.9074,
+    0.9022,
+    0.9125
+   ],
+   "auroc_band": [
+    0.6314,
+    0.6062,
+    0.6568
+   ],
+   "band_minus_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10": [
+    0.5147,
+    0.4897,
+    0.5408
+   ],
+   "within_band10_minus_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "band_brier_skill": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mirror_model_minus_formula": null,
+   "beta_model_band": null
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A logistic": {
+   "auroc_all": [
+    0.9126,
+    0.9075,
+    0.9176
+   ],
+   "auroc_band": [
+    0.6848,
+    0.6561,
+    0.7108
+   ],
+   "band_minus_formula": [
+    0.0533,
+    0.0281,
+    0.0728
+   ],
+   "within_band10": [
+    0.6478,
+    0.6149,
+    0.6767
+   ],
+   "within_band10_minus_formula": [
+    0.1331,
+    0.0933,
+    0.1767
+   ],
+   "band_brier_skill": [
+    0.0193,
+    0.012,
+    0.0269
+   ],
+   "mirror_model_minus_formula": [
+    0.0322,
+    0.0016,
+    0.0654
+   ],
+   "beta_model_band": [
+    0.9664,
+    0.6531,
+    1.2676
+   ]
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A HGB": {
+   "auroc_all": [
+    0.9086,
+    0.9024,
+    0.9139
+   ],
+   "auroc_band": [
+    0.6554,
+    0.6167,
+    0.6882
+   ],
+   "band_minus_formula": [
+    0.024,
+    -0.0076,
+    0.0563
+   ],
+   "within_band10": [
+    0.6147,
+    0.581,
+    0.6463
+   ],
+   "within_band10_minus_formula": [
+    0.1,
+    0.0516,
+    0.1496
+   ],
+   "band_brier_skill": [
+    0.0027,
+    -0.0057,
+    0.0133
+   ],
+   "mirror_model_minus_formula": [
+    0.0368,
+    -0.0004,
+    0.0664
+   ],
+   "beta_model_band": [
+    0.3116,
+    0.1478,
+    0.4821
+   ]
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A+S HGB": {
+   "auroc_all": [
+    0.9128,
+    0.9077,
+    0.9181
+   ],
+   "auroc_band": [
+    0.6784,
+    0.6421,
+    0.7088
+   ],
+   "band_minus_formula": [
+    0.047,
+    0.0117,
+    0.0785
+   ],
+   "within_band10": [
+    0.6407,
+    0.6023,
+    0.6726
+   ],
+   "within_band10_minus_formula": [
+    0.126,
+    0.0795,
+    0.1715
+   ],
+   "band_brier_skill": [
+    0.0122,
+    0.0015,
+    0.024
+   ],
+   "mirror_model_minus_formula": [
+    0.031,
+    -0.0071,
+    0.0674
+   ],
+   "beta_model_band": [
+    0.4275,
+    0.2653,
+    0.5858
+   ]
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A+S+T HGB (traits cold on 1 Oct)": {
+   "auroc_all": [
+    0.9142,
+    0.9091,
+    0.9195
+   ],
+   "auroc_band": [
+    0.6817,
+    0.6465,
+    0.7108
+   ],
+   "band_minus_formula": [
+    0.0502,
+    0.0156,
+    0.0811
+   ],
+   "within_band10": [
+    0.6448,
+    0.6081,
+    0.6754
+   ],
+   "within_band10_minus_formula": [
+    0.1301,
+    0.0824,
+    0.1766
+   ],
+   "band_brier_skill": [
+    0.0147,
+    0.0033,
+    0.0275
+   ],
+   "mirror_model_minus_formula": [
+    0.0319,
+    -0.0031,
+    0.0679
+   ],
+   "beta_model_band": [
+    0.4375,
+    0.2882,
+    0.5802
+   ]
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A+S+T logistic (traits cold on 1 Oct)": {
+   "auroc_all": [
+    0.9168,
+    0.9123,
+    0.9213
+   ],
+   "auroc_band": [
+    0.7215,
+    0.6951,
+    0.7466
+   ],
+   "band_minus_formula": [
+    0.0901,
+    0.0685,
+    0.1131
+   ],
+   "within_band10": [
+    0.6877,
+    0.658,
+    0.7109
+   ],
+   "within_band10_minus_formula": [
+    0.1731,
+    0.1358,
+    0.211
+   ],
+   "band_brier_skill": [
+    0.0274,
+    0.0177,
+    0.0392
+   ],
+   "mirror_model_minus_formula": [
+    0.0633,
+    0.0265,
+    0.1002
+   ],
+   "beta_model_band": [
+    0.8872,
+    0.7304,
+    1.046
+   ]
+  },
+  "Jul-Sep, straddling episodes dropped (primary)|A+S+T HGB (stored traits, contain Jul-Sep outcomes)": {
+   "auroc_all": [
+    0.9151,
+    0.9103,
+    0.9203
+   ],
+   "auroc_band": [
+    0.6874,
+    0.6493,
+    0.7183
+   ],
+   "band_minus_formula": [
+    0.056,
+    0.02,
+    0.0857
+   ],
+   "within_band10": [
+    0.6507,
+    0.6104,
+    0.6806
+   ],
+   "within_band10_minus_formula": [
+    0.136,
+    0.0865,
+    0.1819
+   ],
+   "band_brier_skill": [
+    0.0172,
+    0.0057,
+    0.0302
+   ],
+   "mirror_model_minus_formula": [
+    0.0436,
+    0.0101,
+    0.0789
+   ],
+   "beta_model_band": [
+    0.48,
+    0.3143,
+    0.6265
+   ]
+  },
+  "Jul-Sep, all episodes|first-passage (calibrated)": {
+   "auroc_all": [
+    0.9098,
+    0.9051,
+    0.914
+   ],
+   "auroc_band": [
+    0.6317,
+    0.6043,
+    0.6554
+   ],
+   "band_minus_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "within_band10": [
+    0.5235,
+    0.4967,
+    0.5514
+   ],
+   "within_band10_minus_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "band_brier_skill": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mirror_model_minus_formula": null,
+   "beta_model_band": null
+  },
+  "Jul-Sep, all episodes|A logistic": {
+   "auroc_all": [
+    0.9149,
+    0.9104,
+    0.9187
+   ],
+   "auroc_band": [
+    0.6844,
+    0.6553,
+    0.71
+   ],
+   "band_minus_formula": [
+    0.0527,
+    0.027,
+    0.0792
+   ],
+   "within_band10": [
+    0.6488,
+    0.622,
+    0.6845
+   ],
+   "within_band10_minus_formula": [
+    0.1253,
+    0.0821,
+    0.1724
+   ],
+   "band_brier_skill": [
+    0.0197,
+    0.0133,
+    0.0265
+   ],
+   "mirror_model_minus_formula": [
+    0.0333,
+    0.0014,
+    0.0682
+   ],
+   "beta_model_band": [
+    0.9697,
+    0.6916,
+    1.2962
+   ]
+  },
+  "Jul-Sep, all episodes|A HGB": {
+   "auroc_all": [
+    0.911,
+    0.9058,
+    0.9159
+   ],
+   "auroc_band": [
+    0.658,
+    0.6238,
+    0.692
+   ],
+   "band_minus_formula": [
+    0.0263,
+    -0.0031,
+    0.0626
+   ],
+   "within_band10": [
+    0.618,
+    0.5877,
+    0.6545
+   ],
+   "within_band10_minus_formula": [
+    0.0945,
+    0.0533,
+    0.1407
+   ],
+   "band_brier_skill": [
+    0.0047,
+    -0.0042,
+    0.0159
+   ],
+   "mirror_model_minus_formula": [
+    0.0343,
+    0.0076,
+    0.0689
+   ],
+   "beta_model_band": [
+    0.3247,
+    0.1915,
+    0.5085
+   ]
+  },
+  "Jul-Sep, all episodes|A+S HGB": {
+   "auroc_all": [
+    0.9151,
+    0.9104,
+    0.9196
+   ],
+   "auroc_band": [
+    0.6804,
+    0.6496,
+    0.7152
+   ],
+   "band_minus_formula": [
+    0.0487,
+    0.0207,
+    0.0877
+   ],
+   "within_band10": [
+    0.6428,
+    0.6137,
+    0.6796
+   ],
+   "within_band10_minus_formula": [
+    0.1193,
+    0.0822,
+    0.1657
+   ],
+   "band_brier_skill": [
+    0.0121,
+    0.0024,
+    0.0255
+   ],
+   "mirror_model_minus_formula": [
+    0.0275,
+    -0.0079,
+    0.0607
+   ],
+   "beta_model_band": [
+    0.4342,
+    0.3177,
+    0.6044
+   ]
+  },
+  "Jul-Sep, all episodes|A+S+T HGB (traits cold on 1 Oct)": {
+   "auroc_all": [
+    0.9164,
+    0.9116,
+    0.9211
+   ],
+   "auroc_band": [
+    0.6843,
+    0.6536,
+    0.7179
+   ],
+   "band_minus_formula": [
+    0.0526,
+    0.0237,
+    0.0913
+   ],
+   "within_band10": [
+    0.6475,
+    0.6189,
+    0.6826
+   ],
+   "within_band10_minus_formula": [
+    0.124,
+    0.0856,
+    0.1667
+   ],
+   "band_brier_skill": [
+    0.0152,
+    0.0044,
+    0.0277
+   ],
+   "mirror_model_minus_formula": [
+    0.0286,
+    -0.0039,
+    0.0596
+   ],
+   "beta_model_band": [
+    0.4472,
+    0.3345,
+    0.6136
+   ]
+  },
+  "Jul-Sep, all episodes|A+S+T logistic (traits cold on 1 Oct)": {
+   "auroc_all": [
+    0.919,
+    0.9149,
+    0.9227
+   ],
+   "auroc_band": [
+    0.7212,
+    0.6952,
+    0.7447
+   ],
+   "band_minus_formula": [
+    0.0895,
+    0.0623,
+    0.1146
+   ],
+   "within_band10": [
+    0.6869,
+    0.6602,
+    0.7138
+   ],
+   "within_band10_minus_formula": [
+    0.1633,
+    0.1236,
+    0.2041
+   ],
+   "band_brier_skill": [
+    0.0251,
+    0.0142,
+    0.037
+   ],
+   "mirror_model_minus_formula": [
+    0.0658,
+    0.0313,
+    0.1027
+   ],
+   "beta_model_band": [
+    0.8834,
+    0.7306,
+    1.0291
+   ]
+  },
+  "Jul-Sep, all episodes|A+S+T HGB (stored traits, contain Jul-Sep outcomes)": {
+   "auroc_all": [
+    0.9172,
+    0.9126,
+    0.9219
+   ],
+   "auroc_band": [
+    0.6896,
+    0.6584,
+    0.723
+   ],
+   "band_minus_formula": [
+    0.0579,
+    0.0266,
+    0.0983
+   ],
+   "within_band10": [
+    0.6532,
+    0.6236,
+    0.6904
+   ],
+   "within_band10_minus_formula": [
+    0.1297,
+    0.0913,
+    0.1723
+   ],
+   "band_brier_skill": [
+    0.0169,
+    0.005,
+    0.0293
+   ],
+   "mirror_model_minus_formula": [
+    0.0413,
+    0.0081,
+    0.0753
+   ],
+   "beta_model_band": [
+    0.4861,
+    0.3678,
+    0.6456
+   ]
+  }
+ },
+ "test7_decision": {
+  "y24|10%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.2096,
+    0.1751,
+    0.2531
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y24|20%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.3873,
+    0.3493,
+    0.438
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y24|10%|A logistic": {
+   "caught": [
+    0.2317,
+    0.192,
+    0.2692
+   ],
+   "minus_first_passage": [
+    0.0222,
+    -0.0282,
+    0.0741
+   ]
+  },
+  "y24|20%|A logistic": {
+   "caught": [
+    0.4356,
+    0.382,
+    0.4764
+   ],
+   "minus_first_passage": [
+    0.0483,
+    -0.0096,
+    0.096
+   ]
+  },
+  "y24|10%|A HGB": {
+   "caught": [
+    0.2312,
+    0.1907,
+    0.2693
+   ],
+   "minus_first_passage": [
+    0.0217,
+    -0.0259,
+    0.0688
+   ]
+  },
+  "y24|20%|A HGB": {
+   "caught": [
+    0.3982,
+    0.3616,
+    0.4511
+   ],
+   "minus_first_passage": [
+    0.011,
+    -0.0484,
+    0.0709
+   ]
+  },
+  "y24|10%|A+S logistic": {
+   "caught": [
+    0.22,
+    0.1867,
+    0.2565
+   ],
+   "minus_first_passage": [
+    0.0105,
+    -0.0365,
+    0.0608
+   ]
+  },
+  "y24|20%|A+S logistic": {
+   "caught": [
+    0.4243,
+    0.37,
+    0.4695
+   ],
+   "minus_first_passage": [
+    0.037,
+    -0.0236,
+    0.0869
+   ]
+  },
+  "y24|10%|A+S HGB": {
+   "caught": [
+    0.2768,
+    0.2359,
+    0.3164
+   ],
+   "minus_first_passage": [
+    0.0672,
+    0.007,
+    0.1159
+   ]
+  },
+  "y24|20%|A+S HGB": {
+   "caught": [
+    0.4712,
+    0.4234,
+    0.5234
+   ],
+   "minus_first_passage": [
+    0.0839,
+    0.0177,
+    0.1428
+   ]
+  },
+  "y24|10%|A+S+T logistic": {
+   "caught": [
+    0.2448,
+    0.2075,
+    0.2775
+   ],
+   "minus_first_passage": [
+    0.0352,
+    -0.0185,
+    0.075
+   ]
+  },
+  "y24|20%|A+S+T logistic": {
+   "caught": [
+    0.4571,
+    0.4167,
+    0.5071
+   ],
+   "minus_first_passage": [
+    0.0698,
+    0.0099,
+    0.1189
+   ]
+  },
+  "y24|10%|A+S+T HGB": {
+   "caught": [
+    0.2793,
+    0.2393,
+    0.326
+   ],
+   "minus_first_passage": [
+    0.0698,
+    0.0158,
+    0.1173
+   ]
+  },
+  "y24|20%|A+S+T HGB": {
+   "caught": [
+    0.4775,
+    0.431,
+    0.5288
+   ],
+   "minus_first_passage": [
+    0.0902,
+    0.0281,
+    0.1442
+   ]
+  },
+  "y24|10%|random": {
+   "caught": [
+    0.1004,
+    0.071,
+    0.1246
+   ],
+   "minus_first_passage": [
+    -0.1092,
+    -0.1578,
+    -0.0605
+   ]
+  },
+  "y24|20%|random": {
+   "caught": [
+    0.2114,
+    0.1681,
+    0.2416
+   ],
+   "minus_first_passage": [
+    -0.1758,
+    -0.2426,
+    -0.1215
+   ]
+  },
+  "y_ep|10%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.1378,
+    0.1203,
+    0.1574
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y_ep|20%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.2635,
+    0.2448,
+    0.2908
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y_ep|10%|A logistic": {
+   "caught": [
+    0.181,
+    0.1623,
+    0.2008
+   ],
+   "minus_first_passage": [
+    0.0432,
+    0.0215,
+    0.0644
+   ]
+  },
+  "y_ep|20%|A logistic": {
+   "caught": [
+    0.329,
+    0.3022,
+    0.3515
+   ],
+   "minus_first_passage": [
+    0.0655,
+    0.0343,
+    0.0888
+   ]
+  },
+  "y_ep|10%|A HGB": {
+   "caught": [
+    0.1717,
+    0.1531,
+    0.191
+   ],
+   "minus_first_passage": [
+    0.0339,
+    0.0108,
+    0.0562
+   ]
+  },
+  "y_ep|20%|A HGB": {
+   "caught": [
+    0.3073,
+    0.2863,
+    0.3341
+   ],
+   "minus_first_passage": [
+    0.0439,
+    0.013,
+    0.0762
+   ]
+  },
+  "y_ep|10%|A+S logistic": {
+   "caught": [
+    0.1683,
+    0.148,
+    0.187
+   ],
+   "minus_first_passage": [
+    0.0305,
+    0.0073,
+    0.05
+   ]
+  },
+  "y_ep|20%|A+S logistic": {
+   "caught": [
+    0.3196,
+    0.2909,
+    0.3419
+   ],
+   "minus_first_passage": [
+    0.0561,
+    0.0282,
+    0.0774
+   ]
+  },
+  "y_ep|10%|A+S HGB": {
+   "caught": [
+    0.1922,
+    0.1713,
+    0.2104
+   ],
+   "minus_first_passage": [
+    0.0545,
+    0.0285,
+    0.0762
+   ]
+  },
+  "y_ep|20%|A+S HGB": {
+   "caught": [
+    0.3345,
+    0.3053,
+    0.3595
+   ],
+   "minus_first_passage": [
+    0.0711,
+    0.036,
+    0.0949
+   ]
+  },
+  "y_ep|10%|A+S+T logistic": {
+   "caught": [
+    0.2068,
+    0.1825,
+    0.2264
+   ],
+   "minus_first_passage": [
+    0.0691,
+    0.0425,
+    0.0878
+   ]
+  },
+  "y_ep|20%|A+S+T logistic": {
+   "caught": [
+    0.3648,
+    0.3393,
+    0.3923
+   ],
+   "minus_first_passage": [
+    0.1014,
+    0.0734,
+    0.1263
+   ]
+  },
+  "y_ep|10%|A+S+T HGB": {
+   "caught": [
+    0.1998,
+    0.1761,
+    0.2171
+   ],
+   "minus_first_passage": [
+    0.062,
+    0.0356,
+    0.0857
+   ]
+  },
+  "y_ep|20%|A+S+T HGB": {
+   "caught": [
+    0.3494,
+    0.322,
+    0.3752
+   ],
+   "minus_first_passage": [
+    0.086,
+    0.0569,
+    0.1086
+   ]
+  },
+  "y_ep|10%|random": {
+   "caught": [
+    0.1126,
+    0.0975,
+    0.1278
+   ],
+   "minus_first_passage": [
+    -0.0252,
+    -0.0498,
+    -0.0008
+   ]
+  },
+  "y_ep|20%|random": {
+   "caught": [
+    0.2034,
+    0.1824,
+    0.2261
+   ],
+   "minus_first_passage": [
+    -0.06,
+    -0.0955,
+    -0.028
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|10%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.1902,
+    0.1561,
+    0.2245
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|20%|first-passage (-dist/sigma)": {
+   "caught": [
+    0.4025,
+    0.3486,
+    0.4514
+   ],
+   "minus_first_passage": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|10%|A+S+T HGB": {
+   "caught": [
+    0.2022,
+    0.1634,
+    0.2426
+   ],
+   "minus_first_passage": [
+    0.012,
+    -0.0424,
+    0.0584
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|20%|A+S+T HGB": {
+   "caught": [
+    0.3602,
+    0.3221,
+    0.4001
+   ],
+   "minus_first_passage": [
+    -0.0423,
+    -0.1099,
+    0.025
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|10%|random": {
+   "caught": [
+    0.1191,
+    0.0883,
+    0.1525
+   ],
+   "minus_first_passage": [
+    -0.0711,
+    -0.1155,
+    -0.0214
+   ]
+  },
+  "y24, mirror band selected on A+S+T HGB|20%|random": {
+   "caught": [
+    0.2015,
+    0.1573,
+    0.2435
+   ],
+   "minus_first_passage": [
+    -0.201,
+    -0.2638,
+    -0.1327
+   ]
+  }
+ },
+ "supplementary_price_path_or_trader": {
+  "stats": {
+   "rows_kept": 85868.0,
+   "rows_dropped_incomplete_window": 164.0,
+   "dist_recomputed_max_abs_diff": 0.0,
+   "all: weighted rate touch_adv": 0.2550743741,
+   "all: weighted rate touch_fav": 0.2507328547,
+   "all: mean p_arith (zero-drift prediction of touch_adv and of touch_fav)": 0.269250833,
+   "all: weighted rate y24": 0.123546642,
+   "all: share of y24 that touched": 0.9662171069,
+   "all: share of touched that are y24": 0.4679924413,
+   "in_band: weighted rate touch_adv": 0.1140498553,
+   "in_band: weighted rate touch_fav": 0.1167435884,
+   "in_band: mean p_arith (zero-drift prediction of touch_adv and of touch_fav)": 0.1159761513,
+   "in_band: weighted rate y24": 0.0474420306,
+   "in_band: share of y24 that touched": 0.8983560009,
+   "in_band: share of touched that are y24": 0.3736947567
+  },
+  "auroc": {
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, 10 bins|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5207,
+     0.5059,
+     0.5368
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, 10 bins|A HGB": {
+    "auroc": [
+     0.6429,
+     0.6278,
+     0.6614
+    ],
+    "minus_first_passage_or_direction": [
+     0.1222,
+     0.1022,
+     0.1459
+    ],
+    "day_block_ci": [
+     0.0716,
+     0.1656
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, 10 bins|A+S HGB": {
+    "auroc": [
+     0.6635,
+     0.6475,
+     0.6782
+    ],
+    "minus_first_passage_or_direction": [
+     0.1428,
+     0.118,
+     0.1642
+    ],
+    "day_block_ci": [
+     0.0777,
+     0.1944
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, 10 bins|A+S+T HGB": {
+    "auroc": [
+     0.6508,
+     0.6354,
+     0.6689
+    ],
+    "minus_first_passage_or_direction": [
+     0.1301,
+     0.1075,
+     0.154
+    ],
+    "day_block_ci": [
+     0.0643,
+     0.1808
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, unstratified|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.6621,
+     0.6447,
+     0.6789
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, unstratified|A HGB": {
+    "auroc": [
+     0.6929,
+     0.6785,
+     0.7116
+    ],
+    "minus_first_passage_or_direction": [
+     0.0308,
+     0.0151,
+     0.0483
+    ],
+    "day_block_ci": [
+     -0.0059,
+     0.0662
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, unstratified|A+S HGB": {
+    "auroc": [
+     0.7095,
+     0.6959,
+     0.7242
+    ],
+    "minus_first_passage_or_direction": [
+     0.0474,
+     0.03,
+     0.0652
+    ],
+    "day_block_ci": [
+     0.0048,
+     0.0873
+    ]
+   },
+   "touch_adv (frozen leg reaches its liquidation price, 24 h)|in band, unstratified|A+S+T HGB": {
+    "auroc": [
+     0.7023,
+     0.6874,
+     0.7184
+    ],
+    "minus_first_passage_or_direction": [
+     0.0402,
+     0.0239,
+     0.0584
+    ],
+    "day_block_ci": [
+     -0.0038,
+     0.0775
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, 10 bins|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5117,
+     0.4969,
+     0.5289
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, 10 bins|A HGB": {
+    "auroc": [
+     0.5654,
+     0.5479,
+     0.5852
+    ],
+    "minus_first_passage_or_direction": [
+     0.0537,
+     0.0316,
+     0.0806
+    ],
+    "day_block_ci": [
+     -0.0147,
+     0.1151
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, 10 bins|A+S HGB": {
+    "auroc": [
+     0.6426,
+     0.626,
+     0.659
+    ],
+    "minus_first_passage_or_direction": [
+     0.131,
+     0.1068,
+     0.1544
+    ],
+    "day_block_ci": [
+     0.0784,
+     0.1751
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, 10 bins|A+S+T HGB": {
+    "auroc": [
+     0.6471,
+     0.6314,
+     0.6644
+    ],
+    "minus_first_passage_or_direction": [
+     0.1354,
+     0.1101,
+     0.16
+    ],
+    "day_block_ci": [
+     0.0852,
+     0.1774
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, unstratified|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.6729,
+     0.6559,
+     0.6919
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, unstratified|A HGB": {
+    "auroc": [
+     0.6331,
+     0.617,
+     0.6549
+    ],
+    "minus_first_passage_or_direction": [
+     -0.0398,
+     -0.0551,
+     -0.0228
+    ],
+    "day_block_ci": [
+     -0.0969,
+     0.0079
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, unstratified|A+S HGB": {
+    "auroc": [
+     0.699,
+     0.684,
+     0.7146
+    ],
+    "minus_first_passage_or_direction": [
+     0.0261,
+     0.0082,
+     0.0439
+    ],
+    "day_block_ci": [
+     -0.019,
+     0.0611
+    ]
+   },
+   "touch_fav (same distance in the favourable direction, 24 h)|in band, unstratified|A+S+T HGB": {
+    "auroc": [
+     0.7042,
+     0.6898,
+     0.7201
+    ],
+    "minus_first_passage_or_direction": [
+     0.0313,
+     0.0157,
+     0.0476
+    ],
+    "day_block_ci": [
+     -0.0119,
+     0.0667
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, 10 bins|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5182,
+     0.4782,
+     0.5616
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, 10 bins|A HGB": {
+    "auroc": [
+     0.5457,
+     0.5046,
+     0.5872
+    ],
+    "minus_first_passage_or_direction": [
+     0.0275,
+     -0.0317,
+     0.0799
+    ],
+    "day_block_ci": [
+     -0.0449,
+     0.0912
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, 10 bins|A+S HGB": {
+    "auroc": [
+     0.5833,
+     0.5467,
+     0.621
+    ],
+    "minus_first_passage_or_direction": [
+     0.0651,
+     0.0101,
+     0.1133
+    ],
+    "day_block_ci": [
+     -0.0001,
+     0.1065
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, 10 bins|A+S+T HGB": {
+    "auroc": [
+     0.5958,
+     0.5533,
+     0.6383
+    ],
+    "minus_first_passage_or_direction": [
+     0.0776,
+     0.0156,
+     0.127
+    ],
+    "day_block_ci": [
+     0.0047,
+     0.1242
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, unstratified|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5379,
+     0.5067,
+     0.5772
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, unstratified|A HGB": {
+    "auroc": [
+     0.5648,
+     0.5328,
+     0.5983
+    ],
+    "minus_first_passage_or_direction": [
+     0.027,
+     -0.0172,
+     0.0619
+    ],
+    "day_block_ci": [
+     -0.0298,
+     0.0919
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, unstratified|A+S HGB": {
+    "auroc": [
+     0.6059,
+     0.5748,
+     0.6363
+    ],
+    "minus_first_passage_or_direction": [
+     0.068,
+     0.0267,
+     0.1019
+    ],
+    "day_block_ci": [
+     0.0097,
+     0.1136
+    ]
+   },
+   "y24 among rows that touched (trader lets it be liquidated)|in band, unstratified|A+S+T HGB": {
+    "auroc": [
+     0.6243,
+     0.5913,
+     0.6585
+    ],
+    "minus_first_passage_or_direction": [
+     0.0864,
+     0.0487,
+     0.116
+    ],
+    "day_block_ci": [
+     0.0226,
+     0.1368
+    ]
+   },
+   "y24 (reference)|in band, 10 bins|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.5257,
+     0.5028,
+     0.5568
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "y24 (reference)|in band, 10 bins|A HGB": {
+    "auroc": [
+     0.6538,
+     0.6303,
+     0.6798
+    ],
+    "minus_first_passage_or_direction": [
+     0.1281,
+     0.0949,
+     0.158
+    ],
+    "day_block_ci": [
+     0.0687,
+     0.1838
+    ]
+   },
+   "y24 (reference)|in band, 10 bins|A+S HGB": {
+    "auroc": [
+     0.6973,
+     0.6727,
+     0.7203
+    ],
+    "minus_first_passage_or_direction": [
+     0.1716,
+     0.1327,
+     0.2009
+    ],
+    "day_block_ci": [
+     0.1155,
+     0.2232
+    ]
+   },
+   "y24 (reference)|in band, 10 bins|A+S+T HGB": {
+    "auroc": [
+     0.699,
+     0.6754,
+     0.7254
+    ],
+    "minus_first_passage_or_direction": [
+     0.1734,
+     0.1385,
+     0.2026
+    ],
+    "day_block_ci": [
+     0.123,
+     0.2177
+    ]
+   },
+   "y24 (reference)|in band, unstratified|first-passage (-dist/sigma)": {
+    "auroc": [
+     0.6618,
+     0.6332,
+     0.6883
+    ],
+    "minus_first_passage_or_direction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "day_block_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "y24 (reference)|in band, unstratified|A HGB": {
+    "auroc": [
+     0.7066,
+     0.6849,
+     0.7259
+    ],
+    "minus_first_passage_or_direction": [
+     0.0449,
+     0.0189,
+     0.0688
+    ],
+    "day_block_ci": [
+     -0.0011,
+     0.0787
+    ]
+   },
+   "y24 (reference)|in band, unstratified|A+S HGB": {
+    "auroc": [
+     0.7434,
+     0.7206,
+     0.7639
+    ],
+    "minus_first_passage_or_direction": [
+     0.0817,
+     0.0562,
+     0.1113
+    ],
+    "day_block_ci": [
+     0.0407,
+     0.1172
+    ]
+   },
+   "y24 (reference)|in band, unstratified|A+S+T HGB": {
+    "auroc": [
+     0.7482,
+     0.7229,
+     0.7686
+    ],
+    "minus_first_passage_or_direction": [
+     0.0865,
+     0.0599,
+     0.1131
+    ],
+    "day_block_ci": [
+     0.0439,
+     0.119
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins|first-passage (-dist/sigma)": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.009,
+     -0.0179,
+     0.0381
+    ],
+    "day_block_ci": [
+     -0.0192,
+     0.0324
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins|A HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0775,
+     0.0537,
+     0.1052
+    ],
+    "day_block_ci": [
+     0.0032,
+     0.1633
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins|A+S HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0208,
+     -0.0044,
+     0.0447
+    ],
+    "day_block_ci": [
+     -0.0353,
+     0.0841
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins|A+S+T HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0037,
+     -0.0248,
+     0.0293
+    ],
+    "day_block_ci": [
+     -0.0503,
+     0.0595
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side (long / short)|first-passage (-dist/sigma)": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0114,
+     -0.0173,
+     0.043
+    ],
+    "day_block_ci": [
+     -0.0178,
+     0.0351
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side (long / short)|A HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0748,
+     0.0505,
+     0.1037
+    ],
+    "day_block_ci": [
+     0.0043,
+     0.1629
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side (long / short)|A+S HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0256,
+     -0.0023,
+     0.0516
+    ],
+    "day_block_ci": [
+     -0.0462,
+     0.122
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side (long / short)|A+S+T HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0047,
+     -0.0251,
+     0.0301
+    ],
+    "day_block_ci": [
+     -0.0646,
+     0.0996
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side x UTC day|first-passage (-dist/sigma)": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0369,
+     -0.0084,
+     0.0843
+    ],
+    "day_block_ci": [
+     -0.0222,
+     0.0852
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side x UTC day|A HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.1019,
+     0.0539,
+     0.1443
+    ],
+    "day_block_ci": [
+     -0.0175,
+     0.2084
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side x UTC day|A+S HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.1024,
+     0.0546,
+     0.1491
+    ],
+    "day_block_ci": [
+     0.004,
+     0.1949
+    ]
+   },
+   "touch_adv minus touch_fav (direction)|in band, 10 bins x side x UTC day|A+S+T HGB": {
+    "auroc": null,
+    "minus_first_passage_or_direction": [
+     0.0849,
+     0.0425,
+     0.1335
+    ],
+    "day_block_ci": [
+     -0.0141,
+     0.1827
+    ]
+   }
+  }
+ },
+ "sensitivity_calendar_block_bootstrap": {
+  "UTC day|all rows: AUROC full - first-passage": [
+   0.0068,
+   0.0026,
+   0.0104
+  ],
+  "UTC day|all rows: Brier skill full vs first-passage": [
+   0.0184,
+   0.005,
+   0.0332
+  ],
+  "UTC day|in band: AUROC A HGB - first-passage": [
+   0.0445,
+   0.0036,
+   0.0868
+  ],
+  "UTC day|in band, 10 bins: within-bin AUROC A HGB - first-passage": [
+   0.1276,
+   0.0653,
+   0.1719
+  ],
+  "UTC day|in band: AUROC A+S HGB - first-passage": [
+   0.0813,
+   0.0413,
+   0.1262
+  ],
+  "UTC day|in band, 10 bins: within-bin AUROC A+S HGB - first-passage": [
+   0.1711,
+   0.1284,
+   0.2157
+  ],
+  "UTC day|in band: AUROC A+S+T HGB - first-passage": [
+   0.0861,
+   0.0491,
+   0.1248
+  ],
+  "UTC day|in band, 10 bins: within-bin AUROC A+S+T HGB - first-passage": [
+   0.1728,
+   0.1311,
+   0.2146
+  ],
+  "UTC day|in band, 10 bins: within-bin AUROC A+S+T HGB": [
+   0.6985,
+   0.6571,
+   0.7343
+  ],
+  "UTC day|all rows, 20 bins: within-bin AUROC full - first-passage": [
+   0.0926,
+   0.0778,
+   0.1057
+  ],
+  "UTC day|in band: Brier skill full vs first-passage (as shipped)": [
+   -0.0078,
+   -0.0464,
+   0.0255
+  ],
+  "UTC day|in band: encompassing coefficient on logit(full)": [
+   0.5624,
+   0.4461,
+   0.7057
+  ],
+  "UTC day|mirror band (selected on full): AUROC full - first-passage": [
+   -0.0041,
+   -0.0621,
+   0.0576
+  ],
+  "UTC day|in band: capture at 10%, full - first-passage": [
+   0.0698,
+   0.0032,
+   0.132
+  ],
+  "UTC day|in band: capture at 20%, full - first-passage": [
+   0.0902,
+   0.0275,
+   0.18
+  ],
+  "7-day block|all rows: AUROC full - first-passage": [
+   0.0068,
+   0.0025,
+   0.0108
+  ],
+  "7-day block|all rows: Brier skill full vs first-passage": [
+   0.0184,
+   0.0104,
+   0.0285
+  ],
+  "7-day block|in band: AUROC A HGB - first-passage": [
+   0.0445,
+   0.0048,
+   0.0722
+  ],
+  "7-day block|in band, 10 bins: within-bin AUROC A HGB - first-passage": [
+   0.1276,
+   0.0724,
+   0.1674
+  ],
+  "7-day block|in band: AUROC A+S HGB - first-passage": [
+   0.0813,
+   0.0401,
+   0.1128
+  ],
+  "7-day block|in band, 10 bins: within-bin AUROC A+S HGB - first-passage": [
+   0.1711,
+   0.1286,
+   0.2056
+  ],
+  "7-day block|in band: AUROC A+S+T HGB - first-passage": [
+   0.0861,
+   0.0472,
+   0.1136
+  ],
+  "7-day block|in band, 10 bins: within-bin AUROC A+S+T HGB - first-passage": [
+   0.1728,
+   0.1384,
+   0.2034
+  ],
+  "7-day block|in band, 10 bins: within-bin AUROC A+S+T HGB": [
+   0.6985,
+   0.6698,
+   0.7271
+  ],
+  "7-day block|all rows, 20 bins: within-bin AUROC full - first-passage": [
+   0.0926,
+   0.0816,
+   0.1009
+  ],
+  "7-day block|in band: Brier skill full vs first-passage (as shipped)": [
+   -0.0078,
+   -0.0286,
+   0.0115
+  ],
+  "7-day block|in band: encompassing coefficient on logit(full)": [
+   0.5624,
+   0.4844,
+   0.6452
+  ],
+  "7-day block|mirror band (selected on full): AUROC full - first-passage": [
+   -0.0041,
+   -0.0622,
+   0.0835
+  ],
+  "7-day block|in band: capture at 10%, full - first-passage": [
+   0.0698,
+   0.024,
+   0.1052
+  ],
+  "7-day block|in band: capture at 20%, full - first-passage": [
+   0.0902,
+   0.0522,
+   0.1435
+  ]
+ },
+ "verdict": {
+  "survives": [
+   "The models carry ranking information the first-passage score lacks: matched on the formula score (10 equal-weight in-band bins) the full HGB ranks a liquidated above a non-liquidated decision 69.9% [67.4, 72.2] of the time vs 52.6% for the formula residual (+0.173 [+0.140, +0.212]; day-block [+0.131, +0.215]); same-day strata 0.723; reversed split +0.130 [+0.082, +0.177]; synthetic null -0.020 to +0.002.",
+   "The formula does not encompass the model: in-band coefficient on logit(model) 0.56 [0.49, 0.63] (null: all CIs include 0), out-of-fold log loss -5.7% [4.3, 7.1], OOF Brier +1.7% [+0.6, +2.6]; unchanged with a spline baseline. The model nearly encompasses the formula in band (+0.0010 [-0.0001, +0.0019]).",
+   "The gain is state information used non-linearly (A+S over A within bins +0.044 [+0.020, +0.065]; trait +0.002 [-0.008, +0.012]); it vanishes when S+T are shuffled within formula-decile x day cells, in training or at test time.",
+   "The in-band probability gap is calibration: after cross-fitted recalibration of both scores the in-band Brier skill is +1.2% [+0.2, +2.3]; as shipped the HGB is over-dispersed in band (logit slope 0.63).",
+   "As a second stage inside the formula band, clipping 10% / 20% of in-band decisions catches +7.0 [+1.6, +11.7] / +9.0 [+2.8, +14.4] points more in-band 24 h liquidations than the formula (reversed split +8.0 at 10%); in-band liquidations are 8.3% of 24 h liquidation weight."
+  ],
+  "does_not_survive": [
+   "The in-band AUROC gap (0.748 vs 0.662) as a measure of how much better the model is on hard cases: it depends on the band (+0.028 to +0.213 across [0.5,50]..[5,15]); with the same share of hard decisions chosen by the model score the formula ties (-0.004 [-0.035, +0.025]; reversed split +0.032 [-0.003, +0.068]).",
+   "The idea that the gain is specific to the 1-30% region: the within-slice gain appears in every informative decile of the formula (+0.034 to +0.251); pooled AUROC hides it because 96% of liquidated/non-liquidated pairs fall in different 20-quantiles of the formula, which the formula already orders.",
+   "Any trait contribution in band (+0.002 [-0.008, +0.012])."
+  ],
+  "supplementary": "In band the zero-drift first-passage probability is calibrated for the frozen price event (11.4% touched vs 11.6% predicted). The full model ranks adverse and favourable touches equally within bins (0.651 vs 0.647): volatility, not direction; it also ranks which touched legs the trader lets be liquidated (0.596 vs 0.518). Simpler models show direction asymmetries of model-dependent sign (exploratory)."
+ }
+}

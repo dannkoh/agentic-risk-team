@@ -1,0 +1,54 @@
+\section{Proposed Method}
+\label{sec:method}
+
+\subsection{Numerical pre-trade assessment}
+\label{sec:gate}
+
+The first implementation uses a small multilayer perceptron written by the team in PyTorch. Its inputs are the features in Section~\ref{sec:features} and the proposal direction. Training minimises binary cross-entropy against $y_i^{\mathrm{ref}}$. Depth, width and regularisation are selected from a small registered search on chronological validation data. The same model family can be fitted to the prefix task in Equation~\eqref{eq:continuation}, with sampled prefixes weighted so that long episodes do not dominate merely by producing more rows.
+
+Before estimating risk, the implementation checks proposal validity, data freshness and the configured notional constraint. A valid proposal is admitted when its probability estimate, using the selected calibration procedure, is below the decision threshold $\gamma$,
+\begin{equation}
+ a_i^{\mathrm{entry}}=
+ \begin{cases}
+ \mathrm{approve}, & \hat p_i<\gamma\ \text{and all mandatory checks pass},\\
+ \mathrm{reject}, & \text{otherwise}.
+ \end{cases}
+ \label{eq:gate}
+\end{equation}
+The probability threshold $\gamma$ and adverse-movement boundary $\delta$ play different roles. The first controls how readily proposals are admitted; the second defines the event being predicted.
+
+A chronological calibration block is reserved within model development. Temperature scaling is one candidate for the neural predictors, following \citet{guo2017}. We also report uncalibrated scores. Class weighting, if tested, is treated as a separate training choice and evaluated against the natural class prevalence; a weighted classifier's raw output is not automatically interpreted as a calibrated event probability. The model used by an active episode remains fixed until that episode ends.
+
+\subsection{Risk monitoring and mandatory constraints}
+\label{sec:monitor}
+
+At each completed observation bar, numerical code updates the position's loss account and the continuation estimate. The monitoring agent receives this state through a read-only interface, together with the original risk configuration and any matured memories admitted by Section~\ref{sec:feedback}. The language model chooses a risk action and cites the supplied observations supporting it, while the numerical code retains responsibility for labels and account balances. The initial action space is
+\begin{equation}
+ \mathcal A=\{\mathrm{continue},\mathrm{reduce\ to\ half},\mathrm{close}\}.
+ \label{eq:actions}
+\end{equation}
+Quantity can only decrease. The reduction action changes a full position to half of its initial quantity and can be applied once. A closed position cannot be reopened. Profit taking and the generation of further trades remain outside the agent's remit.
+
+Actions are returned in a fixed schema containing the episode identifier, action, reason category and identifiers of the observations used. The runtime rejects invalid actions or references to unavailable evidence. Such validation checks consistency with the record; it does not prove that an explanation faithfully describes the language model's internal reasoning. Tool-mediated interaction is motivated by ReAct \citep{yao2023react}, while the admissible tools and actions here are specific to the proposed risk task.
+
+Mandatory constraints are enforced before the agent's preference. An observed loss-budget violation, including a violation revealed by a completed bar's adverse extreme, forces a close request at the earliest execution time allowed by the simulator. An unavailable or malformed agent response invokes the deterministic monitoring policy used as a baseline in Section~\ref{sec:baselines}. Request budgets, response deadlines and the policy used for stale observations are fixed before evaluation and included in the run log. The agent cannot relax a risk limit.
+
+Five-minute observations cannot guarantee that loss stays below a boundary between observations or during execution. We measure the size and timing of overshoots under the replay model. A compulsory close instruction is therefore an enforceable action rule, not a guarantee about the market price at which the position will close. The experiment evaluates sequential monitoring on recorded bars; it makes no high-frequency trading latency claim.
+
+\subsection{Post-trade reflection}
+\label{sec:reflection}
+
+Reflection starts when the evidence required for an episode has matured. The record includes the entry score, observations received by the monitor, executed actions and the realised loss account. Once the reference horizon ends it also includes the reference label, gross adverse excursion and the result of replaying the comparison policies. Rejected proposals can supply matured reference labels for later training even though no controlled position was opened.
+
+Numerical diagnostics are computed first. These include whether a reference boundary was crossed, how much warning preceded an intervention and how the controlled outcome differs from the unchanged reference. A positive risk event after a small predicted probability is an observed error case; a single such case does not establish miscalibration. Similarly, an intervention on a path that later remains within bounds is a hindsight indicator of conservatism, not proof that the decision was unreasonable with the evidence available.
+
+The reflection agent organises these diagnostics into a structured record. It can identify recurring conditions, retrieve similar matured episodes and propose a tentative failure category, with links to the observations supporting its account. The record separates computed facts from the agent's explanation. An explanation cannot change a numerical target or supply a missing price. This use of episodic feedback is informed by Reflexion \citep{shinn2023reflexion}; its benefit for the present risk task will be measured against storing the same evidence without an agent-generated account.
+
+\subsection{Learning from the completed record}
+\label{sec:feedback}
+
+The experience store has an availability time for every field. A later decision may retrieve only records whose required outcomes were known at that time. The initial reflection mechanism is bounded retrieval: the monitoring agent receives a fixed number of relevant matured records, selected using a declared similarity rule over numerical risk states. For the controlled memory comparison, raw and reflected versions are prepared from the same matured episodes collected under a fixed reference policy. The two versions retain the same computed fields and differ in the agent's organisation of the diagnostic account. Memory capacity and retrieval budgets are matched. A separate closed-loop run may then allow each monitor's own completed records to enter memory; those histories can diverge as its actions change and will be reported as part of the system-level comparison.
+
+The numerical predictors are updated separately at scheduled boundaries using only mature labels. Ordinary retraining on more completed episodes occurs in a no-reflection baseline as well. We will not attribute an improvement from that additional training data to the reflection agent. Calibration and thresholds are updated using past-only validation blocks, and the resulting model version is assigned to new episodes. Active positions retain their assigned version.
+
+A further, optional experiment will test whether reflection helps prioritise training examples. The agent may nominate underperforming groups from a fixed set of numerical state categories, such as volatility bins and remaining horizon bins. It can request only bounded changes to example weights from a predefined menu. Every proposal is checked against the recorded evidence and selected or rejected on past validation data. The comparisons include uniform rolling retraining and weighting based directly on numerical errors, with equal search budgets. This provides a concrete route by which reflection might improve the risk model without treating free-form text as a new ground-truth label. It is an extension after the monitoring-memory experiment, not a requirement for the first working system.

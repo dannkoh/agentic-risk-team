@@ -1,0 +1,9 @@
+order_type,kind,terminal,n,accounts,size_musd
+5,limit decrease (take profit),cancelled,27960,3853,3934.6
+5,limit decrease (take profit),executed,10553,2362,635.8
+5,limit decrease (take profit),created only,1188,934,74.3
+6,collateral withdrawal only,cancelled,1,1,0.0
+6,stop-loss decrease,executed,31025,3297,2359.3
+6,stop-loss decrease,cancelled,20303,2972,2423.8
+6,stop-loss decrease,created only,550,467,28.1
+6,stop-loss decrease,frozen only,4,3,0.0

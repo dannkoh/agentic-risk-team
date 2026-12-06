@@ -1,0 +1,84 @@
+{
+ "trait_code_check_max_abs_diff": {
+  "t_n_prev": 0.0,
+  "t_share_liq": 0.0,
+  "t_share_half": 0.0,
+  "t_med_lev": 0.0,
+  "t_med_posted": 0.0,
+  "t_share_adds_losing": 0.0,
+  "t_adds_per_episode": 0.0,
+  "t_dec_per_episode": 0.0,
+  "t_eps_per_week": 0.0,
+  "t_hours_since_prev": 0.0
+ },
+ "trait_code_check_nan_pattern_identical": {
+  "t_n_prev": true,
+  "t_share_liq": true,
+  "t_share_half": true,
+  "t_med_lev": true,
+  "t_med_posted": true,
+  "t_share_adds_losing": true,
+  "t_adds_per_episode": true,
+  "t_dec_per_episode": true,
+  "t_eps_per_week": true,
+  "t_hours_since_prev": true
+ },
+ "q4_rows_with_history_stored": 0.6298205119103567,
+ "q4_rows_with_history_cold_oct1": 0.4699071638360332,
+ "Jul-Sep, straddling episodes dropped (primary)|cal": {
+  "C": 1.0,
+  "val_logloss": 0.2716110471667179
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A logistic": {
+  "C": 10.0,
+  "val_logloss": 0.26703392496567807
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A HGB": {
+  "iterations": 168,
+  "val_logloss": 0.2576819992636744
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A+S HGB": {
+  "iterations": 193,
+  "val_logloss": 0.25005796577331324
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A+S+T HGB (traits cold on 1 Oct)": {
+  "iterations": 247,
+  "val_logloss": 0.2469836798309817
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A+S+T logistic (traits cold on 1 Oct)": {
+  "C": 10.0,
+  "val_logloss": 0.26032612528761334
+ },
+ "Jul-Sep, straddling episodes dropped (primary)|A+S+T HGB (stored traits, contain Jul-Sep outcomes)": {
+  "iterations": 230,
+  "val_logloss": 0.24939077752078637
+ },
+ "Jul-Sep, all episodes|cal": {
+  "C": 1.0,
+  "val_logloss": 0.2716110471667179
+ },
+ "Jul-Sep, all episodes|A logistic": {
+  "C": 10.0,
+  "val_logloss": 0.26703392496567807
+ },
+ "Jul-Sep, all episodes|A HGB": {
+  "iterations": 168,
+  "val_logloss": 0.2576819992636744
+ },
+ "Jul-Sep, all episodes|A+S HGB": {
+  "iterations": 193,
+  "val_logloss": 0.25005796577331324
+ },
+ "Jul-Sep, all episodes|A+S+T HGB (traits cold on 1 Oct)": {
+  "iterations": 247,
+  "val_logloss": 0.2469836798309817
+ },
+ "Jul-Sep, all episodes|A+S+T logistic (traits cold on 1 Oct)": {
+  "C": 10.0,
+  "val_logloss": 0.26032612528761334
+ },
+ "Jul-Sep, all episodes|A+S+T HGB (stored traits, contain Jul-Sep outcomes)": {
+  "iterations": 230,
+  "val_logloss": 0.24939077752078637
+ }
+}

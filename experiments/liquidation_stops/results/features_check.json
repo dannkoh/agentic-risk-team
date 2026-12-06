@@ -1,0 +1,109 @@
+{
+ "dist_recomputed_max_abs_diff": 0.0,
+ "pairs_on_key": 3779072,
+ "pairs_key_consistent_account_market_side_token": true,
+ "live_pairs": 48488,
+ "live_pairs_terminal_at_the_decision_second": 6,
+ "live_pairs_with_an_update_in_force": 12278,
+ "v2_rows": 189956,
+ "v2_rows_ambiguous_without_collateral_token": 271,
+ "v2_rows_ambiguous_with_a_live_order_on_own_key": 143,
+ "dev_legs": 135391,
+ "dev_v2_legs_with_a_live_stop_at_some_point": [
+  29451,
+  0.22698265895953756
+ ],
+ "dev_legs_with_a_revealed_topup": [
+  2689,
+  0.019860995191704027
+ ],
+ "coverage": {
+  "all": {
+   "rows": 199850,
+   "v2_rows": 189956,
+   "weighted_share_with_order_data": 0.9593271276632499,
+   "weighted_share_sl_live": 0.08590649086813326,
+   "weighted_share_sl_before_liq": 0.08455755093747501,
+   "weighted_share_tp_live": 0.08376834675525438,
+   "unweighted_share_sl_live_v2": 0.11741140053486071,
+   "weighted_share_with_t_share_sl": 0.4372961669955123,
+   "weighted_share_with_any_earlier_topup": 0.052705778357874274
+  },
+  "train": {
+   "rows": 113818,
+   "v2_rows": 106532,
+   "weighted_share_with_order_data": 0.9533969158868943,
+   "weighted_share_sl_live": 0.07411057364307698,
+   "weighted_share_sl_before_liq": 0.07288060878868012,
+   "weighted_share_tp_live": 0.07546257103627546,
+   "unweighted_share_sl_live_v2": 0.11010776104832351,
+   "weighted_share_with_t_share_sl": 0.3150746566605334,
+   "weighted_share_with_any_earlier_topup": 0.02726649370225398
+  },
+  "test": {
+   "rows": 86032,
+   "v2_rows": 83424,
+   "weighted_share_with_order_data": 0.9678587428141145,
+   "weighted_share_sl_live": 0.10287691788001391,
+   "weighted_share_sl_before_liq": 0.10135681212906339,
+   "weighted_share_tp_live": 0.09571761343174293,
+   "unweighted_share_sl_live_v2": 0.12673810893747603,
+   "weighted_share_with_t_share_sl": 0.6131325331592027,
+   "weighted_share_with_any_earlier_topup": 0.08930450275088984
+  }
+ },
+ "rows_with_live_sl": 22303,
+ "live_sl_nearest_trig_dist_quantiles_5_25_50_75_95": [
+  0.0007635396667265138,
+  0.003322259136212585,
+  0.007705318549144897,
+  0.0192336488919818,
+  0.06896491693245588
+ ],
+ "live_sl_ratio_quantiles_5_25_50_75_95": [
+  0.008022073691350015,
+  0.07065672815084847,
+  0.21886026006638387,
+  0.5511876337192867,
+  0.9768921668951551
+ ],
+ "live_sl_share_before_liq": 0.9816616598663856,
+ "live_sl_share_crossed_trigger": 0.01914540644756311,
+ "live_sl_share_stale_key": 0.13374882302829216,
+ "live_sl_nearest_cover_share_full": 0.7297672958794781,
+ "live_sl_before_liq_cover_quantiles_5_25_50": [
+  0.25,
+  0.9939961949508339,
+  1.0
+ ],
+ "rows_by_n_live_dec": {
+  "0.0": 159182,
+  "1.0": 18864,
+  "2.0": 10220,
+  "3.0": 636,
+  "4.0": 376,
+  "5.0": 232,
+  "6.0": 109,
+  "7.0": 83
+ },
+ "raw_y24_rate_by_stop_status_v2": {
+  "no live stop": {
+   "rows": 167653,
+   "y24": 0.1097432771339884,
+   "mean_p_arith": 0.22470075414422278,
+   "median_lev": 15.822661096335096
+  },
+  "stop before liq": {
+   "rows": 21894,
+   "y24": 0.012691844362907843,
+   "mean_p_arith": 0.2034983864364489,
+   "median_lev": 16.855499969365052
+  },
+  "stop beyond liq": {
+   "rows": 409,
+   "y24": 0.09412854894484195,
+   "mean_p_arith": 0.4019713383935562,
+   "median_lev": 24.703855232312296
+  }
+ }
+}

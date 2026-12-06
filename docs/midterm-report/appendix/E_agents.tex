@@ -1,0 +1,87 @@
+% ===== v3 text (23 Oct 2026), commented out =====
+% \section{Monitoring, reflection and reproducibility}
+% \label{app:agents}
+%
+% \subsection{The monitor}
+%
+% The monitor reviews each held position at a fixed interval of 120 minutes, or 15 minutes in a variant. At each review, numerical code updates the position's remaining collateral, remaining share of collateral and distance, and estimates the liquidation probability of the position as held, with no new order. The deterministic monitor applies the gate's rule to that probability and keeps the largest fraction $\kappa$ of the position, in tenths, whose liquidation probability is at most $\gamma$ (Section~\ref{sec:pf_decisions}). The monitoring agent receives the same state through a read-only interface, together with the original risk configuration and any matured records admitted by Section~\ref{sec:feedback}. The language model chooses a risk action from the action space of Equation~\eqref{eq:actions} and cites the supplied observations that support it, while the numerical code retains responsibility for labels and balances.
+%
+% A position's size can only decrease, and each reduction brings it to the size the gate would admit for the position, so gate and monitor apply one rule. The monitor cannot reopen exposure, so the trader's later orders return to the gate as new proposals, while profit taking and the generation of further orders remain outside the agent's remit. The deterministic monitor is the baseline for the language-model monitor, which chooses among the same actions with the same information and is evaluated in the final report.
+%
+% Actions are returned in a fixed schema containing the episode identifier, the action, a reason category and the identifiers of the observations used, and the runtime rejects invalid actions and references to unavailable evidence. This validation checks consistency with the record but does not prove that an explanation faithfully describes the language model's internal reasoning. Tool-mediated interaction is motivated by ReAct \citep{yao2023react}, although the admissible tools and actions here are specific to the risk task.
+%
+% Mandatory constraints are enforced before the agent's preference, and the agent cannot relax the cap or the exit floor. A position whose remaining share of collateral reaches the exit floor $f$ at a bar's adverse extreme is closed at the next execution time the replay allows. An unavailable or malformed agent response invokes the deterministic monitor, and request budgets, response deadlines and the policy for stale observations are fixed before evaluation and included in the run log.
+%
+% Minute observations cannot guarantee that a position stays above a floor between observations or during execution, and the venue liquidates on its oracle price rather than on Binance's, so we measure the size and timing of overshoots under the replay model. A compulsory close instruction is therefore an enforceable action rule that guarantees nothing about the price at which the position will close. The experiment evaluates sequential monitoring on recorded bars and makes no claim about high-frequency trading latency.
+%
+% \subsection{Reflection}
+%
+% Reflection starts when an episode's evidence has matured, namely its decisions and their estimated liquidation probabilities, the observations the monitor received, the actions taken and the collateral posted, returned and destroyed. Its first product is the trader's numerical record $z_i$, the running rates listed in Section~\ref{sec:gate}, which are updated after every episode and read by the learned model at the trader's next decision. On the development data the trader's own liquidation record carries most of the record's contribution, which is real but second-order next to the position's own arithmetic (Section~\ref{sec:results}). A learned embedding of the sequence of episodes is therefore an optional comparison.
+%
+% Numerical diagnostics are computed next, recording whether a position was liquidated, how much warning preceded an intervention and how the controlled outcome differs from the unchanged reference. A liquidation after a small estimated liquidation probability is an observed error case, but a single such case does not establish miscalibration. An intervention on a position that later stays clear is a hindsight indicator of conservatism but does not prove that the decision was unreasonable on the evidence available.
+%
+% The reflection agent organises these diagnostics into a structured written summary, a use of episodic feedback informed by Reflexion \citep{shinn2023reflexion}. It can identify recurring conditions, retrieve similar matured episodes and propose a tentative category for the trader's behaviour, with links to the observations that support it. The summary separates computed facts from the agent's explanation, and an explanation cannot change a numerical target or supply a missing price. Its benefit to the learned model is tested by whether the agent's summary, stacked as an input on the numerical record, improves the model's held-out score on traders with little history, and its benefit to the monitoring agent by the memory comparison of Section~\ref{sec:feedback}. If neither test is passed, the summary serves only as an explanation for the trader and enters no decision.
+%
+% \subsection{Learning from the completed record}
+%
+% The experience store is the memory from which the monitoring agent retrieves matured records. Every field in it has an availability time, and a later decision may retrieve only records whose required outcomes were known at that time. The initial reflection mechanism is bounded retrieval, in which the monitoring agent receives a fixed number of relevant matured records selected by a declared similarity rule over numerical risk states. For the controlled memory comparison, a raw and a reflected version of the memory are prepared from the same matured episodes, collected under a fixed reference policy. The two versions have matched memory capacity and retrieval budgets, retain the same computed fields and differ only in the agent's written summary of the diagnostics. A separate closed-loop run may then allow each monitor's own completed records to enter its memory. Those histories can diverge as the monitor's actions change, and the run is reported as part of the system-level comparison.
+%
+% In the reflection experiments, the numerical predictors are updated at scheduled boundaries and using only mature labels. Ordinary retraining on more completed episodes occurs in a no-reflection baseline as well, so an improvement from that additional training data is not attributed to the reflection agent. Calibration and thresholds are updated on past-only validation blocks, and the resulting model version is assigned to new episodes while active positions retain the version they were assigned.
+%
+% A further, optional experiment tests whether the agent can propose behavioural signatures from the structured summaries of matured episodes, such as a ladder of adds at fixed spacing or re-entry within an hour of a liquidation. A proposed signature is coded as a feature of the trader's record and must earn validation gain against an automated feature search with the same budget. This is a concrete route by which reflection might improve the learned model without treating free-form text as a new ground-truth label, and it would follow the monitoring-memory experiment as an extension that the first working system does not require.
+%
+% \subsection{Reproducibility}
+% \label{sec:reproducibility}
+%
+% The repository includes a README with the command for each stage, a design document, the data locations, the feature definitions and the replay and ledger code, together with tests for observation timing and accounting. Experiment configurations record seeds, risk parameters, preprocessing states and model versions, and agent prompts, retrieval records and action logs will be retained with their costs and fallback events. Citations and licence notices identify reused packages and external material.
+
+% ===== v3.1 text (23 Oct 2026) =====
+\section{Monitoring, reflection and reproducibility}
+\label{app:agents}
+
+The language-model monitor and the reflection agent are specified here and have not yet been run, and the final report evaluates both against the baselines set out below.
+
+\subsection{The monitor}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{images/monitor_flow.png}
+    \caption{One review of a held position. A position at the exit threshold is closed whatever the agent prefers, a missing or invalid answer passes to the deterministic monitor and no action can raise the size or reopen a position.}
+    \label{fig:monitor}
+\end{figure}
+
+% ===== previous sentence (23 Oct 2026), commented out =====
+% The monitor reviews each held position every 120 minutes, or every 15 minutes in a variant.
+% ===== new sentence with the monitor figure (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026, consistency pass), commented out =====
+% The monitor reviews each held position every 120 minutes, or every 15 minutes in a variant (Figure~\ref{fig:monitor}). At each review numerical code estimates the liquidation probability of the position as held with no new order, after updating its remaining collateral, remaining share and liquidation distance. The deterministic monitor applies the gate's rule to that probability and keeps the largest fraction of the position, in tenths, whose liquidation probability stays within the threshold $\gamma$ of Equation~\eqref{eq:gate}. The language-model monitor receives the same state through a read-only interface, together with the risk configuration and any matured records its memory admits, and chooses an action from Equation~\eqref{eq:actions} while citing the observations that support it. Numerical code keeps responsibility for labels and balances, and the deterministic monitor is the baseline for the language-model monitor.
+% ===== v3.3 text (23 Oct 2026) =====
+The monitor reviews each held position every 120 minutes, or every 15 minutes in a variant (Figure~\ref{fig:monitor}). At each review numerical code estimates the liquidation probability of the position as held with no new order, after updating its remaining collateral, remaining share and liquidation distance. The deterministic monitor applies the gate's rule to that probability and keeps the largest fraction of the position, in tenths, whose liquidation probability stays within the threshold $\gamma$ of Equation~\eqref{eq:gate}. The language-model monitor receives the same state through a read-only interface, together with the risk configuration and chooses an action from Equation~\eqref{eq:actions} while citing the observations that support it. In the RQ2 comparison it retrieves no memory, and matured records enter only the memory test of RQ3. Numerical code keeps responsibility for labels and balances, and the deterministic monitor is the baseline for the language-model monitor.
+
+A position's size can only fall, and each reduction brings it to the size the gate would admit for the position, so the gate and the monitor apply one rule. The monitor cannot reopen exposure, so the trader's later increase orders return to the gate as new proposals, while profit taking and the generation of further orders lie outside its remit.
+
+Actions are returned in a fixed schema holding the episode identifier, the action, a reason category and the identifiers of the observations used. The runtime rejects invalid actions and references to unavailable evidence, which establishes consistency with the record but cannot show that an explanation faithfully describes the language model's internal reasoning. The tool-mediated interaction follows ReAct \citep{yao2023react}, with tools and actions specific to the risk task.
+
+Mandatory constraints bind ahead of the agent's preference, and the agent cannot relax the leverage cap or the exit threshold. A position whose remaining share reaches the exit threshold $f$ at a bar's adverse extreme is closed at the next execution time the replay allows. Minute bars cannot guarantee that a position stays above the threshold between observations or during execution, and GMX liquidates on its oracle price rather than on Binance's, so we measure the size and timing of overshoots in the replay. A compulsory close is therefore an enforceable rule that guarantees nothing about the price at which the position closes. An unavailable or malformed response passes the decision to the deterministic monitor, while request budgets, response deadlines and the policy for stale observations are fixed before evaluation and recorded in the run log.
+
+\subsection{Reflection}
+
+Reflection starts once an episode's evidence has matured, namely its decisions and their estimated liquidation probabilities, the observations the monitor received, the actions taken and the collateral paid in, returned and lost. Its first product is the trader history, the running rates over completed episodes described in Section~\ref{sec:gate}, which every episode updates and the liquidation model reads at the trader's next decision. Numerical diagnostics follow, recording whether a position was liquidated, how much warning preceded an intervention and how the outcome under the policy differs from the no-intervention replay.
+
+The reflection agent organises these diagnostics into a structured written summary, a use of episodic feedback drawn from Reflexion \citep{shinn2023reflexion}. It can identify recurring conditions, retrieve similar matured episodes and propose a tentative category for the trader's behaviour, linked to the observations that support it. The summary keeps computed facts apart from the agent's explanation, which cannot change a numerical target or supply a missing price.
+
+% ===== previous text (23 Oct 2026, consistency pass), commented out =====
+% The memory gives every record an availability time, and a decision may retrieve only records whose outcomes were known at that time. Retrieval is bounded, so the language-model monitor receives a fixed number of matured records chosen by a declared similarity rule over numerical risk states.
+% ===== v3.3 text (23 Oct 2026) =====
+The memory gives every record an availability time, and a decision may retrieve only records whose outcomes were known at that time. Retrieval is bounded, so in the memory test of RQ3 the language-model monitor receives a fixed number of matured records chosen by a declared similarity rule over numerical risk states.
+
+The summary enters a decision only if it passes one of two tests, and otherwise it serves only as an explanation for the trader. Stacked as an input beside the trader history, it must improve the liquidation model's held-out score on traders with little history. As memory, it must improve the language-model monitor against a raw memory of the same matured episodes, collected under a fixed reference policy. The raw and reflected memories have the same computed fields, capacity and retrieval budget and differ only in the written summary.
+
+The liquidation model is refitted only at scheduled boundaries on matured labels, and a no-reflection baseline receives the same retraining, so a gain from the additional training data is not credited to the reflection agent. Calibration and thresholds are updated on past-only validation blocks, and a position keeps the model version it was assigned.
+
+An optional extension, after the memory experiment, asks the agent to propose behavioural signatures from the summaries of matured episodes, such as a ladder of adds at fixed spacing or re-entry within an hour of a liquidation. Each proposed signature is coded as an input of the trader history and must earn validation gain against an automated input search with the same budget, so reflection could improve the liquidation model without treating free text as a label.
+
+\subsection{Reproducibility}
+\label{sec:reproducibility}
+
+The repository holds a README with the command for each stage, a design document, the data locations, the input definitions and the replay and ledger code, with tests for observation timing and accounting. Experiment configurations record seeds, risk parameters, preprocessing states and model versions, while agent prompts, retrieval records and action logs will be kept with their costs and fallback events.

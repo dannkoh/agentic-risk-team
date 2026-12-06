@@ -1,0 +1,92 @@
+\section{Feasibility and Timeline}
+\label{sec:feasibility}
+
+\subsection{Implementation and limits of the study}
+\label{sec:implementation}
+
+The prototype operates entirely in historical replay. Python code constructs
+episodes, computes features and risk accounts, and exposes timestamp-filtered
+observations to the agents. The numerical models and their training loop will
+be implemented by the team; established packages will be used for the logistic
+and tree baselines. A small audited instrument subset is sufficient to develop
+the complete pipeline before the remaining inventory is processed.
+
+The core numerical experiments are intended for a CPU workstation or a single
+GPU, with measured training time reported once the episode count is known.
+Agent calls are a separate computational cost. We will begin with bounded
+cohorts and a fixed call budget, keeping the pre-trade numerical gate independent
+of language-model latency. The first monitoring implementation may use calls
+at every eligible bar; any later event-triggered schedule will be specified
+before its evaluation and compared under the same information rules.
+
+The main limitations are the representativeness of constructed proposals,
+non-stationary market behaviour and simplified execution. A regular entry
+sampler is useful for comparing risk policies but does not establish performance
+on the proposal distribution of a particular profitable strategy. Missing or
+delisted instruments may restrict market coverage. Klines do not support claims
+about hidden order-book liquidity, cross-margin exposure or guaranteed stop
+execution. Language models may also have prior knowledge of public historical
+events. Restricting tools to the replay record and masking unnecessary calendar
+identifiers reduces some routes to future-information access but cannot certify
+the absence of information in pretrained weights.
+
+The minimum complete experiment is a reproducible risk-label pipeline with
+static and learned gates, followed by deterministic monitoring. Agentic
+monitoring and reflection are added in that order. Aggregate-trade features and
+reflection-guided example weighting are extensions. If these extensions prove
+too costly, the main questions can still be evaluated with the kline features
+and bounded episodic memory. No experimental improvement is assumed in the
+project plan.
+
+\subsection{Project phases and deliverables}
+\label{sec:timeline}
+
+Table~\ref{tab:timeline} organises the work by dependencies. The midpoint
+milestone requires the data protocol, at least one implemented baseline and
+initial pre-trade results. Reflection and the final comparative evaluation
+follow once the replay and monitoring interfaces are stable. Responsibilities
+for data and numerical modelling can proceed alongside the replay and agent
+interfaces; the team will record named ownership and completed contributions
+in the repository and reports.
+
+\begin{table}[htbp]
+ \centering
+ \small
+ \renewcommand{\arraystretch}{1.16}
+ \caption{Phase-based plan. Early phases establish the midpoint deliverables;
+ later phases complete the system evaluation and final report.}
+ \label{tab:timeline}
+ \begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y@{}}
+ \toprule
+ Phase & Work and completion evidence \\
+ \midrule
+ 1. Data and definition & Audit the market inventory; register the proposal
+ sampler, risk configurations and timing rules; test labels and PnL accounting
+ on small hand-checkable episodes. \\
+ 2. Baseline pipeline & Implement static and logistic baselines with
+ chronological evaluation; produce a reproducible first result table. \\
+ 3. Learned assessment & Implement the neural entry and continuation models;
+ add XGBoost and calibration; prepare initial midpoint comparisons. \\
+ 4. Monitoring & Implement common constraints, deterministic adaptation and
+ bounded agent actions; compare policies on the same accepted positions. \\
+ 5. Reflection & Store matured evidence; implement matched raw-memory and
+ reflected-memory runs with scheduled numerical updates. \\
+ 6. Evaluation & Complete feature and component studies, walk-forward runs,
+ cost sensitivity and error analysis; attempt granular features only if feasible. \\
+ 7. Finalisation & Consolidate findings, record member contributions and
+ release documented code, configurations and data-access instructions. \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{Reproducibility}
+\label{sec:reproducibility}
+
+The repository will include a data manifest, feature definitions, episode
+construction code and tests for observation timing and loss accounting.
+Experiment configurations will record seeds, risk parameters, preprocessing
+states and model versions. Agent prompts, retrieval records and action logs
+will be retained with costs and fallback events. A README will specify data
+access, package versions and commands to reproduce the comparisons without
+redistributing the full raw market archive. Citations and licence notices will
+identify reused packages and external material.

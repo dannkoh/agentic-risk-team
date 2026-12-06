@@ -1,0 +1,336 @@
+[     2s] train rows 113818 test rows 86032 q_start_day 19905 q_end_day 19997 days 92
+t_src >= 2025 rows 0 | end_ms >= 2025 rows 0
+train rows with t_src >= 2024-10-01: 7463 embargo_ok false: 17088
+[     2s] === claimed windows, three embargo treatments
+[     8s] last14 A+S+T none rows 9438 traders 1716 valrows 2338 pos_w 315 rate 0.081 hist 0.61 after_oct1 2616 label_past 3372 te_in_fit 0.144 band 0.150 sel_w 0.01 sel_c 0.01 {'0.01': (0.8834, 0.7261), '0.1': (0.8786, 0.7112), '1.0': (0.8729, 0.6987), '10.0': (0.8712, 0.7021), '0.001': (0.8838, 0.7288)}
+[    15s] last28 A+S+T none rows 25675 traders 5990 valrows 6210 pos_w 729 rate 0.066 hist 0.43 after_oct1 4962 label_past 5888 te_in_fit 0.206 band 0.161 sel_w 0.1 sel_c 0.01 {'0.01': (0.8859, 0.7327), '0.1': (0.8834, 0.7177), '1.0': (0.8816, 0.715), '10.0': (0.881, 0.7166), '0.001': (0.8849, 0.7388)}
+[    22s] last56 A+S+T none rows 48925 traders 9384 valrows 12774 pos_w 1423 rate 0.072 hist 0.44 after_oct1 5839 label_past 6832 te_in_fit 0.264 band 0.156 sel_w 0.1 sel_c 0.01 {'0.01': (0.887, 0.7354), '0.1': (0.885, 0.7274), '1.0': (0.8839, 0.7291), '10.0': (0.8837, 0.7301), '0.001': (0.887, 0.7458)}
+[    30s] last92 A+S+T none rows 90203 traders 18676 valrows 23615 pos_w 3225 rate 0.080 hist 0.33 after_oct1 6432 label_past 7447 te_in_fit 0.323 band 0.146 sel_w 0.1 sel_c 0.1 {'0.01': (0.886, 0.7098), '0.1': (0.8842, 0.7058), '1.0': (0.8836, 0.7073), '10.0': (0.8837, 0.709), '0.001': (0.8876, 0.7256)}
+[    40s] first28 A+S+T none rows 31976 traders 9615 valrows 8680 pos_w 1201 rate 0.071 hist 0.18 after_oct1 350 label_past 368 te_in_fit 0.154 band 0.120 sel_w 1.0 sel_c 0.01 {'0.01': (0.8851, 0.7084), '0.1': (0.8798, 0.6898), '1.0': (0.8776, 0.6875), '10.0': (0.8765, 0.6832), '0.001': (0.8852, 0.7218)}
+[    46s] first56 A+S+T none rows 58443 traders 13279 valrows 15554 pos_w 2264 rate 0.084 hist 0.28 after_oct1 1357 label_past 1426 te_in_fit 0.247 band 0.138 sel_w 0.1 sel_c 0.1 {'0.01': (0.8855, 0.7104), '0.1': (0.8818, 0.6995), '1.0': (0.8809, 0.6993), '10.0': (0.8809, 0.7015), '0.001': (0.8874, 0.7283)}
+[    52s] last14 A+S+T episode rows 4503 traders 1300 valrows 1560 pos_w 220 rate 0.097 hist 0.57 after_oct1 0 label_past 166 te_in_fit 0.103 band 0.150 sel_w 0.1 sel_c 0.01 {'0.01': (0.8817, 0.7211), '0.1': (0.8779, 0.7074), '1.0': (0.8712, 0.6939), '10.0': (0.8688, 0.7011), '0.001': (0.8833, 0.7294)}
+[    58s] last28 A+S+T episode rows 15733 traders 5421 valrows 4654 pos_w 607 rate 0.072 hist 0.37 after_oct1 0 label_past 169 te_in_fit 0.166 band 0.163 sel_w 0.1 sel_c 0.01 {'0.01': (0.8855, 0.7257), '0.1': (0.8825, 0.7077), '1.0': (0.8799, 0.7015), '10.0': (0.8791, 0.7027), '0.001': (0.8841, 0.7264)}
+[    65s] last56 A+S+T episode rows 36205 traders 8860 valrows 10902 pos_w 1291 rate 0.077 hist 0.41 after_oct1 0 label_past 169 te_in_fit 0.235 band 0.157 sel_w 0.1 sel_c 0.01 {'0.01': (0.8867, 0.7305), '0.1': (0.8845, 0.7219), '1.0': (0.8833, 0.7231), '10.0': (0.883, 0.7233), '0.001': (0.8866, 0.7384)}
+[    75s] last92 A+S+T episode rows 75433 traders 18256 valrows 21297 pos_w 3080 rate 0.083 hist 0.31 after_oct1 0 label_past 169 te_in_fit 0.304 band 0.145 sel_w 1.0 sel_c 1.0 {'0.01': (0.8853, 0.7058), '0.1': (0.8832, 0.7003), '1.0': (0.8829, 0.7037), '10.0': (0.8828, 0.7032), '0.001': (0.8868, 0.7208)}
+[    85s] first28 A+S+T episode rows 30442 traders 9602 valrows 8237 pos_w 1193 rate 0.072 hist 0.18 after_oct1 0 label_past 0 te_in_fit 0.153 band 0.120 sel_w 10.0 sel_c 0.01 {'0.01': (0.8848, 0.7068), '0.1': (0.8795, 0.6883), '1.0': (0.8773, 0.6844), '10.0': (0.8769, 0.6846), '0.001': (0.8848, 0.7193)}
+[    94s] first56 A+S+T episode rows 54010 traders 13229 valrows 14951 pos_w 2242 rate 0.085 hist 0.28 after_oct1 0 label_past 0 te_in_fit 0.244 band 0.138 sel_w 1.0 sel_c 0.1 {'0.01': (0.885, 0.7083), '0.1': (0.8813, 0.6971), '1.0': (0.8802, 0.6971), '10.0': (0.8803, 0.6995), '0.001': (0.8869, 0.726)}
+[   100s] last14 A+S+T horizon rows 6066 traders 1621 valrows 1812 pos_w 224 rate 0.077 hist 0.58 after_oct1 0 label_past 0 te_in_fit 0.138 band 0.145 sel_w 0.01 sel_c 0.01 {'0.01': (0.8805, 0.7266), '0.1': (0.8762, 0.7155), '1.0': (0.8694, 0.7013), '10.0': (0.8658, 0.7016), '0.001': (0.8836, 0.7341)}
+[   106s] last28 A+S+T horizon rows 19787 traders 5914 valrows 5316 pos_w 623 rate 0.064 hist 0.39 after_oct1 0 label_past 0 te_in_fit 0.202 band 0.159 sel_w 0.1 sel_c 0.01 {'0.01': (0.8847, 0.7334), '0.1': (0.8819, 0.7177), '1.0': (0.8797, 0.714), '10.0': (0.8788, 0.7121), '0.001': (0.8847, 0.7404)}
+[   114s] last56 A+S+T horizon rows 42093 traders 9319 valrows 11791 pos_w 1312 rate 0.072 hist 0.42 after_oct1 0 label_past 0 te_in_fit 0.262 band 0.154 sel_w 0.01 sel_c 0.01 {'0.01': (0.8871, 0.739), '0.1': (0.8849, 0.7296), '1.0': (0.8837, 0.7301), '10.0': (0.8834, 0.7303), '0.001': (0.8871, 0.7481)}
+[   122s] last92 A+S+T horizon rows 82756 traders 18624 valrows 22410 pos_w 3110 rate 0.080 hist 0.32 after_oct1 0 label_past 0 te_in_fit 0.322 band 0.145 sel_w 0.1 sel_c 0.1 {'0.01': (0.886, 0.7111), '0.1': (0.8842, 0.7059), '1.0': (0.8838, 0.7074), '10.0': (0.8837, 0.708), '0.001': (0.8873, 0.7255)}
+[   132s] first28 A+S+T horizon rows 31608 traders 9615 valrows 8458 pos_w 1199 rate 0.071 hist 0.18 after_oct1 0 label_past 0 te_in_fit 0.154 band 0.120 sel_w 1.0 sel_c 0.01 {'0.01': (0.8849, 0.7072), '0.1': (0.8796, 0.689), '1.0': (0.8774, 0.6866), '10.0': (0.8773, 0.6877), '0.001': (0.8851, 0.721)}
+[   141s] first56 A+S+T horizon rows 57017 traders 13279 valrows 15291 pos_w 2256 rate 0.084 hist 0.28 after_oct1 0 label_past 0 te_in_fit 0.247 band 0.138 sel_w 1.0 sel_c 0.1 {'0.01': (0.8853, 0.7098), '0.1': (0.8817, 0.6993), '1.0': (0.8807, 0.7007), '10.0': (0.8806, 0.7008), '0.001': (0.8872, 0.7277)}
+reproduce last14 C 0.01 json 0.883367 mine 0.883367
+reproduce last28 C 0.1 json 0.883443 mine 0.883443
+reproduce last56 C 0.1 json 0.885014 mine 0.885014
+reproduce last92 C 0.1 json 0.884231 mine 0.884231
+reproduce first28 C 1.0 json 0.877635 mine 0.877635
+reproduce first56 C 0.1 json 0.88178 mine 0.88178
+[   141s] === last14 minus first28 and friends, by embargo and selection
+last14-first28 emb=none sel=winval C=(0.01,1.0) all: A 0.8834 B 0.8776 d +0.0057 trader [+0.0028,+0.0089] P>0 1.00 | day [-0.0020,+0.0129] P>0 0.94
+last14-first28 emb=none sel=winval C=(0.01,1.0) in_band: A 0.7261 B 0.6875 d +0.0386 trader [+0.0168,+0.0634] P>0 1.00 | day [-0.0024,+0.0792] P>0 0.96
+last14-first28 emb=none sel=common C=(0.01,0.01) all: A 0.8834 B 0.8851 d -0.0017 trader [-0.0044,+0.0009] P>0 0.10 | day [-0.0077,+0.0041] P>0 0.38
+last14-first28 emb=none sel=common C=(0.01,0.01) in_band: A 0.7261 B 0.7084 d +0.0178 trader [-0.0023,+0.0439] P>0 0.95 | day [-0.0151,+0.0538] P>0 0.88
+last14-first28 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8786 B 0.8798 d -0.0012 trader [-0.0041,+0.0022] P>0 0.29 | day [-0.0107,+0.0066] P>0 0.48
+last14-first28 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7112 B 0.6898 d +0.0214 trader [-0.0025,+0.0494] P>0 0.96 | day [-0.0266,+0.0663] P>0 0.84
+last14-first28 emb=episode sel=winval C=(0.1,10.0) all: A 0.8779 B 0.8769 d +0.0010 trader [-0.0020,+0.0048] P>0 0.76 | day [-0.0082,+0.0081] P>0 0.67
+last14-first28 emb=episode sel=winval C=(0.1,10.0) in_band: A 0.7074 B 0.6846 d +0.0229 trader [-0.0072,+0.0523] P>0 0.94 | day [-0.0163,+0.0645] P>0 0.85
+last14-first28 emb=episode sel=common C=(0.01,0.01) all: A 0.8817 B 0.8848 d -0.0031 trader [-0.0058,-0.0002] P>0 0.01 | day [-0.0087,+0.0019] P>0 0.16
+last14-first28 emb=episode sel=common C=(0.01,0.01) in_band: A 0.7211 B 0.7068 d +0.0143 trader [-0.0109,+0.0395] P>0 0.92 | day [-0.0150,+0.0470] P>0 0.83
+last14-first28 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8779 B 0.8795 d -0.0015 trader [-0.0044,+0.0023] P>0 0.25 | day [-0.0105,+0.0054] P>0 0.43
+last14-first28 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7074 B 0.6883 d +0.0192 trader [-0.0116,+0.0492] P>0 0.92 | day [-0.0200,+0.0616] P>0 0.82
+last14-first28 emb=horizon sel=winval C=(0.01,1.0) all: A 0.8805 B 0.8774 d +0.0031 trader [+0.0000,+0.0071] P>0 0.98 | day [-0.0051,+0.0106] P>0 0.80
+last14-first28 emb=horizon sel=winval C=(0.01,1.0) in_band: A 0.7266 B 0.6866 d +0.0400 trader [+0.0126,+0.0701] P>0 1.00 | day [-0.0006,+0.0816] P>0 0.97
+last14-first28 emb=horizon sel=common C=(0.01,0.01) all: A 0.8805 B 0.8849 d -0.0044 trader [-0.0072,-0.0012] P>0 0.00 | day [-0.0108,+0.0019] P>0 0.08
+last14-first28 emb=horizon sel=common C=(0.01,0.01) in_band: A 0.7266 B 0.7072 d +0.0193 trader [-0.0064,+0.0498] P>0 0.95 | day [-0.0135,+0.0592] P>0 0.88
+last14-first28 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8762 B 0.8796 d -0.0034 trader [-0.0064,+0.0005] P>0 0.04 | day [-0.0132,+0.0043] P>0 0.28
+last14-first28 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7155 B 0.6890 d +0.0265 trader [-0.0049,+0.0598] P>0 0.95 | day [-0.0213,+0.0705] P>0 0.89
+last14-last92 emb=none sel=winval C=(0.01,0.1) all: A 0.8834 B 0.8842 d -0.0009 trader [-0.0031,+0.0013] P>0 0.27 | day [-0.0067,+0.0048] P>0 0.51
+last14-last92 emb=none sel=winval C=(0.01,0.1) in_band: A 0.7261 B 0.7058 d +0.0203 trader [+0.0025,+0.0408] P>0 0.98 | day [-0.0102,+0.0466] P>0 0.93
+last14-last92 emb=none sel=common C=(0.01,0.1) all: A 0.8834 B 0.8842 d -0.0009 trader [-0.0031,+0.0013] P>0 0.27 | day [-0.0067,+0.0048] P>0 0.51
+last14-last92 emb=none sel=common C=(0.01,0.1) in_band: A 0.7261 B 0.7058 d +0.0203 trader [+0.0025,+0.0408] P>0 0.98 | day [-0.0102,+0.0466] P>0 0.93
+last14-last92 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8786 B 0.8842 d -0.0056 trader [-0.0080,-0.0031] P>0 0.00 | day [-0.0133,+0.0010] P>0 0.06
+last14-last92 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7112 B 0.7058 d +0.0054 trader [-0.0126,+0.0263] P>0 0.76 | day [-0.0274,+0.0374] P>0 0.71
+last14-last92 emb=episode sel=winval C=(0.1,1.0) all: A 0.8779 B 0.8829 d -0.0050 trader [-0.0075,-0.0022] P>0 0.00 | day [-0.0117,+0.0003] P>0 0.07
+last14-last92 emb=episode sel=winval C=(0.1,1.0) in_band: A 0.7074 B 0.7037 d +0.0038 trader [-0.0155,+0.0272] P>0 0.68 | day [-0.0212,+0.0335] P>0 0.67
+last14-last92 emb=episode sel=common C=(0.01,1.0) all: A 0.8817 B 0.8829 d -0.0013 trader [-0.0038,+0.0011] P>0 0.23 | day [-0.0066,+0.0040] P>0 0.41
+last14-last92 emb=episode sel=common C=(0.01,1.0) in_band: A 0.7211 B 0.7037 d +0.0174 trader [-0.0005,+0.0386] P>0 0.97 | day [-0.0081,+0.0445] P>0 0.91
+last14-last92 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8779 B 0.8832 d -0.0053 trader [-0.0077,-0.0025] P>0 0.00 | day [-0.0121,+0.0001] P>0 0.04
+last14-last92 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7074 B 0.7003 d +0.0071 trader [-0.0131,+0.0315] P>0 0.77 | day [-0.0190,+0.0379] P>0 0.70
+last14-last92 emb=horizon sel=winval C=(0.01,0.1) all: A 0.8805 B 0.8842 d -0.0037 trader [-0.0064,-0.0009] P>0 0.01 | day [-0.0098,+0.0024] P>0 0.12
+last14-last92 emb=horizon sel=winval C=(0.01,0.1) in_band: A 0.7266 B 0.7059 d +0.0207 trader [+0.0012,+0.0441] P>0 0.97 | day [-0.0144,+0.0516] P>0 0.90
+last14-last92 emb=horizon sel=common C=(0.01,0.1) all: A 0.8805 B 0.8842 d -0.0037 trader [-0.0064,-0.0009] P>0 0.01 | day [-0.0098,+0.0024] P>0 0.12
+last14-last92 emb=horizon sel=common C=(0.01,0.1) in_band: A 0.7266 B 0.7059 d +0.0207 trader [+0.0012,+0.0441] P>0 0.97 | day [-0.0144,+0.0516] P>0 0.90
+last14-last92 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8762 B 0.8842 d -0.0080 trader [-0.0107,-0.0048] P>0 0.00 | day [-0.0160,-0.0013] P>0 0.01
+last14-last92 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7155 B 0.7059 d +0.0096 trader [-0.0117,+0.0359] P>0 0.81 | day [-0.0261,+0.0467] P>0 0.74
+last28-first28 emb=none sel=winval C=(0.1,1.0) all: A 0.8834 B 0.8776 d +0.0058 trader [+0.0032,+0.0087] P>0 1.00 | day [-0.0018,+0.0131] P>0 0.93
+last28-first28 emb=none sel=winval C=(0.1,1.0) in_band: A 0.7177 B 0.6875 d +0.0302 trader [+0.0084,+0.0555] P>0 1.00 | day [-0.0154,+0.0731] P>0 0.92
+last28-first28 emb=none sel=common C=(0.01,0.01) all: A 0.8859 B 0.8851 d +0.0008 trader [-0.0011,+0.0028] P>0 0.81 | day [-0.0050,+0.0058] P>0 0.68
+last28-first28 emb=none sel=common C=(0.01,0.01) in_band: A 0.7327 B 0.7084 d +0.0243 trader [+0.0070,+0.0457] P>0 1.00 | day [-0.0118,+0.0600] P>0 0.92
+last28-first28 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8834 B 0.8798 d +0.0037 trader [+0.0011,+0.0063] P>0 1.00 | day [-0.0039,+0.0104] P>0 0.85
+last28-first28 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7177 B 0.6898 d +0.0279 trader [+0.0070,+0.0532] P>0 0.99 | day [-0.0175,+0.0707] P>0 0.91
+last28-first28 emb=episode sel=winval C=(0.1,10.0) all: A 0.8825 B 0.8769 d +0.0056 trader [+0.0027,+0.0086] P>0 1.00 | day [-0.0019,+0.0126] P>0 0.94
+last28-first28 emb=episode sel=winval C=(0.1,10.0) in_band: A 0.7077 B 0.6846 d +0.0232 trader [+0.0014,+0.0492] P>0 0.97 | day [-0.0202,+0.0629] P>0 0.89
+last28-first28 emb=episode sel=common C=(0.01,0.01) all: A 0.8855 B 0.8848 d +0.0007 trader [-0.0013,+0.0027] P>0 0.79 | day [-0.0049,+0.0053] P>0 0.67
+last28-first28 emb=episode sel=common C=(0.01,0.01) in_band: A 0.7257 B 0.7068 d +0.0189 trader [+0.0008,+0.0383] P>0 0.98 | day [-0.0148,+0.0526] P>0 0.90
+last28-first28 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8825 B 0.8795 d +0.0031 trader [+0.0004,+0.0059] P>0 0.98 | day [-0.0043,+0.0094] P>0 0.82
+last28-first28 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7077 B 0.6883 d +0.0195 trader [-0.0026,+0.0455] P>0 0.94 | day [-0.0255,+0.0590] P>0 0.83
+last28-first28 emb=horizon sel=winval C=(0.1,1.0) all: A 0.8819 B 0.8774 d +0.0045 trader [+0.0016,+0.0077] P>0 1.00 | day [-0.0038,+0.0121] P>0 0.89
+last28-first28 emb=horizon sel=winval C=(0.1,1.0) in_band: A 0.7177 B 0.6866 d +0.0311 trader [+0.0067,+0.0607] P>0 1.00 | day [-0.0187,+0.0755] P>0 0.92
+last28-first28 emb=horizon sel=common C=(0.01,0.01) all: A 0.8847 B 0.8849 d -0.0002 trader [-0.0022,+0.0020] P>0 0.49 | day [-0.0062,+0.0053] P>0 0.56
+last28-first28 emb=horizon sel=common C=(0.01,0.01) in_band: A 0.7334 B 0.7072 d +0.0262 trader [+0.0074,+0.0505] P>0 0.99 | day [-0.0102,+0.0651] P>0 0.92
+last28-first28 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8819 B 0.8796 d +0.0023 trader [-0.0005,+0.0051] P>0 0.94 | day [-0.0059,+0.0095] P>0 0.75
+last28-first28 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7177 B 0.6890 d +0.0287 trader [+0.0047,+0.0581] P>0 0.99 | day [-0.0204,+0.0739] P>0 0.92
+last56-first56 emb=none sel=winval C=(0.1,0.1) all: A 0.8850 B 0.8818 d +0.0032 trader [+0.0011,+0.0055] P>0 1.00 | day [-0.0038,+0.0093] P>0 0.85
+last56-first56 emb=none sel=winval C=(0.1,0.1) in_band: A 0.7274 B 0.6995 d +0.0279 trader [+0.0128,+0.0476] P>0 1.00 | day [-0.0042,+0.0622] P>0 0.94
+last56-first56 emb=none sel=common C=(0.01,0.1) all: A 0.8870 B 0.8818 d +0.0053 trader [+0.0035,+0.0074] P>0 1.00 | day [-0.0018,+0.0112] P>0 0.94
+last56-first56 emb=none sel=common C=(0.01,0.1) in_band: A 0.7354 B 0.6995 d +0.0359 trader [+0.0210,+0.0550] P>0 1.00 | day [+0.0031,+0.0669] P>0 0.98
+last56-first56 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8850 B 0.8818 d +0.0032 trader [+0.0011,+0.0055] P>0 1.00 | day [-0.0038,+0.0093] P>0 0.85
+last56-first56 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7274 B 0.6995 d +0.0279 trader [+0.0128,+0.0476] P>0 1.00 | day [-0.0042,+0.0622] P>0 0.94
+last56-first56 emb=episode sel=winval C=(0.1,1.0) all: A 0.8845 B 0.8802 d +0.0043 trader [+0.0019,+0.0064] P>0 1.00 | day [-0.0021,+0.0100] P>0 0.91
+last56-first56 emb=episode sel=winval C=(0.1,1.0) in_band: A 0.7219 B 0.6971 d +0.0248 trader [+0.0103,+0.0442] P>0 1.00 | day [-0.0030,+0.0562] P>0 0.94
+last56-first56 emb=episode sel=common C=(0.01,0.1) all: A 0.8867 B 0.8813 d +0.0055 trader [+0.0036,+0.0074] P>0 1.00 | day [-0.0008,+0.0108] P>0 0.96
+last56-first56 emb=episode sel=common C=(0.01,0.1) in_band: A 0.7305 B 0.6971 d +0.0334 trader [+0.0196,+0.0516] P>0 1.00 | day [+0.0034,+0.0610] P>0 0.99
+last56-first56 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8845 B 0.8813 d +0.0032 trader [+0.0009,+0.0053] P>0 1.00 | day [-0.0031,+0.0088] P>0 0.87
+last56-first56 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7219 B 0.6971 d +0.0248 trader [+0.0106,+0.0445] P>0 1.00 | day [-0.0034,+0.0555] P>0 0.94
+last56-first56 emb=horizon sel=winval C=(0.01,1.0) all: A 0.8871 B 0.8807 d +0.0064 trader [+0.0043,+0.0086] P>0 1.00 | day [-0.0007,+0.0127] P>0 0.97
+last56-first56 emb=horizon sel=winval C=(0.01,1.0) in_band: A 0.7390 B 0.7007 d +0.0383 trader [+0.0235,+0.0584] P>0 1.00 | day [+0.0051,+0.0684] P>0 0.99
+last56-first56 emb=horizon sel=common C=(0.01,0.1) all: A 0.8871 B 0.8817 d +0.0055 trader [+0.0036,+0.0076] P>0 1.00 | day [-0.0015,+0.0116] P>0 0.95
+last56-first56 emb=horizon sel=common C=(0.01,0.1) in_band: A 0.7390 B 0.6993 d +0.0397 trader [+0.0250,+0.0597] P>0 1.00 | day [+0.0059,+0.0706] P>0 0.99
+last56-first56 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8849 B 0.8817 d +0.0032 trader [+0.0008,+0.0054] P>0 1.00 | day [-0.0037,+0.0094] P>0 0.85
+last56-first56 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7296 B 0.6993 d +0.0303 trader [+0.0143,+0.0503] P>0 1.00 | day [-0.0030,+0.0653] P>0 0.96
+last14-first56 emb=none sel=winval C=(0.01,0.1) all: A 0.8834 B 0.8818 d +0.0016 trader [-0.0007,+0.0043] P>0 0.88 | day [-0.0065,+0.0088] P>0 0.70
+last14-first56 emb=none sel=winval C=(0.01,0.1) in_band: A 0.7261 B 0.6995 d +0.0266 trader [+0.0067,+0.0495] P>0 1.00 | day [-0.0077,+0.0625] P>0 0.92
+last14-first56 emb=none sel=common C=(0.01,0.1) all: A 0.8834 B 0.8818 d +0.0016 trader [-0.0007,+0.0043] P>0 0.88 | day [-0.0065,+0.0088] P>0 0.70
+last14-first56 emb=none sel=common C=(0.01,0.1) in_band: A 0.7261 B 0.6995 d +0.0266 trader [+0.0067,+0.0495] P>0 1.00 | day [-0.0077,+0.0625] P>0 0.92
+last14-first56 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8786 B 0.8818 d -0.0032 trader [-0.0057,-0.0003] P>0 0.01 | day [-0.0123,+0.0048] P>0 0.33
+last14-first56 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7112 B 0.6995 d +0.0118 trader [-0.0096,+0.0374] P>0 0.83 | day [-0.0316,+0.0551] P>0 0.76
+last14-first56 emb=episode sel=winval C=(0.1,1.0) all: A 0.8779 B 0.8802 d -0.0023 trader [-0.0051,+0.0009] P>0 0.10 | day [-0.0107,+0.0044] P>0 0.35
+last14-first56 emb=episode sel=winval C=(0.1,1.0) in_band: A 0.7074 B 0.6971 d +0.0104 trader [-0.0132,+0.0372] P>0 0.81 | day [-0.0235,+0.0497] P>0 0.73
+last14-first56 emb=episode sel=common C=(0.01,0.1) all: A 0.8817 B 0.8813 d +0.0004 trader [-0.0023,+0.0032] P>0 0.60 | day [-0.0071,+0.0070] P>0 0.62
+last14-first56 emb=episode sel=common C=(0.01,0.1) in_band: A 0.7211 B 0.6971 d +0.0240 trader [+0.0030,+0.0497] P>0 0.98 | day [-0.0086,+0.0597] P>0 0.91
+last14-first56 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8779 B 0.8813 d -0.0034 trader [-0.0062,-0.0002] P>0 0.02 | day [-0.0117,+0.0031] P>0 0.25
+last14-first56 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7074 B 0.6971 d +0.0104 trader [-0.0132,+0.0371] P>0 0.81 | day [-0.0234,+0.0497] P>0 0.74
+last14-first56 emb=horizon sel=winval C=(0.01,1.0) all: A 0.8805 B 0.8807 d -0.0002 trader [-0.0032,+0.0030] P>0 0.48 | day [-0.0086,+0.0072] P>0 0.58
+last14-first56 emb=horizon sel=winval C=(0.01,1.0) in_band: A 0.7266 B 0.7007 d +0.0258 trader [+0.0009,+0.0527] P>0 0.98 | day [-0.0132,+0.0662] P>0 0.90
+last14-first56 emb=horizon sel=common C=(0.01,0.1) all: A 0.8805 B 0.8817 d -0.0012 trader [-0.0040,+0.0020] P>0 0.30 | day [-0.0093,+0.0061] P>0 0.47
+last14-first56 emb=horizon sel=common C=(0.01,0.1) in_band: A 0.7266 B 0.6993 d +0.0272 trader [+0.0014,+0.0540] P>0 0.98 | day [-0.0124,+0.0678] P>0 0.90
+last14-first56 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8762 B 0.8817 d -0.0055 trader [-0.0083,-0.0018] P>0 0.00 | day [-0.0148,+0.0027] P>0 0.14
+last14-first56 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7155 B 0.6993 d +0.0162 trader [-0.0097,+0.0460] P>0 0.92 | day [-0.0277,+0.0593] P>0 0.79
+first56-first28 emb=none sel=winval C=(0.1,1.0) all: A 0.8818 B 0.8776 d +0.0041 trader [+0.0031,+0.0054] P>0 1.00 | day [+0.0027,+0.0054] P>0 1.00
+first56-first28 emb=none sel=winval C=(0.1,1.0) in_band: A 0.6995 B 0.6875 d +0.0119 trader [+0.0009,+0.0229] P>0 0.98 | day [-0.0001,+0.0234] P>0 0.96
+first56-first28 emb=none sel=common C=(0.1,0.01) all: A 0.8818 B 0.8851 d -0.0033 trader [-0.0048,-0.0022] P>0 0.00 | day [-0.0052,-0.0012] P>0 0.00
+first56-first28 emb=none sel=common C=(0.1,0.01) in_band: A 0.6995 B 0.7084 d -0.0089 trader [-0.0187,+0.0011] P>0 0.04 | day [-0.0203,+0.0025] P>0 0.07
+first56-first28 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8818 B 0.8798 d +0.0020 trader [+0.0009,+0.0032] P>0 1.00 | day [+0.0007,+0.0032] P>0 0.99
+first56-first28 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.6995 B 0.6898 d +0.0097 trader [-0.0007,+0.0199] P>0 0.96 | day [-0.0030,+0.0217] P>0 0.93
+first56-first28 emb=episode sel=winval C=(1.0,10.0) all: A 0.8802 B 0.8769 d +0.0033 trader [+0.0022,+0.0047] P>0 1.00 | day [+0.0020,+0.0045] P>0 1.00
+first56-first28 emb=episode sel=winval C=(1.0,10.0) in_band: A 0.6971 B 0.6846 d +0.0125 trader [+0.0017,+0.0236] P>0 0.99 | day [+0.0016,+0.0236] P>0 0.99
+first56-first28 emb=episode sel=common C=(0.1,0.01) all: A 0.8813 B 0.8848 d -0.0035 trader [-0.0049,-0.0025] P>0 0.00 | day [-0.0054,-0.0012] P>0 0.00
+first56-first28 emb=episode sel=common C=(0.1,0.01) in_band: A 0.6971 B 0.7068 d -0.0097 trader [-0.0194,+0.0001] P>0 0.03 | day [-0.0213,+0.0016] P>0 0.05
+first56-first28 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8813 B 0.8795 d +0.0018 trader [+0.0008,+0.0030] P>0 1.00 | day [+0.0006,+0.0030] P>0 0.99
+first56-first28 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.6971 B 0.6883 d +0.0088 trader [-0.0012,+0.0184] P>0 0.95 | day [-0.0027,+0.0207] P>0 0.93
+first56-first28 emb=horizon sel=winval C=(1.0,1.0) all: A 0.8807 B 0.8774 d +0.0034 trader [+0.0023,+0.0046] P>0 1.00 | day [+0.0020,+0.0045] P>0 1.00
+first56-first28 emb=horizon sel=winval C=(1.0,1.0) in_band: A 0.7007 B 0.6866 d +0.0142 trader [+0.0034,+0.0249] P>0 0.99 | day [+0.0028,+0.0247] P>0 0.99
+first56-first28 emb=horizon sel=common C=(0.1,0.01) all: A 0.8817 B 0.8849 d -0.0032 trader [-0.0046,-0.0022] P>0 0.00 | day [-0.0051,-0.0010] P>0 0.00
+first56-first28 emb=horizon sel=common C=(0.1,0.01) in_band: A 0.6993 B 0.7072 d -0.0079 trader [-0.0178,+0.0023] P>0 0.07 | day [-0.0202,+0.0032] P>0 0.07
+first56-first28 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8817 B 0.8796 d +0.0020 trader [+0.0010,+0.0032] P>0 1.00 | day [+0.0007,+0.0033] P>0 0.99
+first56-first28 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.6993 B 0.6890 d +0.0103 trader [+0.0001,+0.0202] P>0 0.98 | day [-0.0018,+0.0218] P>0 0.95
+last92-first28 emb=none sel=winval C=(0.1,1.0) all: A 0.8842 B 0.8776 d +0.0066 trader [+0.0051,+0.0082] P>0 1.00 | day [+0.0043,+0.0088] P>0 1.00
+last92-first28 emb=none sel=winval C=(0.1,1.0) in_band: A 0.7058 B 0.6875 d +0.0183 trader [+0.0029,+0.0327] P>0 0.99 | day [-0.0031,+0.0369] P>0 0.96
+last92-first28 emb=none sel=common C=(0.1,0.01) all: A 0.8842 B 0.8851 d -0.0009 trader [-0.0019,+0.0002] P>0 0.07 | day [-0.0022,+0.0004] P>0 0.14
+last92-first28 emb=none sel=common C=(0.1,0.01) in_band: A 0.7058 B 0.7084 d -0.0026 trader [-0.0137,+0.0086] P>0 0.33 | day [-0.0162,+0.0112] P>0 0.39
+last92-first28 emb=none sel=C0.1 C=(0.1,0.1) all: A 0.8842 B 0.8798 d +0.0045 trader [+0.0032,+0.0059] P>0 1.00 | day [+0.0024,+0.0064] P>0 1.00
+last92-first28 emb=none sel=C0.1 C=(0.1,0.1) in_band: A 0.7058 B 0.6898 d +0.0160 trader [+0.0010,+0.0304] P>0 0.98 | day [-0.0054,+0.0347] P>0 0.94
+last92-first28 emb=episode sel=winval C=(1.0,10.0) all: A 0.8829 B 0.8769 d +0.0060 trader [+0.0046,+0.0078] P>0 1.00 | day [+0.0037,+0.0081] P>0 1.00
+last92-first28 emb=episode sel=winval C=(1.0,10.0) in_band: A 0.7037 B 0.6846 d +0.0191 trader [+0.0045,+0.0332] P>0 1.00 | day [+0.0006,+0.0369] P>0 0.98
+last92-first28 emb=episode sel=common C=(1.0,0.01) all: A 0.8829 B 0.8848 d -0.0019 trader [-0.0032,-0.0007] P>0 0.00 | day [-0.0033,-0.0005] P>0 0.01
+last92-first28 emb=episode sel=common C=(1.0,0.01) in_band: A 0.7037 B 0.7068 d -0.0031 trader [-0.0136,+0.0087] P>0 0.30 | day [-0.0173,+0.0095] P>0 0.32
+last92-first28 emb=episode sel=C0.1 C=(0.1,0.1) all: A 0.8832 B 0.8795 d +0.0038 trader [+0.0025,+0.0052] P>0 1.00 | day [+0.0020,+0.0055] P>0 1.00
+last92-first28 emb=episode sel=C0.1 C=(0.1,0.1) in_band: A 0.7003 B 0.6883 d +0.0121 trader [-0.0015,+0.0262] P>0 0.95 | day [-0.0069,+0.0288] P>0 0.88
+last92-first28 emb=horizon sel=winval C=(0.1,1.0) all: A 0.8842 B 0.8774 d +0.0068 trader [+0.0054,+0.0085] P>0 1.00 | day [+0.0044,+0.0089] P>0 1.00
+last92-first28 emb=horizon sel=winval C=(0.1,1.0) in_band: A 0.7059 B 0.6866 d +0.0193 trader [+0.0051,+0.0342] P>0 1.00 | day [+0.0007,+0.0357] P>0 0.97
+last92-first28 emb=horizon sel=common C=(0.1,0.01) all: A 0.8842 B 0.8849 d -0.0007 trader [-0.0019,+0.0004] P>0 0.14 | day [-0.0019,+0.0006] P>0 0.17
+last92-first28 emb=horizon sel=common C=(0.1,0.01) in_band: A 0.7059 B 0.7072 d -0.0013 trader [-0.0116,+0.0102] P>0 0.41 | day [-0.0142,+0.0109] P>0 0.44
+last92-first28 emb=horizon sel=C0.1 C=(0.1,0.1) all: A 0.8842 B 0.8796 d +0.0046 trader [+0.0033,+0.0061] P>0 1.00 | day [+0.0028,+0.0064] P>0 1.00
+last92-first28 emb=horizon sel=C0.1 C=(0.1,0.1) in_band: A 0.7059 B 0.6890 d +0.0169 trader [+0.0029,+0.0316] P>0 0.99 | day [-0.0025,+0.0333] P>0 0.95
+[   141s] === subsets of the test quarter, last14 minus first28, embargo none and episode, window selection
+last14-first28 emb=none never_seen: +0.0017 trader [-0.0024,+0.0059] P>0 0.84 | day [-0.0066,+0.0107] P>0 0.70
+last14-last92 emb=none never_seen: -0.0022 trader [-0.0051,+0.0009] P>0 0.10 | day [-0.0087,+0.0045] P>0 0.30
+last14-first28 emb=none never_seen_band: +0.0370 trader [+0.0104,+0.0721] P>0 1.00 | day [+0.0010,+0.0779] P>0 0.97
+last14-last92 emb=none never_seen_band: +0.0221 trader [-0.0026,+0.0506] P>0 0.96 | day [-0.0059,+0.0570] P>0 0.94
+last14-first28 emb=none with_history: +0.0067 trader [+0.0040,+0.0103] P>0 1.00 | day [-0.0007,+0.0137] P>0 0.96
+last14-last92 emb=none with_history: -0.0008 trader [-0.0031,+0.0017] P>0 0.26 | day [-0.0059,+0.0039] P>0 0.41
+last14-first28 emb=none no_history: +0.0028 trader [-0.0026,+0.0091] P>0 0.83 | day [-0.0071,+0.0131] P>0 0.73
+last14-last92 emb=none no_history: -0.0007 trader [-0.0051,+0.0038] P>0 0.42 | day [-0.0084,+0.0079] P>0 0.51
+last14-first28 emb=none oct: +0.0091 trader [+0.0037,+0.0158] P>0 1.00 | day [+0.0041,+0.0132] P>0 1.00
+last14-last92 emb=none oct: +0.0009 trader [-0.0034,+0.0055] P>0 0.67 | day [-0.0029,+0.0045] P>0 0.70
+last14-first28 emb=none nov: +0.0184 trader [+0.0144,+0.0227] P>0 1.00 | day [+0.0128,+0.0239] P>0 1.00
+last14-last92 emb=none nov: +0.0080 trader [+0.0047,+0.0112] P>0 1.00 | day [+0.0039,+0.0122] P>0 1.00
+last14-first28 emb=none dec: -0.0132 trader [-0.0191,-0.0080] P>0 0.00 | day [-0.0256,+0.0020] P>0 0.07
+last14-last92 emb=none dec: -0.0134 trader [-0.0179,-0.0095] P>0 0.00 | day [-0.0228,-0.0003] P>0 0.01
+last14-first28 emb=episode never_seen: -0.0035 trader [-0.0081,+0.0014] P>0 0.10 | day [-0.0132,+0.0057] P>0 0.31
+last14-last92 emb=episode never_seen: -0.0072 trader [-0.0107,-0.0036] P>0 0.00 | day [-0.0147,+0.0001] P>0 0.03
+last14-first28 emb=episode never_seen_band: +0.0139 trader [-0.0195,+0.0540] P>0 0.79 | day [-0.0296,+0.0572] P>0 0.80
+last14-last92 emb=episode never_seen_band: -0.0040 trader [-0.0302,+0.0262] P>0 0.40 | day [-0.0328,+0.0332] P>0 0.46
+last14-first28 emb=episode with_history: +0.0017 trader [-0.0018,+0.0060] P>0 0.86 | day [-0.0069,+0.0088] P>0 0.70
+last14-last92 emb=episode with_history: -0.0053 trader [-0.0080,-0.0020] P>0 0.00 | day [-0.0114,+0.0002] P>0 0.04
+last14-first28 emb=episode no_history: -0.0021 trader [-0.0099,+0.0051] P>0 0.29 | day [-0.0124,+0.0089] P>0 0.42
+last14-last92 emb=episode no_history: -0.0048 trader [-0.0103,+0.0009] P>0 0.07 | day [-0.0134,+0.0043] P>0 0.20
+last14-first28 emb=episode oct: +0.0046 trader [-0.0019,+0.0121] P>0 0.92 | day [-0.0011,+0.0095] P>0 0.93
+last14-last92 emb=episode oct: -0.0025 trader [-0.0079,+0.0043] P>0 0.17 | day [-0.0071,+0.0024] P>0 0.21
+last14-first28 emb=episode nov: +0.0139 trader [+0.0092,+0.0192] P>0 1.00 | day [+0.0075,+0.0193] P>0 1.00
+last14-last92 emb=episode nov: +0.0045 trader [+0.0011,+0.0084] P>0 0.99 | day [-0.0010,+0.0083] P>0 0.95
+last14-first28 emb=episode dec: -0.0194 trader [-0.0267,-0.0123] P>0 0.00 | day [-0.0322,-0.0041] P>0 0.00
+last14-last92 emb=episode dec: -0.0196 trader [-0.0249,-0.0146] P>0 0.00 | day [-0.0295,-0.0074] P>0 0.00
+[   141s] === warm-up: the same windows on A and A+S columns
+[   144s] last14 A none rows 9438 traders 1716 valrows 2338 pos_w 315 rate 0.081 hist 0.61 after_oct1 2616 label_past 3372 te_in_fit 0.144 band 0.150 sel_w 0.1 sel_c 0.1 {'0.01': (0.8821, 0.7278), '0.1': (0.8819, 0.7227), '1.0': (0.8809, 0.7282), '10.0': (0.8797, 0.7344), '0.001': (0.8825, 0.7415)}
+[   150s] last28 A none rows 25675 traders 5990 valrows 6210 pos_w 729 rate 0.066 hist 0.43 after_oct1 4962 label_past 5888 te_in_fit 0.206 band 0.161 sel_w 0.1 sel_c 0.01 {'0.01': (0.8834, 0.7426), '0.1': (0.8834, 0.7375), '1.0': (0.8826, 0.7383), '10.0': (0.8819, 0.7385), '0.001': (0.8821, 0.746)}
+[   156s] last56 A none rows 48925 traders 9384 valrows 12774 pos_w 1423 rate 0.072 hist 0.44 after_oct1 5839 label_past 6832 te_in_fit 0.264 band 0.156 sel_w 0.1 sel_c 0.01 {'0.01': (0.8833, 0.7341), '0.1': (0.8828, 0.7318), '1.0': (0.8821, 0.7351), '10.0': (0.8821, 0.7361), '0.001': (0.8828, 0.7436)}
+[   160s] last92 A none rows 90203 traders 18676 valrows 23615 pos_w 3225 rate 0.080 hist 0.33 after_oct1 6432 label_past 7447 te_in_fit 0.323 band 0.146 sel_w 0.1 sel_c 0.1 {'0.01': (0.882, 0.6961), '0.1': (0.8816, 0.6973), '1.0': (0.8815, 0.7019), '10.0': (0.8814, 0.7017), '0.001': (0.8826, 0.7149)}
+[   166s] first28 A none rows 31976 traders 9615 valrows 8680 pos_w 1201 rate 0.071 hist 0.18 after_oct1 350 label_past 368 te_in_fit 0.154 band 0.120 sel_w 10.0 sel_c 0.1 {'0.01': (0.8808, 0.6871), '0.1': (0.8796, 0.6796), '1.0': (0.8789, 0.6779), '10.0': (0.8788, 0.6805), '0.001': (0.8811, 0.7107)}
+[   172s] first56 A none rows 58443 traders 13279 valrows 15554 pos_w 2264 rate 0.084 hist 0.28 after_oct1 1357 label_past 1426 te_in_fit 0.247 band 0.138 sel_w 1.0 sel_c 0.1 {'0.01': (0.8816, 0.691), '0.1': (0.8812, 0.6896), '1.0': (0.8811, 0.6955), '10.0': (0.881, 0.6979), '0.001': (0.8823, 0.7146)}
+A last14-first28 emb=none C=(0.1,10.0) all: +0.0032 trader [+0.0013,+0.0053] P>0 1.00 | day [-0.0007,+0.0075] P>0 0.93
+A last14-first28 emb=none C=(0.1,10.0) in_band: +0.0422 trader [+0.0210,+0.0638] P>0 1.00 | day [+0.0174,+0.0755] P>0 0.99
+A last14-last92 emb=none C=(0.1,0.1) all: +0.0003 trader [-0.0012,+0.0019] P>0 0.71 | day [-0.0028,+0.0035] P>0 0.63
+A last14-last92 emb=none C=(0.1,0.1) in_band: +0.0254 trader [+0.0082,+0.0434] P>0 1.00 | day [+0.0050,+0.0520] P>0 0.99
+A first56-first28 emb=none C=(1.0,10.0) all: +0.0023 trader [+0.0019,+0.0029] P>0 1.00 | day [+0.0016,+0.0031] P>0 1.00
+A first56-first28 emb=none C=(1.0,10.0) in_band: +0.0150 trader [+0.0103,+0.0196] P>0 1.00 | day [+0.0090,+0.0230] P>0 1.00
+[   178s] last14 A episode rows 4503 traders 1300 valrows 1560 pos_w 220 rate 0.097 hist 0.57 after_oct1 0 label_past 166 te_in_fit 0.103 band 0.150 sel_w 0.1 sel_c 0.01 {'0.01': (0.8815, 0.7312), '0.1': (0.8815, 0.73), '1.0': (0.8803, 0.7356), '10.0': (0.8779, 0.743), '0.001': (0.8818, 0.7398)}
+[   186s] last28 A episode rows 15733 traders 5421 valrows 4654 pos_w 607 rate 0.072 hist 0.37 after_oct1 0 label_past 169 te_in_fit 0.166 band 0.163 sel_w 10.0 sel_c 0.01 {'0.01': (0.8838, 0.746), '0.1': (0.8836, 0.7418), '1.0': (0.8823, 0.7409), '10.0': (0.8826, 0.7387), '0.001': (0.8812, 0.7333)}
+[   195s] last56 A episode rows 36205 traders 8860 valrows 10902 pos_w 1291 rate 0.077 hist 0.41 after_oct1 0 label_past 169 te_in_fit 0.235 band 0.157 sel_w 10.0 sel_c 0.01 {'0.01': (0.8832, 0.7322), '0.1': (0.8825, 0.7294), '1.0': (0.8813, 0.7306), '10.0': (0.8817, 0.7325), '0.001': (0.8825, 0.7377)}
+[   199s] last92 A episode rows 75433 traders 18256 valrows 21297 pos_w 3080 rate 0.083 hist 0.31 after_oct1 0 label_past 169 te_in_fit 0.304 band 0.145 sel_w 0.1 sel_c 0.1 {'0.01': (0.8818, 0.6959), '0.1': (0.8813, 0.6974), '1.0': (0.8814, 0.7012), '10.0': (0.8813, 0.7024), '0.001': (0.8821, 0.7117)}
+[   205s] first28 A episode rows 30442 traders 9602 valrows 8237 pos_w 1193 rate 0.072 hist 0.18 after_oct1 0 label_past 0 te_in_fit 0.153 band 0.120 sel_w 10.0 sel_c 0.1 {'0.01': (0.8806, 0.6861), '0.1': (0.8794, 0.6786), '1.0': (0.8786, 0.6741), '10.0': (0.8781, 0.6766), '0.001': (0.8809, 0.7084)}
+[   211s] first56 A episode rows 54010 traders 13229 valrows 14951 pos_w 2242 rate 0.085 hist 0.28 after_oct1 0 label_past 0 te_in_fit 0.244 band 0.138 sel_w 0.1 sel_c 1.0 {'0.01': (0.8816, 0.6915), '0.1': (0.8812, 0.69), '1.0': (0.8811, 0.6956), '10.0': (0.8811, 0.6979), '0.001': (0.882, 0.7137)}
+A last14-first28 emb=episode C=(0.1,10.0) all: +0.0033 trader [+0.0012,+0.0060] P>0 1.00 | day [-0.0013,+0.0083] P>0 0.92
+A last14-first28 emb=episode C=(0.1,10.0) in_band: +0.0533 trader [+0.0284,+0.0774] P>0 1.00 | day [+0.0224,+0.0949] P>0 0.99
+A last14-last92 emb=episode C=(0.1,0.1) all: +0.0001 trader [-0.0018,+0.0022] P>0 0.59 | day [-0.0038,+0.0042] P>0 0.58
+A last14-last92 emb=episode C=(0.1,0.1) in_band: +0.0325 trader [+0.0122,+0.0540] P>0 1.00 | day [+0.0054,+0.0667] P>0 0.99
+A first56-first28 emb=episode C=(0.1,10.0) all: +0.0030 trader [+0.0023,+0.0039] P>0 1.00 | day [+0.0021,+0.0040] P>0 1.00
+A first56-first28 emb=episode C=(0.1,10.0) in_band: +0.0134 trader [+0.0071,+0.0203] P>0 1.00 | day [+0.0058,+0.0209] P>0 1.00
+[   217s] last14 A+S none rows 9438 traders 1716 valrows 2338 pos_w 315 rate 0.081 hist 0.61 after_oct1 2616 label_past 3372 te_in_fit 0.144 band 0.150 sel_w 0.01 sel_c 0.01 {'0.01': (0.8802, 0.7201), '0.1': (0.8747, 0.7028), '1.0': (0.8691, 0.6933), '10.0': (0.8677, 0.6997), '0.001': (0.8821, 0.7305)}
+[   223s] last28 A+S none rows 25675 traders 5990 valrows 6210 pos_w 729 rate 0.066 hist 0.43 after_oct1 4962 label_past 5888 te_in_fit 0.206 band 0.161 sel_w 0.1 sel_c 0.01 {'0.01': (0.8821, 0.7304), '0.1': (0.8791, 0.7115), '1.0': (0.8771, 0.7073), '10.0': (0.8769, 0.7072), '0.001': (0.8819, 0.7407)}
+[   231s] last56 A+S none rows 48925 traders 9384 valrows 12774 pos_w 1423 rate 0.072 hist 0.44 after_oct1 5839 label_past 6832 te_in_fit 0.264 band 0.156 sel_w 0.1 sel_c 0.01 {'0.01': (0.883, 0.7285), '0.1': (0.8805, 0.7172), '1.0': (0.8793, 0.7194), '10.0': (0.879, 0.7205), '0.001': (0.8834, 0.7439)}
+[   239s] last92 A+S none rows 90203 traders 18676 valrows 23615 pos_w 3225 rate 0.080 hist 0.33 after_oct1 6432 label_past 7447 te_in_fit 0.323 band 0.146 sel_w 0.1 sel_c 0.1 {'0.01': (0.8817, 0.7), '0.1': (0.8797, 0.6943), '1.0': (0.8792, 0.6964), '10.0': (0.8792, 0.698), '0.001': (0.8834, 0.7179)}
+[   246s] first28 A+S none rows 31976 traders 9615 valrows 8680 pos_w 1201 rate 0.071 hist 0.18 after_oct1 350 label_past 368 te_in_fit 0.154 band 0.120 sel_w 1.0 sel_c 0.1 {'0.01': (0.8813, 0.7018), '0.1': (0.8779, 0.6899), '1.0': (0.8763, 0.687), '10.0': (0.8759, 0.6862), '0.001': (0.8812, 0.7092)}
+[   251s] first56 A+S none rows 58443 traders 13279 valrows 15554 pos_w 2264 rate 0.084 hist 0.28 after_oct1 1357 label_past 1426 te_in_fit 0.247 band 0.138 sel_w 0.1 sel_c 0.1 {'0.01': (0.8814, 0.7028), '0.1': (0.8781, 0.6935), '1.0': (0.8771, 0.6947), '10.0': (0.8769, 0.6955), '0.001': (0.883, 0.7192)}
+A+S last14-first28 emb=none C=(0.01,1.0) all: +0.0039 trader [+0.0006,+0.0069] P>0 1.00 | day [-0.0051,+0.0120] P>0 0.82
+A+S last14-first28 emb=none C=(0.01,1.0) in_band: +0.0332 trader [+0.0105,+0.0607] P>0 1.00 | day [-0.0079,+0.0775] P>0 0.93
+A+S last14-last92 emb=none C=(0.01,0.1) all: +0.0005 trader [-0.0018,+0.0028] P>0 0.64 | day [-0.0063,+0.0068] P>0 0.64
+A+S last14-last92 emb=none C=(0.01,0.1) in_band: +0.0258 trader [+0.0054,+0.0472] P>0 1.00 | day [-0.0076,+0.0627] P>0 0.94
+A+S first56-first28 emb=none C=(0.1,1.0) all: +0.0018 trader [+0.0009,+0.0029] P>0 1.00 | day [+0.0005,+0.0030] P>0 0.99
+A+S first56-first28 emb=none C=(0.1,1.0) in_band: +0.0065 trader [-0.0020,+0.0163] P>0 0.94 | day [-0.0021,+0.0164] P>0 0.91
+[   258s] last14 A+S episode rows 4503 traders 1300 valrows 1560 pos_w 220 rate 0.097 hist 0.57 after_oct1 0 label_past 166 te_in_fit 0.103 band 0.150 sel_w 0.1 sel_c 0.01 {'0.01': (0.8789, 0.7159), '0.1': (0.8747, 0.7025), '1.0': (0.8684, 0.692), '10.0': (0.8658, 0.7008), '0.001': (0.8816, 0.7327)}
+[   267s] last28 A+S episode rows 15733 traders 5421 valrows 4654 pos_w 607 rate 0.072 hist 0.37 after_oct1 0 label_past 169 te_in_fit 0.166 band 0.163 sel_w 10.0 sel_c 0.01 {'0.01': (0.8817, 0.724), '0.1': (0.8783, 0.7019), '1.0': (0.8756, 0.6941), '10.0': (0.8746, 0.6956), '0.001': (0.8804, 0.7236)}
+[   274s] last56 A+S episode rows 36205 traders 8860 valrows 10902 pos_w 1291 rate 0.077 hist 0.41 after_oct1 0 label_past 169 te_in_fit 0.235 band 0.157 sel_w 0.1 sel_c 0.01 {'0.01': (0.8824, 0.7215), '0.1': (0.8798, 0.7111), '1.0': (0.8783, 0.7126), '10.0': (0.8782, 0.7135), '0.001': (0.8827, 0.7336)}
+[   283s] last92 A+S episode rows 75433 traders 18256 valrows 21297 pos_w 3080 rate 0.083 hist 0.31 after_oct1 0 label_past 169 te_in_fit 0.304 band 0.145 sel_w 1.0 sel_c 1.0 {'0.01': (0.8809, 0.696), '0.1': (0.8788, 0.6898), '1.0': (0.8783, 0.6913), '10.0': (0.8782, 0.6936), '0.001': (0.8823, 0.7126)}
+[   290s] first28 A+S episode rows 30442 traders 9602 valrows 8237 pos_w 1193 rate 0.072 hist 0.18 after_oct1 0 label_past 0 te_in_fit 0.153 band 0.120 sel_w 1.0 sel_c 0.1 {'0.01': (0.881, 0.7001), '0.1': (0.8776, 0.6879), '1.0': (0.876, 0.6847), '10.0': (0.8755, 0.6832), '0.001': (0.8808, 0.7065)}
+[   298s] first56 A+S episode rows 54010 traders 13229 valrows 14951 pos_w 2242 rate 0.085 hist 0.28 after_oct1 0 label_past 0 te_in_fit 0.244 band 0.138 sel_w 1.0 sel_c 0.1 {'0.01': (0.8809, 0.7005), '0.1': (0.8775, 0.6902), '1.0': (0.8767, 0.6919), '10.0': (0.8766, 0.6934), '0.001': (0.8825, 0.717)}
+A+S last14-first28 emb=episode C=(0.1,1.0) all: -0.0013 trader [-0.0048,+0.0023] P>0 0.27 | day [-0.0115,+0.0063] P>0 0.48
+A+S last14-first28 emb=episode C=(0.1,1.0) in_band: +0.0177 trader [-0.0120,+0.0468] P>0 0.89 | day [-0.0231,+0.0647] P>0 0.79
+A+S last14-last92 emb=episode C=(0.1,1.0) all: -0.0036 trader [-0.0065,-0.0006] P>0 0.01 | day [-0.0108,+0.0030] P>0 0.20
+A+S last14-last92 emb=episode C=(0.1,1.0) in_band: +0.0111 trader [-0.0104,+0.0373] P>0 0.83 | day [-0.0195,+0.0487] P>0 0.75
+A+S first56-first28 emb=episode C=(1.0,1.0) all: +0.0007 trader [-0.0002,+0.0017] P>0 0.92 | day [-0.0005,+0.0019] P>0 0.85
+A+S first56-first28 emb=episode C=(1.0,1.0) in_band: +0.0072 trader [-0.0014,+0.0168] P>0 0.95 | day [-0.0007,+0.0164] P>0 0.94
+[   298s] === rolling equal-length windows, A+S+T
+[   304s] r14_end0 A+S+T none rows 9438 traders 1716 valrows 2338 pos_w 315 rate 0.081 hist 0.61 after_oct1 2616 label_past 3372 te_in_fit 0.144 band 0.150 sel_w 0.01 sel_c 0.01 {'0.01': (0.8834, 0.7261), '0.1': (0.8786, 0.7112), '1.0': (0.8729, 0.6987), '10.0': (0.8712, 0.7021), '0.001': (0.8838, 0.7288)}
+[   313s] r14_end14 A+S+T none rows 16237 traders 4723 valrows 3872 pos_w 414 rate 0.058 hist 0.33 after_oct1 2346 label_past 2516 te_in_fit 0.137 band 0.166 sel_w 1.0 sel_c 0.01 {'0.01': (0.8853, 0.7295), '0.1': (0.8828, 0.7032), '1.0': (0.8791, 0.6897), '10.0': (0.8774, 0.6844), '0.001': (0.8819, 0.726)}
+[   319s] r14_end28 A+S+T none rows 10411 traders 2018 valrows 2736 pos_w 369 rate 0.095 hist 0.51 after_oct1 357 label_past 405 te_in_fit 0.128 band 0.163 sel_w 0.1 sel_c 0.01 {'0.01': (0.8798, 0.6999), '0.1': (0.8688, 0.6766), '1.0': (0.862, 0.6761), '10.0': (0.8596, 0.6802), '0.001': (0.8848, 0.7214)}
+[   323s] r14_end42 A+S+T none rows 12839 traders 2849 valrows 3828 pos_w 325 rate 0.068 hist 0.41 after_oct1 520 label_past 539 te_in_fit 0.117 band 0.139 sel_w 0.1 sel_c 0.1 {'0.01': (0.8865, 0.7562), '0.1': (0.8855, 0.7454), '1.0': (0.8826, 0.7428), '10.0': (0.8815, 0.74), '0.001': (0.8826, 0.7426)}
+[   326s] r14_end56 A+S+T none rows 13849 traders 2461 valrows 3925 pos_w 831 rate 0.146 hist 0.43 after_oct1 249 label_past 253 te_in_fit 0.136 band 0.207 sel_w 0.1 sel_c 0.1 {'0.01': (0.8828, 0.7219), '0.1': (0.8683, 0.6837), '1.0': (0.8609, 0.6713), '10.0': (0.8595, 0.6715), '0.001': (0.887, 0.7427)}
+[   332s] r14_end70 A+S+T none rows 13943 traders 3383 valrows 3131 pos_w 414 rate 0.068 hist 0.27 after_oct1 309 label_past 326 te_in_fit 0.096 band 0.129 sel_w 0.1 sel_c 0.01 {'0.01': (0.8812, 0.7325), '0.1': (0.8788, 0.7188), '1.0': (0.8761, 0.7066), '10.0': (0.8747, 0.6996), '0.001': (0.8805, 0.7252)}
+[   341s] r14_start0 A+S+T none rows 18765 traders 7467 valrows 5164 pos_w 729 rate 0.063 hist 0.10 after_oct1 215 label_past 231 te_in_fit 0.101 band 0.101 sel_w 1.0 sel_c 0.01 {'0.01': (0.8778, 0.6755), '0.1': (0.8687, 0.6496), '1.0': (0.864, 0.6424), '10.0': (0.8616, 0.6388), '0.001': (0.8801, 0.6946)}
+[   346s] r28_start14 A+S+T none rows 28860 traders 5563 valrows 7472 pos_w 1238 rate 0.105 hist 0.37 after_oct1 833 label_past 858 te_in_fit 0.187 band 0.168 sel_w 0.1 sel_c 0.1 {'0.01': (0.8861, 0.7318), '0.1': (0.8802, 0.7107), '1.0': (0.8784, 0.7074), '10.0': (0.878, 0.7083), '0.001': (0.8872, 0.7413)}
+[   350s] r28_start28 A+S+T none rows 26467 traders 4718 valrows 6874 pos_w 1063 rate 0.104 hist 0.44 after_oct1 1007 label_past 1058 te_in_fit 0.194 band 0.168 sel_w 0.1 sel_c 0.1 {'0.01': (0.8836, 0.7034), '0.1': (0.875, 0.6737), '1.0': (0.8723, 0.6723), '10.0': (0.8716, 0.6722), '0.001': (0.8872, 0.7334)}
+[   357s] r28_start42 A+S+T none rows 25125 traders 6010 valrows 6479 pos_w 742 rate 0.071 hist 0.39 after_oct1 951 label_past 1059 te_in_fit 0.184 band 0.164 sel_w 0.1 sel_c 0.01 {'0.01': (0.8788, 0.6761), '0.1': (0.8731, 0.664), '1.0': (0.8709, 0.6721), '10.0': (0.8706, 0.6761), '0.001': (0.883, 0.7073)}
+[   364s] r28_start50 A+S+T none rows 26648 traders 6238 valrows 6608 pos_w 782 rate 0.071 hist 0.39 after_oct1 2703 label_past 2921 te_in_fit 0.194 band 0.165 sel_w 0.1 sel_c 0.01 {'0.01': (0.8826, 0.7011), '0.1': (0.8782, 0.6823), '1.0': (0.8765, 0.684), '10.0': (0.8758, 0.6838), '0.001': (0.8845, 0.7256)}
+[   370s] r14_end0 A+S+T episode rows 4503 traders 1300 valrows 1560 pos_w 220 rate 0.097 hist 0.57 after_oct1 0 label_past 166 te_in_fit 0.103 band 0.150 sel_w 0.1 sel_c 0.01 {'0.01': (0.8817, 0.7211), '0.1': (0.8779, 0.7074), '1.0': (0.8712, 0.6939), '10.0': (0.8688, 0.7011), '0.001': (0.8833, 0.7294)}
+[   379s] r14_end14 A+S+T episode rows 11230 traders 4466 valrows 3094 pos_w 387 rate 0.063 hist 0.29 after_oct1 0 label_past 3 te_in_fit 0.122 band 0.168 sel_w 1.0 sel_c 0.01 {'0.01': (0.8843, 0.7103), '0.1': (0.8803, 0.6855), '1.0': (0.8755, 0.6707), '10.0': (0.8733, 0.6647), '0.001': (0.8809, 0.7045)}
+[   385s] r14_end28 A+S+T episode rows 9454 traders 1956 valrows 2500 pos_w 365 rate 0.101 hist 0.51 after_oct1 0 label_past 0 te_in_fit 0.123 band 0.165 sel_w 0.1 sel_c 0.01 {'0.01': (0.8821, 0.7158), '0.1': (0.8737, 0.6993), '1.0': (0.8663, 0.6929), '10.0': (0.8639, 0.6951), '0.001': (0.8847, 0.721)}
+[   388s] r14_end42 A+S+T episode rows 11018 traders 2827 valrows 3748 pos_w 319 rate 0.069 hist 0.40 after_oct1 0 label_past 0 te_in_fit 0.116 band 0.140 sel_w 0.1 sel_c 0.1 {'0.01': (0.8871, 0.7565), '0.1': (0.8858, 0.7449), '1.0': (0.8827, 0.7429), '10.0': (0.8816, 0.7405), '0.001': (0.8836, 0.7484)}
+[   392s] r14_end56 A+S+T episode rows 13322 traders 2439 valrows 3629 pos_w 826 rate 0.150 hist 0.44 after_oct1 0 label_past 0 te_in_fit 0.134 band 0.208 sel_w 0.1 sel_c 0.1 {'0.01': (0.8824, 0.7202), '0.1': (0.8677, 0.684), '1.0': (0.8605, 0.6727), '10.0': (0.8589, 0.6723), '0.001': (0.8866, 0.7403)}
+[   398s] r14_end70 A+S+T episode rows 12565 traders 3375 valrows 3124 pos_w 407 rate 0.068 hist 0.27 after_oct1 0 label_past 0 te_in_fit 0.094 band 0.128 sel_w 0.1 sel_c 0.01 {'0.01': (0.8805, 0.7312), '0.1': (0.878, 0.7172), '1.0': (0.8754, 0.7046), '10.0': (0.874, 0.6971), '0.001': (0.8798, 0.7216)}
+[   407s] r14_start0 A+S+T episode rows 18033 traders 7458 valrows 5021 pos_w 723 rate 0.063 hist 0.10 after_oct1 0 label_past 0 te_in_fit 0.100 band 0.101 sel_w 10.0 sel_c 0.01 {'0.01': (0.8772, 0.6727), '0.1': (0.8679, 0.6465), '1.0': (0.8632, 0.6384), '10.0': (0.8616, 0.6365), '0.001': (0.8795, 0.6909)}
+[   411s] r28_start14 A+S+T episode rows 26373 traders 5533 valrows 7089 pos_w 1227 rate 0.107 hist 0.37 after_oct1 0 label_past 0 te_in_fit 0.185 band 0.168 sel_w 0.1 sel_c 0.1 {'0.01': (0.8856, 0.7298), '0.1': (0.8795, 0.7081), '1.0': (0.8775, 0.7042), '10.0': (0.8769, 0.7039), '0.001': (0.8868, 0.7403)}
+[   415s] r28_start28 A+S+T episode rows 23568 traders 4668 valrows 6714 pos_w 1049 rate 0.107 hist 0.44 after_oct1 0 label_past 0 te_in_fit 0.191 band 0.169 sel_w 0.1 sel_c 0.1 {'0.01': (0.8833, 0.7078), '0.1': (0.8759, 0.6847), '1.0': (0.8736, 0.6823), '10.0': (0.8733, 0.6825), '0.001': (0.8862, 0.7309)}
+[   422s] r28_start42 A+S+T episode rows 21917 traders 5819 valrows 6171 pos_w 720 rate 0.074 hist 0.38 after_oct1 0 label_past 1 te_in_fit 0.174 band 0.167 sel_w 0.1 sel_c 0.01 {'0.01': (0.8814, 0.6964), '0.1': (0.8768, 0.6854), '1.0': (0.8746, 0.6901), '10.0': (0.8739, 0.692), '0.001': (0.8824, 0.7032)}
+[   429s] r28_start50 A+S+T episode rows 20684 traders 5944 valrows 5594 pos_w 752 rate 0.077 hist 0.38 after_oct1 0 label_past 3 te_in_fit 0.178 band 0.167 sel_w 0.1 sel_c 0.01 {'0.01': (0.8814, 0.6975), '0.1': (0.8774, 0.6838), '1.0': (0.875, 0.6814), '10.0': (0.8741, 0.681), '0.001': (0.8824, 0.7046)}
+window, lo_offset, emb, rows, C_sel, test_all(winval), test_band(winval), test_all(C0.1), test_band(C0.1)
+r14_end0 78 none 9438 0.01 0.8834 0.7261 0.8786 0.7112
+r14_end0 78 episode 4503 0.1 0.8779 0.7074 0.8779 0.7074
+r14_end14 64 none 16237 1.0 0.8791 0.6897 0.8828 0.7032
+r14_end14 64 episode 11230 1.0 0.8755 0.6707 0.8803 0.6855
+r14_end28 50 none 10411 0.1 0.8688 0.6766 0.8688 0.6766
+r14_end28 50 episode 9454 0.1 0.8737 0.6993 0.8737 0.6993
+r14_end42 36 none 12839 0.1 0.8855 0.7454 0.8855 0.7454
+r14_end42 36 episode 11018 0.1 0.8858 0.7449 0.8858 0.7449
+r14_end56 22 none 13849 0.1 0.8683 0.6837 0.8683 0.6837
+r14_end56 22 episode 13322 0.1 0.8677 0.684 0.8677 0.684
+r14_end70 8 none 13943 0.1 0.8788 0.7188 0.8788 0.7188
+r14_end70 8 episode 12565 0.1 0.878 0.7172 0.878 0.7172
+r14_start0 0 none 18765 1.0 0.864 0.6424 0.8687 0.6496
+r14_start0 0 episode 18033 10.0 0.8616 0.6365 0.8679 0.6465
+r28_start14 14 none 28860 0.1 0.8802 0.7107 0.8802 0.7107
+r28_start14 14 episode 26373 0.1 0.8795 0.7081 0.8795 0.7081
+r28_start28 28 none 26467 0.1 0.875 0.6737 0.875 0.6737
+r28_start28 28 episode 23568 0.1 0.8759 0.6847 0.8759 0.6847
+r28_start42 42 none 25125 0.1 0.8731 0.664 0.8731 0.664
+r28_start42 42 episode 21917 0.1 0.8768 0.6854 0.8768 0.6854
+r28_start50 50 none 26648 0.1 0.8782 0.6823 0.8782 0.6823
+r28_start50 50 episode 20684 0.1 0.8774 0.6838 0.8774 0.6838
+last14 78 none 9438 0.01 0.8834 0.7261 0.8786 0.7112
+last14 78 episode 4503 0.1 0.8779 0.7074 0.8779 0.7074
+first28 0 none 31976 1.0 0.8776 0.6875 0.8798 0.6898
+first28 0 episode 30442 10.0 0.8769 0.6846 0.8795 0.6883
+last28 64 none 25675 0.1 0.8834 0.7177 0.8834 0.7177
+last28 64 episode 15733 0.1 0.8825 0.7077 0.8825 0.7077
+14-day windows oldest to newest at C=0.1 none [0.8687 0.8788 0.8683 0.8855 0.8688 0.8828 0.8786] spread sd 0.0072
+  newest14 - r14_start0 emb=none: +0.0099 trader [+0.0062,+0.0143] P>0 1.00 | day [-0.0037,+0.0206] P>0 0.94
+  newest14 - r14_end70 emb=none: -0.0002 trader [-0.0026,+0.0023] P>0 0.45 | day [-0.0036,+0.0034] P>0 0.46
+  newest14 - r14_end56 emb=none: +0.0103 trader [+0.0076,+0.0134] P>0 1.00 | day [+0.0008,+0.0187] P>0 0.97
+  newest14 - r14_end42 emb=none: -0.0068 trader [-0.0085,-0.0050] P>0 0.00 | day [-0.0113,-0.0033] P>0 0.00
+  newest14 - r14_end28 emb=none: +0.0098 trader [+0.0069,+0.0131] P>0 1.00 | day [+0.0047,+0.0153] P>0 1.00
+  newest14 - r14_end14 emb=none: -0.0042 trader [-0.0060,-0.0017] P>0 0.00 | day [-0.0082,-0.0004] P>0 0.01
+14-day windows oldest to newest at C=0.1 episode [0.8679 0.878  0.8677 0.8858 0.8737 0.8803 0.8779] spread sd 0.0066
+  newest14 - r14_start0 emb=episode: +0.0101 trader [+0.0062,+0.0143] P>0 1.00 | day [-0.0019,+0.0194] P>0 0.95
+  newest14 - r14_end70 emb=episode: -0.0001 trader [-0.0027,+0.0024] P>0 0.49 | day [-0.0036,+0.0036] P>0 0.43
+  newest14 - r14_end56 emb=episode: +0.0102 trader [+0.0073,+0.0135] P>0 1.00 | day [+0.0029,+0.0173] P>0 0.99
+  newest14 - r14_end42 emb=episode: -0.0078 trader [-0.0100,-0.0059] P>0 0.00 | day [-0.0114,-0.0047] P>0 0.00
+  newest14 - r14_end28 emb=episode: +0.0042 trader [+0.0018,+0.0071] P>0 1.00 | day [+0.0012,+0.0079] P>0 0.99
+  newest14 - r14_end14 emb=episode: -0.0023 trader [-0.0047,+0.0004] P>0 0.05 | day [-0.0067,+0.0017] P>0 0.17
+[   429s] === first 28 days cut to the row count of last 14, whole traders, five draws
+first28 cut draw 0: rows 9438 traders 3056 C 0.1 test 0.8725 band 0.6583
+first28 cut draw 1: rows 9444 traders 2811 C 0.1 test 0.8719 band 0.6647
+first28 cut draw 2: rows 9494 traders 2553 C 0.1 test 0.8762 band 0.6769
+first28 cut draw 3: rows 9482 traders 2944 C 0.1 test 0.8776 band 0.6787
+first28 cut draw 4: rows 9995 traders 2977 C 0.1 test 0.8809 band 0.7083
+last14 minus first28 cut to equal rows (mean of draws): +0.0075 trader [+0.0048,+0.0103] P>0 1.00 | day [+0.0006,+0.0142] P>0 0.98 perm sd 0.0037
+[   434s] === placebo inside July-August, scored on September: is a short late window as good as all, and better than the first 28 days?
+placebo p_last14 emb=none: rows 10072 traders 1868 pos 1201 C 0.1 sept all 0.9196 band 0.7712 | C0.1 all 0.9196 band 0.7712
+placebo p_last28 emb=none: rows 25851 traders 4609 pos 2884 C 0.01 sept all 0.9268 band 0.7673 | C0.1 all 0.9232 band 0.7469
+placebo p_all emb=none: rows 62877 traders 13728 pos 7193 C 0.1 sept all 0.9238 band 0.7301 | C0.1 all 0.9238 band 0.7301
+placebo p_first28 emb=none: rows 31976 traders 9615 pos 3422 C 1.0 sept all 0.9210 band 0.7170 | C0.1 all 0.9223 band 0.7204
+placebo p_first14 emb=none: rows 18765 traders 7467 pos 1821 C 1.0 sept all 0.9145 band 0.6874 | C0.1 all 0.9171 band 0.6931
+placebo p_mid14 emb=none: rows 15649 traders 3426 pos 2118 C 0.1 sept all 0.9141 band 0.6867 | C0.1 all 0.9141 band 0.6867
+  placebo p_last14-p_first28 emb=none all: -0.0014 trader [-0.0052,+0.0024] P>0 0.23 | day [-0.0059,+0.0026] P>0 0.25
+  placebo p_last14-p_first28 emb=none band: +0.0541 trader [+0.0121,+0.1058] P>0 0.99 | day [+0.0015,+0.0836] P>0 0.98
+  placebo p_last14-p_all emb=none all: -0.0042 trader [-0.0077,-0.0011] P>0 0.01 | day [-0.0096,+0.0014] P>0 0.06
+  placebo p_last14-p_all emb=none band: +0.0411 trader [+0.0050,+0.0798] P>0 0.98 | day [-0.0209,+0.0874] P>0 0.93
+  placebo p_last28-p_first28 emb=none all: +0.0058 trader [+0.0029,+0.0094] P>0 1.00 | day [+0.0019,+0.0089] P>0 0.99
+  placebo p_last28-p_first28 emb=none band: +0.0502 trader [+0.0039,+0.0928] P>0 0.98 | day [-0.0183,+0.0948] P>0 0.94
+  placebo p_first28-p_all emb=none all: -0.0028 trader [-0.0049,-0.0010] P>0 0.00 | day [-0.0054,+0.0002] P>0 0.04
+  placebo p_first28-p_all emb=none band: -0.0130 trader [-0.0365,+0.0133] P>0 0.17 | day [-0.0475,+0.0315] P>0 0.29
+placebo p_last14 emb=episode: rows 5195 traders 1529 pos 652 C 0.1 sept all 0.9119 band 0.7590 | C0.1 all 0.9119 band 0.7590
+placebo p_last28 emb=episode: rows 16740 traders 4133 pos 2041 C 0.01 sept all 0.9238 band 0.7475 | C0.1 all 0.9193 band 0.7285
+placebo p_all emb=episode: rows 50732 traders 13276 pos 5922 C 10.0 sept all 0.9222 band 0.7226 | C0.1 all 0.9227 band 0.7188
+placebo p_first28 emb=episode: rows 29412 traders 9547 pos 3063 C 0.1 sept all 0.9220 band 0.7158 | C0.1 all 0.9220 band 0.7158
+placebo p_first14 emb=episode: rows 17852 traders 7433 pos 1598 C 10.0 sept all 0.9130 band 0.6746 | C0.1 all 0.9162 band 0.6881
+placebo p_mid14 emb=episode: rows 12764 traders 3193 pos 1876 C 0.1 sept all 0.9123 band 0.6784 | C0.1 all 0.9123 band 0.6784
+  placebo p_last14-p_first28 emb=episode all: -0.0100 trader [-0.0146,-0.0057] P>0 0.00 | day [-0.0154,-0.0051] P>0 0.00
+  placebo p_last14-p_first28 emb=episode band: +0.0433 trader [+0.0018,+0.0878] P>0 0.98 | day [-0.0203,+0.0805] P>0 0.92
+  placebo p_last14-p_all emb=episode all: -0.0103 trader [-0.0146,-0.0065] P>0 0.00 | day [-0.0164,-0.0033] P>0 0.00
+  placebo p_last14-p_all emb=episode band: +0.0365 trader [-0.0036,+0.0835] P>0 0.96 | day [-0.0294,+0.0959] P>0 0.83
+  placebo p_last28-p_first28 emb=episode all: +0.0018 trader [-0.0009,+0.0052] P>0 0.93 | day [-0.0022,+0.0049] P>0 0.82
+  placebo p_last28-p_first28 emb=episode band: +0.0317 trader [-0.0147,+0.0705] P>0 0.94 | day [-0.0414,+0.0739] P>0 0.84
+  placebo p_first28-p_all emb=episode all: -0.0003 trader [-0.0021,+0.0012] P>0 0.40 | day [-0.0029,+0.0026] P>0 0.36
+  placebo p_first28-p_all emb=episode band: -0.0068 trader [-0.0261,+0.0230] P>0 0.28 | day [-0.0402,+0.0303] P>0 0.36
+[   461s] done

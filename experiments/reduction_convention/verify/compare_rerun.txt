@@ -1,0 +1,22 @@
+rows a 1933236 rows b 1933236 merged 1933236
+capital          n_diff=      0 max_abs=0 max_rel=0
+partial_decreases n_diff=      0 max_abs=0 max_rel=0
+copied           n_diff=      0
+reached          n_diff=      0
+max_drawdown     n_diff=      0 max_abs=0 max_rel=0
+final_equity     n_diff=      0 max_abs=0 max_rel=0
+ret              n_diff=      0 max_abs=0 max_rel=0
+loss_usd         n_diff=      0 max_abs=0 max_rel=0
+exposure         n_diff=      0 max_abs=0 max_rel=0
+increases        n_diff=      0 max_abs=0 max_rel=0
+cut_orders       n_diff=      0 max_abs=0 max_rel=0
+cut_notional     n_diff=      0 max_abs=0 max_rel=0
+monitor_cut      n_diff=      0 max_abs=0 max_rel=0
+stopped          n_diff=      0
+forced           n_diff=      0
+liquidations     n_diff=      0 max_abs=0 max_rel=0
+rejections       n_diff=      0 max_abs=0 max_rel=0
+partial_hits     n_diff=      0 max_abs=0 max_rel=0
+capped           n_diff=      0 max_abs=0 max_rel=0
+gap_usd          n_diff=      0 max_abs=0 max_rel=0
+leg_vs_record    n_diff=      0 max_abs=0 max_rel=0

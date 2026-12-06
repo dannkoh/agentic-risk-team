@@ -1,0 +1,277 @@
+% ===== Pre-condense version (23 Oct 2026), commented out =====
+% \section{Proposed Method}
+% \label{sec:method}
+% 
+% \subsection{The risk team}
+% \label{sec:team}
+% 
+% % \subsection{Numerical pre-trade assessment}
+% % \label{sec:gate}
+% %
+% % The first implementation uses a small multilayer perceptron written by the team in PyTorch. Its inputs are the features in Section~\ref{sec:features} and the proposal direction. Training minimises binary cross-entropy against $y_i^{\mathrm{ref}}$. Depth, width and regularisation are selected from a small registered search on chronological validation data. The same model family can be fitted to the prefix task in Equation~\eqref{eq:continuation}, with sampled prefixes weighted so that long episodes do not dominate merely by producing more rows.
+% The method is the risk team as a whole: one policy, with a rule layer and a learned layer, applied to every account. The rule layer is enforced by the surrounding software. It has two parts, each a fixed threshold on one input of the first-passage probability of Section~\ref{sec:pf_task}:
+% \begin{enumerate}
+%  \item \emph{Size at entry.} An order is clipped so that the position's size stays within $N$ times the collateral posted on it, $S_\ell\leq N\,C_\ell$. A leverage cap is the standard control that venues and regulators apply to retail leverage, so its level is a choice, and the experiments sweep it. On GMX itself $N$ is 100. Section~\ref{sec:experiments} replays $N\in\{5,10,20,50\}$.
+%  \item \emph{Exit before the venue.} A position is closed at the first bar at which its remaining share of collateral $R_{\ell,t}/C_\ell$ falls to the exit floor $f$. A floor above the venue's liquidation point lets the trader keep a share $f$ of the posted collateral instead of losing it. At scheduled reviews a position is also trimmed so that its distance to liquidation $d_{\ell,t}$ stays above a floor.
+% \end{enumerate}
+% % The learned layer is the estimated liquidation probability $\hat p_H$. At a decision, the gate admits the largest fraction of the order, in tenths, whose liquidation probability is at most $\gamma$ (Equation~\eqref{eq:gate}). At a review, the monitor applies the same rule to a held position (Section~\ref{sec:monitor}). The rules bound what the learned layer may do: it can never admit a position above the cap, and it cannot reopen exposure. Its contribution is the allocation of the intervention cost. Two positions at the same leverage can have different liquidation probabilities: the market's volatility may differ, one instrument or side may be at greater risk at that hour, or one trader's record may show repeated liquidations where the other's does not. A rule treats the two alike. The learned model gives more room to the position with the lower liquidation probability and less to the other, at equal total intervention cost. We report $\gamma\in\{1\%,2\%,5\%,10\%,20\%\}$ rather than fixing one value.
+% The learned layer is the estimated liquidation probability $\hat p_H$. At a decision, the gate admits the largest fraction of the order, in tenths, whose liquidation probability is at most $\gamma$ (Equation~\eqref{eq:gate}). At a review, the monitor applies the same rule to a held position (Section~\ref{sec:monitor}). The rules bound what the learned layer may do: it can never admit a position above the cap, and it cannot reopen exposure. Its contribution is the allocation of the intervention cost. Two positions at the same leverage can have different liquidation probabilities: the market's volatility may differ, one instrument or side may be at greater risk at that hour, or one trader's record may show repeated liquidations where the other's does not. A rule treats the two alike. The learned model gives more room to the position with the lower liquidation probability and less to the other, at equal total intervention cost. Rather than fixing one value of $\gamma$, we report eight, each set from the training decisions so that it would cut a given share of them, from 3\% to 60\%, and compare policies at equal intervention cost.
+% 
+% % Before estimating risk, the implementation checks proposal validity, data freshness and the configured notional constraint. A valid proposal is admitted when its probability estimate, using the selected calibration procedure, is below the decision threshold $\gamma$,
+% % \begin{equation}
+% %  a_i^{\mathrm{entry}}=
+% %  \begin{cases}
+% %  \mathrm{approve}, & \hat p_i<\gamma\ \text{and all mandatory checks pass},\\
+% %  \mathrm{reject}, & \text{otherwise}.
+% %  \end{cases}
+% %  \label{eq:gate}
+% % \end{equation}
+% % The probability threshold $\gamma$ and adverse-movement boundary $\delta$ play different roles. The first controls how readily proposals are admitted; the second defines the event being predicted. Figure~\ref{fig:pre-trade} summarises the pre-trade screening workflow.
+% Before estimating the liquidation probability, the implementation checks proposal validity, data freshness and the cap. Figure~\ref{fig:pre-trade} summarises the pre-trade workflow.
+% 
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\linewidth]{images/pre_trade.png}
+%     % \caption{Pre-trade screening workflow. The numerical model estimates entry risk and the runtime applies mandatory validity and notional checks before approving or rejecting a proposal.}
+%     \caption{Pre-trade workflow. The runtime applies the mandatory checks, now the size cap, before the liquidation probability is estimated. The drawing shows the earlier design's approve-or-reject decision at the threshold $\gamma$. The gate of Equation~\eqref{eq:gate} instead admits the largest size whose liquidation probability is within $\gamma$, of which approve and reject are the two ends.}
+%     \label{fig:pre-trade}
+% \end{figure}
+% 
+% \subsection{The liquidation-probability model and its baselines}
+% \label{sec:gate}
+% 
+% % \textcolor{red}{A chronological calibration block is reserved within model development. Temperature scaling is one candidate for the neural predictors, following \citet{guo2017}. We also report uncalibrated scores. Class weighting, if tested, is treated as a separate training choice and evaluated against the natural class prevalence; a weighted classifier's raw output is not automatically interpreted as a calibrated event probability. The model used by an active episode remains fixed until that episode ends.}
+% % The liquidation-probability model is a gradient-boosted tree ensemble. Gradient-boosted trees are used because the tabular benchmark of \citet{grinsztajn2022} gives no reason to presume a neural model would do better on data of this kind. XGBoost \citep{chen2016} is the implementation; it was also the strongest of the three estimators in the diagnosis of Section~\ref{sec:diagnosis}. Its inputs fall into the three groups of Section~\ref{sec:pf_task}, and the model is fitted on nested input sets so that each group's contribution can be measured. The first group is the position features: size, posted collateral, leverage, remaining share of collateral, distance in price and in volatility units, and the fee and holding-cost rates. The second is the state: the market state $m_t$ of Appendix~\ref{app:features}, the instrument, side, order type, collateral token, hour and weekday, the number of open positions and the committed collateral of the account, and the unrealised return of the position and the adds already made to it. The third is the trader's record $z_i$: the number of earlier episodes, the share of them with a liquidation, the share that lost at least half of their posted collateral, median leverage, median posted collateral, and the share of adds made into losing positions. A logistic regression on the same inputs is fitted alongside the ensemble. Calibration is checked on the held-out traders of Section~\ref{sec:protocol}, with temperature scaling or isotonic correction where the learner is not calibrated by construction \citep{guo2017}. The model is fitted once and stays fixed throughout the replay.
+% The liquidation-probability model is a gradient-boosted tree ensemble. Gradient-boosted trees are used because the tabular benchmark of \citet{grinsztajn2022} gives no reason to presume a neural model would do better on data of this kind. The implementation is the histogram-based gradient boosting of scikit-learn \citep{pedregosa2011}, with the number of iterations chosen on held-out training traders. A logistic regression with an $L_2$ penalty is fitted on the same inputs, so that the gain from the trees can be told apart from the gain from the inputs. The inputs fall into the groups of Section~\ref{sec:pf_task}, and the model is fitted on nested input sets so that each group's contribution can be measured. The 14 position features are the posted collateral, size and leverage, the remaining share of collateral and the remaining collateral per unit of size, the distance to the liquidation price as a price move and in units of the 60-minute volatility, the first-passage probability itself, the volatility, the fee and holding-cost rates, and the order's size absolute and relative to the position. The 16 state inputs are the instrument, side, protocol, order type and collateral token, the hour and weekday, the number of open positions and the committed collateral of the account and this position's share of it, whether the order adds to an open position, the position's unrealised return, the adds already made to it, the hours since the episode began and since the position opened, and the number of positions the decision touches. In this report the market state enters only through the volatility; the market features of Appendix~\ref{app:features} are added in the final report. The 9 inputs of the trader's record $z_i$ are the number of earlier episodes, the share of them with a liquidation, the share that lost at least half of their posted collateral, median leverage, median posted collateral, the share of adds made into losing positions, adds per episode, episodes per week and the hours since the previous episode. A fourth group, the trader's orders, was added after the first results and is reported separately. Six of its 9 inputs describe the orders resting on the position at the decision, read from the chain: whether a stop-loss order is live, the distance of its trigger from the price and that distance relative to the distance to liquidation, whether the trigger lies before the liquidation price, whether a take-profit order is live, and the number of live closing orders. The other three describe the trader's earlier positions: the shares that carried a stop-loss and that received a collateral top-up, and the number of such top-ups. Calibration is reported on the test decisions. The comparisons that decide the method are made at equal intervention cost, where only the ranking matters, and any threshold used in deployment is set after recalibration on recent data \citep{guo2017}. The model is fitted once and stays fixed throughout the replay.
+% 
+% The learned model is compared with three baselines and bounded by an oracle, each fitted or set on the same decisions. The \emph{first-passage probability} is the reference forecast of Section~\ref{sec:pf_task}, the chance that a Gaussian random walk crosses the position's distance within the horizon, in the spirit of the drawdown analysis of \citet{magdon2004}. It uses no learned model and is the reference for Brier skill. The \emph{rule gates} are the cap and the exit floor of Section~\ref{sec:team}, each at every setting of its parameter. The \emph{chance gate} cuts orders at random, at the learned gate's rate and to its sizes. The \emph{oracle} cuts only the orders whose position is liquidated as traded within the horizon, at the learned gate's rate. It is the most any estimate could achieve.
+% 
+% \subsection{Risk monitoring and mandatory constraints}
+% \label{sec:monitor}
+% 
+% % At each completed observation bar, numerical code updates the position's loss account and the continuation estimate. The monitoring agent receives this state through a read-only interface, together with the original risk configuration and any matured memories admitted by Section~\ref{sec:feedback}. The language model chooses a risk action and cites the supplied observations supporting it, while the numerical code retains responsibility for labels and account balances. The initial action space is
+% The monitor reviews each held position at a fixed interval of 120 minutes, or 15 minutes in a variant. At each review, numerical code updates the position's remaining collateral, remaining share of collateral and distance, and estimates the liquidation probability of the position as held, with no new order. The deterministic monitor applies the gate's rule to that probability and keeps the largest fraction $\kappa$ of the position, in tenths, whose liquidation probability is at most $\gamma$ (Section~\ref{sec:pf_decisions}). The monitoring agent receives the same state through a read-only interface, together with the original risk configuration and any matured records admitted by Section~\ref{sec:feedback}. The language model chooses a risk action and cites the supplied observations that support it. The numerical code retains responsibility for labels and balances. The action space is
+% 
+% % \begin{equation}
+% %  \mathcal A=\{\mathrm{continue},\mathrm{reduce\ to\ half}(\textcolor{red}{why-half}),\mathrm{close}\}.
+% %  \label{eq:actions}
+% % \end{equation}
+% \begin{equation}
+%  \mathcal A=\{\mathrm{continue},\ \mathrm{reduce\ to\ the\ admissible\ size},\ \mathrm{close}\}.
+%  \label{eq:actions}
+% \end{equation}
+% % Quantity can only decrease. The reduction action changes a full position to half of its initial quantity and can be applied once. A closed position cannot be reopened. Profit taking and the generation of further trades remain outside the agent's remit. Figure~\ref{fig:monitoring-workflow} illustrates the monitoring loop and the constrained intervention options.
+% A position's size can only decrease. The reduction is to the size the gate would admit for the position, so gate and monitor apply one rule. The monitor cannot reopen exposure. The trader's later orders return to the gate as new proposals. Profit taking and the generation of further orders remain outside the agent's remit. The deterministic monitor is the baseline for the language-model monitor, which chooses among the same actions with the same information and is evaluated in the final report. Figure~\ref{fig:monitoring-workflow} illustrates the monitoring loop and the constrained intervention options.
+% 
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\linewidth]{images/monitoring.png}
+%     \caption{Monitoring loop for a held position. At each review, numerical code updates the position's state and checks the mandatory constraints, and the monitor selects one of the allowed actions: continue, reduce or close. The drawing is of the earlier design. Its five-minute bar, reduction to half and loss-budget close are now the review interval of Section~\ref{sec:monitor}, the reduction of Equation~\eqref{eq:actions} and the exit floor $f$.}
+%     \label{fig:monitoring-workflow}
+% \end{figure}
+% 
+% Actions are returned in a fixed schema containing the episode identifier, the action, a reason category and the identifiers of the observations used. The runtime rejects invalid actions and references to unavailable evidence. This validation checks consistency with the record. It does not prove that an explanation faithfully describes the language model's internal reasoning. Tool-mediated interaction is motivated by ReAct \citep{yao2023react}, although the admissible tools and actions here are specific to the risk task.
+% 
+% % Mandatory constraints are enforced before the agent's preference. An observed loss-budget violation, including a violation revealed by a completed bar's adverse extreme, forces a close request at the earliest execution time allowed by the simulator. An unavailable or malformed agent response invokes the deterministic monitoring policy used as a baseline in Section~\ref{sec:baselines}. Request budgets, response deadlines and the policy used for stale observations are fixed before evaluation and included in the run log. The agent cannot relax a risk limit.
+% Mandatory constraints are enforced before the agent's preference. A position whose remaining share of collateral reaches the exit floor $f$ at a bar's adverse extreme is closed at the next execution time the replay allows. An unavailable or malformed agent response invokes the deterministic monitor. Request budgets, response deadlines and the policy for stale observations are fixed before evaluation and included in the run log. The agent cannot relax the cap or the exit floor.
+% 
+% % Five-minute observations cannot guarantee that loss stays below a boundary between observations or during execution. We measure the size and timing of overshoots under the replay model. A compulsory close instruction is therefore an enforceable action rule, not a guarantee about the market price at which the position will close. The experiment evaluates sequential monitoring on recorded bars; it makes no high-frequency trading latency claim.
+% Minute observations cannot guarantee that a position stays above a floor between observations or during execution. The venue also liquidates on its oracle price rather than on Binance's. We measure the size and timing of overshoots under the replay model. A compulsory close instruction is therefore an enforceable action rule, not a guarantee about the price at which the position will close. The experiment evaluates sequential monitoring on recorded bars and makes no claim about high-frequency trading latency.
+% 
+% \subsection{Post-trade reflection: the trader's record}
+% \label{sec:reflection}
+% 
+% % Reflection starts when the evidence required for an episode has matured. The record includes the entry score, observations received by the monitor, executed actions and the realised loss account. Once the reference horizon ends it also includes the reference label, gross adverse excursion and the result of replaying the comparison policies. Rejected proposals can supply matured reference labels for later training even though no controlled position was opened.
+% % Reflection starts when an episode's evidence has matured: its decisions and their estimated liquidation probabilities, the observations the monitor received, the actions taken, and the collateral posted, returned and destroyed. Its first product is numerical: the trader's record $z_i$, the running rates listed in Section~\ref{sec:gate}, updated after every episode and read by the learned model at the trader's next decision. On the development data these rates carry most of what a trader's history says about the next liquidation (Section~\ref{sec:results}). A learned embedding of the sequence of episodes is therefore a comparison, not a requirement.
+% Reflection starts when an episode's evidence has matured: its decisions and their estimated liquidation probabilities, the observations the monitor received, the actions taken, and the collateral posted, returned and destroyed. Its first product is numerical: the trader's record $z_i$, the running rates listed in Section~\ref{sec:gate}, updated after every episode and read by the learned model at the trader's next decision. On the development data the trader's own liquidation record carries most of the record's contribution, which is real but second-order next to the position's own arithmetic (Section~\ref{sec:results}). A learned embedding of the sequence of episodes is therefore a comparison, not a requirement.
+% 
+% % Numerical diagnostics are computed first. These include whether a reference boundary was crossed, how much warning preceded an intervention and how the controlled outcome differs from the unchanged reference. A positive risk event after a small predicted probability is an observed error case; a single such case does not establish miscalibration. Similarly, an intervention on a path that later remains within bounds is a hindsight indicator of conservatism, not proof that the decision was unreasonable with the evidence available.
+% Numerical diagnostics are computed next: whether a position was liquidated, how much warning preceded an intervention, and how the controlled outcome differs from the unchanged reference. A liquidation after a small estimated liquidation probability is an observed error case, but a single such case does not establish miscalibration. An intervention on a position that later stays clear is a hindsight indicator of conservatism, not proof that the decision was unreasonable on the evidence available.
+% 
+% % The reflection agent organises these diagnostics into a structured record. It can identify recurring conditions, retrieve similar matured episodes and propose a tentative failure category, with links to the observations supporting its account. The record separates computed facts from the agent's explanation. An explanation cannot change a numerical target or supply a missing price. This use of episodic feedback is informed by Reflexion \citep{shinn2023reflexion}; its benefit for the present risk task will be measured against storing the same evidence without an agent-generated account.
+% The reflection agent organises these diagnostics into a structured written summary. It can identify recurring conditions, retrieve similar matured episodes and propose a tentative category for the trader's behaviour, with links to the observations that support it. The summary separates computed facts from the agent's explanation. An explanation cannot change a numerical target or supply a missing price. This use of episodic feedback is informed by Reflexion \citep{shinn2023reflexion}. Its benefit to the learned model is measured by one test: whether the agent's summary, stacked as an input on the numerical record, improves the model's held-out score on traders with little history. Its benefit to the monitoring agent is measured by the memory comparison of Section~\ref{sec:feedback}. If neither test is passed, the summary serves only as an explanation for the trader and enters no decision.
+% 
+% \subsection{Learning from the completed record}
+% \label{sec:feedback}
+% 
+% The experience store is the memory from which the monitoring agent retrieves matured records. Every field in it has an availability time, and a later decision may retrieve only records whose required outcomes were known at that time. The initial reflection mechanism is bounded retrieval: the monitoring agent receives a fixed number of relevant matured records, selected by a declared similarity rule over numerical risk states. For the controlled memory comparison, a raw and a reflected version of the memory are prepared from the same matured episodes, collected under a fixed reference policy. The two versions retain the same computed fields and differ only in the agent's written summary of the diagnostics. Memory capacity and retrieval budgets are matched. A separate closed-loop run may then allow each monitor's own completed records to enter its memory. Those histories can diverge as the monitor's actions change, and the run is reported as part of the system-level comparison.
+% 
+% In the reflection experiments, the numerical predictors are updated at scheduled boundaries and using only mature labels. Ordinary retraining on more completed episodes occurs in a no-reflection baseline as well, so an improvement from that additional training data is not attributed to the reflection agent. Calibration and thresholds are updated on past-only validation blocks, and the resulting model version is assigned to new episodes. Active positions retain their assigned version.
+% 
+% % A further, optional experiment will test whether reflection helps prioritise training examples. The agent may nominate underperforming groups from a fixed set of numerical state categories, such as volatility bins and remaining horizon bins. It can request only bounded changes to example weights from a predefined menu. Every proposal is checked against the recorded evidence and selected or rejected on past validation data. The comparisons include uniform rolling retraining and weighting based directly on numerical errors, with equal search budgets. This provides a concrete route by which reflection might improve the risk model without treating free-form text as a new ground-truth label. It is an extension after the monitoring-memory experiment, not a requirement for the first working system.
+% A further, optional experiment tests whether the agent can propose behavioural signatures from the structured summaries of matured episodes, such as a ladder of adds at fixed spacing or re-entry within an hour of a liquidation. A proposed signature is coded as a feature of the trader's record and must earn validation gain against an automated feature search with the same budget. This is a concrete route by which reflection might improve the learned model without treating free-form text as a new ground-truth label. It is an extension after the monitoring-memory experiment, not a requirement for the first working system.
+% ===== Condensed version (23 Oct 2026) =====
+% ===== v2 text (23 Oct 2026), commented out =====
+% 
+% \section{Proposed Method}
+% \label{sec:method}
+% 
+% \subsection{The risk team}
+% \label{sec:team}
+% 
+% The method is a single policy applied to every account, made of a rule layer that the surrounding software enforces and a learned layer that works inside it. The rule layer clips an order at entry so that the position stays within $N$ times its posted collateral, $S_\ell\leq N\,C_\ell$, and since venues and regulators already limit retail leverage in this way \citep{heimer2019leverage} and GMX itself allows $N=100$, we sweep $N$ as a parameter. While a position is held, the rule layer closes it at the exit floor $f$ and, at reviews every 15 or 120 minutes, trims it with its collateral left in place until its remaining collateral is at least 5\% of its size, a distance to liquidation of about 4.5\%. The learned layer can tighten either decision and never loosen it, so it cannot admit a position above the cap or reopen exposure that a rule has removed, and its contribution is the allocation of the intervention cost. Two positions at the same leverage can differ in the volatility they face, in the hour and side at which they are opened or in the record of the trader behind them, and a rule treats the two alike. We set eight thresholds $\gamma$ in Equation~\eqref{eq:gate}, each chosen on the training decisions to cut a given share of them between 3\% and 60\%, so that every policy can be compared at equal cost.
+% 
+% \subsection{The liquidation-probability model and its baselines}
+% \label{sec:gate}
+% 
+% The model is a histogram-based gradient-boosted tree ensemble \citep{pedregosa2011}, a strong default for tabular data of this kind \citep{grinsztajn2022}, with the number of iterations chosen on held-out training traders. An $L_2$-penalised logistic regression on the same inputs separates the gain of the trees from the gain of the inputs, and both are fitted on nested input groups so that each group's contribution can be measured. The 14 position features include the collateral, size and leverage, the remaining share of collateral, the first-passage probability itself and the distance to liquidation both as a price move and in units of 60-minute volatility. The 16 state inputs describe the account and the order, and the 9 inputs of the trader's record are running rates over the trader's completed episodes, such as the shares that ended in a liquidation or lost half of their collateral. A fourth group of 9 inputs, added after the first results and reported separately, describes the stop-loss and take-profit orders resting on the position and the trader's earlier use of stop-loss orders and collateral top-ups (Appendix~\ref{app:inputs} lists every input). Market prices enter this report only through the volatility, while the state inputs also carry the hour, the weekday and the instrument, and the candle features of Appendix~\ref{app:features} are left for the final report.
+% 
+% Of the baselines, all set on the same decisions, the first-passage probability ranks decisions with no fitted parameter, and its one-input logistic recalibration is the reference for Brier skill. The rule gates are the cap and the exit floor at every setting of their parameter. Random cuts remove orders at the learned gate's rate and to its sizes, while perfect foresight cuts only the orders whose position the as-traded run liquidates within the horizon, which bounds what any pre-trade gate cutting as many orders could achieve.
+% 
+% \subsection{Monitoring and reflection}
+% \label{sec:monitor}
+% \label{sec:reflection}
+% \label{sec:feedback}
+% 
+% The deterministic monitor reviews each held position every 120 minutes, or every 15 in a variant. In its full form it recomputes the position's liquidation probability as held and keeps the largest fraction of the position, in tenths, whose probability stays within $\gamma$, but on the liquidation objective it has so far been replayed only in its rule form, the trim of Section~\ref{sec:team}. The language-model monitor will receive the same state through a read-only interface and choose among
+% \begin{equation}
+%  \mathcal A=\{\mathrm{continue},\ \mathrm{reduce\ to\ the\ admissible\ size},\ \mathrm{close}\},
+%  \label{eq:actions}
+% \end{equation}
+% citing the observations that support its choice. Sizes can only fall and an invalid or missing answer hands the decision to the deterministic monitor, while the runtime enforces the cap and the exit floor ahead of any agent's preference (Appendix~\ref{app:agents}). The language-model monitor is therefore useful only if it gives the same protection at a lower intervention cost or more protection at the same cost.
+% 
+% Reflection begins once an episode's outcome is known, and its numerical product is the trader's record, which the model already reads at the trader's next decision. Its written product will be a summary in the spirit of Reflexion \citep{shinn2023reflexion} that keeps the computed facts apart from the agent's explanation of them. The summary has to pass one of two tests, either as a stacked input that improves the model's held-out score on traders with little history or as retrieved memory that improves the monitor against a memory of the same matured episodes without the summary, with retrieval budgets matched. Neither agent has yet been run on the liquidation objective, and both belong to the work after the midpoint (Section~\ref{sec:feasibility}).
+
+% ===== v3 text (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026), commented out =====
+% 
+% \section{Policies and models}
+% \label{sec:method}
+% \label{sec:team}
+% \suppressfloats[t] % keep this section's figure and table below its heading
+% 
+% The risk team acts at three moments, before an increase order is admitted, while a position is held and after an episode ends (Figure~\ref{fig:risk-team-overview}). Every action it takes can only reduce the exposure the trader asked for, and Table~\ref{tab:status} gives the status of each component at the mid-point.
+% 
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=0.85\linewidth]{images/proposed_team.png}
+%     \caption{Stage 1 is the gate, Stage 2 the monitor of held positions and Stage 3 the reflection agent, whose memory the monitor retrieves. The language-model monitor and the reflection agent are planned for the final report.}
+%     \label{fig:risk-team-overview}
+% \end{figure}
+% 
+% \begin{table}[t]
+%  \caption{Components of the risk team by the moment at which they act. Replayed means run in the simulator on the development half-year, built means computed as a model input and specified means designed but not yet run.}
+%  \label{tab:status}
+%  \centering\small
+%  \begin{tabularx}{\linewidth}{@{}llXl@{}}
+%  \toprule
+%  Moment & Component & What it does & Status \\
+%  \midrule
+%  Before an order & Leverage cap & Clips an increase order, in tenths, to the largest part that keeps the position within $N$ times its posted collateral & Replayed \\
+%  Before an order & Gates & Admit the largest fraction of an order, in tenths, whose resulting position scores within a threshold $\gamma$ & Replayed \\
+%  While held & Exit threshold & Closes a position once only a share $f$ of its posted collateral is left & Replayed \\
+%  While held & Trim & Every 15 or 120 minutes, closes a position in tenths until its remaining collateral is at least 5\% of its size, as the deterministic monitor's rule form & Replayed \\
+%  While held & Account stop & Closes every position and locks the episode once it has lost a quarter or a half of its peak stake & Replayed \\
+%  While held & Deterministic monitor & Keeps the largest fraction of a held position, in tenths, whose liquidation probability stays within $\gamma$ & Specified \\
+%  While held & Language-model monitor & Continues, reduces or closes a held position from the same state and cites its evidence (RQ2) & Specified \\
+%  After an episode & Trader history & Updates running rates over the trader's completed episodes for the next decision & Built \\
+%  After an episode & Reflection agent & Writes a summary of matured episodes that is tested as an input and as memory (RQ3) & Specified \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{Rules}
+% \label{sec:rules}
+% 
+% The \emph{leverage cap} clips each increase order, in tenths of its size, to the largest part that keeps the position within $N$ times its posted collateral, with the cap multiple $N$ swept from 5 to 100. The \emph{exit threshold} closes a position once only a share $f$ of its posted collateral is left, with $f=50\%$ in the results. The \emph{trim} reviews each held position every 15 or 120 minutes and closes it in tenths of its size until its remaining collateral is at least 5\% of the size left, a liquidation distance of about 4.5\%. It keeps the collateral and shrinks the size, which moves the liquidation price away, while the closed part settles its profit or loss into that collateral and pays GMX's closing fee out of it. The \emph{account stop} closes every position of an episode once it has lost a quarter or a half of its peak stake and refuses every later increase order in that episode. The proposal's loss-budget stop of Table~\ref{tab:rules} is the account stop applied at the loss budget of Section~\ref{sec:why_liquidation}. Each gate is replayed without the cap, so comparing a gate with the cap at equal orders refused isolates what its score adds.
+% 
+% \subsection{Scores and gates}
+% \label{sec:gate}
+% \label{sec:models}
+% 
+% The gates of Equation~\eqref{eq:gate} differ only in the score they threshold, which is either the barrier probability of Equation~\eqref{eq:firstpassage}, a formula with no fitted parameter, or the liquidation model. The liquidation model is an $L_2$-penalised logistic regression or a histogram-based gradient-boosted tree ensemble \citep{pedregosa2011,grinsztajn2022}, fitted on the fitting quarter and tuned on held-out fitting traders. The liquidation model reads four input groups, listed in full in Appendix~\ref{app:inputs}, of which the 14 position inputs describe the position's collateral, size, leverage and liquidation distance and include the barrier probability itself, so every learned score that reads them nests it. The 16 account and order inputs describe the decision, and the 9 inputs of the trader history are running rates over the trader's completed episodes, such as the share that ended in a liquidation. The 9 inputs on resting orders describe the stop-loss and take-profit orders on the position and the trader's earlier use of stop-loss orders and collateral top-ups. They were added after the first results, so they enter the model comparison of Section~\ref{sec:model_results} but no replayed gate.
+% 
+% The \emph{tree gate} applies trees to the first three groups and the \emph{logistic gate} applies logistic regression to the same groups. The \emph{position-only gate} applies logistic regression to the position inputs alone, the \emph{barrier gate} ranks orders by the barrier probability and the \emph{half-loss gate} applies trees on the three groups fitted to the half-loss label of Section~\ref{sec:labels}. Each gate has eight thresholds, set on the fitting quarter before any replay so that between 3\% and 60\% of its decisions would exceed them at full size. Because each threshold is a quantile of the score, only the ranking matters. \emph{Random refusal} refuses orders at the tree gate's rate and to its sizes, and the \emph{perfect-foresight bound} refuses only the orders whose position the no-intervention replay liquidates within 24 hours.
+% 
+% \subsection{Monitors and agents}
+% \label{sec:monitor}
+% \label{sec:reflection}
+% \label{sec:feedback}
+% 
+% The deterministic monitor reviews each held position every 15 or 120 minutes and has so far been replayed only in its rule form, the trim. Its specified model form keeps the largest fraction of the position, in tenths, whose liquidation probability stays within $\gamma$, and this form is the control for RQ2. The language-model monitor will see the same state through a read-only interface and choose from
+% \begin{equation}
+%  \mathcal A=\{\mathrm{continue},\ \mathrm{reduce\ to\ the\ admissible\ size},\ \mathrm{close}\},
+%  \label{eq:actions}
+% \end{equation}
+% citing the observations behind its choice, where the admissible size is the size the gate would admit at the current state and threshold. A missing or invalid answer passes the decision to the deterministic monitor, and the cap and exit threshold bind ahead of any agent, so RQ2 compares two monitors with the same information and actions. Appendix~\ref{app:agents} specifies the read-only interface, the action schema and the memory. The reflection agent's numerical product is the trader history, and its written product will be a Reflexion-style summary of each matured episode \citep{shinn2023reflexion} that keeps computed facts apart from the agent's explanation. An episode has matured once its outcomes are known at the time of the decision that reads it. For RQ3 the summary must improve either the liquidation model on traders with little history, as a stacked input added beside the trader history, or the monitor as retrieved memory. Each test is made against the same matured episodes without the summary, with the monitor retrieving the same fixed number of records. Neither agent has yet been run, and both belong to the work to 8 December (Section~\ref{sec:feasibility}).
+
+% ===== v3.2 text (23 Oct 2026) =====
+
+\section{Policies and models}
+\label{sec:method}
+\label{sec:team}
+\suppressfloats[t] % keep this section's figure and table below its heading
+
+The risk team acts at three moments, before an increase order is admitted, while a position is held and after an episode ends (Figure~\ref{fig:risk-team-overview}). Each of its actions can only reduce the exposure the trader asked for, and Table~\ref{tab:status} gives the status of each component at the mid-point.
+
+% ===== previous figure (23 Oct 2026), commented out =====
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=0.85\linewidth]{images/proposed_team.png}
+%     \caption{Stage 1 is the gate, Stage 2 the monitor of held positions and Stage 3 the reflection agent, whose memory the monitor retrieves. The language-model monitor and the reflection agent are planned for the final report.}
+%     \label{fig:risk-team-overview}
+% \end{figure}
+% ===== new figure from Arham (23 Oct 2026) =====
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{images/team_overview.png}
+    \caption{Stage 1 is the gate, Stage 2 the monitor of held positions and Stage 3 the reflection agent, whose memory the monitor retrieves. The language-model monitor and the reflection agent are planned for the final report.}
+    \label{fig:risk-team-overview}
+\end{figure}
+
+\begin{table}[t]
+ \caption{Components of the risk team by the moment at which they act. Replayed means run in the simulator on the development half-year, built means computed as a model input and specified means designed but not yet run.}
+ \label{tab:status}
+ \centering\small
+ \begin{tabularx}{\linewidth}{@{}llXl@{}}
+ \toprule
+ Moment & Component & What it does & Status \\
+ \midrule
+ Before an order & Leverage cap & Clips an increase order, in tenths, to the largest part that keeps the position within $N$ times its posted collateral & Replayed \\
+ Before an order & Gates & Admit the largest fraction of an order, in tenths, whose resulting position scores within a threshold $\gamma$ & Replayed \\
+ While held & Exit threshold & Closes a position once only a share $f$ of its posted collateral is left & Replayed \\
+ While held & Trim & Every 15 or 120 minutes, closes a position in tenths until its remaining collateral is at least 5\% of its size, as the deterministic monitor's rule form & Replayed \\
+ While held & Account stop & Closes every position and locks the episode once it has lost a quarter or a half of its peak stake & Replayed \\
+ While held & Deterministic monitor & Keeps the largest fraction of a held position, in tenths, whose liquidation probability stays within $\gamma$ & Specified \\
+ While held & Language-model monitor & Continues, reduces or closes a held position from the same state and cites its evidence (RQ2) & Specified \\
+ After an episode & Trader history & Updates running rates over the trader's completed episodes for the next decision & Built \\
+ After an episode & Reflection agent & Writes a summary of matured episodes that is tested as an input and as memory (RQ3) & Specified \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{Rules}
+\label{sec:rules}
+
+The \emph{leverage cap} clips each increase order, in tenths of its size, to the largest part that keeps the position within $N$ times its posted collateral, with $N$ swept from 5 to 100. The \emph{exit threshold} closes a position once only a share $f$ of its posted collateral is left, with $f=50\%$ in the results. The \emph{trim} reviews each held position every 15 or 120 minutes and closes it in tenths of its size until its remaining collateral is at least 5\% of the size left, a liquidation distance of about 4.5\%. The trim keeps the collateral and shrinks the size, so the liquidation price moves away, while the closed part settles its profit or loss into that collateral and pays GMX's closing fee out of it. The \emph{account stop} closes every position of an episode once it has lost a quarter or a half of its peak stake and refuses the episode's later increase orders. The proposal's loss-budget stop in Table~\ref{tab:rules} is the account stop at the loss budget of Section~\ref{sec:why_liquidation}. Each gate is replayed without the cap, so comparing a gate with the cap at equal orders refused isolates what its score adds.
+
+\subsection{Scores and gates}
+\label{sec:gate}
+\label{sec:models}
+
+% ===== previous sentence (23 Oct 2026), commented out =====
+% The gates of Equation~\eqref{eq:gate} differ only in the score they threshold, which is either the barrier probability of Equation~\eqref{eq:firstpassage} or the liquidation model.
+% ===== new sentence with the gate figure (23 Oct 2026) =====
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{images/gate_flow.png}
+    \caption{A gate admits the largest fraction of an increase order, in tenths, whose predicted liquidation probability stays within $\gamma$ and refuses the order when none qualifies. The replays of Section~\ref{sec:results} run each gate without the leverage cap.}
+    \label{fig:gate}
+\end{figure}
+The gates of Equation~\eqref{eq:gate} differ only in the score they threshold, which is either the barrier probability of Equation~\eqref{eq:firstpassage} or the liquidation model (Figure~\ref{fig:gate}). The liquidation model is an $L_2$-penalised logistic regression or a histogram-based gradient-boosted tree ensemble \citep{pedregosa2011,grinsztajn2022}, fitted on the fitting quarter and tuned on held-out fitting traders. It reads four input groups, listed in full in Appendix~\ref{app:inputs}, of which the 14 position inputs describe the position's collateral, size, leverage and liquidation distance and include the barrier probability itself, so every learned score that reads them nests it. The 16 account and order inputs describe the decision, and the 9 inputs of the trader history are running rates over the trader's completed episodes, such as the share that ended in a liquidation. The 9 inputs on resting orders describe the stop-loss and take-profit orders on the position and the trader's earlier use of stop-loss orders and collateral top-ups. They were added after the first results, so they enter the model comparison of Section~\ref{sec:model_results} but no replayed gate.
+
+The \emph{tree gate} applies trees to the first three groups and the \emph{logistic gate} applies logistic regression to the same groups. The \emph{position-only gate} applies logistic regression to the position inputs alone, the \emph{barrier gate} ranks orders by the barrier probability and the \emph{half-loss gate} applies trees fitted to the half-loss label of Section~\ref{sec:labels} to the same three groups. Each gate has eight thresholds, set on the fitting quarter before any replay so that between 3\% and 60\% of its decisions would exceed them at full size. Since each threshold is a quantile of the score, only its ranking matters. \emph{Random refusal} refuses orders at the tree gate's rate and to its sizes, and the \emph{perfect-foresight bound} refuses only the orders whose position the no-intervention replay liquidates within 24 hours.
+
+\subsection{Monitors and agents}
+\label{sec:monitor}
+\label{sec:reflection}
+\label{sec:feedback}
+
+The deterministic monitor reviews each held position every 15 or 120 minutes and has so far been replayed only in its rule form, the trim. Its specified model form keeps the largest fraction of the position, in tenths, whose liquidation probability stays within $\gamma$, and this form is the control for RQ2. The language-model monitor will see the same state through a read-only interface and choose from
+\begin{equation}
+ \mathcal A=\{\mathrm{continue},\ \mathrm{reduce\ to\ the\ admissible\ size},\ \mathrm{close}\},
+ \label{eq:actions}
+\end{equation}
+citing the observations behind its choice, where the admissible size is the size the gate would admit at the current state and threshold. A missing or invalid answer hands the decision to the deterministic monitor, and the cap and the exit threshold bind ahead of any agent, so RQ2 compares two monitors with the same information and actions. Appendix~\ref{app:agents} specifies the read-only interface, the action schema and the memory.
+
+The reflection agent's numerical product is the trader history, and its written product will be a Reflexion-style summary \citep{shinn2023reflexion} of each matured episode that keeps computed facts apart from the agent's explanation. An episode has matured once its outcomes are known at the time of the decision that reads it. For RQ3 the summary must improve either the liquidation model on traders with little history, as a stacked input added beside the trader history, or the monitor as retrieved memory. Each test is made against the same matured episodes without the summary, with the monitor retrieving the same fixed number of records. Neither agent has yet been run, and both belong to the work to 8 December (Section~\ref{sec:feasibility}).

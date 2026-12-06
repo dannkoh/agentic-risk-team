@@ -1,0 +1,87 @@
+{
+ "accounts_total": 29672,
+ "accounts_linked": 25679,
+ "episodes_linked": 49079,
+ "episodes_total": 53701,
+ "per_arm": {
+  "as_traded": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "first_book": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "gross_1x": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0
+  },
+  "lock_2%": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0
+  },
+  "no_loss_adds": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "stop": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "stop+cppi_gate+monitor γ=1%": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "stop+cppi_gate+monitor γ=5%": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  },
+  "stop+gross_1x": {
+   "rows": 49079,
+   "reached_mismatch": 0,
+   "max_abs_dd_diff": 0.0,
+   "max_rel_exposure_diff": 0.0,
+   "cut_orders_mismatch": 0,
+   "increases_mismatch": 0,
+   "max_abs_ret_diff": 0.0
+  }
+ }
+}

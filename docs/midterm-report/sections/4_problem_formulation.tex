@@ -1,0 +1,560 @@
+% ===== Pre-condense version (23 Oct 2026), commented out =====
+% \section{Problem Formulation}
+% \label{sec:problem}
+% 
+% % We formalize pre-trade risk assessment as probabilistic forecasting of a threshold-crossing event. At each decision time the account holds a book, and a proposed trade would change it. The object of interest is the probability that the resulting book breaches the account's drawdown mandate at some point over a predeclared horizon. The estimate may use only information available at the
+% % decision time; the future price path defines the target and never enters the input.
+% This section formalises the risk team's task as a decision problem. The risk event is the venue's liquidation of a position, and the harm is the posted collateral that the liquidation destroys. Section~\ref{sec:diagnosis} explains why the event is the venue's liquidation rather than a drawdown on a declared account. Section~\ref{sec:pf_positions} defines a position and the venue's liquidation rule, Section~\ref{sec:pf_event} the event and the harm, Section~\ref{sec:pf_decisions} the team's decisions and their intervention cost, and Section~\ref{sec:pf_task} the learning task.
+% 
+% \subsection{Positions, collateral and the liquidation rule}
+% \label{sec:pf_positions}
+% 
+% % \subsection{Prediction Inputs}
+% % \label{sec:pf_inputs}
+% %
+% % Let $t$ index the decision bar, the last one-minute candle that has closed at or
+% % before the decision time, and let $\mathcal{F}_t$ denote the information it
+% % carries. Write $m_t=\phi(\mathcal{F}_t)\in\mathbb{R}^d$ for the derived market
+% % feature vector.
+% %
+% % A scenario is the post-trade portfolio state
+% % \begin{equation}
+% % c=(w,L,b,s)\in\mathcal{C},
+% % \label{eq:pf_scenario}
+% % \end{equation}
+% % where $w=(w_{\mathrm{BTC}},w_{\mathrm{ETH}})$ are signed book weights with
+% % $|w_{\mathrm{BTC}}|+|w_{\mathrm{ETH}}|=1$, $L=G/E_t$ is post-trade gross
+% % leverage, $b$ is the room to the drawdown boundary as a fraction of $E_t$, and
+% % $s$ is the traded notional as a fraction of post-trade gross. The feasible set
+% % is
+% % \begin{equation}
+% % \mathcal{C}=\left\{(w,L,b,s):
+% % \begin{array}{l}
+% % |w_{\mathrm{BTC}}|+|w_{\mathrm{ETH}}|=1,\\
+% % L\in[1,20],\quad b\in[0.005,0.1],\quad s\in[0.05,1]
+% % \end{array}
+% % \right\}.
+% % \label{eq:pf_feasible}
+% % \end{equation}
+% % The prediction input is $z=(m_t,c)\in\mathcal{Z}=\mathbb{R}^d\times\mathcal{C}$.
+% % Because $m_t$ is $\mathcal{F}_t$-measurable and the target uses only prices
+% % after $t$, the problem has no look-ahead: the input uses bars up to $t$, and the
+% % label uses bars $t+1,\ldots,t+h$.
+% On GMX every position is margined in isolation: only the collateral posted on a position backs it. A position $\ell$ in instrument $a\in\{\mathrm{BTC},\mathrm{ETH}\}$ has a side $s_\ell\in\{+1,-1\}$, a size $S_\ell$ in USD and an average entry price $E_\ell$. Its \emph{posted collateral} $C_\ell$, in USD, is the money the trader put behind it, including later top-ups. Let $t$ index completed one-minute bars and $P_{a,t}$ the price of $a$ at bar $t$. For the liquidation test, $P_{a,t}$ is the bar's adverse extreme: the low for a long and the high for a short (Section~\ref{sec:ledger}). The position's \emph{remaining collateral} at bar $t$ is
+% \begin{equation}
+%  R_{\ell,t}=C_\ell+s_\ell S_\ell\left(\frac{P_{a,t}}{E_\ell}-1\right)-\phi S_\ell-\mathrm{HC}_{\ell,t},
+%  \label{eq:remaining}
+% \end{equation}
+% where $\phi$ is the venue's closing fee as a fraction of size and $\mathrm{HC}_{\ell,t}$ the borrowing and funding charges accrued since the position was last changed. The venue liquidates the position at the first bar at which
+% \begin{equation}
+%  R_{\ell,t}\leq\max(\mu S_\ell,\;\$1),\qquad \mu=0.5\%,
+%  \label{eq:liquidation}
+% \end{equation}
+% and the trader loses the posted collateral, less any remainder the venue returns. Equation~\eqref{eq:liquidation} is GMX~V2's rule. A V1 position follows V1's rule (Section~\ref{sec:ledger}). We write $\tau_\ell$ for the bar of liquidation, with $\tau_\ell=\infty$ if the trader or the team closes the position first. Two derived quantities describe how close a position is to liquidation. Its \emph{remaining share of collateral} $R_{\ell,t}/C_\ell$ is the share of the posted collateral still left. Its \emph{distance to liquidation} $d_{\ell,t}=(R_{\ell,t}-\mu S_\ell)/S_\ell$ is the adverse price move, as a fraction of the entry price $E_\ell$, at which Equation~\eqref{eq:liquidation} holds. A position at \emph{leverage} $S_\ell/C_\ell=20$ with its posted collateral intact has $d_{\ell,t}\approx4.5\%$. At $50\times$ it has $d_{\ell,t}\approx1.5\%$. Dividing $d_{\ell,t}$ by the instrument's volatility over a horizon measures the distance in standard deviations, the quantity that the reference forecast of Section~\ref{sec:pf_task} turns into a probability.
+% 
+% A trader's account holds a set of such positions. A decision opens a position or adds to one, and decisions and episodes are those of Section~\ref{sec:orders}. Every quantity above is recorded on chain or computed from the record by the engine of Section~\ref{sec:ledger}, and no declared capital enters the formulation.
+% 
+% \subsection{The risk event and the harm}
+% \label{sec:pf_event}
+% 
+% % \subsection{Portfolio Loss Process}
+% % \label{sec:pf_loss}
+% %
+% % Let $P_{a,0}$ be the entry price of asset $a$, the open of the first bar after
+% % the decision bar, and $P_{a,j}$ its close $j$ minutes later. The book return per
+% % unit of gross notional, net of the entry fee, is
+% % \begin{equation}
+% % x_j=
+% % \sum_{a\in\{\mathrm{BTC},\mathrm{ETH}\}}
+% % w_a\left(\frac{P_{a,j}}{P_{a,0}}-1\right)-\kappa s,
+% % \qquad j\ge 0,
+% % \label{eq:pf_return}
+% % \end{equation}
+% % so $x_0=-\kappa s$. With $E_t$ equity before the fee,
+% % \begin{equation}
+% % E_j=E_t(1+Lx_j),
+% % \qquad
+% % \Lambda_j=E_t-E_j=-Gx_j,
+% % \label{eq:pf_equity}
+% % \end{equation}
+% % where $\Lambda_j$ is the loss in account units, negative when the book gains.
+% %
+% % The account's inherited peak is $H_t=E_t(1-b)/0.9$, and its running peak is
+% % \begin{equation}
+% % H_j=\max\left(H_t,\ \max_{0\le i\le j}E_i\right).
+% % \label{eq:pf_peak}
+% % \end{equation}
+% % The drawdown from the peak is $D_j=1-E_j/H_j$. The distance to the mandate
+% % boundary, in account units, is the shortfall
+% % \begin{equation}
+% % S_j=0.9H_j-E_j,
+% % \label{eq:pf_shortfall}
+% % \end{equation}
+% % so a breach is $S_j\ge 0$, equivalently $D_j\ge 0.1$.
+% %
+% % Normalising by $E_t$ and substituting \eqref{eq:pf_equity} and
+% % \eqref{eq:pf_peak} gives
+% % \begin{equation}
+% % \sigma_j=\frac{S_j}{E_t}
+% % =\max\left(-b,\ -0.1+0.9LM_j\right)-Lx_j,
+% % \qquad
+% % M_j=\max_{0\le i\le j}x_i.
+% % \label{eq:pf_sigma}
+% % \end{equation}
+% % Hence $\sigma_j\ge 0$ exactly when
+% % \begin{equation}
+% % x_j\le\max\left(-\delta,\ 0.9M_j-\frac{0.1}{L}\right),
+% % \qquad
+% % \delta=\frac{b}{L},
+% % \label{eq:pf_breach}
+% % \end{equation}
+% % which is the form used to compute labels from minute closes.
+% %
+% % \subsection{Threshold-Crossing Event}
+% % \label{sec:pf_event}
+% %
+% % The first-passage time of the boundary is
+% % \begin{equation}
+% % \tau=\inf\{j\ge 1:\ \sigma_j\ge 0\},
+% % \label{eq:pf_tau}
+% % \end{equation}
+% % with $\tau=\infty$ if the set is empty. For horizon $h$, the label is
+% % \begin{equation}
+% % y_h=\mathbf{1}[\tau\le h]
+% % =\mathbf{1}\left[\max_{1\le j\le h}\sigma_j\ge 0\right].
+% % \label{eq:pf_label}
+% % \end{equation}
+% % Three properties follow. First, $y_h$ is path-dependent: it depends on the
+% % largest shortfall along the path, not on the terminal price. Second, labels are
+% % monotone in the horizon, $y_{15}\le y_{60}\le y_{120}\le y_{240}$, because the
+% % maximum is taken over a growing window. Third, the label is invariant to
+% % policy: the book is frozen after entry, so $y_h$ is a function of
+% % $(c,\{P_{a,j}\})$ alone and cannot depend on later decisions.
+% %
+% % The boundary in \eqref{eq:pf_breach} is non-decreasing in $j$, because $M_j$ is
+% % non-decreasing. A new equity peak therefore raises the level the book must
+% % clear, which is what distinguishes the running-peak mandate from a fixed
+% % stop.
+% The risk event is the venue's liquidation of a position within a horizon $H$ after a decision. For a decision at bar $t$ that leaves position $\ell$ with state $(S_\ell,E_\ell,C_\ell)$, the label is whether the venue liquidates that position within $H$ if the trader does nothing further:
+% \begin{equation}
+%  y_{t,H}=\ind\!\left[\tau_\ell\leq t+H\right],\qquad H\in\{60,\,240,\,1440\}\ \text{minutes},
+%  \label{eq:label}
+% \end{equation}
+% with the 24-hour horizon as the primary one. The label is path-dependent: a position that recovers after its collateral is used up has still been liquidated. It is monotone in $H$. The event is the one the venue enforces, re-simulated from the position's state on Binance prices by the engine of Section~\ref{sec:ledger}.
+% 
+% The harm is measured in the trader's own money by the ledger of Section~\ref{sec:ledger}, and the event comes first: the primary measures are the number of liquidations, as a count per episode, and the share of episodes in which the trader loses at least half of the collateral posted in them. Both are catastrophic for the trader and both are what the team's controls act on. The posted collateral destroyed, in dollars, is reported alongside, summed over positions and also netted over each episode, with the mean share of posted collateral destroyed. The dollar total is dominated by a few large accounts whose losses are ordinary trading losses rather than liquidations, so a policy can rank first on dollars and last on liquidations; Section~\ref{sec:diagnosis} shows one such case. Read together, the measures let neither the largest nor the smallest accounts dominate the picture. Profit and loss is not a harm measure. It is reported only as a cost of intervention, beside the four measures of intervention cost of Section~\ref{sec:pf_decisions}.
+% 
+% \subsection{Decisions and their intervention cost}
+% \label{sec:pf_decisions}
+% 
+% % \subsection{Prediction Objective}
+% % \label{sec:pf_objective}
+% %
+% % For each horizon, define
+% % \begin{equation}
+% % p_h^*(z)=\Pr(y_h=1\mid Z=z)=\mathbb{E}[y_h\mid Z=z].
+% % \label{eq:pf_target}
+% % \end{equation}
+% % The learning task is to estimate $p_h^*$ from samples
+% % $\{(z_i,y_{i,h})\}_{i=1}^n$ using a hypothesis class $\mathcal{P}$ of maps
+% % $\mathcal{Z}\to[0,1]$.
+% %
+% % Training minimises a weighted binary cross-entropy,
+% % \begin{equation}
+% % \min_{p\in\mathcal{P}}\ -\frac{1}{n}\sum_{i=1}^n
+% % \omega_i\left[
+% % y_{i,h}\log p(z_i)+(1-y_{i,h})\log(1-p(z_i))
+% % \right],
+% % \label{eq:pf_bce}
+% % \end{equation}
+% % where the weights $\omega_i$ implement the declared mixture of sampled and
+% % real-book rows. Because the weights depend on the row source rather than on the
+% % label, the population minimiser remains the conditional breach probability
+% % \eqref{eq:pf_target}. When the horizons are estimated jointly, the monotonicity
+% % in \eqref{eq:pf_label} can be imposed on the outputs.
+% %
+% % Out of sample, the objective is the Brier score
+% % \begin{equation}
+% % B_h(p)=\mathbb{E}\left[(y_h-p(Z))^2\right],
+% % \label{eq:pf_brier}
+% % \end{equation}
+% % and its skill relative to a reference forecast $p_{\mathrm{ref}}$,
+% % \begin{equation}
+% % \mathrm{BSS}_h(p)=1-\frac{B_h(p)}{B_h(p_{\mathrm{ref}})}.
+% % \label{eq:pf_skill}
+% % \end{equation}
+% % Discrimination is reported as AUROC, but AUROC alone is insufficient here: the
+% % output enters a size decision, so calibrated probabilities are required. Two
+% % models with the same ranking but different calibration approve different sizes.
+% % Calibration is therefore checked on the validation block and corrected where the
+% % base learner is not calibrated by construction.
+% The team acts at three points. At a decision, the \emph{gate} admits a fraction $\alpha\in\{0,0.1,\ldots,1\}$ of the proposed order, and a refusal is $\alpha=0$. The trader is taken to post the same collateral whatever fraction is admitted, so a smaller admitted size lowers the position's leverage and lengthens its distance. At each review of a held position, the \emph{monitor} may trim it, keeping a fraction $\kappa\in\{0,0.1,\ldots,1\}$ of the position. When a position's remaining share of collateral falls to a floor $f$, the team closes the position outright, an exit before the venue's. Every action removes exposure that the trader asked for. We call this removal the \emph{intervention cost} and measure it in four ways, reported separately rather than summed. They are the share of risk-increasing orders cut, the share of proposed notional (USD size) refused or clipped, the share of episodes in which the team closed a position, and the exposure, in notional times minutes, that the account no longer holds. The objective is to reduce the harm of Section~\ref{sec:pf_event} per unit of intervention cost. Each policy is therefore a point on a frontier of harm against intervention cost, and policies are compared at equal intervention cost.
+% 
+% The replay rests on two assumptions. First, a trader does not react to the team's decisions: later orders are applied as recorded, and a reduction takes its recorded fraction of whatever the account then holds. Second, a refused order vanishes. Section~\ref{sec:refusals} measures how far the second assumption is from the truth, using the venue's own refusals.
+% 
+% \subsection{The learning task}
+% \label{sec:pf_task}
+% 
+% % \paragraph{From probability to decision.}
+% % Let $\gamma\in(0,1)$ be the maximum breach probability the desk accepts at
+% % horizon $h$, $G_{\mathrm{prop}}$ the proposed post-trade gross, and
+% % $\mathcal{G}$ a declared grid of admissible sizes with $G/E_t$ inside the
+% % design range. The gate approves
+% % \begin{equation}
+% % G_{\max}(z)=\max\left\{
+% % G\in\mathcal{G}:\ G\le G_{\mathrm{prop}},\
+% % p_h\left(m_t,w,\frac{G}{E_t},b,s(G)\right)\le\gamma
+% % \right\},
+% % \label{eq:pf_gate}
+% % \end{equation}
+% % where $s(G)$ is the proposal share recomputed at gross $G$. The model is
+% % therefore used as a risk price rather than a classifier, and calibration is part
+% % of the objective rather than a diagnostic.
+% The pre-trade model estimates the \emph{liquidation probability} of a decision,
+% \begin{equation}
+%  \hat p_H(x_t)\approx\Pr\!\left(y_{t,H}=1\mid x_t\right),
+%  \label{eq:hazard}
+% \end{equation}
+% % from an input $x_t$ that contains only information available at bar $t$. The input has three groups: the \emph{position features} after the order; the state, which is the market state $m_t$ of Appendix~\ref{app:features} together with the state of the account; and the trader's record $z_i$. Section~\ref{sec:gate} lists the inputs in each group. The record is a few running rates computed from the trader's completed earlier episodes (Section~\ref{sec:reflection}). It describes a trader's past, not the trader: the account identifier is not an input. Training minimises binary cross-entropy at the natural event prevalence. Each trader is counted as at most ten decisions when the model is fitted and scored, as each trader counts as at most ten episodes when policies are replayed (Section~\ref{sec:ledger}), so that the estimate describes a typical trader rather than the most active ones. Out of sample we report the Brier score and its skill against a reference forecast, $\mathrm{BSS}=1-\mathrm{BS}/\mathrm{BS}_{\mathrm{ref}}$, together with log loss, AUROC and calibration. Calibration matters because the estimate enters a size decision: two estimators with the same ranking but different calibration admit different sizes.
+% from an input $x_t$ that contains only information available at bar $t$. The input has four groups: the \emph{position features} after the order; the state, which is the market state $m_t$ of Appendix~\ref{app:features} together with the state of the account (in this report, the market enters only through the volatility in the position features); the trader's record $z_i$; and the trader's orders, those resting on the position at $t$, such as a stop-loss, and the trader's earlier use of them. Section~\ref{sec:gate} lists the inputs in each group. The record is a few running rates computed from the trader's completed earlier episodes (Section~\ref{sec:reflection}). It describes a trader's past, not the trader: the account identifier is not an input. Training minimises binary cross-entropy at the natural event prevalence. Each trader is counted as at most ten decisions when the model is fitted and scored, as each trader counts as at most ten episodes when policies are replayed (Section~\ref{sec:ledger}), so that the estimate describes a typical trader rather than the most active ones. Out of sample we report the Brier score and its skill against a reference forecast, $\mathrm{BSS}=1-\mathrm{BS}/\mathrm{BS}_{\mathrm{ref}}$, together with log loss, AUROC and calibration. Calibration matters because the estimate enters a size decision: two estimators with the same ranking but different calibration admit different sizes.
+% 
+% The reference forecast is the \emph{first-passage probability}: the probability that a driftless Gaussian random walk with the instrument's exponentially weighted volatility reaches the liquidation price, a distance $d_{\ell,t}$ away, within $H$. It is the first-passage (barrier-crossing) probability that \citet{black1976} use for credit risk, with the distance to liquidation in volatility units in the role of the distance to default in the model of \citet{merton1974}. Each rule of the team is a fixed threshold on one input of this probability. A cap $N$ on the leverage $S_\ell/C_\ell$ is a floor on $d_{\ell,t}$ at entry. The exit floor $f$ (Section~\ref{sec:team}) is a floor on the remaining share of collateral $R_{\ell,t}/C_\ell$ later, and the trim at a review is a floor on $d_{\ell,t}$. The learned model therefore earns a place only where it changes decisions. The gate admits the largest fraction $\alpha$, in tenths, of a proposal whose liquidation probability stays within a threshold $\gamma$,
+% \begin{equation}
+%  \alpha_t=\max\left\{\alpha\in\{0,0.1,\ldots,1\}:\ \hat p_H\!\left(x_t(\alpha)\right)\leq\gamma\right\},
+%  \label{eq:gate}
+% \end{equation}
+% where $x_t(\alpha)$ is the state with only $\alpha$ of the order filled. The monitor applies the same rule to a held position. The test that decides whether the model stays is fixed in advance. At equal intervention cost, the learned gate must destroy less collateral, or cause fewer liquidations, than the best rule and than random cuts of the same rate and sizes. The difference must have a confidence interval that excludes zero. An oracle that knows which positions will be liquidated bounds what any estimate could achieve. If the model fails the test, the team's method is the rule frontier, and the report says so.
+% ===== Condensed version (23 Oct 2026) =====
+% ===== v2 text (23 Oct 2026), commented out =====
+%
+% \section{Problem Formulation}
+% \label{sec:problem}
+%
+% \subsection{Why the venue's liquidation}
+% \label{sec:diagnosis}
+%
+% For the project proposal's mandate, a loss budget of 10\% below the running peak of an account's equity, we built the whole pipeline, with three estimators of the probability that the account's positions exhaust the budget within two hours and a ladder of controls replayed on the development period (Appendix~\ref{app:diagnosis}). A learned estimator improved the Brier score of a calibrated Gaussian formula by 2.7\% [1.6, 3.8] but, used as a gate, prevented no more stop-outs than a fixed cap on gross exposure. The ledger then showed the mandate itself to be misplaced, since declared capital is 8.4 times the collateral behind a trader's first order at the median and puts the line at 46--84\% of the trader's own money. The share of episodes that reach the line falls from 22\% at 5--10$\times$ leverage to 7\% at 50$\times$ and above while liquidations per episode rise from 0.13 to 1.55, so the mandate rates as safest the accounts that lose their stake most often, and the 13.2\% of episodes liquidated without ever reaching the line carry 41\% of the collateral the venue liquidated.
+%
+% \subsection{Positions and the liquidation rule}
+% \label{sec:pf_positions}
+%
+% A position $\ell$ in instrument $a\in\{\mathrm{BTC},\mathrm{ETH}\}$ has a side $s_\ell\in\{+1,-1\}$, a size $S_\ell$ in USD, an average entry price $E_\ell$ and a posted collateral $C_\ell$ that includes later top-ups. Let $t$ index completed one-minute bars and let $P_{a,t}$ be the adverse extreme of bar $t$, its low for a long and its high for a short. The position's \emph{remaining collateral} is
+% \begin{equation}
+%  R_{\ell,t}=C_\ell+s_\ell S_\ell\left(\frac{P_{a,t}}{E_\ell}-1\right)-\phi S_\ell-\mathrm{HC}_{\ell,t},
+%  \label{eq:remaining}
+% \end{equation}
+% where $\phi$ is the venue's closing fee as a fraction of size and $\mathrm{HC}_{\ell,t}$ collects the borrowing and funding charges accrued since the position last changed. GMX~V2 liquidates the position at the first bar $\tau_\ell$ at which
+% \begin{equation}
+%  R_{\ell,t}\leq\max(\mu S_\ell,\;\$1),\qquad \mu=0.5\%,
+%  \label{eq:liquidation}
+% \end{equation}
+% while V1 applies the older rule given in Appendix~\ref{app:ledger}. We set $\tau_\ell=\infty$ when the trader or the team closes the position first, and we call $R_{\ell,t}/C_\ell$ the \emph{remaining share of collateral} and $d_{\ell,t}=(R_{\ell,t}-\mu S_\ell)/S_\ell$ the \emph{distance to liquidation}, which is the adverse move, as a fraction of the entry price, that would trigger Equation~\eqref{eq:liquidation}. A position at $20\times$ leverage with its collateral intact therefore sits about 4.5\% from liquidation, and one at $50\times$ about 1.5\%.
+%
+% \subsection{Event, harm and intervention cost}
+% \label{sec:pf_event}
+% \label{sec:pf_decisions}
+%
+% For a decision at bar $t$ that leaves position $\ell$ in state $(S_\ell,E_\ell,C_\ell)$, the label records whether the venue liquidates that position within $H$ minutes as it was actually traded, with the trader's later orders applied as recorded,
+% \begin{equation}
+%  y_{t,H}=\ind\!\left[\tau_\ell\leq t+H\right],\qquad H\in\{60,\,240,\,1440\},
+%  \label{eq:label}
+% \end{equation}
+% with 24 hours as the primary horizon and the only one of the three used in this report. The label is close to the triple-barrier label of \citet[Ch.~3]{lopezdeprado2018}, with the venue's liquidation as the lower barrier, no upper barrier and 24 hours as the vertical barrier, except that the trader's own close also ends the path. Because it follows the position as traded, part of what a model learns from it is whether the trader will close or top up before the venue acts. In the test quarter 53\% of the labels are settled by the trader closing the position within the day without a liquidation and 12\% by a liquidation. A frozen-position label, which holds the position unchanged for the day, fires on 26.0\% of test decisions and contains almost every as-traded liquidation, and 24.0\% [22.2, 25.6] of the trader's closes within the day would otherwise have ended in one (Section~\ref{sec:model_results}). Harm is counted in three ways, as liquidations per episode, as the share of episodes that lose at least half of the collateral they posted and as collateral destroyed in dollars. The dollar total is dominated by a few large accounts whose losses are ordinary trading losses, so a policy can rank first on dollars and last on liquidations, and all three measures are therefore kept.
+%
+% At a decision the \emph{gate} admits a fraction $\alpha\in\{0,0.1,\ldots,1\}$ of the proposed order and at a periodic review the \emph{monitor} may reduce a held position, while a position whose remaining share of collateral falls to the \emph{exit floor} $f$ is closed before the venue can liquidate it. The trader is assumed to post the same collateral whatever fraction is admitted, so a smaller admission also lowers the position's leverage. Every action removes exposure that the trader asked for, and we call that removal the \emph{intervention cost} and compare policies at equal cost on each of its three measures, the share of increase orders cut, the share of their notional clipped and the exposure in notional-minutes that the account no longer holds. The replay assumes that traders do not react to the team, so their later orders apply as recorded, and that a refused order vanishes, which Section~\ref{sec:refusals} sets against the venue's own refusals.
+%
+% \subsection{The learning task and the test}
+% \label{sec:pf_task}
+%
+% The pre-trade model estimates the liquidation probability
+% \begin{equation}
+%  \hat p_H(x_t)\approx\Pr\!\left(y_{t,H}=1\mid x_t\right)
+%  \label{eq:liqprob}
+% \end{equation}
+% from an input $x_t$ built only from information available at bar $t$, whose groups Section~\ref{sec:gate} lists, and the account identifier is never an input. Training minimises cross-entropy at the natural prevalence with each trader counted as at most ten decisions, so that the most active traders do not dominate the estimate, and the model is scored by Brier skill, log loss, AUROC and calibration. The reference forecast is the \emph{first-passage probability}, which asks how likely the price is to move against the position far enough to reach its liquidation price within the next $H$ minutes, if price changes are random, with no trend and with the size of recent moves. With $d_{\ell,t}$ the distance to liquidation of Section~\ref{sec:pf_positions} and $\sigma_{a,t}$ the volatility of one-minute returns, measured as an exponentially weighted standard deviation with a 60-minute half-life, the probability that a driftless Gaussian random walk first reaches that distance within $H$ minutes is
+% \begin{equation}
+%  p^{\mathrm{FP}}_{H}=2\,\Phi\!\left(-\frac{d_{\ell,t}}{\sigma_{a,t}\sqrt{H}}\right),
+%  \label{eq:firstpassage}
+% \end{equation}
+% where $\Phi$ is the standard normal distribution function. It fits no parameter, and it is the barrier-crossing probability that credit-risk models use for a firm's value falling to its default barrier \citep{black1976}, with the liquidation price in the place of that barrier.
+%
+% The rules of the team act on the same ingredients without the volatility, since a leverage cap guarantees a minimum distance to liquidation when a position is opened, the trim restores a minimum distance at each review and the exit floor closes a position once too little of its collateral is left. The gate gives the learned model its role by admitting
+% \begin{equation}
+%  \alpha_t=\max\left\{\alpha\in\{0,0.1,\ldots,1\}\;\middle|\;\hat p_H\!\left(x_t(\alpha)\right)\leq\gamma\right\},
+%  \label{eq:gate}
+% \end{equation}
+% where $x_t(\alpha)$ is the input with only the fraction $\alpha$ of the order filled, and the monitor can apply the same rule to a held position. The test that decides whether the model stays was fixed before any replay and requires that, at equal intervention cost, the learned gate cause fewer liquidations or destroy less collateral than the best rule and than random cuts of the same rate and sizes, with a confidence interval on the difference that excludes zero. If the model fails it, the team's method is the rule frontier. The rule matched against the gate on orders cut is the leverage cap, and Section~\ref{sec:gate_results} also reports the account stop of Table~\ref{tab:rules}, which removes far more exposure.
+
+% ===== v3 text (23 Oct 2026) =====
+% ===== v3 text (23 Oct 2026), commented out =====
+% 
+% \section{Problem formulation}
+% \label{sec:problem}
+% 
+% \subsection{Positions and the liquidation rule}
+% \label{sec:pf_positions}
+% 
+% GMX margins each position in isolation, so only the collateral posted on a position stands behind it. A position $\ell$ in instrument $a\in\{\mathrm{BTC},\mathrm{ETH}\}$ has a side $s_\ell$, $+1$ for a long and $-1$ for a short, a size $S_\ell$ in USD, an average entry price $E_\ell$ and a posted collateral $C_\ell$ in USD that includes later top-ups. Its leverage is $S_\ell/C_\ell$, and Table~\ref{tab:notation} collects the notation of this section. With $t$ indexing completed one-minute bars and $P_{a,t}$ the adverse extreme of bar $t$, its low for a long and its high for a short, the \emph{remaining collateral} is what a close at that price would leave,
+% \begin{equation}
+%  R_{\ell,t}=C_\ell+s_\ell S_\ell\left(\frac{P_{a,t}}{E_\ell}-1\right)-\phi S_\ell-h_{\ell,t}.
+%  \label{eq:remaining}
+% \end{equation}
+% Here the state $(S_\ell,E_\ell,C_\ell)$ is the one in force at bar $t$, $\phi$ is the closing fee as a fraction of size (7 basis points on GMX~V2 and 10 on V1) and $h_{\ell,t}$ is the borrowing and funding charge in USD accrued since the position last changed. The \emph{remaining share} $r_{\ell,t}=R_{\ell,t}/C_\ell$ is the part of the posted collateral still left, and from a starting bar $t_0$ the simulator liquidates a V2 position at the bar
+% \begin{equation}
+%  \tau_\ell(t_0)=\min\left\{t>t_0\;\middle|\;R_{\ell,t}\leq\max\left(\mu S_\ell,\ \$1\right)\right\},\qquad \mu=0.5\%,
+%  \label{eq:liquidation}
+% \end{equation}
+% with $\tau_\ell(t_0)=\infty$ if the trader or the risk team closes the position first. The maintenance margin rate $\mu$ is read from GMX's own V2 liquidations, and V1 positions follow the older rule of Appendix~\ref{app:ledger}. Because $R_{\ell,t}$ is linear in the price, the bound in Equation~\eqref{eq:liquidation} holds with equality at a single \emph{liquidation price} $P^{*}_{\ell,t}$, which we compute with the holding charge $h_{\ell,t}$ set to zero. A decision taken during bar $t$ is filled at the next bar's opening price $\bar P_{a,t}$, and the \emph{liquidation distance} is the adverse move from that price to the liquidation price as a share of the fill price,
+% \begin{equation}
+%  d_{\ell,t}=\frac{s_\ell\left(\bar P_{a,t}-P^{*}_{\ell,t}\right)}{\bar P_{a,t}}.
+%  \label{eq:distance}
+% \end{equation}
+% At entry, with the fee and holding charge set aside, the distance is $d_{\ell,t}=C_\ell/S_\ell-\mu$, so a position at a leverage of 20 sits 4.5\% from liquidation and one at a leverage of 50 sits 1.5\% away.
+% 
+% \begin{table}[t]
+%  \caption{Notation of Section~\ref{sec:problem}. Money is in USD and time in one-minute bars.}
+%  \label{tab:notation}
+%  \centering
+%  \small
+%  \begin{tabular}{@{}ll@{\hspace{1.2em}}ll@{}}
+%   \toprule
+%   Symbol & Meaning & Symbol & Meaning \\
+%   \midrule
+%   $\ell$, $a$ & position and its instrument & $i$, $t_i$, $\ell_i$ & decision and position pair, its bar and position \\
+%   $s_\ell$, $S_\ell$ & side and size & $H$ & horizon of 1,440 minutes \\
+%   $E_\ell$, $C_\ell$ & entry price and posted collateral & $y_i$ & traded-path label \\
+%   $P_{a,t}$, $\bar P_{a,t}$ & adverse extreme and fill price & $y^{\mathrm{fix}}_i$, $y^{\mathrm{half}}_i$ & fixed-position and half-loss labels \\
+%   $\phi$, $h_{\ell,t}$ & closing fee rate and holding charge & $x_i$, $\hat p_H(x_i)$ & input and predicted probability \\
+%   $R_{\ell,t}$, $r_{\ell,t}$ & remaining collateral and share & $\sigma_{a,t}$, $\Phi$ & volatility and normal distribution function \\
+%   $\mu$ & maintenance margin rate & $p^{\mathrm{FP}}_i$ & barrier probability \\
+%   $\tau_\ell$, $\tau^{\mathrm{rec}}_\ell$ & simulated and recorded liquidation bar & $\alpha_i$, $\gamma$ & admitted fraction and threshold \\
+%   $P^{*}_{\ell,t}$, $d_{\ell,t}$ & liquidation price and distance & $K$, $f$ & peak stake and exit threshold \\
+%   \bottomrule
+%  \end{tabular}
+% \end{table}
+% 
+% \subsection{The risk event and the labels}
+% \label{sec:pf_event}
+% \label{sec:labels}
+% 
+% The risk event is a liquidation, within $H=1{,}440$ minutes, of the position that a decision leaves. Since a decision can change several positions, the unit of learning is a pair $i$ of a decision taken during bar $t_i$ and one position $\ell_i$ that it changes. The \emph{traded-path label} applies the trader's later orders as recorded,
+% \begin{equation}
+%  y_i=\ind\!\left[\tau^{\mathrm{rec}}_{\ell_i}\leq t_i+H\right],
+%  \label{eq:label}
+% \end{equation}
+% where $\tau^{\mathrm{rec}}_{\ell}$ is the bar of GMX's recorded liquidation of $\ell$, or $\infty$ if there is none. The simulator's $\tau_\ell$ reproduces the recorded bar closely (Section~\ref{sec:simulator}) and replaces it under any policy. Like the triple-barrier label of \citet[Ch.~3]{lopezdeprado2018}, the traded-path label depends on the whole path, which the trader's own close can also end. Of the scoring-quarter decisions, with each trader counted at most ten times, 53\% end with the trader closing the position within the day without a liquidation, 12\% end in a liquidation and the remaining 35\% reach the end of the day with the position still open. The \emph{fixed-position label} $y^{\mathrm{fix}}_i=\ind[\tau_{\ell_i}(t_i)\leq t_i+H]$ removes the trader's later actions by holding the position in the state the decision leaves. It fires on 26.0\% of the same decisions, about twice the traded-path rate. It also fires on 24.0\% of the decisions in the first group, which the trader closed within the day. The \emph{half-loss label} $y^{\mathrm{half}}_i$ is one when the position loses at least half of its posted collateral by the end of its episode in the collateral ledger (Section~\ref{sec:ledger}), whether or not it is liquidated.
+% 
+% \subsection{Decisions, harms and intervention costs}
+% \label{sec:harms_costs}
+% \label{sec:pf_decisions}
+% 
+% At a decision a \emph{gate}, a pre-trade rule that thresholds a score (Equation~\eqref{eq:gate}), admits a fraction $\alpha_i$ of each increase order, where $\alpha_i=0$ is a refusal. Because the trader is taken to post the order's full collateral, a smaller admission lowers the position's leverage. While a position is held, the rules of Section~\ref{sec:rules} can shrink or close it, among them the exit threshold, which closes it once $r_{\ell,t}$ falls to $f$, and the account stop, which acts once the episode has lost a set share of its peak stake $K$. We call the exposure these actions remove from what the trader asked for the intervention cost. Harm and intervention cost are each measured in three ways (Table~\ref{tab:measures}) and reported separately, since a few large accounts with ordinary trading losses dominate the dollar total of collateral lost and the measures can rank policies differently. The replay assumes that traders do not react to the risk team and that a refused order vanishes, which Section~\ref{sec:refusals} sets against GMX's own refusals.
+% 
+% \begin{table}[t]
+%  \caption{The three harm measures and the three intervention-cost measures, each computed in the simulator with each trader counted as at most ten episodes and reported against the no-intervention replay.}
+%  \label{tab:measures}
+%  \centering
+%  \small
+%  \begin{tabularx}{\linewidth}{@{}llX@{}}
+%   \toprule
+%   & Measure & Definition and how it is reported \\
+%   \midrule
+%   Harm & Liquidations & Positions liquidated per episode, reported as the share avoided \\
+%   & Collateral lost & Collateral paid in less collateral returned, floored at zero on each position and summed over positions, reported as the share saved \\
+%   & Episodes losing half & Share of episodes that lose at least half of the collateral posted in them \\
+%   \midrule
+%   Cost & Orders refused & Share of increase orders refused in whole or in part \\
+%   & Notional refused & Share of the notional of increase orders that is not admitted \\
+%   & Exposure removed & Share of notional times minutes held that the account no longer holds, negative when positions kept from liquidation stay open longer \\
+%   \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{The learning task and the pre-registered test}
+% \label{sec:pf_task}
+% 
+% The liquidation model estimates
+% \begin{equation}
+%  \hat p_H(x_i)\approx\Pr\!\left(y_i=1\mid x_i\right)
+%  \label{eq:liqprob}
+% \end{equation}
+% from an input $x_i$ built only from information available at bar $t_i$, in the input groups of Section~\ref{sec:models} and never including the trader's identity, and it is fitted by cross-entropy with each trader counted at most ten times. Its baseline is the \emph{barrier probability}, a formula with no fitted parameter that gives the first-passage probability of a driftless Gaussian random walk moving against the position by its liquidation distance within $H$ minutes. The walk's deviation per minute $\sigma_{a,t}$ is the exponentially weighted standard deviation of one-minute log returns over closes up to bar $t$, with a 60-minute half-life, so that
+% \begin{equation}
+%  p^{\mathrm{FP}}_i=2\,\Phi\!\left(-\frac{d_{\ell_i,t_i}}{\sigma_{a,t_i}\sqrt{H}}\right)\ \text{if}\ d_{\ell_i,t_i}>0,\qquad p^{\mathrm{FP}}_i=1\ \text{otherwise}.
+%  \label{eq:firstpassage}
+% \end{equation}
+% Here $\Phi$ is the standard normal distribution function and $d_{\ell,t}/(\sigma_{a,t}\sqrt{H})$ is the distance in volatility units. The formula is the barrier-crossing probability that \citet{black1976} use for a firm's value reaching its default barrier, with the liquidation price as the barrier. The gate admits the largest fraction of the order, in steps of a tenth, whose predicted probability stays within a threshold $\gamma$, one of the eight of Section~\ref{sec:gate},
+% \begin{equation}
+%  \alpha_i=\max\left\{\alpha\in\{0.1,0.2,\ldots,1\}\;\middle|\;\hat p_H\!\left(x_i(\alpha)\right)\leq\gamma\right\},
+%  \label{eq:gate}
+% \end{equation}
+% with $\alpha_i=0$ when no fraction qualifies, where $x_i(\alpha)$ is the input with the fraction $\alpha$ of the order filled and its full collateral posted, which describes an order the trader never placed.
+% 
+% The test that decides whether the liquidation model stays was fixed before any replay. At equal intervention cost the gate must cause fewer liquidations or lose less collateral than the best rule and than random refusal at the gate's rate and admitted sizes, with a 95\% interval on the paired difference that excludes zero. If the gate fails this test, the liquidation model is dropped and the risk team's method is the rules alone. Policies are matched on each cost measure in turn, because which rule is best depends on the measure (Section~\ref{sec:rules_results}). The rule matched against the gate on orders refused is the leverage cap, and Section~\ref{sec:gate_results} also reports the account stop, which removes far more exposure.
+
+% ===== v3.1 text (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026), commented out =====
+% 
+% \section{Problem formulation}
+% \label{sec:problem}
+% 
+% \subsection{Positions and the liquidation rule}
+% \label{sec:pf_positions}
+% 
+% GMX margins each position in isolation, so only the collateral posted on a position stands behind it. A position $\ell$ in instrument $a\in\{\mathrm{BTC},\mathrm{ETH}\}$ has a side $s_\ell$, $+1$ for a long and $-1$ for a short, a size $S_\ell$ in USD, an average entry price $E_\ell$ and a posted collateral $C_\ell$ in USD that includes later top-ups (Table~\ref{tab:notation} in Appendix~\ref{app:ledger} collects the notation). Let $t$ index completed one-minute bars and let $P_{a,t}$ be the adverse extreme of bar $t$, its low for a long and its high for a short. The \emph{remaining collateral} is what a close at that price would leave,
+% \begin{equation}
+%  R_{\ell,t}=C_\ell+s_\ell S_\ell\left(\frac{P_{a,t}}{E_\ell}-1\right)-\phi S_\ell-h_{\ell,t}.
+%  \label{eq:remaining}
+% \end{equation}
+% Here the state $(S_\ell,E_\ell,C_\ell)$ is the one in force at bar $t$, $\phi$ is GMX's closing fee as a fraction of size and $h_{\ell,t}$ is the borrowing and funding charge in USD accrued since the position last changed. The \emph{remaining share} $r_{\ell,t}=R_{\ell,t}/C_\ell$ is the part of the posted collateral still left, and from a starting bar $t_0$ the simulator liquidates a V2 position at the bar
+% \begin{equation}
+%  \tau_\ell(t_0)=\min\left\{t>t_0\;\middle|\;R_{\ell,t}\leq\max\left(\mu S_\ell,\ \$1\right)\right\},\qquad \mu=0.5\%,
+%  \label{eq:liquidation}
+% \end{equation}
+% with $\tau_\ell(t_0)=\infty$ if the trader or the risk team closes the position first. The maintenance margin rate $\mu$ is read from GMX's own V2 liquidations, and V1 positions follow the older rule of Appendix~\ref{app:ledger}. Because $R_{\ell,t}$ is linear in the price, the bound in Equation~\eqref{eq:liquidation} holds with equality at a single \emph{liquidation price} $P^{*}_{\ell,t}$, which we compute with the holding charge $h_{\ell,t}$ set to zero. A decision taken during bar $t$ is filled at the next bar's opening price $\bar P_{a,t}$, and the \emph{liquidation distance} is the adverse move from that price to the liquidation price as a share of the fill price,
+% \begin{equation}
+%  d_{\ell,t}=\frac{s_\ell\left(\bar P_{a,t}-P^{*}_{\ell,t}\right)}{\bar P_{a,t}}.
+%  \label{eq:distance}
+% \end{equation}
+% At entry, with the fee and the holding charge set aside, the distance is $C_\ell/S_\ell-\mu$, so a position whose leverage $S_\ell/C_\ell$ is 20 sits 4.5\% from liquidation and one at a leverage of 50 sits 1.5\% away.
+% 
+% \subsection{The risk event and the labels}
+% \label{sec:pf_event}
+% \label{sec:labels}
+% 
+% The risk event is a liquidation, within $H=1{,}440$ minutes, of the position that a decision leaves. Since a decision can change several positions, the unit of learning is a pair $i$ of a decision taken during bar $t_i$ and one position $\ell_i$ that it changes. The \emph{traded-path label} $y_i$ is one when GMX recorded a liquidation of $\ell_i$ within $H$ minutes of $t_i$, so it applies the trader's later orders as recorded.\label{eq:label} The simulator's liquidation bar reproduces the recorded one closely (Section~\ref{sec:simulator}) and replaces it under any policy. Like the triple-barrier label of \citet[Ch.~3]{lopezdeprado2018}, the traded-path label depends on the whole path, which the trader's own close can also end. Of the scoring-quarter decisions, with each trader counted at most ten times, 53\% end with the trader closing the position within the day without a liquidation and 12\% end in a liquidation. The remaining 35\% reach the end of the day with the position still open.
+% 
+% The \emph{fixed-position label} is one when the simulator liquidates $\ell_i$ within $H$ minutes of $t_i$ while the position is held in the state the decision leaves, which removes the trader's later actions. It fires on 26.0\% of the same decisions, about twice the traded-path rate. It also fires on 24.0\% of the decisions that the trader closed within the day. The \emph{half-loss label} is one when the position loses at least half of its posted collateral by the end of its episode in the collateral ledger (Section~\ref{sec:ledger}), whether or not it is liquidated.
+% 
+% \subsection{Decisions, harms and intervention costs}
+% \label{sec:harms_costs}
+% \label{sec:pf_decisions}
+% 
+% At a decision a \emph{gate}, a pre-trade rule that thresholds a score (Equation~\eqref{eq:gate}), admits a fraction $\alpha_i$ of each increase order, where $\alpha_i=0$ is a refusal. Because the trader is taken to post the order's full collateral, a smaller admission lowers the position's leverage. While a position is held, the rules of Section~\ref{sec:rules} can shrink or close it. Among them the exit threshold closes it once its remaining share $r_{\ell,t}$ falls to $f$, and the account stop acts once the episode has lost a set share of its peak stake $K$. We call the exposure these actions remove from what the trader asked for the \emph{intervention cost}. Harm and intervention cost are each measured in three ways (Table~\ref{tab:measures}) and reported separately, since a few large accounts with ordinary trading losses dominate the dollar total of collateral lost and the measures can rank policies differently. The replay assumes that traders do not react to the risk team and that a refused order vanishes, which Section~\ref{sec:refusals} sets against GMX's own refusals.
+% 
+% \begin{table}[t]
+%  \caption{The three harm measures and the three intervention-cost measures, each computed in the simulator with each trader counted as at most ten episodes and reported against the no-intervention replay.}
+%  \label{tab:measures}
+%  \centering
+%  \small
+%  \begin{tabularx}{\linewidth}{@{}llX@{}}
+%   \toprule
+%   & Measure & Definition and how it is reported \\
+%   \midrule
+%   Harm & Liquidations & Positions liquidated per episode, reported as the share avoided \\
+%   & Collateral lost & Collateral paid in less collateral returned, floored at zero on each position and summed over positions, reported as the share saved \\
+%   & Episodes losing half & Share of episodes that lose at least half of the collateral posted in them \\
+%   \midrule
+%   Cost & Orders refused & Share of increase orders refused in whole or in part \\
+%   & Notional refused & Share of the notional of increase orders that is not admitted \\
+%   & Exposure removed & Share of notional times minutes held that the account no longer holds, negative when positions kept from liquidation stay open longer \\
+%   \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{The learning task and the pre-registered test}
+% \label{sec:pf_task}
+% 
+% The liquidation model estimates $\hat p_H(x_i)$, the probability that $y_i$ is one, from an input $x_i$ built only from information available at bar $t_i$.\label{eq:liqprob} The input never includes the trader's identity and falls into the groups of Section~\ref{sec:models}, and the model is fitted by cross-entropy with each trader counted at most ten times. The baseline is the \emph{barrier probability}, a formula with no fitted parameter that gives the first-passage probability of a driftless Gaussian random walk moving against the position by its liquidation distance within $H$ minutes. The walk's deviation per minute $\sigma_{a,t}$ is the exponentially weighted standard deviation of one-minute log returns over closes up to bar $t$, with a 60-minute half-life, so that
+% \begin{equation}
+%  p^{\mathrm{FP}}_i=2\,\Phi\!\left(-\frac{d_{\ell_i,t_i}}{\sigma_{a,t_i}\sqrt{H}}\right)\ \text{if}\ d_{\ell_i,t_i}>0,\qquad p^{\mathrm{FP}}_i=1\ \text{otherwise}.
+%  \label{eq:firstpassage}
+% \end{equation}
+% Here $\Phi$ is the standard normal distribution function and $d_{\ell,t}/(\sigma_{a,t}\sqrt{H})$ is the distance in volatility units. The formula is the barrier-crossing probability that \citet{black1976} use for a firm's value reaching its default barrier, with the liquidation price as the barrier. The gate admits the largest fraction of the order, in steps of a tenth, whose predicted probability stays within a threshold $\gamma$ taken from the eight thresholds of Section~\ref{sec:gate}. It refuses the order when no fraction qualifies, so that
+% \begin{equation}
+%  \alpha_i=\max\left\{\alpha\in\{0.1,0.2,\ldots,1\}\;\middle|\;\hat p_H\!\left(x_i(\alpha)\right)\leq\gamma\right\},
+%  \label{eq:gate}
+% \end{equation}
+% where $x_i(\alpha)$ is the input with the fraction $\alpha$ of the order filled and its full collateral posted.
+% 
+% The test that decides whether the liquidation model stays was fixed before any replay. At equal intervention cost the gate must cause fewer liquidations or lose less collateral than the best rule and than random refusal at the gate's rate and admitted sizes, with a 95\% interval on the paired difference that excludes zero. Policies are matched on each cost measure in turn, because which rule is best depends on the measure (Section~\ref{sec:rules_results}). If the gate fails this test, the liquidation model is dropped and the risk team's method is the rules alone.
+
+% ===== v3.2 text (23 Oct 2026) =====
+
+\section{Problem formulation}
+\label{sec:problem}
+
+\subsection{Positions and the liquidation rule}
+\label{sec:pf_positions}
+
+GMX margins each position in isolation, so only the collateral posted on a position stands behind it. A position $\ell$ in instrument $a\in\{\mathrm{BTC},\mathrm{ETH}\}$ has a side $s_\ell$ that is $+1$ for a long and $-1$ for a short, a size $S_\ell$ in USD, an average entry price $E_\ell$ and a posted collateral $C_\ell$ in USD that includes later top-ups (Table~\ref{tab:notation} in Appendix~\ref{app:ledger} collects the notation). Let $t$ index completed one-minute bars and $P_{a,t}$ be the adverse extreme of bar $t$, its low for a long and its high for a short. The \emph{remaining collateral} that a close at that price would leave is
+\begin{equation}
+ R_{\ell,t}=C_\ell+s_\ell S_\ell\left(\frac{P_{a,t}}{E_\ell}-1\right)-\phi S_\ell-h_{\ell,t},
+ \label{eq:remaining}
+\end{equation}
+where $(S_\ell,E_\ell,C_\ell)$ is the state in force at bar $t$, $\phi$ is GMX's closing fee as a fraction of size and $h_{\ell,t}$ is the borrowing and funding charge in USD accrued since the position last changed. We write $r_{\ell,t}=R_{\ell,t}/C_\ell$ for the \emph{remaining share} of the posted collateral.
+
+From a starting bar $t_0$ the simulator liquidates a V2 position at the first bar
+\begin{equation}
+ \tau_\ell(t_0)=\min\left\{t>t_0\;\middle|\;R_{\ell,t}\leq\max\left(\mu S_\ell,\ \$1\right)\right\},\qquad \mu=0.5\%,
+ \label{eq:liquidation}
+\end{equation}
+with $\tau_\ell(t_0)=\infty$ if the trader or the risk team closes the position first. The maintenance margin rate $\mu$ is read from GMX's own V2 liquidations, and V1 positions follow the older rule of Appendix~\ref{app:ledger}. The bound in Equation~\eqref{eq:liquidation} holds with equality at a single \emph{liquidation price} $P^{*}_{\ell,t}$, which we compute with the holding charge $h_{\ell,t}$ set to zero. A decision taken during bar $t$ is filled at the next bar's opening price $\bar P_{a,t}$, and the \emph{liquidation distance} is the adverse move from that price to the liquidation price as a share of the fill price,
+\begin{equation}
+ d_{\ell,t}=\frac{s_\ell\left(\bar P_{a,t}-P^{*}_{\ell,t}\right)}{\bar P_{a,t}}.
+ \label{eq:distance}
+\end{equation}
+At entry, with the fee and the holding charge set aside, $d_{\ell,t}=C_\ell/S_\ell-\mu$, so a position whose leverage $S_\ell/C_\ell$ is 20 sits 4.5\% from liquidation and one at a leverage of 50 sits 1.5\% away.
+
+\subsection{The risk event and the labels}
+\label{sec:pf_event}
+\label{sec:labels}
+
+The risk event is a liquidation, within $H=1{,}440$ minutes, of the position that a decision leaves. The unit of learning is a pair $i$ of a decision taken during bar $t_i$ and one position $\ell_i$ that it changes. The \emph{traded-path label} applies the trader's later orders as recorded,
+\begin{equation}
+ y_i=\ind\!\left[\tau^{\mathrm{rec}}_{\ell_i}\leq t_i+H\right],
+ \label{eq:label}
+\end{equation}
+where $\tau^{\mathrm{rec}}_{\ell}$ is the bar of GMX's recorded liquidation of $\ell$, or $\infty$ if there is none. The simulator's $\tau_\ell$ reproduces the recorded bar closely (Section~\ref{sec:simulator}) and replaces it under any policy. Like the triple-barrier label of \citet[Ch.~3]{lopezdeprado2018}, the traded-path label depends on the whole path, which the trader's own close can also end. With each trader counted at most ten times, 53\% of scoring-quarter decisions end with the trader closing the position within the day without a liquidation, 12\% end in a liquidation and 35\% reach the end of the day with the position still open.
+
+The \emph{fixed-position label} $y^{\mathrm{fix}}_i$ is one when the simulator liquidates $\ell_i$ within $H$ minutes of $t_i$ with the position held in the state the decision leaves. It fires on 26.0\% of the same decisions, about twice the traded-path rate, and on 24.0\% of those that the trader closed within the day. The \emph{half-loss label} $y^{\mathrm{half}}_i$ is one when the position loses at least half of its posted collateral by the end of its episode in the collateral ledger (Section~\ref{sec:ledger}), whether or not it is liquidated.
+
+\subsection{Decisions, harms and intervention costs}
+\label{sec:harms_costs}
+\label{sec:pf_decisions}
+
+At a decision a \emph{gate}, a pre-trade rule that thresholds a score (Equation~\eqref{eq:gate}), admits a fraction $\alpha_i$ of each increase order and refuses the order when $\alpha_i=0$. Because the trader is taken to post the order's full collateral, a smaller admission lowers the position's leverage. While a position is held the rules of Section~\ref{sec:rules} can shrink or close it. Among them the exit threshold closes it once its remaining share $r_{\ell,t}$ falls to $f$, and the account stop acts once the episode has lost a set share of its peak stake $K$. The exposure these actions remove from what the trader asked for is the \emph{intervention cost}. Harm and intervention cost are each measured in three ways and reported separately (Table~\ref{tab:measures}), because a few large accounts with ordinary trading losses dominate the dollar total of collateral lost and the measures can rank policies differently. The replay assumes that traders do not react to the risk team and that a refused order vanishes, which Section~\ref{sec:refusals} sets against GMX's own refusals.
+
+\begin{table}[t]
+ \caption{The three harm and three intervention-cost measures, computed in the simulator with each trader counted as at most ten episodes and reported against the no-intervention replay.}
+ \label{tab:measures}
+ \centering
+ \small
+ \begin{tabularx}{\linewidth}{@{}llX@{}}
+  \toprule
+  & Measure & Definition and how it is reported \\
+  \midrule
+  Harm & Liquidations & Positions liquidated per episode, reported as the share avoided \\
+% ===== previous text (23 Oct 2026, consistency pass), commented out =====
+%   & Collateral lost & Collateral paid in less collateral returned, floored at zero on each position and summed over positions, reported as the share saved \\
+% ===== v3.3 text (23 Oct 2026) =====
+  & Collateral lost & Collateral paid in less collateral returned, floored at zero on each position and summed over positions, reported as the share of the no-intervention replay's loss \\
+  & Episodes losing half & Share of episodes that lose at least half of the collateral posted in them \\
+  \midrule
+  Cost & Orders refused & Share of increase orders refused in whole or in part \\
+  & Notional refused & Share of the notional of increase orders that is not admitted \\
+  & Exposure removed & Share of notional times minutes held that the account no longer holds, negative when positions kept from liquidation stay open longer \\
+  \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{The learning task and the pre-registered test}
+\label{sec:pf_task}
+
+From an input $x_i$ built only from information available at bar $t_i$, the liquidation model estimates the probability that the traded-path label is one,
+\begin{equation}
+ \hat p_H(x_i)\approx\Pr\!\left(y_i=1\mid x_i\right).
+ \label{eq:liqprob}
+\end{equation}
+The input never includes the trader's identity and falls into the input groups of Section~\ref{sec:models}, and the model is fitted by cross-entropy with each trader counted at most ten times. The baseline is the \emph{barrier probability}, a closed-form formula with no fitted parameter for the first-passage probability of a driftless Gaussian random walk moving against the position by its liquidation distance within $H$ minutes. The walk's deviation per minute $\sigma_{a,t}$ is the exponentially weighted standard deviation of one-minute log returns over closes up to bar $t$, with a 60-minute half-life, so that
+\begin{equation}
+ p^{\mathrm{FP}}_i=2\,\Phi\!\left(-\frac{d_{\ell_i,t_i}}{\sigma_{a,t_i}\sqrt{H}}\right)\ \text{if}\ d_{\ell_i,t_i}>0,\qquad p^{\mathrm{FP}}_i=1\ \text{otherwise}.
+ \label{eq:firstpassage}
+\end{equation}
+Here $\Phi$ is the standard normal distribution function and $d_{\ell,t}/(\sigma_{a,t}\sqrt{H})$ is the distance in volatility units. The formula is the barrier-crossing probability that \citet{black1976} use for a firm's value reaching its default barrier, with the liquidation price taking the place of that barrier. The gate admits the largest fraction of the order, in steps of a tenth, whose predicted probability stays within a threshold $\gamma$ taken from the eight thresholds of Section~\ref{sec:gate}, and it refuses the order when no fraction qualifies. With $x_i(\alpha)$ the input with the fraction $\alpha$ of the order filled and its full collateral posted, the admitted fraction is
+\begin{equation}
+ \alpha_i=\max\left\{\alpha\in\{0.1,0.2,\ldots,1\}\;\middle|\;\hat p_H\!\left(x_i(\alpha)\right)\leq\gamma\right\}.
+ \label{eq:gate}
+\end{equation}
+
+The test that decides whether the liquidation model stays was fixed before any replay. At equal intervention cost the gate must cause fewer liquidations or lose less collateral than the best rule and than random refusal at the gate's rate and admitted sizes, with a 95\% interval on the paired difference that excludes zero. Policies are matched on each cost measure in turn, because which rule is best depends on the measure (Section~\ref{sec:rules_results}). If the gate fails this test, the liquidation model is dropped and the risk team's method is the rules alone.

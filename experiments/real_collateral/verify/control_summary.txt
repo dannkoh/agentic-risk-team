@@ -1,0 +1,26 @@
+      arm  destroyed_pct  liq_avoided  liq_coll_avoided  mean_share_destroyed  half_lost  orders_cut  stopped
+  rho_0.5          0.889        0.060             0.128                 0.146      0.127       0.070    0.023
+  rho_0.3          0.840        0.098             0.216                 0.145      0.124       0.105    0.042
+  coll_75          0.821        0.434             0.544                 0.140      0.121       0.148    0.112
+  rho_0.2          0.760        0.152             0.301                 0.142      0.121       0.150    0.070
+ rho_0.15          0.695        0.201             0.391                 0.139      0.117       0.183    0.100
+  stop_nf          0.617        0.285             0.513                 0.133      0.109       0.237    0.150
+  rho_0.1          0.617        0.285             0.513                 0.133      0.109       0.237    0.150
+rho_0.075          0.563        0.352             0.617                 0.127      0.102       0.279    0.191
+  coll_50          0.676        0.717             0.783                 0.120      0.107       0.279    0.211
+  both_75          0.566        0.540             0.727                 0.128      0.103       0.304    0.216
+ rho_0.05          0.456        0.446             0.714                 0.118      0.088       0.343    0.270
+  both_50          0.501        0.763             0.881                 0.111      0.091       0.380    0.287
+  coll_25          0.471        0.900             0.929                 0.086      0.007       0.421    0.332
+ rho_0.03          0.330        0.568             0.812                 0.100      0.071       0.421    0.352
+  both_25          0.391        0.918             0.950                 0.081      0.007       0.472    0.375
+ rho_0.02          0.260        0.653             0.865                 0.087      0.057       0.477    0.413
+ rho_0.01          0.160        0.791             0.937                 0.066      0.037       0.558    0.506
+
+Paired: arm minus the declared rho frontier interpolated at the arm's own orders cut (points), 95% trader-bootstrap CI
+coll_25: destroyed USD +14.0 [+10.4, +17.8]   liquidations avoided +33.3 [+31.0, +35.8]   mean share destroyed -1.5 [-1.8, -1.1]
+coll_50: destroyed USD +11.3 [+6.3, +16.0]   liquidations avoided +36.6 [+33.9, +39.3]   mean share destroyed -0.7 [-1.0, -0.5]
+coll_75: destroyed USD +5.8 [-0.2, +12.1]   liquidations avoided +28.4 [+25.6, +31.1]   mean share destroyed -0.2 [-0.3, +0.0]
+both_25: destroyed USD +12.5 [+9.7, +15.8]   liquidations avoided +27.2 [+25.6, +28.9]   mean share destroyed -0.7 [-1.0, -0.4]
+both_50: destroyed USD +10.5 [+7.5, +13.3]   liquidations avoided +26.0 [+24.4, +27.7]   mean share destroyed +0.1 [-0.1, +0.3]
+both_75: destroyed USD +4.5 [+1.7, +6.8]   liquidations avoided +15.1 [+13.7, +16.7]   mean share destroyed +0.4 [+0.3, +0.5]

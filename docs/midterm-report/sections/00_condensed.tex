@@ -1,0 +1,80 @@
+\section{Introduction}
+Cryptocurrency perpetual futures allow a trader to hold positions whose notional value considerably exceeds the capital supporting them. The exchange imposes a maintenance-margin requirement, but an account can remain above that threshold while carrying more risk than its owner is prepared to bear. Remaining solvent is, after all, a modest ambition for a risk system. We study the earlier decision: \emph{given a proposed exposure, the account that must carry it and prevailing market conditions, how much prospective loss should the account accept?}
+
+The same trade can be tolerable for one account and imprudent for another. A trader with little existing exposure may have room to absorb it; a trader already concentrated in correlated positions may not. Entry does not settle the matter, either. Volatility can rise, liquidity can thin and positions that appeared manageable in isolation can draw on the same limited capital. We take proposed trades from an external trading process and study the prudential choices involved in admitting exposure, allowing it to continue or curtailing it as circumstances change.
+
+Our proposed risk team follows these decisions through time. A pre-exposure gate applies numerical controls and consults learned forecasts of downside. A live monitor revisits accepted exposure as market and account observations arrive. Reflection records completed decisions and their outcomes for possible use in later monitoring. Direct calculation supplies quantities that follow from the observed state, while learned forecasts address uncertainty about future loss. Pre-execution controls that impose monetary and position limits provide a practical precedent for the gate \citep{cmepretrade}.
+
+\section{Task and Learning Formulation}
+At decision time $t$, the system receives a state $x_t$ drawn solely from information available at or before $t$. This state includes the affected position, other exposure within the account, the proposed change $\Delta q_t$ and market observations at several time scales. Candidate observations include returns, realised volatility, funding and open interest, together with liquidity measurements where the archive supports them. The account address is retained for reconstruction, grouping and evaluation, but is not supplied as a predictive feature.
+
+We preserve each account as a chronological trajectory and draw decision states from it. Gate examples occur immediately before executions that increase exposure, including the opening portion of a reversal. Reductions, closures and transfers remain in the history, as do periods without trades, since an inactive account may still carry open positions. Several fills may belong to one instruction. We will inspect this relation in a longer archive sample and fix the grouping rule before held-out evaluation.
+
+The model forecasts position and account risk over a set of horizons,
+\begin{equation}
+\mathbf{R}_t=f_\theta(x_t,\Delta q_t)=\left[\mathbf{r}^{\mathrm{pos}}_{t,H},\mathbf{r}^{\mathrm{acct}}_{t,H}\right]_{H\in\mathcal H}.
+\end{equation}
+Possible outputs include probabilities of exceeding specified loss tolerances, adverse-loss quantiles for the affected position and forecasts of account drawdown or loss-budget consumption. Their form will follow the quantities we can reconstruct and evaluate. We will choose $\mathcal H$ from the follow-up available in the data; a horizon used to measure an outcome need not impose a deadline for closing the position. Input look-back windows and forecast horizons will be selected separately.
+
+The account's loss budget expresses the tolerance used in our study. If $C_t$ denotes the chosen capital basis and $\rho$ the tolerance, then
+\begin{equation}
+B_t=\rho C_t.
+\end{equation}
+We will specify both conventions before policy evaluation and use them consistently across methods. This internal budget is intended to constrain risk before the venue's liquidation boundary becomes relevant. Exposure, concentration and other directly calculable quantities enter deterministic controls; forecasts estimate prospective loss relative to those limits and the account's loss budget.
+
+Market features will use a small set of economically interpretable measurements at several look-back scales. Returns, realised volatility, trading activity, funding and open interest form the initial set. Trend or momentum summaries will be retained where they improve validation performance. Corsi's work gives a precedent for combining volatility information across time scales \citep{corsi2009}; cryptocurrency volatility and liquidity also exhibit periodic structure \citep{hansen2024}. These findings motivate the candidate features, whose usefulness in this task remains to be tested. Preprocessing parameters will be fitted on past training data only.
+
+\section{Proposed Risk Team}
+The gate must make a prompt and inspectable decision. It first checks hard constraints, such as exposure and concentration ceilings, then assesses proposals within those limits against the forecast tolerances. A hard violation leads to rejection. The first policy will use explicit numerical rules over the model outputs, which should help us distinguish a poor forecast from a poor decision rule when a risk decision fails. The complete three-stage workflow is
+shown in Figure~\ref{fig:proposed_risk_team}.
+
+\begin{figure}[H]
+    \centering
+\includegraphics[width=0.9\linewidth]{images/proposed_risk_team.png}
+    \caption{Overview of the proposed three-stage risk-control workflow. In Stage 1, the numerical pre-trade risk gate evaluates the proposed exposure using deterministic constraints and learned risk forecasts. In Stage 2, accepted exposure is managed by the live monitoring agent using refreshed risk signals. In Stage 3, completed risk episodes are analysed by the post-trade reflection agent and stored in episodic risk memory for retrieval during future monitoring decisions.}
+    \label{fig:proposed_risk_team}
+\end{figure} 
+After entry, the monitor updates the account state and its forecasts. Routine updates require no language-model call. When the numerical signals indicate deterioration, a constrained agent may examine the state alongside a few relevant earlier experiences and choose to continue, reduce or close exposure. A hard breach invokes a predefined response which the agent cannot override. Its discretion is confined to managing existing exposure; it cannot originate speculative trades. The experiment will test whether that discretion contributes anything beyond an adaptive numerical monitor receiving the same information.
+
+Reflection gives the monitor a record of completed risk decisions. Once the necessary outcomes are available, each memory records the decision context, forecasts, intervention, measured outcome and a short diagnosis. Numerical fields come from the reconstructed history or a declared replay. A plausible account of what might have happened under another action is insufficient evidence that it would have happened. Retrieval first checks eligibility and numerical similarity, then supplies a few concise records to the agent. Reflexion provides a precedent for using episodic verbal feedback in later decisions \citep{shinn2023reflexion}; whether it helps financial risk control is the question to be tested here.
+
+\section{Data and Feasibility}
+Hyperliquid's official historical archives document account-linked fills, non-trade events and market observations \citep{hyperliquidhistorical}. We have completed a bounded feasibility pilot using three archive objects. For one hour on 27 September 2025, they supplied 197,170 account-side fill records across 4,581 addresses, non-trade account events and minute-level asset contexts for 213 coins. Fills expose the account, instrument, execution price, quantity, side, starting position, fees and order or trade identifiers. The accompanying events include funding and ledger movements; asset contexts provide mark and oracle prices, funding, open interest and related market variables.
+
+The pilot supports further investigation, while also making the remaining difficulties concrete. Selected perpetual fills could be matched to preceding market observations, although the files do not establish when those observations became publicly available. Small decimal discrepancies remained in the position checks. Funding records also revealed open positions with no fills during the hour, so the hour's fills alone cannot describe all account exposure. Development therefore requires a wider collection and evidence for starting balances, historical account modes and margin rules. Extending the interval may help recover state, but it does not by itself establish these missing inputs.
+
+Four measured days required roughly 0.70--1.15\,GB of compressed storage per day for the source families used in the pilot. This makes it practical to reconstruct and check a bounded period before extending the collection for development and outcome measurement. The main engineering questions concern chronology, the grouping of executions and the treatment of later account actions. Supervised forecasting can be evaluated once the relevant trajectories and labels are defensible. Policy replay adds assumptions about how the account would evolve under changed actions.
+
+For the learning experiment, labels use observations after a decision and features use only information available at that decision. A subsequent trade or transfer may change the exposure being studied. Where that change prevents an outcome from being interpreted under the chosen target, we will mask it or apply a stated censoring rule. Accounts will share chronological training, validation and test periods, so the same market episode cannot enter training through one account and testing through another. Outcome windows that cross a split boundary will be purged from the earlier split.
+
+\section{Baselines and Evaluation}
+A risk architecture should earn its complexity. We will begin with a static numerical policy based on current exposure and fixed risk tolerances, followed by logistic regression for each binary risk event. XGBoost supplies a nonlinear tabular baseline \citep{chen2016}, supported by the broader evidence for tree-based methods on tabular data \citep{grinsztajn2022}. Our model will begin with a compact shared encoder and separate output heads for position, account and horizon-specific predictions, implemented by the team.
+
+Forecast quality and policy behaviour will be assessed separately. Probability forecasts require calibration as well as discrimination when decisions depend on their numerical values \citep{guo2017}. We will report proper scoring rules for probabilistic outputs, quantile loss for quantile outputs and severe-event discrimination where event counts permit. Results will be examined across accounts and market periods. A further test on previously unseen accounts in a later period will be included where sufficient histories are available.
+
+For monitoring, the principal comparison is a deterministic adaptive policy with access to the same refreshed forecasts, state variables and permitted actions as the agent. We will evaluate the agent without memory, with retrieved numerical episode records and with reflected memory. Under a declared replay policy, system measures will include maximum drawdown, tail loss, severe-risk-event frequency, retained exposure and realised return. Expected Shortfall provides one measure of tail loss \citep{rockafellar2002}. Sharpe ratio may be added as a secondary account measure once return accounting is fixed. We will also report the fraction of proposed exposure accepted, lest blanket rejection be mistaken for useful risk control.
+
+Stress periods will be identified from market observations before methods are compared, with adverse moves in both directions represented. Policy replay requires particular care. Rejecting an opening or closing a position early changes the account from which later decisions are made, so the recorded history can no longer be followed without qualification. Each replay result will state how subsequent instructions, collateral and execution costs are handled. These assumptions delimit the conclusions we can draw about control; they are separate from the evaluation of forecasts on observed trajectories.
+
+\section{Project Plan}
+We will proceed in phases, checking the output of each before relying on it in the next. The numerical forecasting and monitoring experiments remain useful even if the agents offer no improvement over their simpler comparators.
+
+% Internal reference only:
+% Phase I targets completion before baseline/model work begins.
+% Phase III should be sufficiently complete for the mid-point report.
+% Phase V concludes before the final-report deadline.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}Y@{}}
+\toprule
+Phase & Planned work \\
+\midrule
+I. Data construction & Extend the archive sample, reconstruct account trajectories and align market observations. Fix decision grouping, target definitions and supported horizons. \\
+II. Numerical baselines & Implement the static risk rule, logistic regression and XGBoost. Establish chronological splits, preprocessing and predictive metrics. \\
+III. Risk forecasting & Implement the shared multi-output model, calibrate its forecasts and compare its position and account predictions with the baselines. \\
+IV. Live monitoring & Implement the adaptive numerical monitor and the constrained agent, using the same information, actions and evaluation rules. \\
+V. Reflection and final evaluation & Add episodic memory, compare retrieval variants and examine stress periods. Complete replay experiments and reproducibility checks. \\
+\bottomrule
+\end{tabularx}
+\end{center}

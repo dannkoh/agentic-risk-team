@@ -1,0 +1,403 @@
+\section{Dataset Construction}
+\label{sec:dataset}
+
+We construct a supervised risk-prediction dataset by combining historical cryptocurrency market observations with sampled portfolio configurations, as illustrated in Figure~\ref{fig:dataset_construction}. Each sample represents a portfolio evaluated at a specific decision time.
+Its inputs describe the market information available at that time, portfolio composition, gross exposure, proposed trade
+size, and remaining room to the account's drawdown boundary.
+
+The subsequent market path is used to construct binary labels indicating whether an unchanged portfolio breaches the 10\% running-peak drawdown mandate within 15, 60, 120, or 240 minutes. Future observations are used only for outcome construction and are excluded from the input features.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/dataset_construction.png}
+    \caption{Overview of dataset construction. Historical
+    market observations are combined with sampled portfolio
+    configurations. Subsequent price paths are evaluated
+    under an unchanged-position reference to assign binary
+    drawdown-breach labels at predefined prediction horizons.}
+    \label{fig:dataset_construction}
+\end{figure}
+
+Multiple portfolio scenarios share the same decision time and subsequent market path. Their composition, exposure, remaining room, and proposed trade size vary, while the drawdown mandate and prediction horizons remain fixed. This construction enables comparisons of risk outcomes across portfolio configurations under identical market conditions.
+
+\subsection{Market Data}
+\label{sec:market_data}
+
+We use one-minute candlestick data for Bitcoin (BTC) and Ethereum (ETH) from Binance USDT-margined perpetual futures, covering 1 January 2021 to 31 August 2026. Each candle records open, high, low, and close prices (OHLC), base and quote volume, trade count, and taker-buy base and quote volume.
+
+Both series are validated minute by minute before use. The preprocessing rejects a series containing missing candles, duplicate timestamps, out-of-order records, or internally inconsistent OHLC values. Both the BTC and ETH series passed these checks, and no candles were imputed or interpolated. All timestamps use Coordinated Universal Time (UTC). A candle is identified by its opening timestamp and becomes eligible for feature computation only after it has closed. Figure~\ref{fig:filtration-criteria} summarises these filtration checks.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/filteration_criteria.png}
+    \caption{Data filtration criteria applied to the one-minute BTC and ETH candlestick series prior to feature engineering.}
+    \label{fig:filtration-criteria}
+\end{figure}
+
+The one-minute records provide the source observations for feature engineering and outcome construction. A look-back window of $n$ candles therefore corresponds to $n$ minutes. The processed model-input table contains derived market features rather than the original OHLCV columns.
+
+\subsection{Portfolio Scenarios}
+\label{sec:scenarios}
+
+A scenario describes the portfolio resulting from a proposed trade at decision time $t$. Let $E_t$ denote account equity immediately before the entry fee is charged, and let $G$ denote the resulting book's gross notional at entry. Each scenario specifies four quantities: portfolio weights, gross exposure, remaining room to the drawdown boundary, and proposed trade size.
+
+The signed weight vector
+$w=(w_{\mathrm{BTC}},w_{\mathrm{ETH}})$ is selected from
+a menu of BTC/ETH long--short combinations satisfying
+\begin{equation}
+    |w_{\mathrm{BTC}}|+|w_{\mathrm{ETH}}|=1.
+\end{equation}
+Positive weights represent long exposure and negative weights
+represent short exposure. Gross exposure is specified through
+the ratio
+\begin{equation}
+    L=\frac{G}{E_t},
+\end{equation}
+which is sampled between 1 and 20.
+
+The remaining room $b$ measures the distance from current equity to the existing drawdown boundary, expressed as a fraction of $E_t$. It is sampled between $0.5\%$ and $10\%$. The proposed trade size $s$ is the traded notional divided by the resulting book's entry gross notional and is sampled between $5\%$ and $100\%$. An entry fee of $\kappa=5$ basis points is charged on the traded notional. The fee therefore equals $\kappa sG$ in account units and $\kappa s$ in book-return units.
+
+Several scenarios are evaluated at each sampled decision time. Each row has a unique identifier, since its timestamp alone does not distinguish the portfolio configurations. Decision times are sampled at a coarser interval than the one-minute source data. Intervening candles remain available for historical feature computation and subsequent outcome evaluation.
+
+All scenarios share a mandate limiting drawdown to $10\%$ of the account's running equity peak, without a calendar reset. Prediction horizons are fixed at 15, 60, 120, and 240 minutes. Scenario-specific room reflects the account's distance from this common boundary; it does not change the mandate itself.
+
+
+\subsection{Features and Temporal Validity}
+\label{sec:features}
+
+The processed dataset contains 279 candidate input columns, comprising 258 market features and 21 portfolio features, as summarized in Table~\ref{tab:input_features}. These counts describe the stored representation and do not imply that all columns provide independent information.
+Metadata and outcome labels are excluded from the input counts.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}llr@{}}
+        \hline
+        \textbf{Category} & \textbf{Feature group} & \textbf{Count} \\
+        \hline
+        Market & BTC features & 128 \\
+               & ETH features & 128 \\
+               & BTC--ETH return correlations & 2 \\
+        \cline{2-3}
+               & \textbf{Market subtotal} & \textbf{258} \\
+        \hline
+        Portfolio & Configuration variables and transforms & 9 \\
+                  & Book-volatility estimates & 10 \\
+                  & Threshold-to-volatility ratios & 2 \\
+        \cline{2-3}
+                  & \textbf{Portfolio subtotal} & \textbf{21} \\
+        \hline
+        \textbf{Total} & & \textbf{279} \\
+        \hline
+    \end{tabular}
+    \caption{Composition of the candidate input features.}
+    \label{tab:input_features}
+\end{table}
+
+
+\subsubsection{Market Features}
+\label{sec:market_features}
+
+The market representation contains 258 candidate input columns: 128 features computed separately for BTC and ETH, together with two cross-asset return correlations. Each set of features per-asset is organized into seven groups, as illustrated in Figure~\ref{fig:market_feature_groups}.
+
+The counts include different look-back configurations of the same indicator. Since the source candles have a one-minute interval, a look-back of $n$ candles corresponds to $n$ minutes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]
+        {images/market_feature.png}
+    \caption{Composition of the 128 market features computed
+    for each asset. The seven groups contain 12 price and
+    candle-shape features, 20 trend features, 24 momentum
+    features, 20 volatility features, 24 volume and activity
+    features, 16 distribution and change features, and
+    12 trade-flow and calendar features. Counts represent
+    feature columns rather than predictive importance.
+    Two additional BTC--ETH return correlations complete
+    the 258-column market representation.}
+    \label{fig:market_feature_groups}
+\end{figure}
+
+\paragraph{Price and candle shape (12 features).}
+Eight historical log returns measure price changes over
+1, 2, 3, 5, 10, 20, 40, and 80 minutes:
+\begin{equation}
+    r_t^{(n)} =
+    \log\left(\frac{C_t}{C_{t-n}}\right),
+\end{equation}
+where $C_t$ denotes the closing price of candle $t$. Four additional features describe the signed candle body, high--low range, upper wick, and lower wick, each normalised by the previous closing price. These features capture recent price movement and the shape of the completed candle.
+
+\paragraph{Trend (20 features).}
+Six features measure price distance from exponential moving averages with spans of 5, 10, 20, 40, 80, and 160 minutes. Four measure distances from simple moving averages over 10, 20, 50, and 100 minutes. The remaining ten features are the slopes and coefficients of determination ($R^2$)
+of log-price regressions over 10, 20, 40, 80, and 160 minutes. The slopes describe the direction and steepness of the trend, while $R^2$ measures how closely the observed logarithmic prices follow the fitted linear trend.
+
+
+\paragraph{Momentum (24 features).}
+Momentum features comprise six Relative Strength Index (RSI) variants, eight stochastic oscillator outputs, four Commodity Channel Index (CCI) variants, and six normalized Moving Average Convergence/Divergence (MACD) outputs. RSI uses periods of 5, 7, 14, 21, 28, and 42 minutes. Stochastic indicators provide both $\%K$ and $\%D$ for periods of 7, 14, 21, and 28 minutes, while CCI uses 10, 20, 40, and 80 minutes. MACD contributes a line and histogram for each fast--slow--signal configuration: $(6,13,5)$, $(12,26,9)$, and $(24,52,18)$.
+
+\paragraph{Volatility (20 features).}
+Six return standard deviations use windows of 5, 10, 20, 40, 80, and 160 minutes. Four normalized mean true range (ATR) indicators use periods of 7, 14, 28 and 56 minutes. The Bollinger-band position and width contribute eight features in windows of 10, 20, 40, and 80 minutes. Two downside-deviation features, computed over 20 and 80 minutes, describe return variation below zero. Together, these indicators characterize historical fluctuation scales and downside variability.
+
+\paragraph{Volume and activity (24 features).}
+Six relative-volume features use windows of 5, 10, 20, 40, 80, and 160 minutes, while four volume $z$-scores use 20, 40, 80, and 160 minutes.
+Both compare current volume with a preceding window that excludes the current candle. Four normalized rolling On-Balance Volume (OBV) balances
+use 10, 20, 40, and 80 minutes. Four Money Flow Index (MFI) indicators use 7, 14, 28, and 56 minutes, and four Chaikin Money Flow (CMF) indicators use
+10, 20, 40, and 80 minutes. The final two features are $\log(1+V_t)$ and $\log(1+N_t)$, where $V_t$ is base-asset volume and $N_t$ is the trade count.
+
+\paragraph{Distribution and changes (16 features).}
+Rolling return skewness and excess kurtosis contribute eight features over 20, 40, 80, and 160 minutes. Four return autocorrelations use lags of 1, 2, 3, and 5 minutes, each estimated from 80 paired observations. The remaining four features compare return means and log variance ratios between adjacent, non-overlapping windows of 20 or 80 minutes. These statistics describe historical asymmetry, extreme observations, serial dependence, and changes in return behavior; they do not constitute confirmed regime labels.
+
+\paragraph{Trade flow and calendar (12 features).}
+Five taker-buy imbalance features aggregate activity over 1, 5, 10, 20, and 40 minutes. For taker-buy base volume $B_t$ and total base volume $V_t$, the imbalance is
+\begin{equation}
+    I_{n,t} =
+    \frac{
+        2\sum_{j=0}^{n-1}B_{t-j}
+        -\sum_{j=0}^{n-1}V_{t-j}
+    }{
+        \sum_{j=0}^{n-1}V_{t-j}
+    }.
+\end{equation}
+
+This quantity measures the balance of executed buyer-initiated and seller-initiated volume; it does not measure order-book depth or order submissions.
+Three additional features capture correlations between signed returns and log volume over 20, 40, and 80 minutes. Four sine and cosine encodings represent UTC time of day and time of week. These calendar encodings are identical for BTC and ETH at a shared decision timestamp but are counted separately in the stored representation.
+
+\paragraph{Cross-asset relationships (2 features).}
+The final two market features measure the correlation between BTC and ETH one-minute returns over rolling 20-minute and 80-minute windows. They describe recent co-movement between the assets and complement the per-asset features when assessing portfolios containing both instruments.
+
+All market features use only completed candles available at the decision time. Future observations are reserved for outcome construction, and the original OHLCV columns are excluded from the model-input representation.
+
+\subsubsection{Portfolio Features}
+\label{sec:portfolio_features}
+
+The portfolio representation comprises 21 candidate input columns organized into three groups: nine configuration variables and transforms, ten book-volatility estimates, and two threshold-to-volatility ratios. Figure~\ref{fig:portfolio_feature_groups} summaries their composition. These features describe the portfolio state being assessed and relate its remaining risk allowance to historical market fluctuations.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.85\linewidth]
+        {images/portfolio_features.png}
+        \caption{Composition of the 21 portfolio-related
+    features: nine configuration variables and transforms,
+    ten book-volatility estimates, and two
+    threshold-to-volatility ratios. Counts represent
+    stored input columns rather than independent
+    information or predictive importance.}
+    \label{fig:portfolio_feature_groups}
+\end{figure}
+
+\paragraph{Configuration and transforms (9 features).}
+The signed weights \texttt{w\_btc} and \texttt{w\_eth} describe the portfolio's BTC and ETH exposures, including their long or short directions. The column \texttt{room} records the remaining distance to the account's drawdown boundary as a fraction of current equity, denoted by $b$.
+The column \texttt{leverage} records the ratio of entry gross notional to equity, $L=G/E_t$, while \texttt{log\_leverage} stores $\ln L$.
+
+The proposed trade size is represented by \texttt{proposal\_share}, denoted by $s$, which expresses the traded notional as a fraction of the resulting book's entry gross notional. The column \texttt{fee} stores $\kappa s$, where $\kappa$ is the entry fee rate. The final two configuration features are \texttt{delta} and \texttt{log\_delta}, defined as
+
+\begin{equation}
+    \delta=\frac{b}{L},
+    \qquad
+    \texttt{log\_delta}=\ln\delta.
+\end{equation}
+
+Here, $\delta$ expresses the available room in book-return units. The logarithmic transforms provide alternative numerical representations of quantities already present in the configuration.
+
+\paragraph{Book volatility (10 features).}
+Portfolio volatility is represented using close-based and range-based estimates, each computed at exponentially weighted half-lives of 15, 30, 60, 240, and 1440 minutes. The corresponding columns follow the naming patterns
+\texttt{book\_sigma\_close\_hl}$H$ and \texttt{book\_sigma\_range\_hl}$H$, where $H$ denotes the half-life in minutes.
+
+These estimates describe historical fluctuations of the configured BTC/ETH book at different smoothing scales. Shorter half-lives emphasize recent observations, while longer half-lives retain more historical influence.
+The half-life controls the weighting of past observations; it is distinct from the future horizon used to define
+the outcome label.
+
+\paragraph{Threshold-to-volatility ratios (2 features).}
+Two additional features compare the available room in book-return units with the corresponding portfolio volatility estimates:
+
+\begin{align}
+    z_{\mathrm{close}}
+    &= \ln\left(
+        \frac{\delta}{\sigma_{\mathrm{close},60}}
+    \right), \\
+    z_{\mathrm{range}}
+    &= \ln\left(
+        \frac{\delta}{\sigma_{\mathrm{range},60}}
+    \right).
+\end{align}
+These quantities are stored as \texttt{log\_delta\_over\_sigma} and \texttt{log\_delta\_over\_sigma\_range}, respectively. Both use volatility estimates with a 60-minute half-life. Larger values indicate more room relative to the estimated scale of historical fluctuations; the ratios themselves are not breach probabilities.
+
+All portfolio features are constructed from the configuration being evaluated and market observations available at the decision time. Subsequent prices and outcome labels are excluded from their calculation.
+
+\subsection{Data Splits}
+\label{sec:splits}
+
+The dataset is partitioned chronologically into four blocks, as shown in Table~\ref{tab:splits}. The training block supports parameter fitting, while the validation block supports early stopping, calibration, and model selection. The development block supports the reported comparisons. The sealed block is reserved for a single final evaluation after modeling and evaluation choices have been fixed.
+
+All scenarios sharing a decision timestamp remain in the same block. Samples are never randomly reassigned across temporal partitions. To prevent outcome information from crossing a split boundary, a sample is eligible only if its full prediction horizon lies within its assigned block. For a shared table containing all four horizons, this requires the complete 240-minute outcome window to remain within that block. Historical observations from an earlier block may supply look-back context, provided they were available at the decision time.
+
+\begin{table}[H]
+    \centering
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \scalebox{0.95}{%
+    \begin{tabular}{@{}p{0.18\linewidth}p{0.34\linewidth}p{0.40\linewidth}@{}}
+        \toprule
+        \textbf{Block} & \textbf{Period (UTC)} & \textbf{Use} \\
+        \midrule
+        Training    & 2021-01-01--2023-12-31 & Parameter fitting \\
+        Validation  & 2024-01-01--2024-06-30 & Early stopping, calibration, and model selection \\
+        Development & 2024-07-01--2024-12-31 & Development comparisons \\
+        Sealed      & 2025-01-01--2026-08-31 & Final evaluation only \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{0.2cm}
+    \caption{Chronological data partitions. Dates are inclusive and expressed in UTC. Sample eligibility additionally requires the complete outcome horizon to remain within the assigned partition.}
+    \label{tab:splits}
+\end{table}
+
+\subsection{Trader-Derived Portfolio Scenarios}
+\label{sec:real_books}
+
+The synthetic scenario menu determines the distribution of portfolio composition, exposure, remaining room, and proposed size. To examine whether conclusions extend beyond this construction, we additionally derive portfolio states from real GMX trader histories and replay them against the same Binance price series.
+
+Table~\ref{tab:trader_data_summary} summarises the full GMX trader-history collection and the pilot replay subset. The pilot evaluates 74 windows at ten capital levels and three margin regimes, yielding 200,851 decision rows, of which 16,340 fall within the development period.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}llr@{}}
+        \hline
+        \textbf{Scope} & \textbf{Measure} & \textbf{Count} \\
+        \hline
+        Full collection & Position increases & 2,421,531 \\
+                        & Traders & 232,338 \\
+                        & Trader-months & 441,281 \\
+                        & Positions & 370,651 \\
+        \hline
+        Pilot replay    & Windows & 74 \\
+                        & Capital levels & 10 \\
+                        & Margin regimes & 3 \\
+                        & Decision rows & 200,851 \\
+                        & Development-period rows & 16,340 \\
+        \hline
+    \end{tabular}
+    \vspace{.2cm}
+    \caption{Summary of the GMX trader-history collection
+    and pilot replay dataset.}
+    \label{tab:trader_data_summary}
+\end{table}
+\vspace{-.5cm}
+\textcolor{red}{If we will use the pilot in the experiments then we will keep it else we will remove this.}
+
+For these scenarios, portfolio composition and order sequences are derived from recorded trader activity, while assigned capital and margin regimes are controlled experimentally. At each evaluated decision, the resulting portfolio state is used to construct the same features and unchanged-position reference labels as in the synthetic dataset. Subsequent trader orders do not alter that decision's frozen reference trajectory.
+
+This replay evaluates portfolio states informed by observed trading behaviour. It does not reproduce the traders' actual GMX execution outcomes, because prices are taken from Binance and capital and margin assumptions are assigned by the experiment. The comparison therefore tests sensitivity to the source of portfolio scenarios under a common market and labeling framework.
+
+\subsection{Outcome-Label Construction}
+\label{sec:labels}
+
+For each portfolio scenario, we construct binary labels indicating whether the account breaches its 10\% running-peak drawdown mandate within 15, 60, 120, or 240 minutes after entry. The corresponding target columns are \texttt{y\_h15}, \texttt{y\_h60}, \texttt{y\_h120}, and \texttt{y\_h240}. A label of one denotes a breach detected at one or more one-minute closing observations within the specified horizon; a label of zero denotes no breach at those observations. The entry instant is excluded, as detailed below.
+
+\paragraph{Unchanged-position reference trajectory.}
+Labels are evaluated under a reference trajectory in which the post-trade position quantities remain unchanged throughout the horizon, with no subsequent trades or risk interventions. The weights and gross notional specify the portfolio at entry;
+they are not continuously reset as prices change.
+
+Let $E_t$ denote equity immediately before the entry fee, $G$ the entry gross notional, and $L=G/E_t$ the leverage ratio. For asset $a\in\{\mathrm{BTC},\mathrm{ETH}\}$, let $w_a$ be its signed entry weight and $P_{a,0}$ its entry reference price, with $\sum_a |w_a|=1$.
+
+The entry reference price is the opening price of the first one-minute bar after the decision bar. Features use only observations available through the decision bar. This convention separates feature observation from entry, while abstracting from execution latency and slippage.
+
+For $j\geq 1$, let $P_{a,j}$ denote the closing price of the $j$-th one-minute bar following entry. The cumulative portfolio return, expressed per unit of entry gross notional and net of the entry fee, is
+\begin{equation}
+x_j =
+\sum_{a\in\{\mathrm{BTC},\mathrm{ETH}\}}
+w_a
+\left(
+\frac{P_{a,j}}{P_{a,0}}-1
+\right)
+-\kappa s,
+\label{eq:book_return}
+\end{equation}
+where $\kappa=0.0005$ is the fee rate and $s$ is the
+proposed trade notional as a fraction of $G$.
+At entry, $x_0=-\kappa s$, and account equity along
+the reference trajectory is
+\begin{equation}
+E_j = E_t + Gx_j
+    = E_t(1+Lx_j).
+\label{eq:label_equity}
+\end{equation}
+
+\textcolor{red}{Funding payments and slippage are not modeled.}
+
+
+\paragraph{Running-peak drawdown boundary.}
+The sampled room $b$ specifies the distance between pre-fee equity and the existing drawdown boundary, expressed as a fraction of $E_t$. The inherited account peak $H_t$ therefore satisfies
+\begin{equation}
+b = \frac{E_t-0.9H_t}{E_t},
+\qquad
+H_t = \frac{E_t(1-b)}{0.9}.
+\label{eq:inherited_peak}
+\end{equation}
+
+This inherited peak encodes the scenario's assumed pre-entry drawdown state. The running peak is not reset to entry equity when the outcome trajectory begins. At minute $j$, the running equity peak is
+\begin{equation}
+    H_j =
+    \max\left(
+    H_t,\;
+    \max_{0\leq i\leq j} E_i
+    \right).
+    \label{eq:running_equity_peak}
+\end{equation}
+A breach occurs when $E_j\leq 0.9H_j$. Equivalently, defining
+\begin{equation}
+    M_j = \max_{0\leq i\leq j} x_i,
+    \qquad
+    \delta = \frac{b}{L},
+\end{equation}
+The breach condition in portfolio-return units is
+\begin{equation}
+    x_j \leq
+    \max\left(
+    -\delta,\;
+    0.9M_j-\frac{0.1}{L}
+    \right).
+    \label{eq:breach}
+\end{equation}
+The first term represents the inherited drawdown boundary. The second allows the boundary to rise when subsequent equity establishes a higher account peak.
+
+\paragraph{Horizon-specific targets.}
+For each horizon $h\in\{15,60,120,240\}$ minutes, the primary outcome is
+\begin{equation}
+    y_h =
+    \mathbf{1}\left[
+    \exists\,j\in\{1,\ldots,h\}:
+    E_j\leq 0.9H_j
+    \right].
+    \label{eq:label}
+\end{equation}
+The primary labels evaluate the equity trajectory at one-minute closing prices. They are path-dependent: a detected boundary crossing remains a positive outcome even if equity subsequently recovers before the horizon ends. Consequently, the labels for a given scenario satisfy
+\begin{equation}
+y_{15}\leq y_{60}\leq y_{120}\leq y_{240}.
+\end{equation}
+Intrabar crossings that reverse before the closing observation are not captured by these primary targets.
+
+\paragraph{Entry-time handling.}
+Equation~\eqref{eq:label} tests minutes $1,\ldots,h$;
+the entry instant itself is not tested. The entry fee
+alone exhausts the available room when
+\begin{equation}
+L\kappa s \geq b.
+\label{eq:entry_fee_breach}
+\end{equation}
+Under the scenario sampler, approximately $0.1\%$ of scenarios satisfy this condition.
+% Specify whether this percentage is an empirical frequency
+% in the generated dataset or an estimate under the sampler.
+
+These scenarios are retained. Their first breach test occurs at minute~1, so recovery above the boundary before that observation can produce a zero label despite an immediate post-fee breach. For each horizon, the fraction of labels that could differ from a construction that also tests the entry instant is at most the fraction of scenarios satisfying Eq.~\eqref{eq:entry_fee_breach}.
+
+\paragraph{Alternative targets.}
+\textcolor{red}{did we perform any experiments on top of that} The stored dataset also contains three alternative target families, all excluded from the model inputs. The \texttt{y\_nofee\_h*} family repeats the running-peak construction without the entry fee.
+
+The \texttt{y\_wick\_h*} family evaluates a synthetic intrabar equity path using favourable portfolio extremes followed by adverse extremes within each bar. With the same entry reference prices, fee treatment, and inherited boundary as the primary target, this construction provides an upper bound on the close-based breach indicator. Because asset extremes need not occur simultaneously, it does not represent an observed intrabar portfolio path.
+
+
+The \texttt{y\_fixed\_h*} family uses a boundary fixed at entry, with bar extremes and no fee. This superseded formulation is retained for comparison.
+
+

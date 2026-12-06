@@ -1,0 +1,92 @@
+{
+ "shard": "00012",
+ "episodes": 140,
+ "secs": 6.9,
+ "fixes": "AB",
+ "arms": {
+  "gc_q0.1": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 0.0,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 0.0,
+    "ledger_net": 0.0
+   },
+   "cut_orders_total": 52.0
+  },
+  "gc_q0.45": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 7.275957614183426e-12,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 4.656612873077393e-10,
+    "ledger_net": 0.0
+   },
+   "cut_orders_total": 244.0
+  },
+  "ge_q0.1": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 7.275957614183426e-12,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 0.0,
+    "ledger_net": 0.0
+   },
+   "cut_orders_total": 70.0
+  },
+  "ge_q0.3": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 2.1316282072803006e-14,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 0.0,
+    "ledger_net": 2.1316282072803006e-14
+   },
+   "cut_orders_total": 185.0
+  },
+  "gh_q0.1": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 1.4551915228366852e-11,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 0.0,
+    "ledger_net": 2.2737367544323206e-13
+   },
+   "cut_orders_total": 64.0
+  },
+  "gh_q0.45": {
+   "found": 140,
+   "maxabs": {
+    "destroyed": 0.0,
+    "posted": 0.0,
+    "liq_events": 0.0,
+    "cut_orders": 0.0,
+    "cut_notional": 0.0,
+    "increase_orders": 0.0,
+    "exposure": 0.0,
+    "ledger_net": 5.820766091346741e-11
+   },
+   "cut_orders_total": 279.0
+  }
+ }
+}

@@ -1,0 +1,730 @@
+{
+ "task": "trial_register",
+ "files": {
+  "trials": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/trials.csv",
+  "builder": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/build_register.py",
+  "policy_headlines": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/work/policy_arm_headlines.csv",
+  "effective_all": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/work/effective_trials_all.json",
+  "effective_builder": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/work/effective_trials.json",
+  "summary": "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/midterm_followups/trial_register/work/register_summary.json"
+ },
+ "counts": {
+  "rows": 1184,
+  "distinct": 1125,
+  "rescores_or_duplicates": 59,
+  "distinct_excluding_feature_screens": 605,
+  "by_kind": {
+   "configuration": 561,
+   "screen": 520,
+   "control": 30,
+   "derived": 8,
+   "sensitivity": 5,
+   "bound": 1
+  },
+  "by_study": {
+   "feature_families/path": 539,
+   "liquidation_policy": 78,
+   "trader_persistence": 72,
+   "liquidation_market": 52,
+   "monitor_placebos": 48,
+   "liquidation_hazard": 45,
+   "drawdown_pipeline": 41,
+   "liquidation_engine": 38,
+   "reduction_convention": 35,
+   "lock_and_cadence": 28,
+   "liquidation_policy/verify": 26,
+   "midterm_followups/collateral_gate": 25,
+   "midterm_followups/g4_gate": 16,
+   "real_collateral": 15,
+   "liquidation_stops": 12,
+   "midterm_followups/dense_caps": 12,
+   "wallet_chain": 12,
+   "real_leverage_cap": 6,
+   "feature_families/regime": 6,
+   "feature_families/crowding": 5,
+   "liquidation_isolation": 4,
+   "midterm_followups/model_capacity": 4,
+   "midterm_followups/account_stop": 4,
+   "liquidation_stops/verify": 2
+  },
+  "by_study_family": {
+   "drawdown_pipeline | CPPI gate / monitor (with stop)": 10,
+   "drawdown_pipeline | breach estimator (120-min horizon)": 3,
+   "drawdown_pipeline | ladder rung": 12,
+   "drawdown_pipeline | later-orders rule (no stop)": 3,
+   "drawdown_pipeline | rule frontier (no stop)": 13,
+   "feature_families/crowding | hazard model + crowding features": 5,
+   "feature_families/path | path-feature confirm fit": 19,
+   "feature_families/path | path-feature interaction screen": 520,
+   "feature_families/regime | hazard model + regime features": 6,
+   "liquidation_engine | as_traded": 2,
+   "liquidation_engine | cap (leg / account)": 8,
+   "liquidation_engine | cap (leg / account) (scaled variant)": 4,
+   "liquidation_engine | combination": 2,
+   "liquidation_engine | combination (scaled variant)": 2,
+   "liquidation_engine | control_chance": 1,
+   "liquidation_engine | declared-line stop (drawdown mandate)": 2,
+   "liquidation_engine | drawdown gate / loss lock": 3,
+   "liquidation_engine | first book only": 1,
+   "liquidation_engine | monitor (distance trim)": 4,
+   "liquidation_engine | open-price sensitivity": 5,
+   "liquidation_engine | stop (leg / account)": 4,
+   "liquidation_hazard | formula (no fit)": 3,
+   "liquidation_hazard | hazard model": 42,
+   "liquidation_isolation | placebo refit": 4,
+   "liquidation_market | hazard model + market features": 52,
+   "liquidation_policy | as_traded": 1,
+   "liquidation_policy | cap": 9,
+   "liquidation_policy | cap+monitor": 9,
+   "liquidation_policy | control_chance": 3,
+   "liquidation_policy | control_oracle": 6,
+   "liquidation_policy | gate_G1": 8,
+   "liquidation_policy | gate_G1+monitor": 8,
+   "liquidation_policy | gate_G2": 8,
+   "liquidation_policy | gate_G2+monitor": 8,
+   "liquidation_policy | gate_G3": 8,
+   "liquidation_policy | gate_G3+monitor": 8,
+   "liquidation_policy | leg_stop": 1,
+   "liquidation_policy | monitor": 1,
+   "liquidation_policy/verify | cap": 5,
+   "liquidation_policy/verify | cap+monitor": 5,
+   "liquidation_policy/verify | gate_G1_embargo": 8,
+   "liquidation_policy/verify | gate_G2_embargo": 8,
+   "liquidation_stops | hazard model": 12,
+   "liquidation_stops/verify | hazard model": 2,
+   "lock_and_cadence | stop variant / CPPI cadence": 28,
+   "midterm_followups/account_stop | account_stop": 2,
+   "midterm_followups/account_stop | account_stop+monitor": 2,
+   "midterm_followups/collateral_gate | gate_GC_collateral_weighted": 8,
+   "midterm_followups/collateral_gate | gate_GE_expected_loss": 8,
+   "midterm_followups/collateral_gate | gate_GH_half_collateral": 8,
+   "midterm_followups/collateral_gate | hazard model, collateral-weighted": 1,
+   "midterm_followups/dense_caps | cap": 6,
+   "midterm_followups/dense_caps | cap+monitor": 6,
+   "midterm_followups/g4_gate | gate_G4": 8,
+   "midterm_followups/g4_gate | gate_G4+monitor": 8,
+   "midterm_followups/model_capacity | hazard model capacity": 4,
+   "monitor_placebos | monitor placebo": 48,
+   "real_collateral | liquidation-rule calibration": 8,
+   "real_collateral | stop on declared line / committed collateral": 7,
+   "real_leverage_cap | real-leverage cap (drawdown metrics)": 6,
+   "reduction_convention | reduction convention": 35,
+   "trader_persistence | episode-level trader model (drawdown targets)": 72,
+   "wallet_chain | cross-episode rule": 12
+  },
+  "in_paper": {
+   "no": 930,
+   "yes": 65,
+   "count_only": 52,
+   "interpolated": 46,
+   "figure": 32
+  },
+  "in_paper_by_study": {
+   "drawdown_pipeline": {
+    "no": 25,
+    "yes": 10,
+    "count_only": 6
+   },
+   "feature_families/crowding": {
+    "no": 5
+   },
+   "feature_families/path": {
+    "no": 539
+   },
+   "feature_families/regime": {
+    "no": 6
+   },
+   "liquidation_engine": {
+    "count_only": 20,
+    "yes": 13,
+    "no": 5
+   },
+   "liquidation_hazard": {
+    "no": 20,
+    "count_only": 17,
+    "yes": 8
+   },
+   "liquidation_isolation": {
+    "no": 4
+   },
+   "liquidation_market": {
+    "no": 52
+   },
+   "liquidation_policy": {
+    "interpolated": 35,
+    "figure": 28,
+    "yes": 14,
+    "count_only": 1
+   },
+   "liquidation_policy/verify": {
+    "interpolated": 11,
+    "count_only": 8,
+    "figure": 4,
+    "yes": 3
+   },
+   "liquidation_stops": {
+    "no": 9,
+    "yes": 3
+   },
+   "liquidation_stops/verify": {
+    "yes": 1,
+    "no": 1
+   },
+   "lock_and_cadence": {
+    "no": 27,
+    "yes": 1
+   },
+   "midterm_followups/account_stop": {
+    "no": 4
+   },
+   "midterm_followups/collateral_gate": {
+    "no": 25
+   },
+   "midterm_followups/dense_caps": {
+    "no": 12
+   },
+   "midterm_followups/g4_gate": {
+    "no": 16
+   },
+   "midterm_followups/model_capacity": {
+    "no": 4
+   },
+   "monitor_placebos": {
+    "no": 37,
+    "yes": 11
+   },
+   "real_collateral": {
+    "no": 14,
+    "yes": 1
+   },
+   "real_leverage_cap": {
+    "no": 6
+   },
+   "reduction_convention": {
+    "no": 35
+   },
+   "trader_persistence": {
+    "no": 72
+   },
+   "wallet_chain": {
+    "no": 12
+   }
+  },
+  "test_quarter_policy_arms": {
+   "distinct_incl_R0": 160,
+   "builder": 104,
+   "midterm_followups": 56
+  }
+ },
+ "paper_counts_check": {
+  "107 policy arms (7_progress.tex)": "104 distinct arms (103 policies + R0) in frontier.csv + frontier_extra.csv; the 107 counts rows, with R0 listed 4 times (cap, g1, g2, g3 families)",
+  "21 model fits": "reproduced: liquidation_hazard/results/fits.csv has 21 fits (3 targets x 7); the 3 unfitted formula rows and 21 embargo refits are not in that count",
+  "51 rule arms on the development half-year": "not traced: liquidation_engine holds 33 configurations (31 policies, R0, R0r) + 5 open-price variants = 38; R6_chance has 10 seeds"
+ },
+ "effective_trials": {
+  "outcome": "per-episode liquidations avoided (R0 minus arm), trader-capped weighted Pearson correlation; intervals = wider of trader and day bootstraps (200 draws each)",
+  "all_159_policy_arms": {
+   "nyholt": {
+    "point": 55.8,
+    "ci95": [
+     47.65,
+     63.79
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 18.0,
+    "ci95": [
+     17.0,
+     23.0
+    ],
+    "wider": "trader"
+   },
+   "galwey": {
+    "point": 14.06,
+    "ci95": [
+     11.83,
+     16.21
+    ],
+    "wider": "trader"
+   },
+   "simpleM_995": {
+    "point": 52,
+    "ci95": [
+     45.0,
+     58.0
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 80,
+    "ci95": [
+     76.0,
+     84.025
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 50,
+    "ci95": [
+     42.0,
+     54.025000000000006
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 33,
+    "ci95": [
+     26.975,
+     39.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 20,
+    "ci95": [
+     14.0,
+     24.0
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 3,
+    "ci95": [
+     2.0,
+     5.0
+    ]
+   },
+   "M": 158,
+   "dropped_zero_variance": [
+    "cap_N100"
+   ]
+  },
+  "all_excluding_chance_oracle": {
+   "nyholt": {
+    "point": 53.35,
+    "ci95": [
+     45.56,
+     61.01
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 19.0,
+    "ci95": [
+     16.0,
+     21.0
+    ],
+    "wider": "trader"
+   },
+   "galwey": {
+    "point": 13.43,
+    "ci95": [
+     11.32,
+     15.47
+    ],
+    "wider": "trader"
+   },
+   "simpleM_995": {
+    "point": 49,
+    "ci95": [
+     42.0,
+     54.0
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 75,
+    "ci95": [
+     71.0,
+     79.0
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 47,
+    "ci95": [
+     39.0,
+     51.025000000000006
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 30,
+    "ci95": [
+     24.975,
+     36.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 19,
+    "ci95": [
+     13.0,
+     22.025000000000006
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 3,
+    "ci95": [
+     2.0,
+     5.0
+    ]
+   },
+   "M": 149,
+   "dropped_zero_variance": [
+    "cap_N100"
+   ]
+  },
+  "gates_only_72": {
+   "nyholt": {
+    "point": 33.86,
+    "ci95": [
+     28.85,
+     38.7
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 15.0,
+    "ci95": [
+     13.0,
+     17.03
+    ],
+    "wider": "trader"
+   },
+   "galwey": {
+    "point": 13.55,
+    "ci95": [
+     11.44,
+     15.73
+    ],
+    "wider": "trader"
+   },
+   "simpleM_995": {
+    "point": 41,
+    "ci95": [
+     36.98,
+     45.0
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 55,
+    "ci95": [
+     53.0,
+     59.0
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 38,
+    "ci95": [
+     33.0,
+     41.0
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 27,
+    "ci95": [
+     21.0,
+     32.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 15,
+    "ci95": [
+     11.0,
+     20.0
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 3,
+    "ci95": [
+     2.0,
+     5.0
+    ]
+   },
+   "M": 72,
+   "dropped_zero_variance": []
+  },
+  "builder_103_arms": {
+   "nyholt": {
+    "point": 29.4,
+    "ci95": [
+     24.12,
+     34.65
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 11.0,
+    "ci95": [
+     9.97,
+     14.0
+    ],
+    "wider": "trader"
+   },
+   "galwey": {
+    "point": 8.63,
+    "ci95": [
+     7.28,
+     10.04
+    ],
+    "wider": "trader"
+   },
+   "simpleM_995": {
+    "point": 30,
+    "ci95": [
+     26.0,
+     34.0
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 45,
+    "ci95": [
+     43.0,
+     48.0
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 25,
+    "ci95": [
+     22.0,
+     29.025000000000006
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 17,
+    "ci95": [
+     14.0,
+     22.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 10,
+    "ci95": [
+     6.0,
+     12.0
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 1,
+    "ci95": [
+     1.0,
+     3.0
+    ]
+   },
+   "M": 102,
+   "dropped_zero_variance": [
+    "cap_N100"
+   ]
+  },
+  "builder_103_levels_L": {
+   "nyholt": {
+    "point": 60.32,
+    "ci95": [
+     55.34,
+     64.97
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 16.0,
+    "ci95": [
+     15.0,
+     19.0
+    ],
+    "wider": "day"
+   },
+   "galwey": {
+    "point": 15.21,
+    "ci95": [
+     13.47,
+     17.55
+    ],
+    "wider": "day"
+   },
+   "simpleM_995": {
+    "point": 50,
+    "ci95": [
+     43.0,
+     54.03
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 80,
+    "ci95": [
+     71.0,
+     83.0
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 41,
+    "ci95": [
+     30.975,
+     47.0
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 23,
+    "ci95": [
+     20.0,
+     29.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 13,
+    "ci95": [
+     10.0,
+     18.0
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 3,
+    "ci95": [
+     3.0,
+     5.0
+    ]
+   },
+   "M": 102,
+   "dropped_zero_variance": [
+    "oracleep_g1_q0.22",
+    "oracleep_g1_q0.3"
+   ]
+  },
+  "builder_103_destroyed_dD": {
+   "nyholt": {
+    "point": 75.98,
+    "ci95": [
+     64.57,
+     80.72
+    ],
+    "wider": "trader"
+   },
+   "li_ji": {
+    "point": 22.0,
+    "ci95": [
+     19.0,
+     25.0
+    ],
+    "wider": "day"
+   },
+   "galwey": {
+    "point": 16.55,
+    "ci95": [
+     13.63,
+     18.12
+    ],
+    "wider": "day"
+   },
+   "simpleM_995": {
+    "point": 33,
+    "ci95": [
+     26.0,
+     39.0
+    ],
+    "wider": "trader"
+   },
+   "clusters_rho0.99": {
+    "point": 67,
+    "ci95": [
+     61.0,
+     71.0
+    ]
+   },
+   "clusters_rho0.95": {
+    "point": 41,
+    "ci95": [
+     35.0,
+     51.0
+    ]
+   },
+   "clusters_rho0.9": {
+    "point": 30,
+    "ci95": [
+     27.0,
+     40.0
+    ]
+   },
+   "clusters_rho0.8": {
+    "point": 21,
+    "ci95": [
+     19.0,
+     28.0
+    ]
+   },
+   "clusters_rho0.5": {
+    "point": 12,
+    "ci95": [
+     9.0,
+     14.0
+    ]
+   },
+   "M": 103,
+   "dropped_zero_variance": []
+  }
+ },
+ "null_hurdle": {
+  "se_points": 0.64,
+  "note": "expected best of N independent null differences with the headline standard error",
+  "table": {
+   "N=8": {
+    "expected_max_z": 1.424,
+    "expected_max_points": 0.91
+   },
+   "N=14": {
+    "expected_max_z": 1.703,
+    "expected_max_points": 1.09
+   },
+   "N=18": {
+    "expected_max_z": 1.82,
+    "expected_max_points": 1.16
+   },
+   "N=30": {
+    "expected_max_z": 2.043,
+    "expected_max_points": 1.31
+   },
+   "N=52": {
+    "expected_max_z": 2.264,
+    "expected_max_points": 1.45
+   },
+   "N=56": {
+    "expected_max_z": 2.293,
+    "expected_max_points": 1.47
+   },
+   "N=100": {
+    "expected_max_z": 2.508,
+    "expected_max_points": 1.6
+   },
+   "N=103": {
+    "expected_max_z": 2.518,
+    "expected_max_points": 1.61
+   },
+   "N=159": {
+    "expected_max_z": 2.669,
+    "expected_max_points": 1.71
+   },
+   "N=1125": {
+    "expected_max_z": 3.275,
+    "expected_max_points": 2.1
+   }
+  }
+ },
+ "reproduction": {
+  "arms_checked": 104,
+  "max_abs_liq_avoided": 1.1102230246251565e-15,
+  "max_abs_orders_cut": 1.887379141862766e-15,
+  "rescore cap_N100 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N75 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N60 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N50 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N40 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N30 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N25 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N20 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N17 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N15 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N12 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N10 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N7 in g4main: max abs liq_events diff": 0.0,
+  "rescore cap_N5 in g4main: max abs liq_events diff": 0.0,
+  "rescore g1_q0.1 in g4main: max abs liq_events diff": 0.0,
+  "rescore R0 in acct (R0chk): max abs liq_events diff": NaN,
+  "R0chk vs R0 max abs liq_events diff": 0.0
+ }
+}

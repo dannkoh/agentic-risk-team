@@ -1,0 +1,65 @@
+{
+ "acct_phi25|g1|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 400
+ },
+ "acct_phi25|g1|destroyed_pct": {
+  "point_nan": true,
+  "draws_outside": 291
+ },
+ "acct_phi25|cap_dense|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 400
+ },
+ "acct_phi25|cap_dense|destroyed_pct": {
+  "point_nan": true,
+  "draws_outside": 211
+ },
+ "acctmon_phi25|g1|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 400
+ },
+ "acctmon_phi25|g1|destroyed_pct": {
+  "point_nan": true,
+  "draws_outside": 292
+ },
+ "acctmon_phi25|cap_dense|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 400
+ },
+ "acctmon_phi25|cap_dense|destroyed_pct": {
+  "point_nan": true,
+  "draws_outside": 211
+ },
+ "acct_phi50|g1|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 204
+ },
+ "acct_phi50|g1|destroyed_pct": {
+  "point_nan": false,
+  "draws_outside": 0
+ },
+ "acct_phi50|cap_dense|exposure_removed": {
+  "point_nan": true,
+  "draws_outside": 194
+ },
+ "acct_phi50|cap_dense|destroyed_pct": {
+  "point_nan": false,
+  "draws_outside": 0
+ },
+ "R0_legs_match_liq_events": true,
+ "acct_phi25": {
+  "mismatch_vs_at_or_before": 8,
+  "within_before_and_at_bounds": true,
+  "arm_liq_avoided": 84.326,
+  "liq_avoided_if_same_minute_kept": 84.251,
+  "shift_pts": 0.075
+ },
+ "acct_phi50": {
+  "mismatch_vs_at_or_before": 15,
+  "within_before_and_at_bounds": true,
+  "arm_liq_avoided": 56.477,
+  "liq_avoided_if_same_minute_kept": 56.333,
+  "shift_pts": 0.145
+ }
+}

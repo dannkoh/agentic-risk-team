@@ -1,0 +1,59 @@
+{
+  "ours": {
+    "as_traded": {
+      "reached": 0.1492802406954872,
+      "depth": 0.02720215828551232,
+      "p99": 0.8224831783081052,
+      "orders_cut": 0.0
+    },
+    "stop": {
+      "reached": 0.1492802406954872,
+      "depth": 0.0010134285062982694,
+      "p99": 0.11982692131249717,
+      "orders_cut": 0.23474968233799237
+    }
+  },
+  "dev_policies": {
+    "as_traded": {
+      "reached": 0.1492802406954872,
+      "depth": 0.02720215828551232,
+      "p99": 0.8224831783081052,
+      "orders_cut": 0.0
+    },
+    "stop": {
+      "reached": 0.1492802406954872,
+      "depth": 0.0010134285062982694,
+      "p99": 0.11982692131249717,
+      "orders_cut": 0.23474968233799237
+    }
+  },
+  "link": {
+    "rows_ours": 53701,
+    "rows_table": 53701,
+    "matched": 53701,
+    "capital_max_rel_diff": 0.0,
+    "first_order_max_rel_diff": 0.0,
+    "first_collateral_max_rel_diff": 0.0,
+    "median_leverage_max_rel_diff": 0.0,
+    "decisions_mismatch": 0,
+    "gmx_liq_mismatch": 0,
+    "start_date_mismatch": 0,
+    "replay_reached_mismatch": 0,
+    "replay_max_drawdown_max_abs_diff": 2.220446049250313e-16,
+    "replay_ret_max_abs_diff": 2.220446049250313e-16,
+    "replay_loss_usd_max_rel_diff": 2.2394829055453218e-14
+  },
+  "target": {
+    "as_traded": {
+      "reached": 0.1493,
+      "depth": 0.0272,
+      "p99": 0.822
+    },
+    "stop": {
+      "reached": 0.1493,
+      "depth": 0.001,
+      "p99": 0.12,
+      "orders_cut": 0.235
+    }
+  }
+}

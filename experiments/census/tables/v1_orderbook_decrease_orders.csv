@@ -1,0 +1,17 @@
+asset,order_role,event_name,n,accounts
+BTC,stop-loss,CancelDecreaseOrder,22656,3710
+BTC,stop-loss,CreateDecreaseOrder,45193,5587
+BTC,stop-loss,ExecuteDecreaseOrder,21952,4183
+BTC,stop-loss,UpdateDecreaseOrder,11657,1851
+BTC,take-profit,CancelDecreaseOrder,26790,4973
+BTC,take-profit,CreateDecreaseOrder,35929,6395
+BTC,take-profit,ExecuteDecreaseOrder,7770,2791
+BTC,take-profit,UpdateDecreaseOrder,6577,1687
+ETH,stop-loss,CancelDecreaseOrder,43191,5845
+ETH,stop-loss,CreateDecreaseOrder,87133,8713
+ETH,stop-loss,ExecuteDecreaseOrder,42845,6544
+ETH,stop-loss,UpdateDecreaseOrder,24008,2947
+ETH,take-profit,CancelDecreaseOrder,56592,8800
+ETH,take-profit,CreateDecreaseOrder,79639,12093
+ETH,take-profit,ExecuteDecreaseOrder,19917,5876
+ETH,take-profit,UpdateDecreaseOrder,14718,3196

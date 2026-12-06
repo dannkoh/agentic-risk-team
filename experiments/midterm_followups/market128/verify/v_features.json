@@ -1,0 +1,418 @@
+{
+ "cadences": {
+  "hour": 60,
+  "day": 37,
+  "pair": 8,
+  "funding": 8,
+  "four_hour": 7,
+  "minute": 5,
+  "week": 3
+ },
+ "t_src_max": "2024-12-31 22:04:27",
+ "t_src_min": "2024-07-01 00:00:06",
+ "BTCUSDT_rows_read": 527040,
+ "BTCUSDT_max_ts": "2024-12-31 23:59:00",
+ "ETHUSDT_rows_read": 527040,
+ "ETHUSDT_max_ts": "2024-12-31 23:59:00",
+ "join_cells_identical_share": 1.0,
+ "join_columns_with_any_difference": [],
+ "join_rows_unmatched": 0,
+ "t_feat_equals_floor": true,
+ "keys_aligned": true,
+ "cadence_off_boundary": {},
+ "cadence_funding": {
+  "BTC|last_settled_funding_rate": {
+   "cadence": "funding",
+   "changes": 727,
+   "change_minutes_top": {
+    "16:00": 211,
+    "00:00": 206,
+    "08:00": 197,
+    "08:01": 46,
+    "16:01": 37,
+    "00:01": 30
+   }
+  },
+  "BTC|settled_funding_sum_24h": {
+   "cadence": "funding",
+   "changes": 1141,
+   "change_minutes_top": {
+    "08:00": 280,
+    "00:00": 276,
+    "16:00": 273,
+    "08:01": 120,
+    "16:01": 97,
+    "00:01": 95
+   }
+  },
+  "BTC|settled_funding_sum_7d": {
+   "cadence": "funding",
+   "changes": 1192,
+   "change_minutes_top": {
+    "16:00": 304,
+    "08:00": 295,
+    "00:00": 284,
+    "08:01": 110,
+    "16:01": 110,
+    "00:01": 89
+   }
+  },
+  "BTC|settled_funding_sum_30d": {
+   "cadence": "funding",
+   "changes": 1230,
+   "change_minutes_top": {
+    "16:00": 321,
+    "00:00": 308,
+    "08:00": 304,
+    "16:01": 107,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "BTC|settled_funding_mean_30d": {
+   "cadence": "funding",
+   "changes": 1230,
+   "change_minutes_top": {
+    "16:00": 321,
+    "00:00": 308,
+    "08:00": 304,
+    "16:01": 107,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "BTC|settled_funding_std_30d": {
+   "cadence": "funding",
+   "changes": 1230,
+   "change_minutes_top": {
+    "16:00": 321,
+    "00:00": 308,
+    "08:00": 304,
+    "16:01": 107,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "BTC|settled_funding_positive_share_30d": {
+   "cadence": "funding",
+   "changes": 367,
+   "change_minutes_top": {
+    "16:00": 76,
+    "00:00": 76,
+    "08:00": 75,
+    "16:01": 55,
+    "08:01": 48,
+    "00:01": 37
+   }
+  },
+  "BTC|settled_funding_deviation_30d": {
+   "cadence": "funding",
+   "changes": 1261,
+   "change_minutes_top": {
+    "16:00": 331,
+    "00:00": 319,
+    "08:00": 312,
+    "16:01": 108,
+    "08:01": 103,
+    "00:01": 88
+   }
+  },
+  "BTC|eth_btc_correlation_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_on_btc_beta_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_btc_correlation_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_on_btc_beta_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_minus_btc_log_return_24h": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_minus_btc_log_return_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_minus_btc_log_return_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "BTC|eth_btc_volatility_ratio_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|last_settled_funding_rate": {
+   "cadence": "funding",
+   "changes": 759,
+   "change_minutes_top": {
+    "00:00": 220,
+    "16:00": 214,
+    "08:00": 210,
+    "08:01": 41,
+    "16:01": 39,
+    "00:01": 35
+   }
+  },
+  "ETH|settled_funding_sum_24h": {
+   "cadence": "funding",
+   "changes": 1172,
+   "change_minutes_top": {
+    "08:00": 293,
+    "00:00": 289,
+    "16:00": 277,
+    "08:01": 120,
+    "16:01": 97,
+    "00:01": 96
+   }
+  },
+  "ETH|settled_funding_sum_7d": {
+   "cadence": "funding",
+   "changes": 1215,
+   "change_minutes_top": {
+    "16:00": 310,
+    "08:00": 300,
+    "00:00": 295,
+    "08:01": 110,
+    "16:01": 110,
+    "00:01": 90
+   }
+  },
+  "ETH|settled_funding_sum_30d": {
+   "cadence": "funding",
+   "changes": 1247,
+   "change_minutes_top": {
+    "16:00": 325,
+    "00:00": 315,
+    "08:00": 309,
+    "16:01": 108,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "ETH|settled_funding_mean_30d": {
+   "cadence": "funding",
+   "changes": 1247,
+   "change_minutes_top": {
+    "16:00": 325,
+    "00:00": 315,
+    "08:00": 309,
+    "16:01": 108,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "ETH|settled_funding_std_30d": {
+   "cadence": "funding",
+   "changes": 1247,
+   "change_minutes_top": {
+    "16:00": 325,
+    "00:00": 315,
+    "08:00": 309,
+    "16:01": 108,
+    "08:01": 103,
+    "00:01": 87
+   }
+  },
+  "ETH|settled_funding_positive_share_30d": {
+   "cadence": "funding",
+   "changes": 232,
+   "change_minutes_top": {
+    "16:00": 58,
+    "08:00": 46,
+    "00:00": 39,
+    "16:01": 37,
+    "08:01": 31,
+    "00:01": 21
+   }
+  },
+  "ETH|settled_funding_deviation_30d": {
+   "cadence": "funding",
+   "changes": 1279,
+   "change_minutes_top": {
+    "16:00": 333,
+    "00:00": 326,
+    "08:00": 320,
+    "16:01": 108,
+    "08:01": 105,
+    "00:01": 87
+   }
+  },
+  "ETH|eth_btc_correlation_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_on_btc_beta_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_btc_correlation_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_on_btc_beta_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_minus_btc_log_return_24h": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_minus_btc_log_return_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_minus_btc_log_return_30d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  },
+  "ETH|eth_btc_volatility_ratio_7d": {
+   "cadence": "pair",
+   "changes": 8783,
+   "change_minutes_top": {
+    "01:00": 366,
+    "02:00": 366,
+    "03:00": 366,
+    "04:00": 366,
+    "05:00": 366,
+    "06:00": 366
+   }
+  }
+ },
+ "raw_check": {
+  "decisions": 400,
+  "errors": 0,
+  "close_1m_matches_candle_closed_at_floor": 1.0,
+  "close_1m_equals_candle_opening_at_floor": 0.0025,
+  "max_err_log_return_1m": 0.0,
+  "max_err_log_return_24h": 3.469446951953614e-18,
+  "max_err_log_return_30d": 2.7755575615628914e-17
+ }
+}

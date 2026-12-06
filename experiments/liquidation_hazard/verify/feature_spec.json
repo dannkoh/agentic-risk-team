@@ -1,0 +1,323 @@
+{
+ "target": "y24: the leg is liquidated by GMX (recorded) within 24 h of the decision; also y_ep (within the episode) and y_half (>= 50% of the leg's posted collateral destroyed by episode end)",
+ "row": "one risk-increasing decision on one leg (one trader's increase orders on one GMX position in one decision minute), state after the order",
+ "sets": {
+  "A": [
+   "log_C",
+   "log_S",
+   "log_lev",
+   "buffer",
+   "log_rem_S",
+   "log_dist",
+   "log_sigma_day",
+   "log_dist_sigma",
+   "logit_p_arith",
+   "fee_rate",
+   "fee_close_rate",
+   "hold_rate_day",
+   "log_notional",
+   "order_vs_S"
+  ],
+  "A+S": [
+   "log_C",
+   "log_S",
+   "log_lev",
+   "buffer",
+   "log_rem_S",
+   "log_dist",
+   "log_sigma_day",
+   "log_dist_sigma",
+   "logit_p_arith",
+   "fee_rate",
+   "fee_close_rate",
+   "hold_rate_day",
+   "log_notional",
+   "order_vs_S",
+   "asset_eth",
+   "side_long",
+   "protocol_v1",
+   "order_kind",
+   "volatile_collateral",
+   "hour",
+   "weekday",
+   "open_legs",
+   "log_acct_coll",
+   "leg_share_acct",
+   "is_add",
+   "unreal_ret",
+   "log1p_adds_so_far",
+   "log1p_hours_in_episode",
+   "log1p_hours_leg_open",
+   "legs_in_decision"
+  ],
+  "A+S+T": [
+   "log_C",
+   "log_S",
+   "log_lev",
+   "buffer",
+   "log_rem_S",
+   "log_dist",
+   "log_sigma_day",
+   "log_dist_sigma",
+   "logit_p_arith",
+   "fee_rate",
+   "fee_close_rate",
+   "hold_rate_day",
+   "log_notional",
+   "order_vs_S",
+   "asset_eth",
+   "side_long",
+   "protocol_v1",
+   "order_kind",
+   "volatile_collateral",
+   "hour",
+   "weekday",
+   "open_legs",
+   "log_acct_coll",
+   "leg_share_acct",
+   "is_add",
+   "unreal_ret",
+   "log1p_adds_so_far",
+   "log1p_hours_in_episode",
+   "log1p_hours_leg_open",
+   "legs_in_decision",
+   "log1p_t_n_prev",
+   "t_share_liq",
+   "t_share_half",
+   "log_t_med_lev",
+   "log_t_med_posted",
+   "t_share_adds_losing",
+   "t_adds_per_episode",
+   "t_eps_per_week",
+   "log1p_t_hours_since_prev"
+  ]
+ },
+ "categorical": [
+  "hour",
+  "order_kind",
+  "weekday"
+ ],
+ "features": [
+  {
+   "name": "log_C",
+   "group": "A",
+   "description": "log posted collateral of the leg so far, USD (inflows incl. revealed top-ups; seeded with the pre-existing collateral of a carry-in leg)"
+  },
+  {
+   "name": "log_S",
+   "group": "A",
+   "description": "log size of the leg after the order, USD"
+  },
+  {
+   "name": "log_lev",
+   "group": "A",
+   "description": "log S/C"
+  },
+  {
+   "name": "buffer",
+   "group": "A",
+   "description": "remaining / C, remaining = collateral + unrealised PnL - closing fee at the decision minute open"
+  },
+  {
+   "name": "log_rem_S",
+   "group": "A",
+   "description": "log remaining / S"
+  },
+  {
+   "name": "log_dist",
+   "group": "A",
+   "description": "log adverse price move (fraction) that puts remaining at the venue minimum"
+  },
+  {
+   "name": "log_sigma_day",
+   "group": "A",
+   "description": "log EWMA sigma of minute log returns (60-minute half-life, closes up to the previous minute) x sqrt(1440)"
+  },
+  {
+   "name": "log_dist_sigma",
+   "group": "A",
+   "description": "log distance / daily sigma"
+  },
+  {
+   "name": "logit_p_arith",
+   "group": "A",
+   "description": "logit of 2 Phi(-distance/sigma_day): zero-drift first passage within 24 h"
+  },
+  {
+   "name": "fee_rate",
+   "group": "A",
+   "description": "this order's charges / notional (clipped at 2%)"
+  },
+  {
+   "name": "fee_close_rate",
+   "group": "A",
+   "description": "closing fee rate: 7 bp V2, 10 bp V1"
+  },
+  {
+   "name": "hold_rate_day",
+   "group": "A",
+   "description": "holding cost per day as a fraction of size, from the calibration curve over the previous 24 h"
+  },
+  {
+   "name": "log_notional",
+   "group": "A",
+   "description": "log notional of this order"
+  },
+  {
+   "name": "order_vs_S",
+   "group": "A",
+   "description": "this order / S"
+  },
+  {
+   "name": "asset_eth",
+   "group": "S",
+   "description": "ETH (1) or BTC (0)"
+  },
+  {
+   "name": "side_long",
+   "group": "S",
+   "description": "long (1) or short (0)"
+  },
+  {
+   "name": "protocol_v1",
+   "group": "S",
+   "description": "GMX V1 (1) or V2 (0)"
+  },
+  {
+   "name": "order_kind",
+   "group": "S",
+   "description": "0 market, 1 limit, 2 V1 (no order type)"
+  },
+  {
+   "name": "volatile_collateral",
+   "group": "S",
+   "description": "collateral token not a stablecoin"
+  },
+  {
+   "name": "hour",
+   "group": "S",
+   "description": "UTC hour of the decision minute"
+  },
+  {
+   "name": "weekday",
+   "group": "S",
+   "description": "UTC weekday"
+  },
+  {
+   "name": "open_legs",
+   "group": "S",
+   "description": "legs open in the account after the decision"
+  },
+  {
+   "name": "log_acct_coll",
+   "group": "S",
+   "description": "log collateral in all open legs of the account after the decision"
+  },
+  {
+   "name": "leg_share_acct",
+   "group": "S",
+   "description": "this leg's collateral / account collateral"
+  },
+  {
+   "name": "is_add",
+   "group": "S",
+   "description": "the order adds to an open leg"
+  },
+  {
+   "name": "unreal_ret",
+   "group": "S",
+   "description": "side x (P / previous entry - 1) of the leg before the order (0 for a fresh leg)"
+  },
+  {
+   "name": "log1p_adds_so_far",
+   "group": "S",
+   "description": "log1p earlier increases on this leg in the episode"
+  },
+  {
+   "name": "log1p_hours_in_episode",
+   "group": "S",
+   "description": "log1p hours since the episode started"
+  },
+  {
+   "name": "log1p_hours_leg_open",
+   "group": "S",
+   "description": "log1p hours since the leg opened (0 for a fresh leg)"
+  },
+  {
+   "name": "legs_in_decision",
+   "group": "S",
+   "description": "legs touched by this decision minute"
+  },
+  {
+   "name": "log1p_t_n_prev",
+   "group": "T",
+   "description": "log1p development episodes of the trader that ended before this episode started (cold on 1 July)"
+  },
+  {
+   "name": "t_share_liq",
+   "group": "T",
+   "description": "share of those episodes with a recorded GMX liquidation (NaN with no history)"
+  },
+  {
+   "name": "t_share_half",
+   "group": "T",
+   "description": "share that destroyed >= 50% of posted collateral"
+  },
+  {
+   "name": "log_t_med_lev",
+   "group": "T",
+   "description": "log median of the earlier episodes' median decision leverage S/C"
+  },
+  {
+   "name": "log_t_med_posted",
+   "group": "T",
+   "description": "log median posted collateral of the earlier episodes"
+  },
+  {
+   "name": "t_share_adds_losing",
+   "group": "T",
+   "description": "share of earlier adds that went into a losing leg"
+  },
+  {
+   "name": "t_adds_per_episode",
+   "group": "T",
+   "description": "adds per earlier episode"
+  },
+  {
+   "name": "t_eps_per_week",
+   "group": "T",
+   "description": "earlier episodes per week since the first development episode (min 1 week)"
+  },
+  {
+   "name": "log1p_t_hours_since_prev",
+   "group": "T",
+   "description": "log1p hours since the previous episode ended"
+  }
+ ],
+ "raw_inputs": "see hazard_model.ARITH_RAW / STATE_RAW / TRAIT_RAW and hazard_model.transform()",
+ "models": [
+  "y24|arith_cal|logistic",
+  "y24|A|logistic",
+  "y24|A|hgb",
+  "y24|A+S|logistic",
+  "y24|A+S|hgb",
+  "y24|A+S+T|logistic",
+  "y24|A+S+T|hgb",
+  "y_ep|arith_cal|logistic",
+  "y_ep|A|logistic",
+  "y_ep|A|hgb",
+  "y_ep|A+S|logistic",
+  "y_ep|A+S|hgb",
+  "y_ep|A+S+T|logistic",
+  "y_ep|A+S+T|hgb",
+  "y_half|arith_cal|logistic",
+  "y_half|A|logistic",
+  "y_half|A|hgb",
+  "y_half|A+S|logistic",
+  "y_half|A+S|hgb",
+  "y_half|A+S+T|logistic",
+  "y_half|A+S+T|hgb"
+ ],
+ "weights": "min(1, 10 / decisions of the trader in the period) / legs in the decision",
+ "split": "train: episodes starting 2024-07-01..2024-09-30; test: 2024-10-01..2024-12-31; development period only"
+}

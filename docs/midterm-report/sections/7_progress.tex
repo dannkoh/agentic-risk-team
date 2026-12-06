@@ -1,0 +1,195 @@
+% ===== Pre-condense version (23 Oct 2026), commented out =====
+% \section{Progress, Remaining Work and Timeline}
+% \label{sec:feasibility}
+% 
+% \subsection{Implementation and limits of the study}
+% \label{sec:implementation}
+% 
+% % The prototype operates entirely in historical replay. Python code reads the GMX order histories, replays the accounts, values the collateral behind every position from the chain, re-simulates liquidations, computes features and labels, fits the estimators, and replays the risk team and its controls on every development-period episode. Unit and end-to-end tests include a check that the fast replay reproduces exact decimal accounting. The replay, the ledger, the rules, the liquidation-probability model and the deterministic monitor are written by the team. Established packages supply the logistic and tree estimators. The account replay runs as a single resumable job on the university's CPU cluster, and the development-period replays of this report run in minutes on a workstation.
+% The prototype operates entirely in historical replay. Python code reads the GMX order histories, replays the accounts, values the collateral behind every position from the chain, re-simulates liquidations, computes features and labels, fits the estimators, and replays the risk team and its controls on every development-period episode. Unit and end-to-end tests include a check that the fast replay reproduces exact decimal accounting. The replay, the ledger, the rules, the liquidation-probability model and the deterministic monitor are written by the team. Established packages supply the logistic and tree estimators. The account replay runs as a single resumable job on the university's CPU cluster, and each development-period replay of this report runs in under two hours on a workstation.
+% 
+% The main limitations follow from the replay. Recorded traders did not face the team's decisions, so the replay applies their later orders as recorded and assumes that a refused order vanishes (Section~\ref{sec:pf_decisions}). Section~\ref{sec:refusals} measures how far that is from the truth, and the final report brackets every policy between the two extremes. GMX orders are replayed on Binance prices at minute resolution, without slippage, while the venue liquidates on its own oracle price. The re-simulation reproduces 86.7\% of recorded liquidation minutes within an hour (Section~\ref{sec:ledger}), and policy effects are reported relative to a re-simulated as-traded run rather than to the record. Wallets are not people: a trader may hold several wallets or trade elsewhere, so cross-wallet effects are invisible.
+% 
+% The development period also limits what the results can show. It is a half-year in which BTC rose by about half, so mean returns under any policy partly reflect that rise. The final report adds a 2022 fold. The liquidation-probability model of this report is trained and tested inside the development period, because the collateral ledger exists for that period only (Section~\ref{sec:periods}). Its full-period training is the first item of remaining work. Market behaviour is non-stationary, and a few very active traders place a large share of the orders (Section~\ref{sec:remaining}), hence the trader cap and the trader-level resampling of Section~\ref{sec:ledger}.
+% 
+% Language models may have prior knowledge of public historical events. Restricting tools to the replay record and masking calendar identifiers and price levels closes some routes to future information. It cannot certify the absence of that information in pretrained weights.
+% 
+% \subsection{Status and remaining work}
+% \label{sec:timeline}
+% 
+% Table~\ref{tab:timeline} records the status of each phase at the midpoint. The data definition, the account replay, the collateral ledger, the liquidation engine, the rule layer, the liquidation-probability model and the deterministic monitor are implemented, with first results on the development period. The full-period training, the reaction to refusal, the language-model monitor, reflection and the final evaluation remain.
+% 
+% \begin{table}[htbp]
+%  \centering
+%  \small
+%  \renewcommand{\arraystretch}{1.16}
+%  \caption{Phase-based plan and its status at the midpoint. The first three phases establish the midpoint deliverables; later phases complete the system evaluation and final report.}
+%  \label{tab:timeline}
+%  \begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y@{}}
+%  \toprule
+%  Phase & Work and completion evidence \\
+%  \midrule
+%  1. Data and definition & Complete. Market inventory audited; GMX order histories, account replay and episodes implemented; the collateral ledger and the liquidation re-simulation built and validated against the venue's own liquidations (Section~\ref{sec:ledger}). \\
+%  2. Baseline pipeline & Complete. The earlier mandate's estimators and ladder (Section~\ref{sec:diagnosis}); the rule layer on the liquidation objective (Section~\ref{sec:results}). \\
+%  3. Learned assessment & First version. The liquidation-probability model with nested input groups, trained and tested inside the development period (Section~\ref{sec:results}). Remaining: training on 2021--2023 with selection on the first half of 2024; input-group and parameter studies. \\
+%  4. Monitoring & Partly complete. The deterministic monitor and the pre-liquidation exit are replayed (Section~\ref{sec:results}). Remaining: the language-model monitor with the same actions, on episodes approaching their floor. \\
+%  5. Reflection & Partly complete. The trader's numerical record is built and used by the learned model. Remaining: the agent's summary as a stacked input, with matched retrieval budgets. \\
+%  6. Evaluation & Partly complete. The team replayed against rules, chance and the oracle at equal intervention cost on the development period. Remaining: the reaction to refusal from the venue's cancellations, results by leverage, collateral and activity, a 2022 fold, and the sealed period. \\
+%  7. Finalisation & Remaining. Consolidate findings, record member contributions and release documented code, configurations and data-access instructions. \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{Workload after the midpoint}
+% \label{sec:workload}
+% 
+% Table~\ref{tab:workload} lists the work after the midpoint and its distribution between the team members. Named ownership and completed contributions will be recorded in the repository and the reports.
+% 
+% % Proposed distribution; to be confirmed by the team before submission.
+% \begin{table}[H]
+%  \centering
+%  \small
+%  \renewcommand{\arraystretch}{1.16}
+%  \caption{Remaining work and its distribution between the team members.}
+%  \label{tab:workload}
+%  \begin{tabularx}{\linewidth}{@{}Yp{0.22\linewidth}@{}}
+%  \toprule
+%  Work after the midpoint & Lead \\
+%  \midrule
+%  Liquidation-probability model trained on 2021--2023 and selected on the first half of 2024 on the cluster; the development period scored once; sealed-period scoring for the final report & Daniel Koh \\
+%  Reaction to refusal estimated from the venue's cancellations, and every policy bracketed between vanishing and returning refusals & Daniel Koh \\
+%  Input-group and parameter studies of the learned model: the market features against the position features; results by leverage, collateral and trader activity & Arham Riaz \\
+%  Language-model monitor on sampled episodes approaching their floor, compared with the deterministic monitor at equal intervention cost & Daniel Koh and Arham Riaz \\
+%  Reflection: the agent's summary stacked on the numerical record, with matched retrieval budgets & Arham Riaz \\
+%  Final report, documented code and data-access instructions & Daniel Koh and Arham Riaz \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \subsection{Reproducibility}
+% \label{sec:reproducibility}
+% 
+% The repository includes a README with the command for each stage, a design document, the data locations, the feature definitions, the replay and ledger code, and tests for observation timing and accounting. Experiment configurations record seeds, risk parameters, preprocessing states and model versions. Agent prompts, retrieval records and action logs will be retained with their costs and fallback events. Citations and licence notices identify reused packages and external material.
+% ===== Condensed version (23 Oct 2026) =====
+% ===== v2 text (23 Oct 2026), commented out =====
+%
+% \FloatBarrier
+% \section{Progress and Remaining Work}
+% \label{sec:feasibility}
+% \label{sec:implementation}
+% \label{sec:timeline}
+% \label{sec:remaining}
+% \label{sec:outcomes}
+%
+% The data definition, the account replay, the collateral ledger, the liquidation engine, the rule layer and the liquidation-probability model with its baselines are implemented in Python with unit and end-to-end tests. The account replay runs as one resumable job on the university's CPU cluster, and each development-period replay in this report takes under two hours on a workstation. Since the reading panel we have also replayed the logistic gate on all three groups, the account stop, three collateral-aware gates and caps on either side of both headline points, computed the frozen-position label and kept a register of every scored configuration (Appendix~\ref{app:followups}). The language-model monitor and the reflection agent are specified but not yet built, so the agentic half of the project lies after the midpoint, in the order of Table~\ref{tab:workload}.
+%
+% Extending the ledger to 2021--2023 removes the first qualification on Section~\ref{sec:experiments}, because the model can then be trained on the training period and selected on the first half of 2024 by forward-chained time blocks with overlapping outcomes purged \citep{lopezdeprado2018}, in place of held-out traders who trade in the same minutes as the training traders. The register of Appendix~\ref{app:followups} already lists 1,125 configurations scored on development data, the abandoned drawdown pipeline included, and every configuration we try from now on joins it with the date on which it was first scored. Choosing the best of many gates and rules is a test of superior predictive ability, so the final report applies the reality check of \citet{white2000reality} and the studentised test of \citet{hansen2005spa}, reports the probability of backtest overfitting \citep{bailey2017} and discounts each gain for the expected best of as many trials, in the spirit of the deflated Sharpe ratio \citep{bailey2014deflated} and the multiple-testing hurdles of \citet{harvey2016cross} and \citet{lopezdeprado2026sharpe}. The development period is then scored once by a model that never saw it. The same retraining brings the trader's orders and the candle features into the gate, scores every model on the frozen-position label beside the as-traded one so that price risk and behaviour are measured apart, and keeps the gate on the half-collateral label as a baseline, since it is the only gate so far that reaches the collateral lost on positions that are never liquidated. Our replay is also a single historical path through one half-year, so the final report adds combinatorial purged paths and resampled backtests in the sense of \citet{joubert2024three}, weights decisions by how many labels overlap in time \citep[Ch.~4]{lopezdeprado2018}, whose average uniqueness of 0.73 in the test quarter already cuts the effective sample by about a sixth, and fixes in advance which measure of cost decides the test, since the account stop wins on orders cut and loses on exposure removed. The second qualification, the reaction to refusal, is handled by bracketing every policy between refusals that vanish and refusals that return at once.
+%
+% The language-model monitor will then replace the deterministic monitor on a sample of episodes whose positions approach their floor, with the same information, actions and review times, and reflection is tested by the two comparisons of Section~\ref{sec:reflection}. Results will be reported by leverage, collateral and trader activity, with the most active 1\% of traders, who place 36\% of the development period's orders, shown separately, and a 2022 fold held out of training will be scored beside the development half-year, in which BTC rose by about half. The replay keeps limits that no extension removes, since recorded traders never faced the team's decisions and GMX orders are replayed on Binance prices at minute resolution without slippage while the venue liquidates on its own oracle price. A trader may also hold several wallets or trade elsewhere, which the data cannot see, and language models may carry prior knowledge of public market history that masking calendar identifiers and price levels narrows without closing.
+%
+% By the final report we expect to say, at equal intervention cost and with the reaction to refusal bracketed, whether the learned layer improves on the rule frontier in liquidations and in collateral, whether the language-model monitor draws distinctions that the deterministic monitor misses and whether reflection adds anything to a numerical record built from the same episodes, reporting a negative answer as plainly as a positive one.
+%
+% \begin{table}[t]
+%  \centering
+%  \small
+%  \renewcommand{\arraystretch}{1.12}
+%  \caption{Work after the midpoint in the order we intend to take it, with the lead for each item, completed contributions being recorded in the repository and the final report.}
+%  \label{tab:workload}
+%  \begin{tabularx}{\linewidth}{@{}Y>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+%  \toprule
+%  Work after the midpoint & Lead \\
+%  \midrule
+%  Ledger extended to 2021--2023 and the liquidation-probability model trained there on the cluster and selected on the first half of 2024, with the trader's orders, the frozen-position label as a second target, weights for overlapping labels, the half-collateral gate as a baseline and a primary cost measure fixed in advance, then the development period and a 2022 fold held out of training scored once and the sealed period at the end & Daniel Koh \\
+%  Reaction to refusal estimated from the venue's cancellations, with every policy bracketed between vanishing and returning refusals & Daniel Koh \\
+%  Input-group and parameter studies of the learned model, comparing the market features with the position features, and results by leverage, collateral and trader activity & Arham Riaz \\
+%  Language-model monitor on sampled episodes approaching their floor, compared with the deterministic monitor at equal intervention cost & Daniel Koh and Arham Riaz \\
+%  Reflection, with the agent's summary stacked on the numerical record and tested as the monitor's memory under matched retrieval budgets & Arham Riaz \\
+%  Final report, member contributions, documented code and data-access instructions & Daniel Koh and Arham Riaz \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+%
+% \FloatBarrier
+
+% ===== v3 text (23 Oct 2026) =====
+% ===== previous text (23 Oct 2026), commented out =====
+% 
+% \FloatBarrier
+% \section{Progress, plan and workload}
+% \label{sec:feasibility}
+% \label{sec:implementation}
+% \label{sec:timeline}
+% \label{sec:remaining}
+% \label{sec:outcomes}
+% 
+% The replay of every trader's orders, the collateral ledger, the simulator, the rules, the liquidation model with its baselines and the gates are implemented in Python with unit and end-to-end tests. The deterministic monitor has been replayed in its rule form, the trim. The replay of every trader's orders runs as one resumable job on the university's CPU cluster, and each replay of the development half-year in this report takes under two hours on a workstation. The experiment log lists every configuration scored so far on development data (Appendix~\ref{app:followups}) and will record every later one. The language-model monitor and the reflection agent are specified in Section~\ref{sec:monitor} but not yet built, so RQ2 and RQ3 make up most of the work in Table~\ref{tab:workload}.
+% 
+% Since what learning adds here comes largely from the trader's behaviour (Section~\ref{sec:discussion}), the agents are designed to supply behavioural context. The language-model monitor will receive the same information, actions and review times as the deterministic monitor and take its place on a sample of episodes whose positions approach liquidation, where the two are compared at equal intervention cost (RQ2). The reflection agent has to pass one of the two tests of Section~\ref{sec:reflection}, either as a stacked input that improves the liquidation model on traders with little history or as retrieved memory that improves the monitor at an equal number of retrieved records (RQ3).
+% 
+% The liquidation model is at present fitted and scored inside the development half-year, where the trader history starts cold. Extending the ledger to 2021 to 2023 lets us retrain it with full trader histories, with each history rate shrunk towards the pooled rate so that a trader with few episodes is not judged on one or two outcomes. The retrained model is selected on the first half of 2024 by forward-chained blocks with overlapping outcomes purged \citep{lopezdeprado2018}, so that the development half-year is scored once by a model that never saw it. Every model will also be scored on the fixed-position label as a second target to separate price risk from the trader's behaviour. Because the test of Section~\ref{sec:pf_task} is passed on one cost measure and failed on another, one primary cost measure will be fixed before the retrained models are scored, and every policy will be bracketed between refusals that vanish and refusals that return at once (Section~\ref{sec:refusals}).
+% 
+% \begin{table}[htbp]
+%  \centering
+%  \small
+%  \renewcommand{\arraystretch}{1.12}
+%  \caption{Work for the final report in the order we intend to take it, with the lead for each item. Contributions to date are recorded in the repository.}
+%  \label{tab:workload}
+%  \label{tab:timeline}
+%  \begin{tabularx}{\linewidth}{@{}Y>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+%  \toprule
+%  Work after the mid-point & Lead \\
+%  \midrule
+%  Ledger extended to 2021 to 2023 and the liquidation model retrained there with full trader histories and shrunk history rates, then selected on the first half of 2024 & Daniel Koh \\
+%  Fixed-position label as a second target, the half-loss gate kept as a baseline and a primary cost measure fixed in advance & Daniel Koh \\
+%  Development half-year scored once by the retrained models and the sealed period scored at the end & Daniel Koh \\
+%  Reaction to refusal estimated from GMX's cancellations, with every policy bracketed between vanishing and returning refusals & Daniel Koh \\
+%  Input-group and parameter studies of the liquidation model with the market features tested against shuffled copies of themselves; results by leverage, collateral and trader activity & Arham Riaz \\
+%  Language-model monitor on sampled episodes approaching liquidation, compared at equal intervention cost with the deterministic monitor in its model form, which is replayed first (RQ2) & Daniel Koh and Arham Riaz \\
+%  Reflection agent as a stacked input beside the trader history and as the monitor's memory with a fixed number of retrieved records (RQ3) & Arham Riaz \\
+%  Final report, member contributions, documented code and data-access instructions & Daniel Koh and Arham Riaz \\
+%  \bottomrule
+%  \end{tabularx}
+% \end{table}
+% 
+% \FloatBarrier
+
+% ===== v3.2 text (23 Oct 2026) =====
+
+\FloatBarrier
+\section{Progress, plan and workload}
+\label{sec:feasibility}
+\label{sec:implementation}
+\label{sec:timeline}
+\label{sec:remaining}
+\label{sec:outcomes}
+
+The replay of every trader's orders, the collateral ledger, the simulator, the rules, the liquidation model with its baselines and the gates are written in Python with unit and end-to-end tests. Each replay of the development half-year in this report takes under two hours on a workstation. The experiment log lists every configuration scored on development data so far and will record every later one (Appendix~\ref{app:followups}). The language-model monitor and the reflection agent are specified in Section~\ref{sec:monitor} but not yet built, so RQ2 and RQ3 make up most of the work in Table~\ref{tab:workload}.
+
+Since what learning adds here comes largely from the trader's behaviour (Section~\ref{sec:discussion}), both agents are designed to supply behavioural context. The language-model monitor will take the place of the deterministic monitor, with the same information, actions and review times, on sampled episodes whose positions approach liquidation, where the two are compared at equal intervention cost (RQ2). The reflection agent has to pass one of the two tests of Section~\ref{sec:reflection} (RQ3).
+
+The liquidation model is at present fitted and scored inside the development half-year, where the trader history starts cold. Extending the ledger to 2021 to 2023 lets us retrain it with full trader histories, each history rate shrunk towards the pooled rate. The retrained model will be selected on the first half of 2024 by forward-chained blocks with overlapping outcomes purged \citep{lopezdeprado2018}, so that the development half-year is scored once by a model that never saw it. Every model will also be scored on the fixed-position label as a second target to separate price risk from the trader's behaviour. Because the test of Section~\ref{sec:pf_task} is passed on one cost measure and failed on another, one primary cost measure will be fixed before the retrained models are scored. Every policy will be bracketed between refusals that vanish and refusals that return at once (Section~\ref{sec:refusals}).
+
+\begin{table}[htbp]
+ \centering
+ \small
+ \renewcommand{\arraystretch}{1.12}
+ \caption{Work for the final report in the order we intend to take it, with the lead for each item; contributions to date are recorded in the repository.}
+ \label{tab:workload}
+ \label{tab:timeline}
+ \begin{tabularx}{\linewidth}{@{}Y>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+ \toprule
+ Work after the mid-point & Lead \\
+ \midrule
+ Ledger extended to 2021 to 2023 and the liquidation model retrained there with full trader histories and shrunk history rates, then selected on the first half of 2024 & Daniel Koh \\
+ Fixed-position label as a second target, the half-loss gate kept as a baseline and a primary cost measure fixed in advance & Daniel Koh \\
+ Development half-year scored once by the retrained models and the sealed period scored at the end & Daniel Koh \\
+ Reaction to refusal estimated from GMX's cancellations, with every policy bracketed between vanishing and returning refusals & Daniel Koh \\
+ Input-group and parameter studies of the liquidation model with the market features tested against shuffled copies of themselves; results by leverage, collateral and trader activity & Arham Riaz \\
+ Language-model monitor on sampled episodes approaching liquidation, compared at equal intervention cost with the deterministic monitor in its model form, which is replayed first (RQ2) & Daniel Koh and Arham Riaz \\
+ Reflection agent as a stacked input beside the trader history and as the monitor's memory with a fixed number of retrieved records (RQ3) & Arham Riaz \\
+ Final report, member contributions, documented code and data-access instructions & Daniel Koh and Arham Riaz \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\FloatBarrier

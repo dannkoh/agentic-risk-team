@@ -1,0 +1,37 @@
+{
+ "decisions_with_stop_before_liq": 21894,
+ "of_which_y24": 690,
+ "y24_rate_unweighted": 0.03151548369416279,
+ "classes": {
+  "cancelled before the liquidation": {
+   "rows": 204,
+   "weighted_share": 0.4011571566670698
+  },
+  "executed before the liquidation (partial; the rest liquidated)": {
+   "rows": 363,
+   "weighted_share": 0.44145309327826215
+  },
+  "frozen before the liquidation": {
+   "rows": 75,
+   "weighted_share": 0.07168305125436959
+  },
+  "resting with the trigger before the liquidation level at the liquidation": {
+   "rows": 40,
+   "weighted_share": 0.08294133630201506
+  },
+  "resting, trigger moved beyond the liquidation level": {
+   "rows": 8,
+   "weighted_share": 0.0027653624982834826
+  }
+ },
+ "nearest_stop_full_size_share": 0.18115942028985507,
+ "frozen_reasons": {
+  "LiquidatablePosition": 70,
+  "OrderNotFulfillableAtAcceptablePrice": 5
+ },
+ "cancel_reasons": {
+  "USER_INITIATED_CANCEL": 177,
+  "AUTO_CANCEL": 27
+ },
+ "hours_decision_to_liq_median": 4.220694444444444
+}

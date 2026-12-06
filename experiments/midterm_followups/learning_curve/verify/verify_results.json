@@ -1,0 +1,2205 @@
+{
+ "footer_statistics": {
+  "/nfs-stor/daniel.koh/followups/experiments/liquidation_hazard/work/rows.parquet": {
+   "t_src": [
+    1719792006000,
+    1735682667000
+   ],
+   "t_dec": [
+    1719792060000,
+    1735682700000
+   ],
+   "start_ms": [
+    1719792060000,
+    1735681860000
+   ],
+   "end_ms": [
+    1719797940000,
+    1735688520000
+   ],
+   "t_liq": [
+    1719798719000.0,
+    1735685846000.0
+   ],
+   "t_final": [
+    1719797907000,
+    1735688406000
+   ]
+  },
+  "/nfs-stor/daniel.koh/followups/experiments/liquidation_stops/work/rows.parquet": {
+   "t_src": [
+    1719792006000,
+    1735682667000
+   ],
+   "t_dec": [
+    1719792060000,
+    1735682700000
+   ],
+   "start_ms": [
+    1719792060000,
+    1735681860000
+   ],
+   "end_ms": [
+    1719797940000,
+    1735688520000
+   ],
+   "t_liq": [
+    1719798719000.0,
+    1735685846000.0
+   ],
+   "t_final": [
+    1719797907000,
+    1735688406000
+   ]
+  },
+  "/nfs-stor/daniel.koh/followups/experiments/midterm_followups/frozen_label/work/frozen_labels.parquet": {
+   "t_src": [
+    1719792006000,
+    1735682667000
+   ]
+  }
+ },
+ "stops_rows_same_as_hazard_rows": {
+  "trader": true,
+  "w": true,
+  "start_ms": true,
+  "t_src": true,
+  "p_arith": true,
+  "y24": true,
+  "y_half": true,
+  "decision_id": true,
+  "leg_id": true,
+  "period": true
+ },
+ "population": {
+  "rows": 199850,
+  "train_rows": 113818,
+  "test_rows": 86032,
+  "other_rows": 0,
+  "train_traders": 23344,
+  "test_traders": 9176,
+  "train_start_range": [
+   1719792060000,
+   1727740260000
+  ],
+  "test_start_range": [
+   1727741580000,
+   1735681860000
+  ],
+  "train_is_start_in_q3": true,
+  "test_is_start_in_q4": true,
+  "max_t_src": 1735682667000,
+  "max_t_dec": 1735682700000,
+  "start_ms_per_episode_max": 1,
+  "accounts_per_trader_max": 1,
+  "traders_per_account_max": 1,
+  "weight_sum_per_trader_period_max": 10.000000000000002
+ },
+ "split": {
+  "train_traders": 23344,
+  "validation_traders": 4668,
+  "fit_traders": 18676,
+  "fit_rows": 90203,
+  "validation_rows": 23615,
+  "september_rows": 34000,
+  "september_traders": 7844,
+  "july_august_fit_rows": 62877,
+  "july_august_validation_rows": 16941
+ },
+ "nesting_on_trader_ids": {
+  "per_permutation": {
+   "0": true,
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true
+  },
+  "sizes": {
+   "0.05": 934,
+   "0.1": 1868,
+   "0.25": 4669,
+   "0.5": 9338,
+   "0.75": 14007
+  },
+  "permutations_differ": true,
+  "no_duplicates": true
+ },
+ "fit_sets": {
+  "traders|0.05|0": {
+   "rows": 3815,
+   "traders": 934,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 1127,
+   "decision_in_sept_or_later": 1216,
+   "decision_in_q4": 180,
+   "label_reaches_sept": 1228,
+   "label_reaches_q4": 230,
+   "w_share_decision_in_sept": 0.3162050911013455,
+   "w_share_decision_in_q4": 0.032339406185744365,
+   "sept_scored_rows_in_fit": 1127,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739540000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.013983169053375488,
+   "test_weight_share_by_fit_traders": 0.013178913738019169,
+   "sept_row_share_by_fit_traders": 0.03314705882352941
+  },
+  "traders_sept|0.05|0": {
+   "rows": 2688,
+   "traders": 685,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 89,
+   "decision_in_q4": 12,
+   "label_reaches_sept": 101,
+   "label_reaches_q4": 18,
+   "w_share_decision_in_sept": 0.018446579453074093,
+   "w_share_decision_in_q4": 0.001269804084351237,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725128400000,
+   "max_t_src": 1728607334000,
+   "test_row_share_by_fit_traders": 0.011542216849544356,
+   "test_weight_share_by_fit_traders": 0.010953902327704245,
+   "sept_row_share_by_fit_traders": 0.020294117647058824
+  },
+  "traders|0.1|0": {
+   "rows": 7953,
+   "traders": 1868,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 2093,
+   "decision_in_sept_or_later": 2479,
+   "decision_in_q4": 500,
+   "label_reaches_sept": 2503,
+   "label_reaches_q4": 581,
+   "w_share_decision_in_sept": 0.29237158841619176,
+   "w_share_decision_in_q4": 0.03204052980684184,
+   "sept_scored_rows_in_fit": 2093,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739540000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.032511158638646086,
+   "test_weight_share_by_fit_traders": 0.029923550890004563,
+   "sept_row_share_by_fit_traders": 0.06155882352941176
+  },
+  "traders_sept|0.1|0": {
+   "rows": 5860,
+   "traders": 1392,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 386,
+   "decision_in_q4": 141,
+   "label_reaches_sept": 410,
+   "label_reaches_q4": 148,
+   "w_share_decision_in_sept": 0.027909688605900887,
+   "w_share_decision_in_q4": 0.009118372552386152,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725143100000,
+   "max_t_src": 1732216007000,
+   "test_row_share_by_fit_traders": 0.027524641993676772,
+   "test_weight_share_by_fit_traders": 0.024161341853035145,
+   "sept_row_share_by_fit_traders": 0.03817647058823529
+  },
+  "traders|0.25|0": {
+   "rows": 21296,
+   "traders": 4669,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 5699,
+   "decision_in_sept_or_later": 7018,
+   "decision_in_q4": 1433,
+   "label_reaches_sept": 7100,
+   "label_reaches_q4": 1643,
+   "w_share_decision_in_sept": 0.30591387211510457,
+   "w_share_decision_in_q4": 0.03250322859333874,
+   "sept_scored_rows_in_fit": 5699,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739780000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.08628184861446904,
+   "test_weight_share_by_fit_traders": 0.07507987220447285,
+   "sept_row_share_by_fit_traders": 0.16761764705882354
+  },
+  "traders_sept|0.25|0": {
+   "rows": 15597,
+   "traders": 3447,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 1319,
+   "decision_in_q4": 399,
+   "label_reaches_sept": 1401,
+   "label_reaches_q4": 433,
+   "w_share_decision_in_sept": 0.03235909012153841,
+   "w_share_decision_in_q4": 0.008649149355504003,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.07548354100799702,
+   "test_weight_share_by_fit_traders": 0.06004678229119124,
+   "sept_row_share_by_fit_traders": 0.09979411764705882
+  },
+  "traders|0.5|0": {
+   "rows": 44727,
+   "traders": 9338,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 12966,
+   "decision_in_sept_or_later": 16131,
+   "decision_in_q4": 3188,
+   "label_reaches_sept": 16336,
+   "label_reaches_q4": 3606,
+   "w_share_decision_in_sept": 0.3063261135639956,
+   "w_share_decision_in_q4": 0.028087165058810017,
+   "sept_scored_rows_in_fit": 12966,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1734801413000,
+   "test_row_share_by_fit_traders": 0.18073507532081087,
+   "test_weight_share_by_fit_traders": 0.15637836604290278,
+   "sept_row_share_by_fit_traders": 0.38135294117647056
+  },
+  "traders_sept|0.5|0": {
+   "rows": 31761,
+   "traders": 6930,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 3165,
+   "decision_in_q4": 801,
+   "label_reaches_sept": 3370,
+   "label_reaches_q4": 855,
+   "w_share_decision_in_sept": 0.028922255705440107,
+   "w_share_decision_in_q4": 0.0065568746783688,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.15321043332713408,
+   "test_weight_share_by_fit_traders": 0.1261695572797809,
+   "sept_row_share_by_fit_traders": 0.23873529411764705
+  },
+  "traders|0.75|0": {
+   "rows": 65255,
+   "traders": 14007,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 19206,
+   "decision_in_sept_or_later": 23199,
+   "decision_in_q4": 4138,
+   "label_reaches_sept": 23496,
+   "label_reaches_q4": 4812,
+   "w_share_decision_in_sept": 0.30667280317364626,
+   "w_share_decision_in_q4": 0.027126386379922793,
+   "sept_scored_rows_in_fit": 19206,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1734801413000,
+   "test_row_share_by_fit_traders": 0.27494420680676956,
+   "test_weight_share_by_fit_traders": 0.2382188498402556,
+   "sept_row_share_by_fit_traders": 0.5648823529411765
+  },
+  "traders_sept|0.75|0": {
+   "rows": 46049,
+   "traders": 10349,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 3993,
+   "decision_in_q4": 908,
+   "label_reaches_sept": 4290,
+   "label_reaches_q4": 967,
+   "w_share_decision_in_sept": 0.028544042474365396,
+   "w_share_decision_in_q4": 0.006221206042167411,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.22936814208666542,
+   "test_weight_share_by_fit_traders": 0.19137950707439524,
+   "sept_row_share_by_fit_traders": 0.3448823529411765
+  },
+  "traders|0.05|1": {
+   "rows": 5152,
+   "traders": 934,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 1100,
+   "decision_in_sept_or_later": 1942,
+   "decision_in_q4": 536,
+   "label_reaches_sept": 1952,
+   "label_reaches_q4": 597,
+   "w_share_decision_in_sept": 0.28795528557836403,
+   "w_share_decision_in_q4": 0.025343752150411653,
+   "sept_scored_rows_in_fit": 1100,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727726700000,
+   "max_t_src": 1733431425000,
+   "test_row_share_by_fit_traders": 0.020655105077180585,
+   "test_weight_share_by_fit_traders": 0.01879849383842994,
+   "sept_row_share_by_fit_traders": 0.03235294117647059
+  },
+  "traders_sept|0.05|1": {
+   "rows": 4052,
+   "traders": 709,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 842,
+   "decision_in_q4": 440,
+   "label_reaches_sept": 852,
+   "label_reaches_q4": 470,
+   "w_share_decision_in_sept": 0.033925972254403636,
+   "w_share_decision_in_q4": 0.012908321181624138,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725139980000,
+   "max_t_src": 1733431425000,
+   "test_row_share_by_fit_traders": 0.019818207178724196,
+   "test_weight_share_by_fit_traders": 0.017400730260155182,
+   "sept_row_share_by_fit_traders": 0.016941176470588234
+  },
+  "traders|0.1|1": {
+   "rows": 10017,
+   "traders": 1868,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 2869,
+   "decision_in_sept_or_later": 3947,
+   "decision_in_q4": 861,
+   "label_reaches_sept": 3984,
+   "label_reaches_q4": 989,
+   "w_share_decision_in_sept": 0.31069474355647525,
+   "w_share_decision_in_q4": 0.02800198132587829,
+   "sept_scored_rows_in_fit": 2869,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739540000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.040508183001673796,
+   "test_weight_share_by_fit_traders": 0.034345047923322686,
+   "sept_row_share_by_fit_traders": 0.08438235294117646
+  },
+  "traders_sept|0.1|1": {
+   "rows": 7148,
+   "traders": 1370,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 1078,
+   "decision_in_q4": 500,
+   "label_reaches_sept": 1115,
+   "label_reaches_q4": 530,
+   "w_share_decision_in_sept": 0.031746591498963916,
+   "w_share_decision_in_q4": 0.010670975776422582,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725139980000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.033255067881718434,
+   "test_weight_share_by_fit_traders": 0.03020880876312186,
+   "sept_row_share_by_fit_traders": 0.044588235294117644
+  },
+  "traders|0.25|1": {
+   "rows": 26441,
+   "traders": 4669,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 7350,
+   "decision_in_sept_or_later": 9760,
+   "decision_in_q4": 1495,
+   "label_reaches_sept": 9951,
+   "label_reaches_q4": 1850,
+   "w_share_decision_in_sept": 0.31446720613339096,
+   "w_share_decision_in_q4": 0.025110821976115565,
+   "sept_scored_rows_in_fit": 7350,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739780000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.1294983262042031,
+   "test_weight_share_by_fit_traders": 0.08263920584208125,
+   "sept_row_share_by_fit_traders": 0.2161764705882353
+  },
+  "traders_sept|0.25|1": {
+   "rows": 19091,
+   "traders": 3422,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 2410,
+   "decision_in_q4": 621,
+   "label_reaches_sept": 2601,
+   "label_reaches_q4": 661,
+   "w_share_decision_in_sept": 0.03154046237757187,
+   "w_share_decision_in_q4": 0.006940588602207145,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725144600000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.11442254045006509,
+   "test_weight_share_by_fit_traders": 0.06934618895481515,
+   "sept_row_share_by_fit_traders": 0.1273235294117647
+  },
+  "traders|0.5|1": {
+   "rows": 48895,
+   "traders": 9338,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 14407,
+   "decision_in_sept_or_later": 18117,
+   "decision_in_q4": 3373,
+   "label_reaches_sept": 18377,
+   "label_reaches_q4": 3935,
+   "w_share_decision_in_sept": 0.3134486488144542,
+   "w_share_decision_in_q4": 0.028894069701860346,
+   "sept_scored_rows_in_fit": 14407,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739840000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.20706248837641808,
+   "test_weight_share_by_fit_traders": 0.1623402555910543,
+   "sept_row_share_by_fit_traders": 0.42373529411764704
+  },
+  "traders_sept|0.5|1": {
+   "rows": 34488,
+   "traders": 6843,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 3710,
+   "decision_in_q4": 873,
+   "label_reaches_sept": 3970,
+   "label_reaches_q4": 937,
+   "w_share_decision_in_sept": 0.03167807260261409,
+   "w_share_decision_in_q4": 0.007530521959980875,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.18172307978426633,
+   "test_weight_share_by_fit_traders": 0.13595390232770424,
+   "sept_row_share_by_fit_traders": 0.26244117647058823
+  },
+  "traders|0.75|1": {
+   "rows": 70041,
+   "traders": 14007,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 20922,
+   "decision_in_sept_or_later": 25687,
+   "decision_in_q4": 4560,
+   "label_reaches_sept": 26004,
+   "label_reaches_q4": 5314,
+   "w_share_decision_in_sept": 0.30991831140538795,
+   "w_share_decision_in_q4": 0.028221606694070513,
+   "sept_scored_rows_in_fit": 20922,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.3006555700204575,
+   "test_weight_share_by_fit_traders": 0.24338201734367867,
+   "sept_row_share_by_fit_traders": 0.6153529411764705
+  },
+  "traders_sept|0.75|1": {
+   "rows": 49119,
+   "traders": 10286,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 4765,
+   "decision_in_q4": 992,
+   "label_reaches_sept": 5082,
+   "label_reaches_q4": 1058,
+   "w_share_decision_in_sept": 0.028201392336347476,
+   "w_share_decision_in_q4": 0.005921455437972634,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.2575785754137995,
+   "test_weight_share_by_fit_traders": 0.19879621177544501,
+   "sept_row_share_by_fit_traders": 0.3680294117647059
+  },
+  "traders|0.05|2": {
+   "rows": 3512,
+   "traders": 934,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 1014,
+   "decision_in_sept_or_later": 1170,
+   "decision_in_q4": 109,
+   "label_reaches_sept": 1198,
+   "label_reaches_q4": 144,
+   "w_share_decision_in_sept": 0.3188167586326425,
+   "w_share_decision_in_q4": 0.025593226856466297,
+   "sept_scored_rows_in_fit": 1014,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727726700000,
+   "max_t_src": 1734534980000,
+   "test_row_share_by_fit_traders": 0.027722242886367862,
+   "test_weight_share_by_fit_traders": 0.0175148334094021,
+   "sept_row_share_by_fit_traders": 0.029823529411764707
+  },
+  "traders_sept|0.05|2": {
+   "rows": 2498,
+   "traders": 678,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 156,
+   "decision_in_q4": 29,
+   "label_reaches_sept": 184,
+   "label_reaches_q4": 40,
+   "w_share_decision_in_sept": 0.032157223473205473,
+   "w_share_decision_in_q4": 0.00432749163436278,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725141060000,
+   "max_t_src": 1728757766000,
+   "test_row_share_by_fit_traders": 0.02379347219639204,
+   "test_weight_share_by_fit_traders": 0.01446257416704701,
+   "sept_row_share_by_fit_traders": 0.01573529411764706
+  },
+  "traders|0.1|2": {
+   "rows": 7794,
+   "traders": 1868,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 2469,
+   "decision_in_sept_or_later": 2757,
+   "decision_in_q4": 234,
+   "label_reaches_sept": 2796,
+   "label_reaches_q4": 328,
+   "w_share_decision_in_sept": 0.3079777589876288,
+   "w_share_decision_in_q4": 0.021659534635010358,
+   "sept_scored_rows_in_fit": 2469,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727737320000,
+   "max_t_src": 1734534980000,
+   "test_row_share_by_fit_traders": 0.04809838199739632,
+   "test_weight_share_by_fit_traders": 0.032890232770424466,
+   "sept_row_share_by_fit_traders": 0.07261764705882352
+  },
+  "traders_sept|0.1|2": {
+   "rows": 5325,
+   "traders": 1368,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 288,
+   "decision_in_q4": 60,
+   "label_reaches_sept": 327,
+   "label_reaches_q4": 71,
+   "w_share_decision_in_sept": 0.025998058920233318,
+   "w_share_decision_in_q4": 0.0048505796994378556,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725141060000,
+   "max_t_src": 1731251897000,
+   "test_row_share_by_fit_traders": 0.03711409708015622,
+   "test_weight_share_by_fit_traders": 0.026528982199908718,
+   "sept_row_share_by_fit_traders": 0.03217647058823529
+  },
+  "traders|0.25|2": {
+   "rows": 22820,
+   "traders": 4669,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 6603,
+   "decision_in_sept_or_later": 8394,
+   "decision_in_q4": 859,
+   "label_reaches_sept": 8540,
+   "label_reaches_q4": 1113,
+   "w_share_decision_in_sept": 0.3131134520408542,
+   "w_share_decision_in_q4": 0.022819088465015958,
+   "sept_scored_rows_in_fit": 6603,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727737320000,
+   "max_t_src": 1734573795000,
+   "test_row_share_by_fit_traders": 0.09716152129440209,
+   "test_weight_share_by_fit_traders": 0.08258215426745778,
+   "sept_row_share_by_fit_traders": 0.19420588235294117
+  },
+  "traders_sept|0.25|2": {
+   "rows": 16217,
+   "traders": 3408,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 1791,
+   "decision_in_q4": 170,
+   "label_reaches_sept": 1937,
+   "label_reaches_q4": 187,
+   "w_share_decision_in_sept": 0.028615894904898267,
+   "w_share_decision_in_q4": 0.004617094260688831,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725144600000,
+   "max_t_src": 1732041751000,
+   "test_row_share_by_fit_traders": 0.07850567230797843,
+   "test_weight_share_by_fit_traders": 0.06515289821999087,
+   "sept_row_share_by_fit_traders": 0.10185294117647059
+  },
+  "traders|0.5|2": {
+   "rows": 42659,
+   "traders": 9338,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 12827,
+   "decision_in_sept_or_later": 15689,
+   "decision_in_q4": 2299,
+   "label_reaches_sept": 15892,
+   "label_reaches_q4": 2782,
+   "w_share_decision_in_sept": 0.3099514961079901,
+   "w_share_decision_in_q4": 0.02675864266785467,
+   "sept_scored_rows_in_fit": 12827,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727737320000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.1752254974893063,
+   "test_weight_share_by_fit_traders": 0.15577932450935647,
+   "sept_row_share_by_fit_traders": 0.37726470588235295
+  },
+  "traders_sept|0.5|2": {
+   "rows": 29832,
+   "traders": 6877,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 2862,
+   "decision_in_q4": 494,
+   "label_reaches_sept": 3065,
+   "label_reaches_q4": 537,
+   "w_share_decision_in_sept": 0.027562845711775957,
+   "w_share_decision_in_q4": 0.0057114883063951235,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1733431425000,
+   "test_row_share_by_fit_traders": 0.14487632508833923,
+   "test_weight_share_by_fit_traders": 0.12622660885440437,
+   "sept_row_share_by_fit_traders": 0.20291176470588235
+  },
+  "traders|0.75|2": {
+   "rows": 67134,
+   "traders": 14007,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 20071,
+   "decision_in_sept_or_later": 24439,
+   "decision_in_q4": 4117,
+   "label_reaches_sept": 24742,
+   "label_reaches_q4": 4829,
+   "w_share_decision_in_sept": 0.3074455488331635,
+   "w_share_decision_in_q4": 0.027808755650451437,
+   "sept_scored_rows_in_fit": 20071,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739840000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.2857890087409336,
+   "test_weight_share_by_fit_traders": 0.2362220447284345,
+   "sept_row_share_by_fit_traders": 0.5903235294117647
+  },
+  "traders_sept|0.75|2": {
+   "rows": 47063,
+   "traders": 10319,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 4368,
+   "decision_in_q4": 1025,
+   "label_reaches_sept": 4671,
+   "label_reaches_q4": 1091,
+   "w_share_decision_in_sept": 0.02706506509635539,
+   "w_share_decision_in_q4": 0.0057809894425309635,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.24087548819044077,
+   "test_weight_share_by_fit_traders": 0.19152213601095391,
+   "sept_row_share_by_fit_traders": 0.34608823529411764
+  },
+  "traders|0.05|3": {
+   "rows": 5514,
+   "traders": 934,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 1613,
+   "decision_in_sept_or_later": 1910,
+   "decision_in_q4": 253,
+   "label_reaches_sept": 1958,
+   "label_reaches_q4": 302,
+   "w_share_decision_in_sept": 0.2954568874008986,
+   "w_share_decision_in_q4": 0.019957202363668863,
+   "sept_scored_rows_in_fit": 1613,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727731440000,
+   "max_t_src": 1733415461000,
+   "test_row_share_by_fit_traders": 0.01604054305374744,
+   "test_weight_share_by_fit_traders": 0.0164593792788681,
+   "sept_row_share_by_fit_traders": 0.04744117647058824
+  },
+  "traders_sept|0.05|3": {
+   "rows": 3901,
+   "traders": 707,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 297,
+   "decision_in_q4": 1,
+   "label_reaches_sept": 345,
+   "label_reaches_q4": 2,
+   "w_share_decision_in_sept": 0.028735545036903152,
+   "w_share_decision_in_q4": 0.0005162809850459771,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1728261871000,
+   "test_row_share_by_fit_traders": 0.01266970429607588,
+   "test_weight_share_by_fit_traders": 0.014034687357371064,
+   "sept_row_share_by_fit_traders": 0.032411764705882355
+  },
+  "traders|0.1|3": {
+   "rows": 9155,
+   "traders": 1868,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 2699,
+   "decision_in_sept_or_later": 3163,
+   "decision_in_q4": 472,
+   "label_reaches_sept": 3218,
+   "label_reaches_q4": 566,
+   "w_share_decision_in_sept": 0.29886436836929564,
+   "w_share_decision_in_q4": 0.01847070723120553,
+   "sept_scored_rows_in_fit": 2699,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727731440000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.031174446717500463,
+   "test_weight_share_by_fit_traders": 0.031150159744408944,
+   "sept_row_share_by_fit_traders": 0.07938235294117647
+  },
+  "traders_sept|0.1|3": {
+   "rows": 6456,
+   "traders": 1378,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 464,
+   "decision_in_q4": 85,
+   "label_reaches_sept": 519,
+   "label_reaches_q4": 87,
+   "w_share_decision_in_sept": 0.026116785148704833,
+   "w_share_decision_in_q4": 0.0037644744192864435,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.02465361725869444,
+   "test_weight_share_by_fit_traders": 0.025159744408945688,
+   "sept_row_share_by_fit_traders": 0.0485
+  },
+  "traders|0.25|3": {
+   "rows": 22524,
+   "traders": 4669,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 6198,
+   "decision_in_sept_or_later": 8029,
+   "decision_in_q4": 1478,
+   "label_reaches_sept": 8128,
+   "label_reaches_q4": 1669,
+   "w_share_decision_in_sept": 0.3072414855032032,
+   "w_share_decision_in_q4": 0.025910636834133905,
+   "sept_scored_rows_in_fit": 6198,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727736480000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.09558071415287335,
+   "test_weight_share_by_fit_traders": 0.08343792788680968,
+   "sept_row_share_by_fit_traders": 0.18229411764705883
+  },
+  "traders_sept|0.25|3": {
+   "rows": 16326,
+   "traders": 3449,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 1831,
+   "decision_in_q4": 651,
+   "label_reaches_sept": 1930,
+   "label_reaches_q4": 668,
+   "w_share_decision_in_sept": 0.029203134013033906,
+   "w_share_decision_in_q4": 0.005498143296812571,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725145980000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.08270178538218337,
+   "test_weight_share_by_fit_traders": 0.06931766316750343,
+   "sept_row_share_by_fit_traders": 0.11105882352941177
+  },
+  "traders|0.5|3": {
+   "rows": 46658,
+   "traders": 9338,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 14035,
+   "decision_in_sept_or_later": 17514,
+   "decision_in_q4": 3278,
+   "label_reaches_sept": 17738,
+   "label_reaches_q4": 3772,
+   "w_share_decision_in_sept": 0.31061925159261045,
+   "w_share_decision_in_q4": 0.026595291359053367,
+   "sept_scored_rows_in_fit": 14035,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739780000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.19062674353728845,
+   "test_weight_share_by_fit_traders": 0.16388064810588773,
+   "sept_row_share_by_fit_traders": 0.4127941176470588
+  },
+  "traders_sept|0.5|3": {
+   "rows": 32623,
+   "traders": 6833,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 3479,
+   "decision_in_q4": 809,
+   "label_reaches_sept": 3703,
+   "label_reaches_q4": 831,
+   "w_share_decision_in_sept": 0.029959424763136892,
+   "w_share_decision_in_q4": 0.006242152659327301,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1734639484000,
+   "test_row_share_by_fit_traders": 0.15945229681978798,
+   "test_weight_share_by_fit_traders": 0.13255933363760838,
+   "sept_row_share_by_fit_traders": 0.26641176470588235
+  },
+  "traders|0.75|3": {
+   "rows": 68346,
+   "traders": 14007,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 20622,
+   "decision_in_sept_or_later": 25383,
+   "decision_in_q4": 4984,
+   "label_reaches_sept": 25683,
+   "label_reaches_q4": 5696,
+   "w_share_decision_in_sept": 0.31072255041405955,
+   "w_share_decision_in_q4": 0.026084800770407972,
+   "sept_scored_rows_in_fit": 20622,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.2884740561651479,
+   "test_weight_share_by_fit_traders": 0.24438041989958922,
+   "sept_row_share_by_fit_traders": 0.6065294117647059
+  },
+  "traders_sept|0.75|3": {
+   "rows": 47724,
+   "traders": 10243,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 4761,
+   "decision_in_q4": 1205,
+   "label_reaches_sept": 5061,
+   "label_reaches_q4": 1258,
+   "w_share_decision_in_sept": 0.02909690047916848,
+   "w_share_decision_in_q4": 0.006131827528792214,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.24150316161428306,
+   "test_weight_share_by_fit_traders": 0.19742697398448197,
+   "sept_row_share_by_fit_traders": 0.379
+  },
+  "traders|0.05|4": {
+   "rows": 3823,
+   "traders": 934,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 1577,
+   "decision_in_sept_or_later": 1638,
+   "decision_in_q4": 218,
+   "label_reaches_sept": 1658,
+   "label_reaches_q4": 268,
+   "w_share_decision_in_sept": 0.3603610398279432,
+   "w_share_decision_in_q4": 0.020694572640507034,
+   "sept_scored_rows_in_fit": 1577,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727727360000,
+   "max_t_src": 1734388351000,
+   "test_row_share_by_fit_traders": 0.016993676771433885,
+   "test_weight_share_by_fit_traders": 0.017029895025102694,
+   "sept_row_share_by_fit_traders": 0.04638235294117647
+  },
+  "traders_sept|0.05|4": {
+   "rows": 2246,
+   "traders": 665,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 61,
+   "decision_in_q4": 6,
+   "label_reaches_sept": 81,
+   "label_reaches_q4": 6,
+   "w_share_decision_in_sept": 0.020810667158678287,
+   "w_share_decision_in_q4": 0.0018134415650611106,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725128760000,
+   "max_t_src": 1731397346000,
+   "test_row_share_by_fit_traders": 0.01200716012646457,
+   "test_weight_share_by_fit_traders": 0.012094933820173437,
+   "sept_row_share_by_fit_traders": 0.02585294117647059
+  },
+  "traders|0.1|4": {
+   "rows": 8287,
+   "traders": 1868,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 2942,
+   "decision_in_sept_or_later": 3277,
+   "decision_in_q4": 378,
+   "label_reaches_sept": 3312,
+   "label_reaches_q4": 457,
+   "w_share_decision_in_sept": 0.32817693295379236,
+   "w_share_decision_in_q4": 0.022802712567774327,
+   "sept_scored_rows_in_fit": 2942,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727727360000,
+   "max_t_src": 1734388351000,
+   "test_row_share_by_fit_traders": 0.04007811047052259,
+   "test_weight_share_by_fit_traders": 0.03631332724783204,
+   "sept_row_share_by_fit_traders": 0.08652941176470588
+  },
+  "traders_sept|0.1|4": {
+   "rows": 5345,
+   "traders": 1365,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 335,
+   "decision_in_q4": 68,
+   "label_reaches_sept": 370,
+   "label_reaches_q4": 68,
+   "w_share_decision_in_sept": 0.026978521697604313,
+   "w_share_decision_in_q4": 0.005716277759480008,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725128760000,
+   "max_t_src": 1731474575000,
+   "test_row_share_by_fit_traders": 0.03260414729403013,
+   "test_weight_share_by_fit_traders": 0.028811045184847103,
+   "sept_row_share_by_fit_traders": 0.05241176470588235
+  },
+  "traders|0.25|4": {
+   "rows": 21730,
+   "traders": 4669,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 7151,
+   "decision_in_sept_or_later": 8332,
+   "decision_in_q4": 1319,
+   "label_reaches_sept": 8424,
+   "label_reaches_q4": 1581,
+   "w_share_decision_in_sept": 0.3190577973966474,
+   "w_share_decision_in_q4": 0.02831435370635246,
+   "sept_scored_rows_in_fit": 7151,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727736480000,
+   "max_t_src": 1734573795000,
+   "test_row_share_by_fit_traders": 0.08786265575599776,
+   "test_weight_share_by_fit_traders": 0.08303856686444545,
+   "sept_row_share_by_fit_traders": 0.21032352941176471
+  },
+  "traders_sept|0.25|4": {
+   "rows": 14579,
+   "traders": 3447,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 1181,
+   "decision_in_q4": 260,
+   "label_reaches_sept": 1273,
+   "label_reaches_q4": 272,
+   "w_share_decision_in_sept": 0.027920376456606145,
+   "w_share_decision_in_q4": 0.004885441818611071,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725135720000,
+   "max_t_src": 1731474575000,
+   "test_row_share_by_fit_traders": 0.0750185977310768,
+   "test_weight_share_by_fit_traders": 0.06729233226837061,
+   "sept_row_share_by_fit_traders": 0.11738235294117647
+  },
+  "traders|0.5|4": {
+   "rows": 45946,
+   "traders": 9338,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 15328,
+   "decision_in_sept_or_later": 18551,
+   "decision_in_q4": 3692,
+   "label_reaches_sept": 18755,
+   "label_reaches_q4": 4311,
+   "w_share_decision_in_sept": 0.317416696484442,
+   "w_share_decision_in_q4": 0.028579367121762133,
+   "sept_scored_rows_in_fit": 15328,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739540000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.1855704854007811,
+   "test_weight_share_by_fit_traders": 0.16191236878137838,
+   "sept_row_share_by_fit_traders": 0.4508235294117647
+  },
+  "traders_sept|0.5|4": {
+   "rows": 30618,
+   "traders": 6860,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 3223,
+   "decision_in_q4": 929,
+   "label_reaches_sept": 3427,
+   "label_reaches_q4": 978,
+   "w_share_decision_in_sept": 0.02864014720545399,
+   "w_share_decision_in_q4": 0.006500699998040454,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1733431425000,
+   "test_row_share_by_fit_traders": 0.14937465129254232,
+   "test_weight_share_by_fit_traders": 0.1301631675034231,
+   "sept_row_share_by_fit_traders": 0.2673235294117647
+  },
+  "traders|0.75|4": {
+   "rows": 69697,
+   "traders": 14007,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 21166,
+   "decision_in_sept_or_later": 25903,
+   "decision_in_q4": 4733,
+   "label_reaches_sept": 26197,
+   "label_reaches_q4": 5570,
+   "w_share_decision_in_sept": 0.30627311789644035,
+   "w_share_decision_in_q4": 0.026682763693663413,
+   "sept_scored_rows_in_fit": 21166,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727739840000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.28569602008554956,
+   "test_weight_share_by_fit_traders": 0.2395595618439069,
+   "sept_row_share_by_fit_traders": 0.6225294117647059
+  },
+  "traders_sept|0.75|4": {
+   "rows": 48531,
+   "traders": 10324,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 4737,
+   "decision_in_q4": 1197,
+   "label_reaches_sept": 5031,
+   "label_reaches_q4": 1273,
+   "w_share_decision_in_sept": 0.027757903091865856,
+   "w_share_decision_in_q4": 0.006356264577128771,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1733431425000,
+   "test_row_share_by_fit_traders": 0.23829505300353357,
+   "test_weight_share_by_fit_traders": 0.19600068461889547,
+   "sept_row_share_by_fit_traders": 0.3735294117647059
+  },
+  "traders|1.0|0": {
+   "rows": 90203,
+   "traders": 18676,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 27326,
+   "decision_in_sept_or_later": 33128,
+   "decision_in_q4": 6432,
+   "label_reaches_sept": 33496,
+   "label_reaches_q4": 7447,
+   "w_share_decision_in_sept": 0.3073610347535636,
+   "w_share_decision_in_q4": 0.027625208083487222,
+   "sept_scored_rows_in_fit": 27326,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.38422912404686627,
+   "test_weight_share_by_fit_traders": 0.32305454130534,
+   "sept_row_share_by_fit_traders": 0.8037058823529412
+  },
+  "traders|1.25|0": {
+   "rows": 113818,
+   "traders": 23344,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 34000,
+   "decision_in_sept_or_later": 41296,
+   "decision_in_q4": 7463,
+   "label_reaches_sept": 41772,
+   "label_reaches_q4": 8652,
+   "w_share_decision_in_sept": 0.306640186623589,
+   "w_share_decision_in_q4": 0.027189180373662677,
+   "sept_scored_rows_in_fit": 34000,
+   "validation_rows": 23615,
+   "validation_traders": 4668,
+   "max_start": 1727740260000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.5032894736842105,
+   "test_weight_share_by_fit_traders": 0.41014376996805113,
+   "sept_row_share_by_fit_traders": 1.0
+  },
+  "traders_sept|1.0|0": {
+   "rows": 62877,
+   "traders": 13728,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 5802,
+   "decision_in_q4": 1464,
+   "label_reaches_sept": 6170,
+   "label_reaches_q4": 1552,
+   "w_share_decision_in_sept": 0.027787767353851956,
+   "w_share_decision_in_q4": 0.006109046150650009,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1725148200000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.31969499721034034,
+   "test_weight_share_by_fit_traders": 0.26209493382017346,
+   "sept_row_share_by_fit_traders": 0.48320588235294115
+  },
+  "traders_sept|1.25|0": {
+   "rows": 79818,
+   "traders": 17163,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 7296,
+   "decision_in_q4": 1762,
+   "label_reaches_sept": 7772,
+   "label_reaches_q4": 1856,
+   "w_share_decision_in_sept": 0.027751406318871494,
+   "w_share_decision_in_q4": 0.0058618675826079165,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 16941,
+   "validation_traders": 3435,
+   "max_start": 1725148200000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.41610098567974707,
+   "test_weight_share_by_fit_traders": 0.32776129621177547,
+   "sept_row_share_by_fit_traders": 0.5868823529411765
+  },
+  "days|last14|0": {
+   "rows": 9438,
+   "traders": 1716,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 9438,
+   "decision_in_sept_or_later": 9438,
+   "decision_in_q4": 2616,
+   "label_reaches_sept": 9438,
+   "label_reaches_q4": 3372,
+   "w_share_decision_in_sept": 1.0,
+   "w_share_decision_in_q4": 0.1763178984770457,
+   "sept_scored_rows_in_fit": 9438,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1734795132000,
+   "test_row_share_by_fit_traders": 0.22572996094476475,
+   "test_weight_share_by_fit_traders": 0.14445458694659974,
+   "sept_row_share_by_fit_traders": 0.42
+  },
+  "days|last28|0": {
+   "rows": 25675,
+   "traders": 5990,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 25675,
+   "decision_in_sept_or_later": 25675,
+   "decision_in_q4": 4962,
+   "label_reaches_sept": 25675,
+   "label_reaches_q4": 5888,
+   "w_share_decision_in_sept": 1.0,
+   "w_share_decision_in_q4": 0.0852890677496319,
+   "sept_scored_rows_in_fit": 25675,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1734801413000,
+   "test_row_share_by_fit_traders": 0.28247628789287704,
+   "test_weight_share_by_fit_traders": 0.20561387494294842,
+   "sept_row_share_by_fit_traders": 0.7805588235294117
+  },
+  "days|last56|0": {
+   "rows": 48925,
+   "traders": 9384,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 27326,
+   "decision_in_sept_or_later": 31765,
+   "decision_in_q4": 5839,
+   "label_reaches_sept": 32109,
+   "label_reaches_q4": 6832,
+   "w_share_decision_in_sept": 0.620674587242395,
+   "w_share_decision_in_q4": 0.05304938033423415,
+   "sept_scored_rows_in_fit": 27326,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1734801413000,
+   "test_row_share_by_fit_traders": 0.33697926352984936,
+   "test_weight_share_by_fit_traders": 0.2642628936558649,
+   "sept_row_share_by_fit_traders": 0.8037058823529412
+  },
+  "days|last92|0": {
+   "rows": 90203,
+   "traders": 18676,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 27326,
+   "decision_in_sept_or_later": 33128,
+   "decision_in_q4": 6432,
+   "label_reaches_sept": 33496,
+   "label_reaches_q4": 7447,
+   "w_share_decision_in_sept": 0.3073610347535636,
+   "w_share_decision_in_q4": 0.027625208083487222,
+   "sept_scored_rows_in_fit": 27326,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1727740260000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.38422912404686627,
+   "test_weight_share_by_fit_traders": 0.32305454130534,
+   "sept_row_share_by_fit_traders": 0.8037058823529412
+  },
+  "days|first28|0": {
+   "rows": 31976,
+   "traders": 9615,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 926,
+   "decision_in_q4": 350,
+   "label_reaches_sept": 946,
+   "label_reaches_q4": 368,
+   "w_share_decision_in_sept": 0.005031981611157692,
+   "w_share_decision_in_q4": 0.0018892640388221988,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1722211080000,
+   "max_t_src": 1732669611000,
+   "test_row_share_by_fit_traders": 0.20444718244374185,
+   "test_weight_share_by_fit_traders": 0.1544671382930169,
+   "sept_row_share_by_fit_traders": 0.2586470588235294
+  },
+  "days|first56|0": {
+   "rows": 58443,
+   "traders": 13279,
+   "test_rows": 0,
+   "start_in_q4": 0,
+   "start_in_sept": 0,
+   "decision_in_sept_or_later": 4082,
+   "decision_in_q4": 1357,
+   "label_reaches_sept": 4159,
+   "label_reaches_q4": 1426,
+   "w_share_decision_in_sept": 0.01812570564101489,
+   "w_share_decision_in_q4": 0.005176396005749639,
+   "sept_scored_rows_in_fit": 0,
+   "validation_rows": 0,
+   "validation_traders": 0,
+   "max_start": 1724629740000,
+   "max_t_src": 1735413927000,
+   "test_row_share_by_fit_traders": 0.3070950344058025,
+   "test_weight_share_by_fit_traders": 0.24737562756732087,
+   "sept_row_share_by_fit_traders": 0.44894117647058823
+  }
+ },
+ "scored_sets": {
+  "test_overlap_with_train": 0,
+  "sept_in_ea": 0,
+  "sept_in_eb": 0,
+  "sept_rows_validation_traders": 6674,
+  "sept_rows_fit_traders": 27326,
+  "sept_decisions_before_sept": 0,
+  "test_decisions_before_oct": 0
+ },
+ "records_counts": {
+  "configs": 10,
+  "records": 564,
+  "mismatches": []
+ },
+ "stored_counts_grow_within_permutation": true,
+ "table": {
+  "rows": 328,
+  "expected_rows": 328,
+  "count_mismatches": [],
+  "value_mismatches": [],
+  "per_config_curve": {
+   "y24__A+S+T+O__hgb|traders": 14,
+   "y24__A+S+T+O__hgb|traders_sept": 14,
+   "y24__A+S+T+O__hgb|days": 12,
+   "y24__A+S+T+O__logistic|traders": 14,
+   "y24__A+S+T+O__logistic|traders_sept": 14,
+   "y24__A+S+T+O__logistic|days": 12,
+   "y24__A+S+T__hgb|traders": 14,
+   "y24__A+S+T__hgb|traders_sept": 14,
+   "y24__A+S+T__hgb|days": 12,
+   "y24__A+S+T__logistic|traders": 14,
+   "y24__A+S+T__logistic|traders_sept": 14,
+   "y24__A+S+T__logistic|days": 12,
+   "y24__A__hgb|traders": 14,
+   "y24__A__hgb|traders_sept": 14,
+   "y24__A__logistic|traders": 14,
+   "y24__A__logistic|traders_sept": 14,
+   "y_frozen24__A+S+T__hgb|traders": 14,
+   "y_frozen24__A+S+T__hgb|traders_sept": 14,
+   "y_frozen24__A+S+T__logistic|traders": 14,
+   "y_frozen24__A+S+T__logistic|traders_sept": 14,
+   "y_half__A+S+T__hgb|traders": 14,
+   "y_half__A+S+T__hgb|traders_sept": 14,
+   "y_half__A+S+T__logistic|traders": 14,
+   "y_half__A+S+T__logistic|traders_sept": 14
+  },
+  "per_permutation_counts": {
+   "traders|0.05": {
+    "rows": [
+     3815,
+     5152,
+     3512,
+     5514,
+     3823
+    ],
+    "traders": [
+     934,
+     934,
+     934,
+     934,
+     934
+    ]
+   },
+   "traders|0.1": {
+    "rows": [
+     7953,
+     10017,
+     7794,
+     9155,
+     8287
+    ],
+    "traders": [
+     1868,
+     1868,
+     1868,
+     1868,
+     1868
+    ]
+   },
+   "traders|0.25": {
+    "rows": [
+     21296,
+     26441,
+     22820,
+     22524,
+     21730
+    ],
+    "traders": [
+     4669,
+     4669,
+     4669,
+     4669,
+     4669
+    ]
+   },
+   "traders|0.5": {
+    "rows": [
+     44727,
+     48895,
+     42659,
+     46658,
+     45946
+    ],
+    "traders": [
+     9338,
+     9338,
+     9338,
+     9338,
+     9338
+    ]
+   },
+   "traders|0.75": {
+    "rows": [
+     65255,
+     70041,
+     67134,
+     68346,
+     69697
+    ],
+    "traders": [
+     14007,
+     14007,
+     14007,
+     14007,
+     14007
+    ]
+   },
+   "traders|1.0": {
+    "rows": [
+     90203
+    ],
+    "traders": [
+     18676
+    ]
+   },
+   "traders|1.25": {
+    "rows": [
+     113818
+    ],
+    "traders": [
+     23344
+    ]
+   },
+   "traders_sept|0.05": {
+    "rows": [
+     2688,
+     4052,
+     2498,
+     3901,
+     2246
+    ],
+    "traders": [
+     685,
+     709,
+     678,
+     707,
+     665
+    ]
+   },
+   "traders_sept|0.1": {
+    "rows": [
+     5860,
+     7148,
+     5325,
+     6456,
+     5345
+    ],
+    "traders": [
+     1392,
+     1370,
+     1368,
+     1378,
+     1365
+    ]
+   },
+   "traders_sept|0.25": {
+    "rows": [
+     15597,
+     19091,
+     16217,
+     16326,
+     14579
+    ],
+    "traders": [
+     3447,
+     3422,
+     3408,
+     3449,
+     3447
+    ]
+   },
+   "traders_sept|0.5": {
+    "rows": [
+     31761,
+     34488,
+     29832,
+     32623,
+     30618
+    ],
+    "traders": [
+     6930,
+     6843,
+     6877,
+     6833,
+     6860
+    ]
+   },
+   "traders_sept|0.75": {
+    "rows": [
+     46049,
+     49119,
+     47063,
+     47724,
+     48531
+    ],
+    "traders": [
+     10349,
+     10286,
+     10319,
+     10243,
+     10324
+    ]
+   },
+   "traders_sept|1.0": {
+    "rows": [
+     62877
+    ],
+    "traders": [
+     13728
+    ]
+   },
+   "traders_sept|1.25": {
+    "rows": [
+     79818
+    ],
+    "traders": [
+     17163
+    ]
+   },
+   "days|last14": {
+    "rows": [
+     9438
+    ],
+    "traders": [
+     1716
+    ]
+   },
+   "days|last28": {
+    "rows": [
+     25675
+    ],
+    "traders": [
+     5990
+    ]
+   },
+   "days|last56": {
+    "rows": [
+     48925
+    ],
+    "traders": [
+     9384
+    ]
+   },
+   "days|last92": {
+    "rows": [
+     90203
+    ],
+    "traders": [
+     18676
+    ]
+   },
+   "days|first28": {
+    "rows": [
+     31976
+    ],
+    "traders": [
+     9615
+    ]
+   },
+   "days|first56": {
+    "rows": [
+     58443
+    ],
+    "traders": [
+     13279
+    ]
+   }
+  }
+ },
+ "stored_selection": {
+  "y24__A+S+T+O__hgb": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": 0,
+   "at_floor_10": 0,
+   "C_counts": null
+  },
+  "y24__A+S+T+O__logistic": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": null,
+   "at_floor_10": null,
+   "C_counts": {
+    "0.01": 2,
+    "0.1": 46,
+    "1.0": 11,
+    "10.0": 1
+   }
+  },
+  "y24__A+S+T__hgb": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": 0,
+   "at_floor_10": 0,
+   "C_counts": null
+  },
+  "y24__A+S+T__logistic": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": null,
+   "at_floor_10": null,
+   "C_counts": {
+    "0.01": 2,
+    "0.1": 56,
+    "1.0": 2,
+    "10.0": 0
+   }
+  },
+  "y24__A__hgb": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": 0,
+   "at_floor_10": 0,
+   "C_counts": null
+  },
+  "y24__A__logistic": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": null,
+   "at_floor_10": null,
+   "C_counts": {
+    "0.01": 0,
+    "0.1": 25,
+    "1.0": 28,
+    "10.0": 1
+   }
+  },
+  "y_frozen24__A+S+T__hgb": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": 8,
+   "at_floor_10": 0,
+   "C_counts": null
+  },
+  "y_frozen24__A+S+T__logistic": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": null,
+   "at_floor_10": null,
+   "C_counts": {
+    "0.01": 0,
+    "0.1": 35,
+    "1.0": 2,
+    "10.0": 17
+   }
+  },
+  "y_half__A+S+T__hgb": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": 1,
+   "at_floor_10": 0,
+   "C_counts": null
+  },
+  "y_half__A+S+T__logistic": {
+   "x125_same_as_x100": [
+    true,
+    true
+   ],
+   "at_cap_600": null,
+   "at_floor_10": null,
+   "C_counts": {
+    "0.01": 8,
+    "0.1": 13,
+    "1.0": 12,
+    "10.0": 21
+   }
+  }
+ },
+ "validation_either_side_of_x125": {
+  "y24__A+S+T+O__hgb": {
+   "val_x100": 0.9426418483225205,
+   "val_x125": 0.9736799283828176,
+   "train_x100": 0.9763905355922188,
+   "train_x125": 0.972934781565238,
+   "test_x100": 0.8921596764047646,
+   "test_x125": 0.8941939336322483,
+   "barrier_val": 0.9080792660945272
+  },
+  "y24__A+S+T+O__logistic": {
+   "val_x100": 0.9279426702196965,
+   "val_x125": 0.9298479891837244,
+   "train_x100": 0.9305747033299278,
+   "train_x125": 0.9302716380662083,
+   "test_x100": 0.8933508572655143,
+   "test_x125": 0.8936706304041515,
+   "barrier_val": 0.9080792660945272
+  },
+  "y24__A+S+T__hgb": {
+   "val_x100": 0.9396691397598209,
+   "val_x125": 0.9700051149960413,
+   "train_x100": 0.9730131079252459,
+   "train_x125": 0.9686513839520661,
+   "test_x100": 0.8841673633405484,
+   "test_x125": 0.8854826134818015,
+   "barrier_val": 0.9080792660945272
+  },
+  "y24__A+S+T__logistic": {
+   "val_x100": 0.9246566330306876,
+   "val_x125": 0.9261497832401901,
+   "train_x100": 0.925858030118272,
+   "train_x125": 0.925794124415822,
+   "test_x100": 0.8842311351597342,
+   "test_x125": 0.8850093671544295,
+   "barrier_val": 0.9080792660945272
+  },
+  "y24__A__hgb": {
+   "val_x100": 0.9273503502914995,
+   "val_x125": 0.9544097031851073,
+   "train_x100": 0.9588942118911332,
+   "train_x125": 0.9550695292048641,
+   "test_x100": 0.8773006776607563,
+   "test_x125": 0.8741578163843947,
+   "barrier_val": 0.9080792660945272
+  },
+  "y24__A__logistic": {
+   "val_x100": 0.9152200213097617,
+   "val_x125": 0.9156006898294373,
+   "train_x100": 0.9159979659062183,
+   "train_x125": 0.9159329922980465,
+   "test_x100": 0.8815770022319329,
+   "test_x125": 0.8817860901729471,
+   "barrier_val": 0.9080792660945272
+  },
+  "y_frozen24__A+S+T__hgb": {
+   "val_x100": 0.9741049169421694,
+   "val_x125": 0.9851284493714063,
+   "train_x100": 0.9874099686774038,
+   "train_x125": 0.9858041550824227,
+   "test_x100": 0.9244034542690104,
+   "test_x125": 0.92485090761419,
+   "barrier_val": 0.9497251166681563
+  },
+  "y_frozen24__A+S+T__logistic": {
+   "val_x100": 0.9587919411459241,
+   "val_x125": 0.9592958179903635,
+   "train_x100": 0.9588555420419875,
+   "train_x125": 0.9588860974679758,
+   "test_x100": 0.930869737000809,
+   "test_x125": 0.9312927557784138,
+   "barrier_val": 0.9497251166681563
+  },
+  "y_half__A+S+T__hgb": {
+   "val_x100": 0.8744941900705789,
+   "val_x125": 0.9227847226797093,
+   "train_x100": 0.9329780825578411,
+   "train_x125": 0.9249628331771282,
+   "test_x100": 0.782781444931004,
+   "test_x125": 0.787231083692143,
+   "barrier_val": 0.7900861655035101
+  },
+  "y_half__A+S+T__logistic": {
+   "val_x100": 0.853568745718888,
+   "val_x125": 0.8553225220104417,
+   "train_x100": 0.8491791625565991,
+   "train_x125": 0.8502575211957135,
+   "test_x100": 0.7647690909164772,
+   "test_x125": 0.7678819848659144,
+   "barrier_val": 0.7900861655035101
+  }
+ },
+ "barrier": {
+  "direct": {
+   "y24|test_fit80|all": {
+    "auroc": 0.8785435834341752,
+    "rows": 86032,
+    "traders": 9176
+   },
+   "y24|test_fit80|in_band": {
+    "auroc": 0.6617665597996869,
+    "rows": 19741,
+    "traders": 3520
+   },
+   "y24|ts_september|all": {
+    "auroc": 0.919383445250517,
+    "rows": 34000,
+    "traders": 7844
+   },
+   "y24|ts_september|in_band": {
+    "auroc": 0.6670051005112946,
+    "rows": 6631,
+    "traders": 1673
+   },
+   "y24|validation|all": {
+    "auroc": 0.9080792660945058,
+    "rows": 23615,
+    "traders": 4668
+   },
+   "y_half|test_fit80|all": {
+    "auroc": 0.781683722696968,
+    "rows": 86032,
+    "traders": 9176
+   },
+   "y_half|test_fit80|in_band": {
+    "auroc": 0.5713536600708943,
+    "rows": 19741,
+    "traders": 3520
+   },
+   "y_half|ts_september|all": {
+    "auroc": 0.8358933795804757,
+    "rows": 34000,
+    "traders": 7844
+   },
+   "y_half|ts_september|in_band": {
+    "auroc": 0.5645162811645034,
+    "rows": 6631,
+    "traders": 1673
+   },
+   "y_half|validation|all": {
+    "auroc": 0.790086165503495,
+    "rows": 23615,
+    "traders": 4668
+   },
+   "y_frozen24|test_fit80|all": {
+    "auroc": 0.9287599848516017,
+    "rows": 86032,
+    "traders": 9176
+   },
+   "y_frozen24|test_fit80|in_band": {
+    "auroc": 0.6615973015015685,
+    "rows": 19741,
+    "traders": 3520
+   },
+   "y_frozen24|ts_september|all": {
+    "auroc": 0.9500086465222527,
+    "rows": 34000,
+    "traders": 7844
+   },
+   "y_frozen24|ts_september|in_band": {
+    "auroc": 0.6744259333325474,
+    "rows": 6631,
+    "traders": 1673
+   },
+   "y_frozen24|validation|all": {
+    "auroc": 0.9497251166681363,
+    "rows": 23615,
+    "traders": 4668
+   }
+  },
+  "distinct_values_per_target_split_subset": {
+   "y24|test_fit80|all": [
+    0.8785435834342233
+   ],
+   "y24|test_fit80|in_band": [
+    0.6617665597996829
+   ],
+   "y24|ts_september|all": [
+    0.9193834452504616
+   ],
+   "y24|ts_september|in_band": [
+    0.6670051005112967
+   ],
+   "y_frozen24|test_fit80|all": [
+    0.92875998485165
+   ],
+   "y_frozen24|test_fit80|in_band": [
+    0.6615973015015677
+   ],
+   "y_frozen24|ts_september|all": [
+    0.9500086465222048
+   ],
+   "y_frozen24|ts_september|in_band": [
+    0.6744259333325491
+   ],
+   "y_half|test_fit80|all": [
+    0.7816837226969889
+   ],
+   "y_half|test_fit80|in_band": [
+    0.5713536600709009
+   ],
+   "y_half|ts_september|all": [
+    0.8358933795804331
+   ],
+   "y_half|ts_september|in_band": [
+    0.5645162811645038
+   ]
+  },
+  "max_distinct_within_config_curve_subset": 1,
+  "max_abs_diff_table_vs_direct": 5.540012892879531e-14,
+  "max_abs_diff_npz_vs_direct": 5.540012892879531e-14
+ },
+ "paper_predictions_vs_x125": {
+  "logistic": {
+   "paper_all": 0.8850093671543886,
+   "stored_all": 0.8850093671544295,
+   "paper_in_band": 0.7126193948445091,
+   "stored_in_band": 0.7126193948445152,
+   "diff_all": 4.085620730620576e-14,
+   "diff_in_band": 6.106226635438361e-15
+  },
+  "hgb": {
+   "paper_all": 0.8854826134817627,
+   "stored_all": 0.8854826134818015,
+   "paper_in_band": 0.7478304964055371,
+   "stored_in_band": 0.747830496405535,
+   "diff_all": 3.8746783559417963e-14,
+   "diff_in_band": 2.1094237467877974e-15
+  }
+ },
+ "refits": {
+  "logistic_y24_AST_25pct_perm0": {
+   "test_quarter": {
+    "mine": {
+     "fit_rows": 21296,
+     "fit_traders": 4669,
+     "hyper": 0.1,
+     "train_auroc": 0.9188588428750877,
+     "validation_all_auroc": 0.9232840919299731,
+     "test_fit80_all_auroc": 0.8839179516050562,
+     "test_fit80_in_band_auroc": 0.7128480122006873,
+     "test_fit80_all_accuracy": 0.8841344216234701,
+     "test_fit80_in_band_accuracy": 0.9522782215666209
+    },
+    "stored": {
+     "fit_rows": 21296,
+     "fit_traders": 4669,
+     "hyper": 0.1,
+     "train_auroc": 0.9188588428751061,
+     "validation_all_auroc": 0.9232840919299998,
+     "test_fit80_all_auroc": 0.8839179516050947,
+     "test_fit80_in_band_auroc": 0.7128480122006923,
+     "test_fit80_all_accuracy": 0.8841344216234701,
+     "test_fit80_in_band_accuracy": 0.9522782215666209
+    },
+    "abs_diff": {
+     "fit_rows": 0.0,
+     "fit_traders": 0.0,
+     "hyper": 0.0,
+     "train_auroc": 1.84297022087776e-14,
+     "validation_all_auroc": 2.6756374893466273e-14,
+     "test_fit80_all_auroc": 3.852473895449293e-14,
+     "test_fit80_in_band_auroc": 4.9960036108132044e-15,
+     "test_fit80_all_accuracy": 0.0,
+     "test_fit80_in_band_accuracy": 0.0
+    },
+    "extra": {
+     "path": {
+      "0.01": 0.1728473268807555,
+      "0.1": 0.17114893426256936,
+      "1.0": 0.17162461062233167,
+      "10.0": 0.17184851085914865
+     }
+    },
+    "npz_all": 0.8839179516050947,
+    "npz_in_band": 0.7128480122006923,
+    "test_rows": 86032,
+    "test_rows_in_band": 19741,
+    "seconds": 0.708587646484375
+   },
+   "september": {
+    "mine": {
+     "fit_rows": 15597,
+     "fit_traders": 3447,
+     "hyper": 0.1,
+     "train_auroc": 0.9189015791613185,
+     "ts_september_all_auroc": 0.9203093590010941,
+     "ts_september_in_band_auroc": 0.7054273430382434,
+     "ts_september_all_accuracy": 0.9351827249367666,
+     "ts_september_in_band_accuracy": 0.9709388940538362
+    },
+    "stored": {
+     "fit_rows": 15597,
+     "fit_traders": 3447,
+     "hyper": 0.1,
+     "train_auroc": 0.918901579161344,
+     "ts_september_all_auroc": 0.920309359001037,
+     "ts_september_in_band_auroc": 0.7054273430382404,
+     "ts_september_all_accuracy": 0.9351827249367666,
+     "ts_september_in_band_accuracy": 0.9709388940538362
+    },
+    "abs_diff": {
+     "fit_rows": 0.0,
+     "fit_traders": 0.0,
+     "hyper": 0.0,
+     "train_auroc": 2.5424107263916085e-14,
+     "ts_september_all_auroc": 5.706546346573305e-14,
+     "ts_september_in_band_auroc": 2.9976021664879227e-15,
+     "ts_september_all_accuracy": 0.0,
+     "ts_september_in_band_accuracy": 0.0
+    },
+    "extra": {
+     "path": {
+      "0.01": 0.18344942905787195,
+      "0.1": 0.18080976308867866,
+      "1.0": 0.1816014988611988,
+      "10.0": 0.18198581818772963
+     }
+    },
+    "sept_rows": 34000,
+    "sept_rows_in_band": 6631,
+    "seconds": 0.3675727844238281
+   }
+  },
+  "trees_y24_AST_50pct_perm2": {
+   "test_quarter": {
+    "mine": {
+     "fit_rows": 42659,
+     "fit_traders": 9338,
+     "hyper": 244,
+     "train_auroc": 0.9725532924235144,
+     "validation_all_auroc": 0.9347433736233695,
+     "test_fit80_all_auroc": 0.8837398746729355,
+     "test_fit80_in_band_auroc": 0.745295449133146,
+     "test_fit80_all_accuracy": 0.8798379137557704,
+     "test_fit80_in_band_accuracy": 0.9519520324530699
+    },
+    "stored": {
+     "fit_rows": 42659,
+     "fit_traders": 9338,
+     "hyper": 244.0,
+     "train_auroc": 0.9725532924234345,
+     "validation_all_auroc": 0.9347433736234001,
+     "test_fit80_all_auroc": 0.8837398746729697,
+     "test_fit80_in_band_auroc": 0.7452954491331466,
+     "test_fit80_all_accuracy": 0.8798379137557704,
+     "test_fit80_in_band_accuracy": 0.9519520324530699
+    },
+    "abs_diff": {
+     "fit_rows": 0.0,
+     "fit_traders": 0.0,
+     "hyper": 0.0,
+     "train_auroc": 7.993605777301127e-14,
+     "validation_all_auroc": 3.064215547965432e-14,
+     "test_fit80_all_auroc": 3.419486915845482e-14,
+     "test_fit80_in_band_auroc": 5.551115123125783e-16,
+     "test_fit80_all_accuracy": 0.0,
+     "test_fit80_in_band_accuracy": 0.0
+    },
+    "extra": {
+     "min_loss": 0.15974612472738642,
+     "n_stages": 600
+    },
+    "npz_all": 0.8837398746729697,
+    "npz_in_band": 0.7452954491331466,
+    "test_rows": 86032,
+    "test_rows_in_band": 19741,
+    "seconds": 5.901870489120483
+   },
+   "september": {
+    "mine": {
+     "fit_rows": 29832,
+     "fit_traders": 6877,
+     "hyper": 155,
+     "train_auroc": 0.9705189309735498,
+     "ts_september_all_auroc": 0.9206485224529057,
+     "ts_september_in_band_auroc": 0.7379149147610891,
+     "ts_september_all_accuracy": 0.9356193513753985,
+     "ts_september_in_band_accuracy": 0.9692802974310069
+    },
+    "stored": {
+     "fit_rows": 29832,
+     "fit_traders": 6877,
+     "hyper": 155.0,
+     "train_auroc": 0.9705189309734755,
+     "ts_september_all_auroc": 0.9206485224528511,
+     "ts_september_in_band_auroc": 0.737914914761091,
+     "ts_september_all_accuracy": 0.9356193513753985,
+     "ts_september_in_band_accuracy": 0.9692802974310069
+    },
+    "abs_diff": {
+     "fit_rows": 0.0,
+     "fit_traders": 0.0,
+     "hyper": 0.0,
+     "train_auroc": 7.427392034742297e-14,
+     "ts_september_all_auroc": 5.46229728115577e-14,
+     "ts_september_in_band_auroc": 1.887379141862766e-15,
+     "ts_september_all_accuracy": 0.0,
+     "ts_september_in_band_accuracy": 0.0
+    },
+    "extra": {
+     "min_loss": 0.1692703742603953,
+     "n_stages": 600
+    },
+    "sept_rows": 34000,
+    "sept_rows_in_band": 6631,
+    "seconds": 3.7318081855773926
+   }
+  }
+ }
+}

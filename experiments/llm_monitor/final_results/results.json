@@ -1,0 +1,716 @@
+{
+ "all": {
+  "episodes": 2147,
+  "traders": 550,
+  "r0_lost_usd": 2506269.2500089626,
+  "r0_liquidations": 895.9899737918315,
+  "rows": {
+   "R0": {
+    "label": "No monitor",
+    "liq_avoided": 0.0,
+    "liq_ci": [
+     0.0,
+     0.0
+    ],
+    "coll_lost": 1.0,
+    "coll_ci": [
+     1.0,
+     1.0
+    ],
+    "exposure_removed": 0.0,
+    "exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_coll": 0.0942222190331962,
+    "vs_rule_coll_ci": [
+     0.03629147243536343,
+     0.21390924301139513
+    ],
+    "vs_rule_liq": -0.6717008253233864,
+    "vs_rule_liq_ci": [
+     -0.7957211090138406,
+     -0.5349366974233404
+    ],
+    "vs_rule_exposure": -0.14961131638894387,
+    "vs_rule_exposure_ci": [
+     -0.2655022862264391,
+     -0.07131660748101572
+    ],
+    "vs_rule_net_usd": -61958.7599210826,
+    "vs_rule_net_ci": [
+     -132330.84831040542,
+     28558.36690306023
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "dm_g0.05_120": {
+    "label": "Rule-based monitor (gamma 0.05, 120 min)",
+    "liq_avoided": 0.6717008253233865,
+    "liq_ci": [
+     0.5349366974233404,
+     0.7957211090138405
+    ],
+    "coll_lost": 0.9057777809668038,
+    "coll_ci": [
+     0.7860907569886049,
+     0.9637085275646367
+    ],
+    "exposure_removed": 0.14961131638894387,
+    "exposure_ci": [
+     0.07131660748101568,
+     0.2655022862264392
+    ],
+    "vs_rule_coll": 0.0,
+    "vs_rule_coll_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": 0.0,
+    "vs_rule_exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_net_usd": 0.0,
+    "vs_rule_net_ci": [
+     0.0,
+     0.0
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "none": {
+    "label": "Agent, memory: none",
+    "liq_avoided": 0.6694686574883648,
+    "liq_ci": [
+     0.5332237541968157,
+     0.7932849150328071
+    ],
+    "coll_lost": 0.909332840737793,
+    "coll_ci": [
+     0.7985081206016622,
+     0.9640809312597076
+    ],
+    "exposure_removed": 0.15153270544925235,
+    "exposure_ci": [
+     0.07225611301630917,
+     0.26716610370760124
+    ],
+    "vs_rule_coll": 0.0035550597709892253,
+    "vs_rule_coll_ci": [
+     -0.00035957814312183046,
+     0.013112154707116658
+    ],
+    "vs_rule_liq": -0.0022321678350216314,
+    "vs_rule_liq_ci": [
+     -0.006246825012423712,
+     0.0
+    ],
+    "vs_rule_exposure": 0.0019213890603084378,
+    "vs_rule_exposure_ci": [
+     0.00011875164476785859,
+     0.005134653485484763
+    ],
+    "vs_rule_net_usd": -10828.987217847578,
+    "vs_rule_net_ci": [
+     -30525.184307682808,
+     551.6391052059437
+    ],
+    "asked": 3517.0,
+    "fallback_legs": 136328.0,
+    "agent_legs": 4726.0
+   },
+   "raw": {
+    "label": "Agent, memory: raw",
+    "liq_avoided": 0.6717008253233865,
+    "liq_ci": [
+     0.5349366974233404,
+     0.7957211090138405
+    ],
+    "coll_lost": 0.9059893159851139,
+    "coll_ci": [
+     0.7879071248279895,
+     0.9637604656170532
+    ],
+    "exposure_removed": 0.14883232556127812,
+    "exposure_ci": [
+     0.07055370896500897,
+     0.2649715929974827
+    ],
+    "vs_rule_coll": 0.0002115350183101491,
+    "vs_rule_coll_ci": [
+     -0.0009513080278629069,
+     0.00160800406291604
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": -0.0007789908276657538,
+    "vs_rule_exposure_ci": [
+     -0.0017576979090781712,
+     -0.00011208934178317991
+    ],
+    "vs_rule_net_usd": -106.94298165071814,
+    "vs_rule_net_ci": [
+     -3459.535800820749,
+     2736.132835551397
+    ],
+    "asked": 3590.0,
+    "fallback_legs": 137098.0,
+    "agent_legs": 4938.0
+   },
+   "reflected": {
+    "label": "Agent, memory: reflected",
+    "liq_avoided": 0.6705847414058757,
+    "liq_ci": [
+     0.5349107150425005,
+     0.7945081732383408
+    ],
+    "coll_lost": 0.906602613834003,
+    "coll_ci": [
+     0.7882935399784996,
+     0.9640411354455223
+    ],
+    "exposure_removed": 0.148861817503823,
+    "exposure_ci": [
+     0.07079992970376714,
+     0.26482516061742295
+    ],
+    "vs_rule_coll": 0.0008248328671991886,
+    "vs_rule_coll_ci": [
+     9.501686536873713e-05,
+     0.0024135429668440786
+    ],
+    "vs_rule_liq": -0.0011160839175108157,
+    "vs_rule_liq_ci": [
+     -0.003953380594632152,
+     0.0
+    ],
+    "vs_rule_exposure": -0.0007494988851209005,
+    "vs_rule_exposure_ci": [
+     -0.002006098124760628,
+     -8.803219929844285e-05
+    ],
+    "vs_rule_net_usd": 2482.8924482846633,
+    "vs_rule_net_ci": [
+     -793.6873550547032,
+     8759.774813471933
+    ],
+    "asked": 3594.0,
+    "fallback_legs": 136976.0,
+    "agent_legs": 4964.0
+   }
+  }
+ },
+ "returning": {
+  "episodes": 1630,
+  "traders": 350,
+  "r0_lost_usd": 2296980.0283819204,
+  "r0_liquidations": 616.6523114541692,
+  "rows": {
+   "R0": {
+    "label": "No monitor",
+    "liq_avoided": 0.0,
+    "liq_ci": [
+     0.0,
+     0.0
+    ],
+    "coll_lost": 1.0,
+    "coll_ci": [
+     1.0,
+     1.0
+    ],
+    "exposure_removed": 0.0,
+    "exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_coll": 0.08288224945052712,
+    "vs_rule_coll_ci": [
+     0.02464811398127568,
+     0.20937701358210717
+    ],
+    "vs_rule_liq": -0.7729516144334968,
+    "vs_rule_liq_ci": [
+     -0.844742817704919,
+     -0.7012134269998707
+    ],
+    "vs_rule_exposure": -0.15139729762069995,
+    "vs_rule_exposure_ci": [
+     -0.27057490710824383,
+     -0.06949365161239134
+    ],
+    "vs_rule_net_usd": -33645.04060949952,
+    "vs_rule_net_ci": [
+     -103891.48785155437,
+     42216.69139467694
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "dm_g0.05_120": {
+    "label": "Rule-based monitor (gamma 0.05, 120 min)",
+    "liq_avoided": 0.7729516144334967,
+    "liq_ci": [
+     0.7012134269998708,
+     0.844742817704919
+    ],
+    "coll_lost": 0.9171177505494729,
+    "coll_ci": [
+     0.7906229864178927,
+     0.9753518860187242
+    ],
+    "exposure_removed": 0.15139729762069998,
+    "exposure_ci": [
+     0.06949365161239135,
+     0.27057490710824383
+    ],
+    "vs_rule_coll": 0.0,
+    "vs_rule_coll_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": 0.0,
+    "vs_rule_exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_net_usd": 0.0,
+    "vs_rule_net_ci": [
+     0.0,
+     0.0
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "none": {
+    "label": "Agent, memory: none",
+    "liq_avoided": 0.7713299550617159,
+    "liq_ci": [
+     0.6997257018206269,
+     0.8381889591133272
+    ],
+    "coll_lost": 0.9200135244029224,
+    "coll_ci": [
+     0.8033376073219027,
+     0.9752360485408227
+    ],
+    "exposure_removed": 0.15321980544071445,
+    "exposure_ci": [
+     0.07091140516524058,
+     0.272145490051474
+    ],
+    "vs_rule_coll": 0.002895773853449506,
+    "vs_rule_coll_ci": [
+     -0.0008754095992965304,
+     0.012120059756611217
+    ],
+    "vs_rule_liq": -0.0016216593717808874,
+    "vs_rule_liq_ci": [
+     -0.005870461130075491,
+     0.0
+    ],
+    "vs_rule_exposure": 0.0018225078200145362,
+    "vs_rule_exposure_ci": [
+     -7.783039585802506e-06,
+     0.005162797054433766
+    ],
+    "vs_rule_net_usd": -9765.980082544971,
+    "vs_rule_net_ci": [
+     -29803.84526403893,
+     1369.581903174779
+    ],
+    "asked": 3517.0,
+    "fallback_legs": 136328.0,
+    "agent_legs": 4726.0
+   },
+   "raw": {
+    "label": "Agent, memory: raw",
+    "liq_avoided": 0.7729516144334967,
+    "liq_ci": [
+     0.7012134269998708,
+     0.844742817704919
+    ],
+    "coll_lost": 0.917409846298859,
+    "coll_ci": [
+     0.7927466430768552,
+     0.9755397783723911
+    ],
+    "exposure_removed": 0.1505837666111095,
+    "exposure_ci": [
+     0.06877126844614827,
+     0.27003194135909125
+    ],
+    "vs_rule_coll": 0.00029209574938612626,
+    "vs_rule_coll_ci": [
+     -0.0010724579182425254,
+     0.0018514630817798416
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": -0.0008135310095904182,
+    "vs_rule_exposure_ci": [
+     -0.0018529807220519772,
+     -9.668281564157455e-05
+    ],
+    "vs_rule_net_usd": -286.07829164106806,
+    "vs_rule_net_ci": [
+     -3468.3577117360137,
+     2537.2701356699686
+    ],
+    "asked": 3590.0,
+    "fallback_legs": 137098.0,
+    "agent_legs": 4938.0
+   },
+   "reflected": {
+    "label": "Agent, memory: reflected",
+    "liq_avoided": 0.7713299550617159,
+    "liq_ci": [
+     0.6997257018206269,
+     0.8381889591133272
+    ],
+    "coll_lost": 0.9180200418105837,
+    "coll_ci": [
+     0.7931591628857696,
+     0.9757460561177864
+    ],
+    "exposure_removed": 0.1506610030235639,
+    "exposure_ci": [
+     0.06914780245733257,
+     0.26987617780115386
+    ],
+    "vs_rule_coll": 0.0009022912611107974,
+    "vs_rule_coll_ci": [
+     0.00010366188529599708,
+     0.0028495584382624626
+    ],
+    "vs_rule_liq": -0.0016216593717808874,
+    "vs_rule_liq_ci": [
+     -0.005870461130075491,
+     0.0
+    ],
+    "vs_rule_exposure": -0.0007362945971360516,
+    "vs_rule_exposure_ci": [
+     -0.002058375688827227,
+     -3.1440517058460443e-05
+    ],
+    "vs_rule_net_usd": 2392.3962408430816,
+    "vs_rule_net_ci": [
+     -791.0009036716219,
+     8626.235813916392
+    ],
+    "asked": 3594.0,
+    "fallback_legs": 136976.0,
+    "agent_legs": 4964.0
+   }
+  }
+ },
+ "new": {
+  "episodes": 517,
+  "traders": 200,
+  "r0_lost_usd": 209289.2216270406,
+  "r0_liquidations": 279.3376623376623,
+  "rows": {
+   "R0": {
+    "label": "No monitor",
+    "liq_avoided": 0.0,
+    "liq_ci": [
+     0.0,
+     0.0
+    ],
+    "coll_lost": 1.0,
+    "coll_ci": [
+     1.0,
+     1.0
+    ],
+    "exposure_removed": 0.0,
+    "exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_coll": 0.2186800551862101,
+    "vs_rule_coll_ci": [
+     0.10367665170525966,
+     0.34227478783495324
+    ],
+    "vs_rule_liq": -0.4481844809149658,
+    "vs_rule_liq_ci": [
+     -0.7000586746433501,
+     -0.29231973508469267
+    ],
+    "vs_rule_exposure": -0.12556136375978982,
+    "vs_rule_exposure_ci": [
+     -0.23542417303455285,
+     -0.0615259739313286
+    ],
+    "vs_rule_net_usd": -28313.719311583016,
+    "vs_rule_net_ci": [
+     -61997.014566646154,
+     2721.1104340425845
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "dm_g0.05_120": {
+    "label": "Rule-based monitor (gamma 0.05, 120 min)",
+    "liq_avoided": 0.44818448091496577,
+    "liq_ci": [
+     0.2923197350846927,
+     0.7000586746433501
+    ],
+    "coll_lost": 0.78131994481379,
+    "coll_ci": [
+     0.6577252121650469,
+     0.8963233482947404
+    ],
+    "exposure_removed": 0.12556136375978977,
+    "exposure_ci": [
+     0.06152597393132857,
+     0.23542417303455285
+    ],
+    "vs_rule_coll": 0.0,
+    "vs_rule_coll_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": 0.0,
+    "vs_rule_exposure_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_net_usd": 0.0,
+    "vs_rule_net_ci": [
+     0.0,
+     0.0
+    ],
+    "asked": 0.0,
+    "fallback_legs": 0.0,
+    "agent_legs": 0.0
+   },
+   "none": {
+    "label": "Agent, memory: none",
+    "liq_avoided": 0.44460458412757453,
+    "liq_ci": [
+     0.29227723872723765,
+     0.6974248821681069
+    ],
+    "coll_lost": 0.7921107646196679,
+    "coll_ci": [
+     0.665182502477607,
+     0.9001374034812943
+    ],
+    "exposure_removed": 0.1288142836910252,
+    "exposure_ci": [
+     0.06366668552155402,
+     0.23556405637798042
+    ],
+    "vs_rule_coll": 0.01079081980587802,
+    "vs_rule_coll_ci": [
+     -6.880856087492589e-05,
+     0.03283935978553001
+    ],
+    "vs_rule_liq": -0.003579896787391325,
+    "vs_rule_liq_ci": [
+     -0.01553578788368169,
+     0.0
+    ],
+    "vs_rule_exposure": 0.003252919931235415,
+    "vs_rule_exposure_ci": [
+     -0.0019827068536864903,
+     0.01617333416668161
+    ],
+    "vs_rule_net_usd": -1063.0071353026397,
+    "vs_rule_net_ci": [
+     -3296.097234500859,
+     92.71880261920779
+    ],
+    "asked": 3517.0,
+    "fallback_legs": 136328.0,
+    "agent_legs": 4726.0
+   },
+   "raw": {
+    "label": "Agent, memory: raw",
+    "liq_avoided": 0.44818448091496577,
+    "liq_ci": [
+     0.2923197350846927,
+     0.7000586746433501
+    ],
+    "coll_lost": 0.7806473139447514,
+    "coll_ci": [
+     0.6571667220112942,
+     0.8949330308679371
+    ],
+    "exposure_removed": 0.12524748965582178,
+    "exposure_ci": [
+     0.06145842596872604,
+     0.23444089777121424
+    ],
+    "vs_rule_coll": -0.0006726308690384825,
+    "vs_rule_coll_ci": [
+     -0.0016499300385725655,
+     0.0007814456992209643
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": -0.00031387410396808974,
+    "vs_rule_exposure_ci": [
+     -0.0007674039768778511,
+     -0.00011487921525301863
+    ],
+    "vs_rule_net_usd": 179.1353099904518,
+    "vs_rule_net_ci": [
+     -82.94901091840947,
+     573.0159618452353
+    ],
+    "asked": 3590.0,
+    "fallback_legs": 137098.0,
+    "agent_legs": 4938.0
+   },
+   "reflected": {
+    "label": "Agent, memory: reflected",
+    "liq_avoided": 0.44818448091496577,
+    "liq_ci": [
+     0.2923197350846927,
+     0.7000586746433501
+    ],
+    "coll_lost": 0.7812946604008856,
+    "coll_ci": [
+     0.6574748570981656,
+     0.8964482718106213
+    ],
+    "exposure_removed": 0.12463405645490999,
+    "exposure_ci": [
+     0.060344211725773554,
+     0.2328904995051115
+    ],
+    "vs_rule_coll": -2.528441290438561e-05,
+    "vs_rule_coll_ci": [
+     -0.0006013193364104971,
+     0.0008269400697543662
+    ],
+    "vs_rule_liq": 0.0,
+    "vs_rule_liq_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_rule_exposure": -0.0009273073048798289,
+    "vs_rule_exposure_ci": [
+     -0.003939201734687353,
+     -0.00015838847850477175
+    ],
+    "vs_rule_net_usd": 90.49620744171261,
+    "vs_rule_net_ci": [
+     -63.581330550734165,
+     231.76727306548713
+    ],
+    "asked": 3594.0,
+    "fallback_legs": 136976.0,
+    "agent_legs": 4964.0
+   }
+  }
+ },
+ "decisions": {
+  "none": {
+   "actions": {
+    "reduce": 3430,
+    "continue": 1218,
+    "close": 78
+   },
+   "rule_vs_agent": {
+    "close->close": 41,
+    "continue->close": 17,
+    "continue->continue": 1073,
+    "reduce->close": 20,
+    "reduce->continue": 145,
+    "reduce->reduce": 3430
+   },
+   "status": {
+    "screened": 115574,
+    "ok": 3468,
+    "UsageLimitExceeded": 49
+   },
+   "usage": {
+    "requests": 10244,
+    "input_tokens": 13103123,
+    "output_tokens": 960506
+   }
+  },
+  "raw": {
+   "actions": {
+    "reduce": 3330,
+    "continue": 1558,
+    "close": 50
+   },
+   "rule_vs_agent": {
+    "close->close": 41,
+    "continue->close": 8,
+    "continue->continue": 1142,
+    "reduce->close": 1,
+    "reduce->continue": 416,
+    "reduce->reduce": 3330
+   },
+   "status": {
+    "ok": 3590,
+    "screened": 115543
+   },
+   "usage": {
+    "requests": 19175,
+    "input_tokens": 41214368,
+    "output_tokens": 2281459
+   }
+  },
+  "reflected": {
+   "actions": {
+    "reduce": 3349,
+    "continue": 1562,
+    "close": 53
+   },
+   "rule_vs_agent": {
+    "close->close": 41,
+    "continue->close": 11,
+    "continue->continue": 1163,
+    "reduce->close": 1,
+    "reduce->continue": 399,
+    "reduce->reduce": 3349
+   },
+   "status": {
+    "screened": 115523,
+    "ok": 3594
+   },
+   "usage": {
+    "requests": 19117,
+    "input_tokens": 42103366,
+    "output_tokens": 2271084
+   }
+  }
+ }
+}

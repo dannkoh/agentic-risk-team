@@ -1,0 +1,61 @@
+{
+ "fits": [
+  {
+   "target": "y24",
+   "features": "A",
+   "n_features": 14,
+   "iterations": 574,
+   "val_logloss": 0.1661939677076367
+  },
+  {
+   "target": "y24",
+   "features": "A+crowding",
+   "n_features": 64,
+   "iterations": 594,
+   "val_logloss": 0.15041857679321904
+  },
+  {
+   "target": "y24",
+   "features": "A+S+T",
+   "n_features": 39,
+   "iterations": 490,
+   "val_logloss": 0.15461667733821086
+  },
+  {
+   "target": "y24",
+   "features": "A+S+T+crowding",
+   "n_features": 89,
+   "iterations": 582,
+   "val_logloss": 0.14779389763432146
+  },
+  {
+   "target": "y_ep",
+   "features": "A",
+   "n_features": 14,
+   "iterations": 595,
+   "val_logloss": 0.26923343993906573
+  },
+  {
+   "target": "y_ep",
+   "features": "A+crowding",
+   "n_features": 64,
+   "iterations": 600,
+   "val_logloss": 0.2532305574343466
+  },
+  {
+   "target": "y24",
+   "features": "A+crowding shuffled (period x asset x side)",
+   "n_features": 64,
+   "iterations": 130,
+   "val_logloss": 0.16788053698940975
+  },
+  {
+   "target": "y24",
+   "features": "A+crowding shuffled (day x asset x side)",
+   "n_features": 64,
+   "iterations": 413,
+   "val_logloss": 0.15577163885178258
+  }
+ ],
+ "runtime_s": 789.9750740528107
+}

@@ -1,0 +1,66 @@
+{
+ "code_md5": {
+  "/Users/daniel.koh/agentic-risk-team/scripts/pretrade/fast_replay.py": "8ce9e114efd487b32de2059397ea494e",
+  "/Users/daniel.koh/agentic-risk-team/scripts/pretrade/system.py": "d23448d67899d089a42819c0e130f395",
+  "/Users/daniel.koh/agentic-risk-team/scripts/pretrade/accounts.py": "0f38893cf5336943a988c4a65a7107ba",
+  "/Users/daniel.koh/agentic-risk-team/scripts/pretrade/escalation.py": "159761c753e329f824b0b448107f20d8",
+  "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/lock_and_cadence/engine.py": "7babdeed85c219da0288311190021c65",
+  "/Users/daniel.koh/agentic-risk-team/output/panel/experiments/lock_and_cadence/run_arms.py": "0c21a60571b48d7c6caa1e27cf82eaf0"
+ },
+ "shards": 107,
+ "klines": [
+  "/private/tmp/claude-503/-Users-daniel-koh-agentic-risk-team/1b026c26-74b9-49ae-8b51-b48c755bb828/scratchpad/cf/klines/BTCUSDT-1m-2021-01-01-2026-08-31-klines.parquet",
+  "/private/tmp/claude-503/-Users-daniel-koh-agentic-risk-team/1b026c26-74b9-49ae-8b51-b48c755bb828/scratchpad/cf/klines/ETHUSDT-1m-2021-01-01-2026-08-31-klines.parquet"
+ ],
+ "funding": "/private/tmp/claude-503/-Users-daniel-koh-agentic-risk-team/1b026c26-74b9-49ae-8b51-b48c755bb828/scratchpad/cf/funding_2024",
+ "window": [
+  1719619200000,
+  1735689600000
+ ],
+ "gamma": 0.05,
+ "deltas": [
+  5,
+  15,
+  30,
+  60,
+  120,
+  240
+ ],
+ "arms": [
+  "as_traded",
+  "lock",
+  "restart",
+  "cooloff_60",
+  "cooloff_1440",
+  "cppi_gate",
+  "cppi_gm_d5",
+  "cppi_mon_d5",
+  "cppi_gm_d15",
+  "cppi_mon_d15",
+  "cppi_gm_d30",
+  "cppi_mon_d30",
+  "cppi_gm_d60",
+  "cppi_mon_d60",
+  "cppi_gm_d120",
+  "cppi_mon_d120",
+  "cppi_gm_d240",
+  "cppi_mon_d240",
+  "cppi_gm_d5_h5",
+  "cppi_mon_d5_h5",
+  "cppi_gm_d15_h15",
+  "cppi_mon_d15_h15",
+  "cppi_gm_d30_h30",
+  "cppi_mon_d30_h30",
+  "cppi_gm_d60_h60",
+  "cppi_mon_d60_h60",
+  "cppi_gm_d240_h240",
+  "cppi_mon_d240_h240",
+  "cppi_gm_d120_restart",
+  "cppi_mon_d120_restart"
+ ],
+ "validation": [
+  "base_as_traded",
+  "base_lock",
+  "base_cppi_gm_d120"
+ ]
+}

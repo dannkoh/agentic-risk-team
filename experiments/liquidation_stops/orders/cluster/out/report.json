@@ -1,0 +1,283 @@
+{
+ "selectors_known": 58,
+ "ev_rows": [
+  2510272,
+  1218881,
+  1689269817,
+  1735689498
+ ],
+ "ev_source_entities": [
+  [
+   "tradeActions",
+   2510272
+  ]
+ ],
+ "raw_rows_dropped_by_census_filter": [
+  [
+   "orders",
+   true,
+   true,
+   303304
+  ]
+ ],
+ "census_reproduction": {
+  "v2_lifecycle_by_kind_terminal": {
+   "rows": 25,
+   "mismatched_rows": 0,
+   "examples": []
+  },
+  "v2_stop_loss_summary": {
+   "rows": 4,
+   "mismatched_rows": 0,
+   "examples": []
+  },
+  "v2_lifecycle_by_year": {
+   "rows": 61,
+   "mismatched_rows": 0,
+   "examples": []
+  }
+ },
+ "period_type56_without_creation_seen": [],
+ "pre_june_orders_live_on_jul1": [
+  [
+   5,
+   2007
+  ],
+  [
+   6,
+   833
+  ]
+ ],
+ "created_in_2024_before_june": [
+  [
+   5,
+   22537
+  ],
+  [
+   6,
+   26817
+  ]
+ ],
+ "p2025_01_missing_columns": [
+  "callbackContract",
+  "callbackGasLimit",
+  "cancelledReason",
+  "cancelledReasonBytes",
+  "cancelledTxnHash",
+  "createdTxnHash",
+  "executedTxnHash",
+  "executionFee",
+  "frozenReason",
+  "frozenReasonBytes",
+  "receiver",
+  "status",
+  "updatedAtBlock"
+ ],
+ "p2025_01_events_of_period_orders": [
+  [
+   false,
+   "OrderCancelled",
+   264
+  ],
+  [
+   false,
+   "OrderExecuted",
+   73
+  ],
+  [
+   false,
+   "OrderFrozen",
+   1
+  ],
+  [
+   false,
+   "OrderUpdated",
+   236
+  ]
+ ],
+ "p2025_01_terminal_events_of_orders_live_at_end": [
+  [
+   "OrderCancelled",
+   264
+  ],
+  [
+   "OrderExecuted",
+   73
+  ]
+ ],
+ "price_scale_all_markets_match_rule": true,
+ "events_used": {
+  "OrderCancelled": 48264,
+  "OrderCreated": 91584,
+  "OrderExecuted": 41578,
+  "OrderFrozen": 283,
+  "OrderUpdated": 43669
+ },
+ "orders_with_several_created_events": 0,
+ "orders_executed_and_cancelled": 0,
+ "lifecycle_id_examples": [
+  [
+   "0x490d04cb8b4194b174c9a435abedf948a7a80a7c6eb6f0d27b58681b4c71f0ae:0xb0d9a88d3106e84b5d2a5629008380188084de0636a25dc7ba0336679d01a12e",
+   "0x490d04cb8b4194b174c9a435abedf948a7a80a7c6eb6f0d27b58681b4c71f0ae:0x128fcdb83ae7775958f8154c40f05c3874f90a1c37ca51c807a843c150caa863"
+  ],
+  [
+   "0x490d04cb8b4194b174c9a435abedf948a7a80a7c6eb6f0d27b58681b4c71f0ae:0xb0d9a88d3106e84b5d2a5629008380188084de0636a25dc7ba0336679d01a12e",
+   "0x490d04cb8b4194b174c9a435abedf948a7a80a7c6eb6f0d27b58681b4c71f0ae:0x3dd946dc0ad992ff27e658a4a81f40841caccb61ec79121a1a60dbc4deef56f7"
+  ],
+  [
+   "0xba342bec0768f11269e86b100d09fd7b3f60a4ba1627de47321021dba973568b:0x845902a41e3bc6fdbf5708d816e4d34dc47f4ea6b8420d3b255f049006110625",
+   "0xba342bec0768f11269e86b100d09fd7b3f60a4ba1627de47321021dba973568b:0x845902a41e3bc6fdbf5708d816e4d34dc47f4ea6b8420d3b255f049006110625"
+  ],
+  [
+   "0xba342bec0768f11269e86b100d09fd7b3f60a4ba1627de47321021dba973568b:0x845902a41e3bc6fdbf5708d816e4d34dc47f4ea6b8420d3b255f049006110625",
+   "0xba342bec0768f11269e86b100d09fd7b3f60a4ba1627de47321021dba973568b:0x845902a41e3bc6fdbf5708d816e4d34dc47f4ea6b8420d3b255f049006110625"
+  ],
+  [
+   "0x1d1174255da0ed466ee6ff446665dae188cab5b5e001eb49a00cc42a48364146:0xb6bed3c38335f3ccc38ed5e3e7933952346f905bad9f004ca32cb66f3aabfea4",
+   "0x1d1174255da0ed466ee6ff446665dae188cab5b5e001eb49a00cc42a48364146:0xb6bed3c38335f3ccc38ed5e3e7933952346f905bad9f004ca32cb66f3aabfea4"
+  ]
+ ],
+ "lifecycle_id_null_at_creation": 5337,
+ "lifecycle_id_creation_ne_terminal": [
+  25248,
+  85075
+ ],
+ "checks": {
+  "rows": 91584,
+  "rows_by_type_status": [
+   [
+    5,
+    "cancelled",
+    27960
+   ],
+   [
+    5,
+    "executed",
+    10553
+   ],
+   [
+    5,
+    "live",
+    1188
+   ],
+   [
+    6,
+    "cancelled",
+    20304
+   ],
+   [
+    6,
+    "executed",
+    31025
+   ],
+   [
+    6,
+    "frozen",
+    4
+   ],
+   [
+    6,
+    "live",
+    550
+   ]
+  ],
+  "status_vs_census_terminal": {
+   "cancelled": {
+    "cancelled": 48264,
+    "executed": 0,
+    "frozen": 0,
+    "live": 0
+   },
+   "created only": {
+    "cancelled": 0,
+    "executed": 0,
+    "frozen": 0,
+    "live": 1738
+   },
+   "executed": {
+    "cancelled": 0,
+    "executed": 41578,
+    "frozen": 0,
+    "live": 0
+   },
+   "frozen only": {
+    "cancelled": 0,
+    "executed": 0,
+    "frozen": 4,
+    "live": 0
+   }
+  },
+  "position_key_matches_recorded": 91584,
+  "misplaced_2024_events_in_2025_partition": 0,
+  "BTC_execution_price_usd_in_range": [
+   23913,
+   23913,
+   49723.5079283218,
+   108304.13286318607
+  ],
+  "BTC_exec_index_price_min_usd_in_range": [
+   23913,
+   23913,
+   49740.323000000004,
+   108314.10998605809
+  ],
+  "BTC_trigger_in_range": [
+   52500,
+   53284
+  ],
+  "BTC_trigger_within_half_to_double_range": 53134,
+  "BTC_trigger_zero": 2,
+  "BTC_trigger_quantiles": [
+   0.0,
+   6653.24,
+   49091.5,
+   66300.0,
+   108000.0,
+   250000.0,
+   100000000.0
+  ],
+  "ETH_execution_price_usd_in_range": [
+   17665,
+   17665,
+   2160.050920923839,
+   4101.362067952321
+  ],
+  "ETH_exec_index_price_min_usd_in_range": [
+   17665,
+   17665,
+   2158.677579,
+   4101.362067952321
+  ],
+  "ETH_trigger_in_range": [
+   37547,
+   38300
+  ],
+  "ETH_trigger_within_half_to_double_range": 38138,
+  "ETH_trigger_zero": 0,
+  "ETH_trigger_quantiles": [
+   0.0,
+   463.52,
+   2185.99,
+   3110.0,
+   4800.0,
+   15701.0,
+   3.55e+21
+  ],
+  "executed_sl_exec_vs_trigger_abs_dev_quantiles": [
+   0.00022,
+   0.00108,
+   0.00259,
+   0.0115,
+   0.37445
+  ],
+  "executed_sl_within_2pct_all": [
+   31008,
+   31025
+  ],
+  "executed_sl_sample200_within_2pct": [
+   200,
+   200
+  ]
+ },
+ "seconds": 113
+}

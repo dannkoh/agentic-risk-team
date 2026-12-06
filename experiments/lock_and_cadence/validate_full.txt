@@ -1,0 +1,4 @@
+         as_traded vs base_as_traded         episodes  53701  fields 21  mismatching values 0  largest abs diff 0
+              lock vs base_lock              episodes  53701  fields 21  mismatching values 0  largest abs diff 0
+      cppi_gm_d120 vs base_cppi_gm_d120      episodes  53701  fields 21  mismatching values 0  largest abs diff 0
+ALL IDENTICAL

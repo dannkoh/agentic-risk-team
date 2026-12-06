@@ -1,0 +1,9 @@
+target,features,n_features,iterations,val_logloss
+y24,A,14,574,0.1661939677076367
+y24,A+crowding,64,594,0.15041857679321904
+y24,A+S+T,39,490,0.15461667733821086
+y24,A+S+T+crowding,89,582,0.14779389763432146
+y_ep,A,14,595,0.26923343993906573
+y_ep,A+crowding,64,600,0.2532305574343466
+y24,A+crowding shuffled (period x asset x side),64,130,0.16788053698940975
+y24,A+crowding shuffled (day x asset x side),64,413,0.15577163885178258

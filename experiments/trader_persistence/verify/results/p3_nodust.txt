@@ -1,0 +1,15 @@
+No-dust part 3: train 30,497 rows, test 18,740 rows
+  reached: train base 0.141, test base 0.190
+    logistic S0H-S0: AUROC 0.690 -> 0.729  dAUROC +0.039 [+0.034, +0.046]  dLogLoss -0.0123  Brier skill +2.6%
+    logistic S1H-S1: AUROC 0.693 -> 0.729  dAUROC +0.036 [+0.031, +0.042]  dLogLoss -0.0106  Brier skill +2.2%
+    logistic S1H-S1L: AUROC 0.716 -> 0.729  dAUROC +0.012 [+0.009, +0.016]  dLogLoss -0.0042  Brier skill +1.0%
+         hgb S0H-S0: AUROC 0.747 -> 0.772  dAUROC +0.024 [+0.020, +0.030]  dLogLoss -0.0123  Brier skill +2.3%
+         hgb S1H-S1: AUROC 0.751 -> 0.769  dAUROC +0.019 [+0.014, +0.024]  dLogLoss -0.0054  Brier skill +1.0%
+         hgb S1H-S1L: AUROC 0.767 -> 0.769  dAUROC +0.002 [-0.001, +0.005]  dLogLoss +0.0016  Brier skill -0.5%
+  liq: train base 0.172, test base 0.261
+    logistic S0H-S0: AUROC 0.799 -> 0.822  dAUROC +0.023 [+0.019, +0.027]  dLogLoss -0.0201  Brier skill +5.4%
+    logistic S1H-S1: AUROC 0.800 -> 0.822  dAUROC +0.022 [+0.018, +0.026]  dLogLoss -0.0195  Brier skill +5.2%
+    logistic S1H-S1L: AUROC 0.823 -> 0.822  dAUROC -0.000 [-0.002, +0.001]  dLogLoss +0.0003  Brier skill -0.0%
+         hgb S0H-S0: AUROC 0.802 -> 0.824  dAUROC +0.022 [+0.018, +0.027]  dLogLoss -0.0220  Brier skill +5.5%
+         hgb S1H-S1: AUROC 0.798 -> 0.826  dAUROC +0.027 [+0.023, +0.032]  dLogLoss -0.0261  Brier skill +6.7%
+         hgb S1H-S1L: AUROC 0.826 -> 0.826  dAUROC +0.000 [-0.002, +0.002]  dLogLoss +0.0002  Brier skill -0.1%

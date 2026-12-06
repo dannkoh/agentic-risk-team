@@ -1,0 +1,573 @@
+[
+ {
+  "shard": "00001",
+  "episodes": 131,
+  "replayed": 131,
+  "calls_c15_sNone": 54269,
+  "calls_c15_s0.01": 3212,
+  "calls_c15_s0.05": 389,
+  "calls_c120_sNone": 6661,
+  "calls_c120_s0.01": 460,
+  "calls_c120_s0.05": 194
+ },
+ {
+  "shard": "00002",
+  "episodes": 158,
+  "replayed": 158,
+  "calls_c15_sNone": 52644,
+  "calls_c15_s0.01": 3236,
+  "calls_c15_s0.05": 509,
+  "calls_c120_sNone": 6341,
+  "calls_c120_s0.01": 496,
+  "calls_c120_s0.05": 220
+ },
+ {
+  "shard": "00003",
+  "episodes": 150,
+  "replayed": 150,
+  "calls_c15_sNone": 54881,
+  "calls_c15_s0.01": 3148,
+  "calls_c15_s0.05": 504,
+  "calls_c120_sNone": 6737,
+  "calls_c120_s0.01": 465,
+  "calls_c120_s0.05": 211
+ },
+ {
+  "shard": "00004",
+  "episodes": 133,
+  "replayed": 133,
+  "calls_c15_sNone": 44308,
+  "calls_c15_s0.01": 3108,
+  "calls_c15_s0.05": 522,
+  "calls_c120_sNone": 5430,
+  "calls_c120_s0.01": 496,
+  "calls_c120_s0.05": 259
+ },
+ {
+  "shard": "00005",
+  "episodes": 175,
+  "replayed": 175,
+  "calls_c15_sNone": 63175,
+  "calls_c15_s0.01": 2619,
+  "calls_c15_s0.05": 405,
+  "calls_c120_sNone": 7799,
+  "calls_c120_s0.01": 395,
+  "calls_c120_s0.05": 185
+ },
+ {
+  "shard": "00006",
+  "episodes": 160,
+  "replayed": 160,
+  "calls_c15_sNone": 72422,
+  "calls_c15_s0.01": 4823,
+  "calls_c15_s0.05": 1057,
+  "calls_c120_sNone": 8920,
+  "calls_c120_s0.01": 721,
+  "calls_c120_s0.05": 409
+ },
+ {
+  "shard": "00007",
+  "episodes": 156,
+  "replayed": 0
+ },
+ {
+  "shard": "00008",
+  "episodes": 207,
+  "replayed": 0
+ },
+ {
+  "shard": "00009",
+  "episodes": 160,
+  "replayed": 0
+ },
+ {
+  "shard": "00010",
+  "episodes": 150,
+  "replayed": 0
+ },
+ {
+  "shard": "00011",
+  "episodes": 188,
+  "replayed": 0
+ },
+ {
+  "shard": "00012",
+  "episodes": 140,
+  "replayed": 0
+ },
+ {
+  "shard": "00013",
+  "episodes": 220,
+  "replayed": 0
+ },
+ {
+  "shard": "00014",
+  "episodes": 148,
+  "replayed": 0
+ },
+ {
+  "shard": "00015",
+  "episodes": 126,
+  "replayed": 0
+ },
+ {
+  "shard": "00016",
+  "episodes": 167,
+  "replayed": 0
+ },
+ {
+  "shard": "00017",
+  "episodes": 206,
+  "replayed": 0
+ },
+ {
+  "shard": "00018",
+  "episodes": 127,
+  "replayed": 0
+ },
+ {
+  "shard": "00019",
+  "episodes": 154,
+  "replayed": 0
+ },
+ {
+  "shard": "00020",
+  "episodes": 159,
+  "replayed": 0
+ },
+ {
+  "shard": "00021",
+  "episodes": 188,
+  "replayed": 0
+ },
+ {
+  "shard": "00022",
+  "episodes": 180,
+  "replayed": 0
+ },
+ {
+  "shard": "00023",
+  "episodes": 201,
+  "replayed": 0
+ },
+ {
+  "shard": "00024",
+  "episodes": 200,
+  "replayed": 0
+ },
+ {
+  "shard": "00025",
+  "episodes": 175,
+  "replayed": 0
+ },
+ {
+  "shard": "00026",
+  "episodes": 155,
+  "replayed": 0
+ },
+ {
+  "shard": "00027",
+  "episodes": 237,
+  "replayed": 0
+ },
+ {
+  "shard": "00028",
+  "episodes": 162,
+  "replayed": 0
+ },
+ {
+  "shard": "00029",
+  "episodes": 184,
+  "replayed": 0
+ },
+ {
+  "shard": "00030",
+  "episodes": 170,
+  "replayed": 0
+ },
+ {
+  "shard": "00031",
+  "episodes": 202,
+  "replayed": 0
+ },
+ {
+  "shard": "00032",
+  "episodes": 197,
+  "replayed": 0
+ },
+ {
+  "shard": "00033",
+  "episodes": 219,
+  "replayed": 0
+ },
+ {
+  "shard": "00034",
+  "episodes": 199,
+  "replayed": 0
+ },
+ {
+  "shard": "00035",
+  "episodes": 185,
+  "replayed": 0
+ },
+ {
+  "shard": "00036",
+  "episodes": 195,
+  "replayed": 0
+ },
+ {
+  "shard": "00037",
+  "episodes": 168,
+  "replayed": 0
+ },
+ {
+  "shard": "00038",
+  "episodes": 198,
+  "replayed": 0
+ },
+ {
+  "shard": "00039",
+  "episodes": 173,
+  "replayed": 0
+ },
+ {
+  "shard": "00040",
+  "episodes": 204,
+  "replayed": 0
+ },
+ {
+  "shard": "00041",
+  "episodes": 148,
+  "replayed": 0
+ },
+ {
+  "shard": "00042",
+  "episodes": 183,
+  "replayed": 0
+ },
+ {
+  "shard": "00043",
+  "episodes": 190,
+  "replayed": 0
+ },
+ {
+  "shard": "00044",
+  "episodes": 246,
+  "replayed": 0
+ },
+ {
+  "shard": "00045",
+  "episodes": 172,
+  "replayed": 0
+ },
+ {
+  "shard": "00046",
+  "episodes": 212,
+  "replayed": 0
+ },
+ {
+  "shard": "00047",
+  "episodes": 184,
+  "replayed": 0
+ },
+ {
+  "shard": "00048",
+  "episodes": 163,
+  "replayed": 0
+ },
+ {
+  "shard": "00049",
+  "episodes": 125,
+  "replayed": 0
+ },
+ {
+  "shard": "00050",
+  "episodes": 159,
+  "replayed": 0
+ },
+ {
+  "shard": "00051",
+  "episodes": 180,
+  "replayed": 0
+ },
+ {
+  "shard": "00052",
+  "episodes": 183,
+  "replayed": 0
+ },
+ {
+  "shard": "00053",
+  "episodes": 213,
+  "replayed": 0
+ },
+ {
+  "shard": "00054",
+  "episodes": 171,
+  "replayed": 0
+ },
+ {
+  "shard": "00055",
+  "episodes": 102,
+  "replayed": 0
+ },
+ {
+  "shard": "00056",
+  "episodes": 219,
+  "replayed": 0
+ },
+ {
+  "shard": "00057",
+  "episodes": 190,
+  "replayed": 0
+ },
+ {
+  "shard": "00058",
+  "episodes": 162,
+  "replayed": 0
+ },
+ {
+  "shard": "00059",
+  "episodes": 187,
+  "replayed": 0
+ },
+ {
+  "shard": "00060",
+  "episodes": 248,
+  "replayed": 0
+ },
+ {
+  "shard": "00061",
+  "episodes": 113,
+  "replayed": 0
+ },
+ {
+  "shard": "00062",
+  "episodes": 186,
+  "replayed": 0
+ },
+ {
+  "shard": "00063",
+  "episodes": 194,
+  "replayed": 0
+ },
+ {
+  "shard": "00064",
+  "episodes": 188,
+  "replayed": 0
+ },
+ {
+  "shard": "00065",
+  "episodes": 222,
+  "replayed": 0
+ },
+ {
+  "shard": "00066",
+  "episodes": 165,
+  "replayed": 0
+ },
+ {
+  "shard": "00067",
+  "episodes": 197,
+  "replayed": 0
+ },
+ {
+  "shard": "00068",
+  "episodes": 124,
+  "replayed": 0
+ },
+ {
+  "shard": "00069",
+  "episodes": 186,
+  "replayed": 0
+ },
+ {
+  "shard": "00070",
+  "episodes": 174,
+  "replayed": 0
+ },
+ {
+  "shard": "00071",
+  "episodes": 217,
+  "replayed": 0
+ },
+ {
+  "shard": "00072",
+  "episodes": 205,
+  "replayed": 0
+ },
+ {
+  "shard": "00073",
+  "episodes": 154,
+  "replayed": 0
+ },
+ {
+  "shard": "00074",
+  "episodes": 151,
+  "replayed": 0
+ },
+ {
+  "shard": "00075",
+  "episodes": 217,
+  "replayed": 0
+ },
+ {
+  "shard": "00076",
+  "episodes": 201,
+  "replayed": 0
+ },
+ {
+  "shard": "00077",
+  "episodes": 156,
+  "replayed": 0
+ },
+ {
+  "shard": "00078",
+  "episodes": 185,
+  "replayed": 0
+ },
+ {
+  "shard": "00079",
+  "episodes": 206,
+  "replayed": 0
+ },
+ {
+  "shard": "00080",
+  "episodes": 198,
+  "replayed": 0
+ },
+ {
+  "shard": "00081",
+  "episodes": 153,
+  "replayed": 0
+ },
+ {
+  "shard": "00082",
+  "episodes": 234,
+  "replayed": 0
+ },
+ {
+  "shard": "00083",
+  "episodes": 171,
+  "replayed": 0
+ },
+ {
+  "shard": "00084",
+  "episodes": 254,
+  "replayed": 0
+ },
+ {
+  "shard": "00085",
+  "episodes": 130,
+  "replayed": 0
+ },
+ {
+  "shard": "00086",
+  "episodes": 192,
+  "replayed": 0
+ },
+ {
+  "shard": "00087",
+  "episodes": 201,
+  "replayed": 0
+ },
+ {
+  "shard": "00088",
+  "episodes": 168,
+  "replayed": 0
+ },
+ {
+  "shard": "00089",
+  "episodes": 213,
+  "replayed": 0
+ },
+ {
+  "shard": "00090",
+  "episodes": 155,
+  "replayed": 0
+ },
+ {
+  "shard": "00091",
+  "episodes": 176,
+  "replayed": 0
+ },
+ {
+  "shard": "00092",
+  "episodes": 215,
+  "replayed": 0
+ },
+ {
+  "shard": "00093",
+  "episodes": 194,
+  "replayed": 0
+ },
+ {
+  "shard": "00094",
+  "episodes": 238,
+  "replayed": 0
+ },
+ {
+  "shard": "00095",
+  "episodes": 159,
+  "replayed": 0
+ },
+ {
+  "shard": "00096",
+  "episodes": 234,
+  "replayed": 0
+ },
+ {
+  "shard": "00097",
+  "episodes": 205,
+  "replayed": 0
+ },
+ {
+  "shard": "00098",
+  "episodes": 198,
+  "replayed": 0
+ },
+ {
+  "shard": "00099",
+  "episodes": 276,
+  "replayed": 0
+ },
+ {
+  "shard": "00100",
+  "episodes": 157,
+  "replayed": 0
+ },
+ {
+  "shard": "00101",
+  "episodes": 133,
+  "replayed": 0
+ },
+ {
+  "shard": "00102",
+  "episodes": 165,
+  "replayed": 0
+ },
+ {
+  "shard": "00103",
+  "episodes": 203,
+  "replayed": 0
+ },
+ {
+  "shard": "00104",
+  "episodes": 222,
+  "replayed": 0
+ },
+ {
+  "shard": "00105",
+  "episodes": 149,
+  "replayed": 0
+ },
+ {
+  "shard": "00106",
+  "episodes": 151,
+  "replayed": 0
+ },
+ {
+  "shard": "00107",
+  "episodes": 192,
+  "replayed": 0
+ }
+]

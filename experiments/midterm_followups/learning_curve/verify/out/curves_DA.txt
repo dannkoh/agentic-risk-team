@@ -1,0 +1,84 @@
+[     2s] === D composition of the fit pool and of other 80/20 pools
+pool seed5: fit rows 90203 val rows 23615 {'y24': {'fit_rate': 0.0801, 'val_rate': 0.0807, 'fit_pos': 9648, 'val_pos': 2421}, 'y_half': {'fit_rate': 0.1546, 'val_rate': 0.154, 'fit_pos': 15944, 'val_pos': 3781}} test weight in fit traders 0.3231 in val traders 0.0871
+pool 0: fit rows 91033 val rows 22785 {'y24': {'fit_rate': 0.0791, 'val_rate': 0.0846, 'fit_pos': 9695, 'val_pos': 2374}, 'y_half': {'fit_rate': 0.1545, 'val_rate': 0.1543, 'fit_pos': 16013, 'val_pos': 3712}} test weight in fit traders 0.3236 in val traders 0.0866
+pool 1: fit rows 90566 val rows 23252 {'y24': {'fit_rate': 0.0805, 'val_rate': 0.0791, 'fit_pos': 9799, 'val_pos': 2270}, 'y_half': {'fit_rate': 0.1543, 'val_rate': 0.1552, 'fit_pos': 15783, 'val_pos': 3942}} test weight in fit traders 0.326 in val traders 0.0841
+pool 2: fit rows 89948 val rows 23870 {'y24': {'fit_rate': 0.0804, 'val_rate': 0.0797, 'fit_pos': 9512, 'val_pos': 2557}, 'y_half': {'fit_rate': 0.1559, 'val_rate': 0.1489, 'fit_pos': 15691, 'val_pos': 4034}} test weight in fit traders 0.3229 in val traders 0.0873
+pool 3: fit rows 90405 val rows 23413 {'y24': {'fit_rate': 0.0817, 'val_rate': 0.0744, 'fit_pos': 10017, 'val_pos': 2052}, 'y_half': {'fit_rate': 0.1572, 'val_rate': 0.1434, 'fit_pos': 16027, 'val_pos': 3698}} test weight in fit traders 0.3243 in val traders 0.0859
+pool 4: fit rows 91413 val rows 22405 {'y24': {'fit_rate': 0.0788, 'val_rate': 0.0859, 'fit_pos': 9502, 'val_pos': 2567}, 'y_half': {'fit_rate': 0.1532, 'val_rate': 0.1594, 'fit_pos': 15337, 'val_pos': 4388}} test weight in fit traders 0.3272 in val traders 0.083
+test rows 86032 never seen rows 42733 weight share 0.5899 never seen in band rows 9556
+y24 test rate 0.1235 never seen rate 0.1275 test positives 11362 in-band positives 843
+y_half test rate 0.197 never seen rate 0.1981 test positives 16073 in-band positives 2484
+[     2s] === A the seed-5 pool, five permutations, as lc.py, with a higher cap
+[    18s] A|y_half|hgb|0.25|0 rows 21296 it600 189 itN 189 all@600 0.7723 all@N 0.7723 band@600 0.6444 band@N 0.6444 ns@600 0.7486 ll@600 0.4192 val 0.8564 valband 0.7139
+[    33s] A|y_half|hgb|0.5|0 rows 44727 it600 382 itN 382 all@600 0.7814 all@N 0.7814 band@600 0.6544 band@N 0.6544 ns@600 0.7611 ll@600 0.4151 val 0.8674 valband 0.7289
+[    49s] A|y_half|hgb|0.75|0 rows 65255 it600 583 itN 832 all@600 0.7786 all@N 0.7765 band@600 0.6491 band@N 0.6472 ns@600 0.7578 ll@600 0.4202 val 0.8717 valband 0.7355
+[    63s] A|y_half|hgb|0.25|1 rows 26441 it600 227 itN 227 all@600 0.7673 all@N 0.7673 band@600 0.6191 band@N 0.6191 ns@600 0.7456 ll@600 0.4291 val 0.8588 valband 0.7099
+[    76s] A|y_half|hgb|0.5|1 rows 48895 it600 251 itN 251 all@600 0.7738 all@N 0.7738 band@600 0.6194 band@N 0.6194 ns@600 0.7495 ll@600 0.4249 val 0.8637 valband 0.7164
+[    97s] A|y_half|hgb|0.75|1 rows 70041 it600 600 itN 768 all@600 0.779 all@N 0.7774 band@600 0.6404 band@N 0.6416 ns@600 0.7597 ll@600 0.419 val 0.87 valband 0.7319
+[   110s] A|y_half|hgb|0.25|2 rows 22820 it600 196 itN 196 all@600 0.7667 all@N 0.7667 band@600 0.6117 band@N 0.6117 ns@600 0.7504 ll@600 0.4295 val 0.8578 valband 0.6985
+[   123s] A|y_half|hgb|0.5|2 rows 42659 it600 349 itN 349 all@600 0.7755 all@N 0.7755 band@600 0.6355 band@N 0.6355 ns@600 0.7547 ll@600 0.4227 val 0.8685 valband 0.7236
+[   138s] A|y_half|hgb|0.75|2 rows 67134 it600 580 itN 580 all@600 0.7768 all@N 0.7768 band@600 0.6371 band@N 0.6371 ns@600 0.7565 ll@600 0.4213 val 0.8722 valband 0.733
+[   150s] A|y_half|hgb|0.25|3 rows 22524 it600 121 itN 121 all@600 0.7786 all@N 0.7786 band@600 0.6344 band@N 0.6344 ns@600 0.7619 ll@600 0.4181 val 0.8581 valband 0.7051
+[   164s] A|y_half|hgb|0.5|3 rows 46658 it600 326 itN 326 all@600 0.7782 all@N 0.7782 band@600 0.6337 band@N 0.6337 ns@600 0.7578 ll@600 0.4166 val 0.8669 valband 0.7254
+[   178s] A|y_half|hgb|0.75|3 rows 68346 it600 412 itN 412 all@600 0.7828 all@N 0.7828 band@600 0.6482 band@N 0.6482 ns@600 0.7637 ll@600 0.4144 val 0.8695 valband 0.7286
+[   191s] A|y_half|hgb|0.25|4 rows 21730 it600 220 itN 220 all@600 0.7643 all@N 0.7643 band@600 0.6103 band@N 0.6103 ns@600 0.749 ll@600 0.4301 val 0.8569 valband 0.7026
+[   204s] A|y_half|hgb|0.5|4 rows 45946 it600 559 itN 559 all@600 0.7736 all@N 0.7736 band@600 0.6338 band@N 0.6338 ns@600 0.7566 ll@600 0.4242 val 0.8694 valband 0.7335
+[   225s] A|y_half|hgb|0.75|4 rows 69697 it600 578 itN 896 all@600 0.7778 all@N 0.7758 band@600 0.6411 band@N 0.6404 ns@600 0.7605 ll@600 0.4195 val 0.8733 valband 0.7355
+[   242s] A|y_half|hgb|1.0|0 rows 90203 it600 589 itN 1174 all@600 0.7828 all@N 0.7781 band@600 0.6507 band@N 0.6488 ns@600 0.7641 ll@600 0.4159 val 0.8745 valband 0.7402
+[   257s] A|y_half|hgb|1.25|0 rows 113818 it600 589 itN 1174 all@600 0.7872 all@N 0.7841 band@600 0.6556 band@N 0.6556 ns@600 0.7687 ll@600 0.4124 val nan valband nan
+reproduced y_half hgb
+[   265s] A|y24|hgb|0.25|0 rows 21296 it600 170 itN 170 all@600 0.8814 all@N 0.8814 band@600 0.7317 band@N 0.7317 ns@600 0.8701 ll@600 0.2588 val 0.9307 valband 0.7999
+[   274s] A|y24|hgb|0.5|0 rows 44727 it600 318 itN 318 all@600 0.8795 all@N 0.8795 band@600 0.7274 band@N 0.7274 ns@600 0.8699 ll@600 0.263 val 0.9331 valband 0.8149
+[   284s] A|y24|hgb|0.75|0 rows 65255 it600 445 itN 445 all@600 0.8815 all@N 0.8815 band@600 0.7349 band@N 0.7349 ns@600 0.8727 ll@600 0.2627 val 0.9372 valband 0.8551
+[   292s] A|y24|hgb|0.25|1 rows 26441 it600 117 itN 117 all@600 0.8815 all@N 0.8815 band@600 0.7121 band@N 0.7121 ns@600 0.8715 ll@600 0.2564 val 0.9242 valband 0.7998
+[   301s] A|y24|hgb|0.5|1 rows 48895 it600 315 itN 315 all@600 0.8809 all@N 0.8809 band@600 0.7263 band@N 0.7263 ns@600 0.8713 ll@600 0.2589 val 0.9341 valband 0.8373
+[   311s] A|y24|hgb|0.75|1 rows 70041 it600 306 itN 306 all@600 0.8827 all@N 0.8827 band@600 0.7314 band@N 0.7314 ns@600 0.8725 ll@600 0.2571 val 0.9354 valband 0.84
+[   319s] A|y24|hgb|0.25|2 rows 22820 it600 147 itN 147 all@600 0.8788 all@N 0.8788 band@600 0.7294 band@N 0.7294 ns@600 0.8676 ll@600 0.2601 val 0.928 valband 0.7876
+[   328s] A|y24|hgb|0.5|2 rows 42659 it600 244 itN 244 all@600 0.8837 all@N 0.8837 band@600 0.7453 band@N 0.7453 ns@600 0.8734 ll@600 0.2569 val 0.9347 valband 0.8026
+[   339s] A|y24|hgb|0.75|2 rows 67134 it600 595 itN 618 all@600 0.8821 all@N 0.8819 band@600 0.7474 band@N 0.7465 ns@600 0.8719 ll@600 0.2625 val 0.9376 valband 0.836
+[   347s] A|y24|hgb|0.25|3 rows 22524 it600 140 itN 140 all@600 0.8844 all@N 0.8844 band@600 0.7247 band@N 0.7247 ns@600 0.8743 ll@600 0.254 val 0.9277 valband 0.7821
+[   356s] A|y24|hgb|0.5|3 rows 46658 it600 302 itN 302 all@600 0.8796 all@N 0.8796 band@600 0.7236 band@N 0.7236 ns@600 0.8689 ll@600 0.263 val 0.9317 valband 0.8035
+[   365s] A|y24|hgb|0.75|3 rows 68346 it600 365 itN 365 all@600 0.8821 all@N 0.8821 band@600 0.7351 band@N 0.7351 ns@600 0.8718 ll@600 0.2618 val 0.9369 valband 0.8376
+[   373s] A|y24|hgb|0.25|4 rows 21730 it600 130 itN 130 all@600 0.8826 all@N 0.8826 band@600 0.7333 band@N 0.7333 ns@600 0.8711 ll@600 0.2573 val 0.9286 valband 0.7939
+[   382s] A|y24|hgb|0.5|4 rows 45946 it600 235 itN 235 all@600 0.8847 all@N 0.8847 band@600 0.7508 band@N 0.7508 ns@600 0.8748 ll@600 0.2559 val 0.9333 valband 0.7957
+[   392s] A|y24|hgb|0.75|4 rows 69697 it600 327 itN 327 all@600 0.8842 all@N 0.8842 band@600 0.74 band@N 0.74 ns@600 0.8748 ll@600 0.2573 val 0.9373 valband 0.825
+[   403s] A|y24|hgb|1.0|0 rows 90203 it600 490 itN 688 all@600 0.8842 all@N 0.8829 band@600 0.749 band@N 0.7486 ns@600 0.8745 ll@600 0.2585 val 0.9397 valband 0.8527
+[   415s] A|y24|hgb|1.25|0 rows 113818 it600 490 itN 688 all@600 0.8855 all@N 0.8838 band@600 0.7478 band@N 0.7442 ns@600 0.8752 ll@600 0.257 val nan valband nan
+reproduced y24 hgb
+[   416s] A|y24|logistic|0.25|0 rows 21296 C 0.1 all 0.8839 band 0.7128 ns 0.8748 ll 0.2546 val 0.9233 valband 0.7397
+[   420s] A|y24|logistic|0.5|0 rows 44727 C 0.1 all 0.8844 band 0.7077 ns 0.8746 ll 0.254 val 0.9242 valband 0.7395
+[   424s] A|y24|logistic|0.75|0 rows 65255 C 0.1 all 0.8835 band 0.7035 ns 0.8741 ll 0.2551 val 0.9242 valband 0.7509
+[   426s] A|y24|logistic|0.25|1 rows 26441 C 0.1 all 0.8846 band 0.6936 ns 0.8746 ll 0.2545 val 0.9226 valband 0.715
+[   429s] A|y24|logistic|0.5|1 rows 48895 C 1.0 all 0.8834 band 0.7107 ns 0.8736 ll 0.2554 val 0.9242 valband 0.7472
+[   433s] A|y24|logistic|0.75|1 rows 70041 C 0.1 all 0.8841 band 0.7038 ns 0.8745 ll 0.2547 val 0.9246 valband 0.7469
+[   435s] A|y24|logistic|0.25|2 rows 22820 C 0.1 all 0.8831 band 0.6922 ns 0.8723 ll 0.2556 val 0.9223 valband 0.7272
+[   438s] A|y24|logistic|0.5|2 rows 42659 C 0.1 all 0.8842 band 0.7008 ns 0.8743 ll 0.2548 val 0.9241 valband 0.74
+[   442s] A|y24|logistic|0.75|2 rows 67134 C 0.1 all 0.8849 band 0.7085 ns 0.8752 ll 0.2538 val 0.9248 valband 0.7472
+[   444s] A|y24|logistic|0.25|3 rows 22524 C 0.1 all 0.8841 band 0.6988 ns 0.8744 ll 0.2546 val 0.9227 valband 0.7345
+[   447s] A|y24|logistic|0.5|3 rows 46658 C 0.1 all 0.8831 band 0.6977 ns 0.8732 ll 0.2554 val 0.923 valband 0.7304
+[   450s] A|y24|logistic|0.75|3 rows 68346 C 0.1 all 0.8836 band 0.6991 ns 0.8739 ll 0.2552 val 0.9245 valband 0.7434
+[   452s] A|y24|logistic|0.25|4 rows 21730 C 0.1 all 0.8833 band 0.705 ns 0.8735 ll 0.256 val 0.923 valband 0.7361
+[   456s] A|y24|logistic|0.5|4 rows 45946 C 0.1 all 0.8837 band 0.7087 ns 0.8738 ll 0.2556 val 0.9234 valband 0.737
+[   460s] A|y24|logistic|0.75|4 rows 69697 C 0.1 all 0.8837 band 0.7035 ns 0.8739 ll 0.2552 val 0.9246 valband 0.7429
+[   465s] A|y24|logistic|1.0|0 rows 90203 C 0.1 all 0.8842 band 0.7058 ns 0.8744 ll 0.2547 val 0.9247 valband 0.7463
+[   467s] A|y24|logistic|1.25|0 rows 113818 C 0.1 all 0.885 band 0.7126 ns 0.8754 ll 0.2537 val 0.9261 valband 0.7519
+reproduced y24 logistic
+[   469s] A|y_half|logistic|0.25|0 rows 21296 C 0.1 all 0.7625 band 0.6034 ns 0.7567 ll 0.4522 val 0.8483 valband 0.6857
+[   473s] A|y_half|logistic|0.5|0 rows 44727 C 1.0 all 0.7615 band 0.6055 ns 0.7555 ll 0.4596 val 0.8506 valband 0.695
+[   478s] A|y_half|logistic|0.75|0 rows 65255 C 10.0 all 0.7614 band 0.6038 ns 0.7559 ll 0.4591 val 0.8522 valband 0.6965
+[   480s] A|y_half|logistic|0.25|1 rows 26441 C 10.0 all 0.7654 band 0.5978 ns 0.7573 ll 0.4555 val 0.8517 valband 0.6871
+[   484s] A|y_half|logistic|0.5|1 rows 48895 C 10.0 all 0.7682 band 0.6051 ns 0.7608 ll 0.4505 val 0.8531 valband 0.6941
+[   489s] A|y_half|logistic|0.75|1 rows 70041 C 1.0 all 0.7658 band 0.6046 ns 0.7597 ll 0.4539 val 0.8534 valband 0.6961
+[   491s] A|y_half|logistic|0.25|2 rows 22820 C 10.0 all 0.7606 band 0.5977 ns 0.7566 ll 0.4598 val 0.8494 valband 0.6895
+[   495s] A|y_half|logistic|0.5|2 rows 42659 C 10.0 all 0.763 band 0.6002 ns 0.7564 ll 0.4619 val 0.8529 valband 0.6973
+[   499s] A|y_half|logistic|0.75|2 rows 67134 C 10.0 all 0.7642 band 0.6026 ns 0.7578 ll 0.4567 val 0.8539 valband 0.6975
+[   502s] A|y_half|logistic|0.25|3 rows 22524 C 1.0 all 0.771 band 0.6099 ns 0.764 ll 0.4528 val 0.8485 valband 0.6838
+[   505s] A|y_half|logistic|0.5|3 rows 46658 C 10.0 all 0.7645 band 0.6027 ns 0.7574 ll 0.4585 val 0.852 valband 0.693
+[   510s] A|y_half|logistic|0.75|3 rows 68346 C 10.0 all 0.7625 band 0.5997 ns 0.7566 ll 0.4607 val 0.8527 valband 0.6929
+[   512s] A|y_half|logistic|0.25|4 rows 21730 C 1.0 all 0.7666 band 0.6007 ns 0.7607 ll 0.4603 val 0.8499 valband 0.689
+[   516s] A|y_half|logistic|0.5|4 rows 45946 C 10.0 all 0.7679 band 0.6089 ns 0.7617 ll 0.4542 val 0.853 valband 0.6933
+[   521s] A|y_half|logistic|0.75|4 rows 69697 C 10.0 all 0.7663 band 0.6039 ns 0.7604 ll 0.4554 val 0.8534 valband 0.6974
+[   527s] A|y_half|logistic|1.0|0 rows 90203 C 10.0 all 0.7648 band 0.6047 ns 0.7583 ll 0.4577 val 0.8536 valband 0.6968
+[   530s] A|y_half|logistic|1.25|0 rows 113818 C 10.0 all 0.7679 band 0.6093 ns 0.7609 ll 0.4525 val 0.8553 valband 0.699
+reproduced y_half logistic
+[   530s] done

@@ -1,0 +1,21 @@
+{
+ "hgb seed 0":{
+  "iterations":551,
+  "val_logloss":0.163149413,
+  "rows_with_a_changed_value":0.993542322
+ },
+ "logistic seed 0":{
+  "C":0.1,
+  "val_logloss":0.1745821965
+ },
+ "hgb seed 1":{
+  "iterations":425,
+  "val_logloss":0.164541815,
+  "rows_with_a_changed_value":0.9936126096
+ },
+ "hgb seed 2":{
+  "iterations":456,
+  "val_logloss":0.1648037989,
+  "rows_with_a_changed_value":0.9932348135
+ }
+}

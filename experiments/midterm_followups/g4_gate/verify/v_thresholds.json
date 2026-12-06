@@ -1,0 +1,81 @@
+{
+ "rows": 113818,
+ "start_max": "2024-09-30 23:51:00+00:00",
+ "all_before_split": true,
+ "periods": {
+  "train": 113818
+ },
+ "thresholds": {
+  "0.03": {
+   "mine": 0.5147261982585234,
+   "mine_alt": 0.5147261982585234,
+   "stored": 0.5147261982585234,
+   "diff": 0.0,
+   "train_share_above": 0.029992847005812465
+  },
+  "0.06": {
+   "mine": 0.4092925361186199,
+   "mine_alt": 0.4092925361186199,
+   "stored": 0.4092925361186199,
+   "diff": 0.0,
+   "train_share_above": 0.059981281666616974
+  },
+  "0.1": {
+   "mine": 0.3059188455838137,
+   "mine_alt": 0.3059188455838137,
+   "stored": 0.3059188455838137,
+   "diff": 0.0,
+   "train_share_above": 0.09998889336336093
+  },
+  "0.15": {
+   "mine": 0.2052794275335187,
+   "mine_alt": 0.2052794275335187,
+   "stored": 0.2052794275335187,
+   "diff": 0.0,
+   "train_share_above": 0.1499973999487829
+  },
+  "0.22": {
+   "mine": 0.1068389838048519,
+   "mine_alt": 0.1068389838048519,
+   "stored": 0.1068389838048519,
+   "diff": 0.0,
+   "train_share_above": 0.2199816399139337
+  },
+  "0.3": {
+   "mine": 0.04988031907387443,
+   "mine_alt": 0.04988031907387443,
+   "stored": 0.04988031907387443,
+   "diff": 0.0,
+   "train_share_above": 0.2999965709254224
+  },
+  "0.45": {
+   "mine": 0.008650011809003407,
+   "mine_alt": 0.008650011809003407,
+   "stored": 0.008650011809003407,
+   "diff": 0.0,
+   "train_share_above": 0.4499842518683645
+  },
+  "0.6": {
+   "mine": 0.0017538122730142935,
+   "mine_alt": 0.0017538122730142935,
+   "stored": 0.0017538122730142935,
+   "diff": 0.0,
+   "train_share_above": 0.5999979138259012
+  }
+ },
+ "model": "LogisticRegression(C=0.1, max_iter=3000)",
+ "model_n_features": 77,
+ "bundle_keys": [
+  "sets",
+  "targets",
+  "embargo",
+  "smoke",
+  "train_rows",
+  "test_rows",
+  "fits"
+ ],
+ "bundle_embargo": false,
+ "bundle_smoke": false,
+ "bundle_train_rows": 113818,
+ "bundle_test_rows": 86032
+}

@@ -1,0 +1,17 @@
+{
+ "rows_kept":85868.0,
+ "rows_dropped_incomplete_window":164.0,
+ "dist_recomputed_max_abs_diff":0.0,
+ "all: weighted rate touch_adv":0.2550743741,
+ "all: weighted rate touch_fav":0.2507328547,
+ "all: mean p_arith (zero-drift prediction of touch_adv and of touch_fav)":0.269250833,
+ "all: weighted rate y24":0.123546642,
+ "all: share of y24 that touched":0.9662171069,
+ "all: share of touched that are y24":0.4679924413,
+ "in_band: weighted rate touch_adv":0.1140498553,
+ "in_band: weighted rate touch_fav":0.1167435884,
+ "in_band: mean p_arith (zero-drift prediction of touch_adv and of touch_fav)":0.1159761513,
+ "in_band: weighted rate y24":0.0474420306,
+ "in_band: share of y24 that touched":0.8983560009,
+ "in_band: share of touched that are y24":0.3736947567
+}

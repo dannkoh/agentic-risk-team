@@ -1,0 +1,152 @@
+[     2s] === reproduce and vary selection
+[    13s] window last56 rows 48925 traders 9384 val 12774 it_w 200 it_c 65 all 0.8781 band 0.7389 all@common 0.8782 band@common 0.732 never_seen 0.8681
+reproduce last56 json 200.0 0.878122 mine 200 0.878122
+[    19s] window first56 rows 58443 traders 13279 val 15554 it_w 300 it_c 228 all 0.8797 band 0.7165 all@common 0.8806 band@common 0.7158 never_seen 0.8689
+reproduce first56 json 300.0 0.879715 mine 300 0.879715
+[    25s] window last56_embargo rows 36205 traders 8860 val 10902 it_w 193 it_c 67 all 0.8763 band 0.738 all@common 0.8773 band@common 0.7318 never_seen 0.8666
+[    31s] rolling roll56_9 rows 51186 traders 9167 val 13788 it_w 228 it_c 226 all 0.8771 band 0.6936 all@common 0.8772 band@common 0.6936 never_seen 0.8682
+[    38s] rolling roll56_18 rows 54397 traders 10526 val 14452 it_w 409 it_c 227 all 0.878 band 0.7242 all@common 0.88 band@common 0.7166 never_seen 0.869
+[    50s] rolling roll56_27 rows 52920 traders 9929 val 13551 it_w 257 it_c 156 all 0.8798 band 0.7305 all@common 0.8817 band@common 0.7233 never_seen 0.8693
+[    50s] === 50% of traders: lc permutations and five more
+[    56s] half half_0 rows 44727 traders 9338 val 23615 it_w 318 it_c 318 all 0.8795 band 0.7274 all@common 0.8795 band@common 0.7274 never_seen 0.8699
+[    61s] half half_1 rows 48895 traders 9338 val 23615 it_w 315 it_c 315 all 0.8809 band 0.7263 all@common 0.8809 band@common 0.7263 never_seen 0.8713
+[    66s] half half_2 rows 42659 traders 9338 val 23615 it_w 244 it_c 244 all 0.8837 band 0.7453 all@common 0.8837 band@common 0.7453 never_seen 0.8734
+[    71s] half half_3 rows 46658 traders 9338 val 23615 it_w 302 it_c 302 all 0.8796 band 0.7236 all@common 0.8796 band@common 0.7236 never_seen 0.8689
+[    77s] half half_4 rows 45946 traders 9338 val 23615 it_w 235 it_c 235 all 0.8847 band 0.7508 all@common 0.8847 band@common 0.7508 never_seen 0.8748
+[    82s] half half_5 rows 41010 traders 9338 val 23615 it_w 353 it_c 353 all 0.8803 band 0.7357 all@common 0.8803 band@common 0.7357 never_seen 0.8706
+[    87s] half half_6 rows 49447 traders 9338 val 23615 it_w 271 it_c 271 all 0.8813 band 0.7422 all@common 0.8813 band@common 0.7422 never_seen 0.8702
+[    92s] half half_7 rows 44323 traders 9338 val 23615 it_w 281 it_c 281 all 0.8812 band 0.7386 all@common 0.8812 band@common 0.7386 never_seen 0.8704
+[    98s] half half_8 rows 47390 traders 9338 val 23615 it_w 285 it_c 285 all 0.8832 band 0.745 all@common 0.8832 band@common 0.745 never_seen 0.8733
+[   103s] half half_9 rows 40823 traders 9338 val 23615 it_w 281 it_c 281 all 0.8837 band 0.7367 all@common 0.8837 band@common 0.7367 never_seen 0.8736
+reproduced lc 50% permutations
+[   103s] === all fit traders on 56 random days
+[   110s] rand56 rand56_0 rows 57483 traders 13195 val 15655 it_w 548 it_c 241 all 0.8847 band 0.7598 all@common 0.888 band@common 0.762 never_seen 0.8759
+[   117s] rand56 rand56_1 rows 51994 traders 11040 val 13335 it_w 499 it_c 430 all 0.8794 band 0.743 all@common 0.88 band@common 0.7443 never_seen 0.8679
+[   123s] rand56 rand56_2 rows 55088 traders 12620 val 14213 it_w 199 it_c 191 all 0.8833 band 0.7437 all@common 0.8834 band@common 0.744 never_seen 0.8738
+[   129s] rand56 rand56_3 rows 56091 traders 13126 val 14543 it_w 577 it_c 473 all 0.8809 band 0.7318 all@common 0.8817 band@common 0.7344 never_seen 0.8711
+[   136s] rand56 rand56_4 rows 54916 traders 11319 val 14399 it_w 351 it_c 281 all 0.8824 band 0.7221 all@common 0.8835 band@common 0.7245 never_seen 0.8716
+[   143s] rand56 rand56_5 rows 58370 traders 13912 val 13923 it_w 293 it_c 348 all 0.8858 band 0.7447 all@common 0.8853 band@common 0.7444 never_seen 0.8754
+[   149s] rand56 rand56_6 rows 57562 traders 13720 val 15577 it_w 224 it_c 170 all 0.8833 band 0.7436 all@common 0.8839 band@common 0.7407 never_seen 0.8744
+[   157s] rand56 rand56_7 rows 54422 traders 13251 val 15641 it_w 350 it_c 369 all 0.8811 band 0.7222 all@common 0.8808 band@common 0.7219 never_seen 0.8699
+[   157s] === all fit traders on alternate days
+[   163s] alternate alt_0 rows 48129 traders 11426 val 11819 it_w 334 it_c 244 all 0.8812 band 0.7212 all@common 0.8821 band@common 0.7213 never_seen 0.8705
+[   169s] alternate alt_1 rows 42074 traders 9330 val 11796 it_w 298 it_c 299 all 0.8773 band 0.7227 all@common 0.8773 band@common 0.7227 never_seen 0.8668
+[   169s] === whole-trader bootstrap of the fit rows of each arm, iterations chosen as in lc
+[   175s] boot_half boot_half_0 rows 46249 traders 5913 val 23615 it_w 114 it_c 114 all 0.8805 band 0.7063 all@common 0.8805 band@common 0.7063 never_seen 0.8707
+[   180s] boot_last56 boot_last56_0 rows 45763 traders 5954 val 12774 it_w 113 it_c 68 all 0.8786 band 0.7418 all@common 0.8773 band@common 0.7355 never_seen 0.8682
+[   187s] boot_first56 boot_first56_0 rows 58074 traders 8385 val 15554 it_w 177 it_c 135 all 0.882 band 0.7336 all@common 0.8822 band@common 0.7302 never_seen 0.8722
+[   192s] boot_half boot_half_1 rows 49465 traders 5978 val 23615 it_w 217 it_c 217 all 0.8791 band 0.7144 all@common 0.8791 band@common 0.7144 never_seen 0.8686
+[   198s] boot_last56 boot_last56_1 rows 49627 traders 5981 val 12774 it_w 149 it_c 61 all 0.8745 band 0.7378 all@common 0.8766 band@common 0.7368 never_seen 0.8632
+[   204s] boot_first56 boot_first56_1 rows 61406 traders 8378 val 15554 it_w 196 it_c 179 all 0.8797 band 0.7289 all@common 0.8801 band@common 0.7292 never_seen 0.8714
+[   209s] boot_half boot_half_2 rows 46896 traders 5865 val 23615 it_w 150 it_c 150 all 0.8823 band 0.7375 all@common 0.8823 band@common 0.7375 never_seen 0.8717
+[   214s] boot_last56 boot_last56_2 rows 48750 traders 5921 val 12774 it_w 121 it_c 66 all 0.8781 band 0.7425 all@common 0.8768 band@common 0.7374 never_seen 0.8678
+[   221s] boot_first56 boot_first56_2 rows 59227 traders 8373 val 15554 it_w 216 it_c 175 all 0.8742 band 0.714 all@common 0.8751 band@common 0.7144 never_seen 0.8633
+[   225s] boot_half boot_half_3 rows 43716 traders 5899 val 23615 it_w 150 it_c 150 all 0.8814 band 0.7161 all@common 0.8814 band@common 0.7161 never_seen 0.8709
+[   231s] boot_last56 boot_last56_3 rows 47385 traders 5921 val 12774 it_w 169 it_c 68 all 0.876 band 0.743 all@common 0.875 band@common 0.7366 never_seen 0.8653
+[   238s] boot_first56 boot_first56_3 rows 59572 traders 8358 val 15554 it_w 257 it_c 159 all 0.8775 band 0.7115 all@common 0.8795 band@common 0.7113 never_seen 0.8677
+[   243s] boot_half boot_half_4 rows 45806 traders 5914 val 23615 it_w 181 it_c 181 all 0.8814 band 0.7351 all@common 0.8814 band@common 0.7351 never_seen 0.8712
+[   248s] boot_last56 boot_last56_4 rows 47933 traders 5964 val 12774 it_w 120 it_c 56 all 0.876 band 0.742 all@common 0.8759 band@common 0.7406 never_seen 0.8645
+[   255s] boot_first56 boot_first56_4 rows 61838 traders 8373 val 15554 it_w 291 it_c 250 all 0.8777 band 0.7253 all@common 0.8778 band@common 0.7255 never_seen 0.8662
+[   260s] boot_half boot_half_5 rows 40090 traders 5891 val 23615 it_w 137 it_c 137 all 0.8803 band 0.719 all@common 0.8803 band@common 0.719 never_seen 0.8708
+[   266s] boot_last56 boot_last56_5 rows 46205 traders 5922 val 12774 it_w 147 it_c 56 all 0.8771 band 0.751 all@common 0.8774 band@common 0.7462 never_seen 0.8662
+[   272s] boot_first56 boot_first56_5 rows 59762 traders 8378 val 15554 it_w 219 it_c 209 all 0.8809 band 0.734 all@common 0.8813 band@common 0.735 never_seen 0.8709
+
+--- summary
+all half (10 perms) mean 0.8818 sd 0.0019 range 0.8795 0.8847 | rand56 (8) mean 0.8826 sd 0.0021 range 0.8794 0.8858 | rolling [0.8771 0.878  0.8798] | alt [0.8812 0.8773]
+   boot_half mean 0.8808 sd 0.0011 [0.8805 0.8791 0.8823 0.8814 0.8814 0.8803]
+   boot_last56 mean 0.8767 sd 0.0015 [0.8786 0.8745 0.8781 0.876  0.876  0.8771]
+   boot_first56 mean 0.8787 sd 0.0028 [0.882  0.8797 0.8742 0.8775 0.8777 0.8809]
+  half(10) mean - last56: +0.0037 trader [+0.0018,+0.0056] P>0 1.00 | day [-0.0027,+0.0106] P>0 0.75
+  half(10) mean - last56, iterations chosen on all validation rows: +0.0036 trader [+0.0014,+0.0056] P>0 1.00 | day [-0.0041,+0.0122] P>0 0.71
+  rand56 mean - last56: +0.0045 trader [+0.0025,+0.0066] P>0 1.00 | day [-0.0018,+0.0118] P>0 0.84
+  half(10) mean - first56: +0.0021 trader [+0.0004,+0.0037] P>0 1.00 | day [-0.0008,+0.0049] P>0 0.95
+  half(10) mean - first56, iterations chosen on all validation rows: +0.0012 trader [-0.0004,+0.0029] P>0 0.93 | day [-0.0013,+0.0040] P>0 0.81
+  rand56 mean - first56: +0.0029 trader [+0.0012,+0.0044] P>0 1.00 | day [+0.0004,+0.0055] P>0 0.97
+  half(10) mean - last56_embargo: +0.0055 trader [+0.0035,+0.0076] P>0 1.00 | day [-0.0020,+0.0150] P>0 0.79
+  half(10) mean - last56_embargo, iterations chosen on all validation rows: +0.0046 trader [+0.0024,+0.0066] P>0 1.00 | day [-0.0028,+0.0131] P>0 0.76
+  rand56 mean - last56_embargo: +0.0063 trader [+0.0038,+0.0084] P>0 1.00 | day [-0.0013,+0.0159] P>0 0.88
+  bootstrap arms: half-last56 +0.0041 (t 5.29), half-first56 +0.0022 (t 1.77), first56-last56 +0.0019 (t 1.48)
+  half(10) mean - last56 = +0.0037; in units of fit spread: 2.26 with sd half 0.0019, sd window from bootstrap 0.0015; perms at or below last56: 0 of 10
+  half(10) mean - first56 = +0.0021; in units of fit spread: 0.74 with sd half 0.0019, sd window from bootstrap 0.0028; perms at or below first56: 2 of 10
+in_band half (10 perms) mean 0.7372 sd 0.0091 range 0.7236 0.7508 | rand56 (8) mean 0.7389 sd 0.0128 range 0.7221 0.7598 | rolling [0.6936 0.7242 0.7305] | alt [0.7212 0.7227]
+   boot_half mean 0.7214 sd 0.0123 [0.7063 0.7144 0.7375 0.7161 0.7351 0.719 ]
+   boot_last56 mean 0.743 sd 0.0043 [0.7418 0.7378 0.7425 0.743  0.742  0.751 ]
+   boot_first56 mean 0.7245 sd 0.0097 [0.7336 0.7289 0.714  0.7115 0.7253 0.734 ]
+  half(10) mean - last56: -0.0018 trader [-0.0189,+0.0111] P>0 0.41 | day [-0.0381,+0.0309] P>0 0.40
+  half(10) mean - last56, iterations chosen on all validation rows: +0.0052 trader [-0.0095,+0.0196] P>0 0.75 | day [-0.0323,+0.0373] P>0 0.54
+  rand56 mean - last56: -0.0001 trader [-0.0178,+0.0151] P>0 0.51 | day [-0.0362,+0.0335] P>0 0.45
+  half(10) mean - first56: +0.0207 trader [+0.0109,+0.0306] P>0 1.00 | day [+0.0051,+0.0360] P>0 0.99
+  half(10) mean - first56, iterations chosen on all validation rows: +0.0214 trader [+0.0113,+0.0314] P>0 1.00 | day [+0.0059,+0.0368] P>0 0.99
+  rand56 mean - first56: +0.0224 trader [+0.0129,+0.0320] P>0 1.00 | day [+0.0065,+0.0371] P>0 1.00
+  half(10) mean - last56_embargo: -0.0008 trader [-0.0170,+0.0145] P>0 0.47 | day [-0.0379,+0.0353] P>0 0.41
+  half(10) mean - last56_embargo, iterations chosen on all validation rows: +0.0053 trader [-0.0106,+0.0208] P>0 0.75 | day [-0.0323,+0.0405] P>0 0.53
+  rand56 mean - last56_embargo: +0.0009 trader [-0.0157,+0.0178] P>0 0.52 | day [-0.0369,+0.0380] P>0 0.42
+  bootstrap arms: half-last56 -0.0216 (t -4.06), half-first56 -0.0031 (t -0.49), first56-last56 -0.0185 (t -4.25)
+  half(10) mean - last56 = -0.0018; in units of fit spread: -0.34 with sd half 0.0091, sd window from bootstrap 0.0043; perms at or below last56: 6 of 10
+  half(10) mean - first56 = +0.0207; in units of fit spread: 2.04 with sd half 0.0091, sd window from bootstrap 0.0097; perms at or below first56: 0 of 10
+never_seen half (10 perms) mean 0.8716 sd 0.0019 range 0.8689 0.8748 | rand56 (8) mean 0.8725 sd 0.0028 range 0.8679 0.8759 | rolling [0.8682 0.869  0.8693] | alt [0.8705 0.8668]
+   boot_half mean 0.8706 sd 0.001 [0.8707 0.8686 0.8717 0.8709 0.8712 0.8708]
+   boot_last56 mean 0.8659 sd 0.0019 [0.8682 0.8632 0.8678 0.8653 0.8645 0.8662]
+   boot_first56 mean 0.8686 sd 0.0035 [0.8722 0.8714 0.8633 0.8677 0.8662 0.8709]
+  half(10) mean - last56: +0.0036 trader [+0.0010,+0.0063] P>0 0.99 | day [-0.0039,+0.0112] P>0 0.69
+  half(10) mean - last56, iterations chosen on all validation rows: +0.0025 trader [-0.0006,+0.0056] P>0 0.94 | day [-0.0049,+0.0101] P>0 0.62
+  rand56 mean - last56: +0.0044 trader [+0.0017,+0.0073] P>0 1.00 | day [-0.0029,+0.0121] P>0 0.76
+  half(10) mean - first56: +0.0027 trader [+0.0002,+0.0048] P>0 0.98 | day [-0.0009,+0.0066] P>0 0.94
+  half(10) mean - first56, iterations chosen on all validation rows: +0.0017 trader [-0.0007,+0.0037] P>0 0.92 | day [-0.0024,+0.0058] P>0 0.82
+  rand56 mean - first56: +0.0035 trader [+0.0014,+0.0054] P>0 1.00 | day [+0.0003,+0.0069] P>0 0.97
+  half(10) mean - last56_embargo: +0.0050 trader [+0.0024,+0.0080] P>0 1.00 | day [-0.0026,+0.0141] P>0 0.74
+  half(10) mean - last56_embargo, iterations chosen on all validation rows: +0.0037 trader [+0.0006,+0.0068] P>0 0.99 | day [-0.0039,+0.0116] P>0 0.70
+  rand56 mean - last56_embargo: +0.0059 trader [+0.0031,+0.0089] P>0 1.00 | day [-0.0017,+0.0150] P>0 0.82
+  bootstrap arms: half-last56 +0.0048 (t 5.38), half-first56 +0.0020 (t 1.37), first56-last56 +0.0028 (t 1.70)
+  half(10) mean - last56 = +0.0036; in units of fit spread: 1.78 with sd half 0.0019, sd window from bootstrap 0.0019; perms at or below last56: 0 of 10
+  half(10) mean - first56 = +0.0027; in units of fit spread: 0.77 with sd half 0.0019, sd window from bootstrap 0.0035; perms at or below first56: 1 of 10
+[   272s] === logistic: random days as the null for last14 and first28 (C chosen on the same days validation rows; also at 0.1)
+[   273s] logit rand 14 0 {'rows': 14227, 'traders': 4033, 'C': 0.1, 'all': 0.8722203042375922, 'band': 0.6412435448390494, 'all01': 0.8722203042375922, 'band01': 0.6412435448390494, 'last_day_offset': 91}
+[   275s] logit rand 14 1 {'rows': 12823, 'traders': 3476, 'C': 0.1, 'all': 0.8784664503148993, 'band': 0.6564918966765219, 'all01': 0.8784664503148993, 'band01': 0.6564918966765219, 'last_day_offset': 89}
+[   276s] logit rand 14 2 {'rows': 12247, 'traders': 3017, 'C': 0.1, 'all': 0.8754962446242429, 'band': 0.7046180430929393, 'all01': 0.8754962446242429, 'band01': 0.7046180430929393, 'last_day_offset': 84}
+[   277s] logit rand 14 3 {'rows': 11909, 'traders': 3663, 'C': 0.1, 'all': 0.8796428659571364, 'band': 0.6841815097413598, 'all01': 0.8796428659571364, 'band01': 0.6841815097413598, 'last_day_offset': 82}
+[   279s] logit rand 14 4 {'rows': 14818, 'traders': 3702, 'C': 10.0, 'all': 0.8635224192408474, 'band': 0.6470017555232882, 'all01': 0.87115423531802, 'band01': 0.6549382938457976, 'last_day_offset': 87}
+[   280s] logit rand 14 5 {'rows': 14245, 'traders': 3751, 'C': 0.1, 'all': 0.8717887131685376, 'band': 0.6941611605202771, 'all01': 0.8717887131685376, 'band01': 0.6941611605202771, 'last_day_offset': 89}
+[   282s] logit rand 14 6 {'rows': 11600, 'traders': 2486, 'C': 0.1, 'all': 0.8823550678663103, 'band': 0.7148636674511291, 'all01': 0.8823550678663103, 'band01': 0.7148636674511291, 'last_day_offset': 91}
+[   283s] logit rand 14 7 {'rows': 11845, 'traders': 3041, 'C': 0.1, 'all': 0.8801586916299121, 'band': 0.7073328067113278, 'all01': 0.8801586916299121, 'band01': 0.7073328067113278, 'last_day_offset': 91}
+[   285s] logit rand 14 8 {'rows': 16291, 'traders': 4455, 'C': 10.0, 'all': 0.8613732956024605, 'band': 0.6325389924945916, 'all01': 0.8680537562603546, 'band01': 0.6403374290750273, 'last_day_offset': 91}
+[   286s] logit rand 14 9 {'rows': 11856, 'traders': 2534, 'C': 0.01, 'all': 0.8820946343859314, 'band': 0.7351883488603654, 'all01': 0.875606301991649, 'band01': 0.719142541817018, 'last_day_offset': 85}
+[   287s] logit rand 14 10 {'rows': 13162, 'traders': 3519, 'C': 0.1, 'all': 0.8737782345915278, 'band': 0.6733565846999463, 'all01': 0.8737782345915278, 'band01': 0.6733565846999463, 'last_day_offset': 84}
+[   289s] logit rand 14 11 {'rows': 11037, 'traders': 3143, 'C': 0.1, 'all': 0.8758874645042027, 'band': 0.6506872937881949, 'all01': 0.8758874645042027, 'band01': 0.6506872937881949, 'last_day_offset': 87}
+[   290s] logit rand 14 12 {'rows': 14816, 'traders': 3090, 'C': 0.01, 'all': 0.8876084434123419, 'band': 0.7388202312137171, 'all01': 0.8833988559881759, 'band01': 0.7151455600490706, 'last_day_offset': 88}
+[   292s] logit rand 14 13 {'rows': 14343, 'traders': 4610, 'C': 0.1, 'all': 0.8726444257287871, 'band': 0.6642680487122856, 'all01': 0.8726444257287871, 'band01': 0.6642680487122856, 'last_day_offset': 87}
+[   293s] logit rand 14 14 {'rows': 12990, 'traders': 2683, 'C': 0.1, 'all': 0.8763810016470133, 'band': 0.6802818679541431, 'all01': 0.8763810016470133, 'band01': 0.6802818679541431, 'last_day_offset': 80}
+[   294s] logit rand 14 15 {'rows': 10665, 'traders': 2715, 'C': 0.1, 'all': 0.8816794260325347, 'band': 0.7140942476783401, 'all01': 0.8816794260325347, 'band01': 0.7140942476783401, 'last_day_offset': 90}
+[   296s] logit rand 14 16 {'rows': 11807, 'traders': 2745, 'C': 0.1, 'all': 0.880597551749886, 'band': 0.6945227910564623, 'all01': 0.880597551749886, 'band01': 0.6945227910564623, 'last_day_offset': 88}
+[   297s] logit rand 14 17 {'rows': 14256, 'traders': 2863, 'C': 0.1, 'all': 0.8829088421671522, 'band': 0.7182848488563857, 'all01': 0.8829088421671522, 'band01': 0.7182848488563857, 'last_day_offset': 76}
+[   299s] logit rand 14 18 {'rows': 16407, 'traders': 3634, 'C': 0.1, 'all': 0.8844891001262851, 'band': 0.7024681442549365, 'all01': 0.8844891001262851, 'band01': 0.7024681442549365, 'last_day_offset': 81}
+[   300s] logit rand 14 19 {'rows': 12003, 'traders': 2958, 'C': 1.0, 'all': 0.8649111303075356, 'band': 0.6625847786253654, 'all01': 0.8684429668755934, 'band01': 0.6524840995957109, 'last_day_offset': 86}
+[   301s] logit rand 14 20 {'rows': 12299, 'traders': 3083, 'C': 1.0, 'all': 0.8764743321627778, 'band': 0.6742548311569562, 'all01': 0.8807653347411072, 'band01': 0.6901343132682395, 'last_day_offset': 86}
+[   303s] logit rand 14 21 {'rows': 12279, 'traders': 2731, 'C': 0.1, 'all': 0.8787329229598096, 'band': 0.6877045010294642, 'all01': 0.8787329229598096, 'band01': 0.6877045010294642, 'last_day_offset': 90}
+[   304s] logit rand 14 22 {'rows': 11537, 'traders': 3206, 'C': 0.1, 'all': 0.8724497726298, 'band': 0.6380042121576293, 'all01': 0.8724497726298, 'band01': 0.6380042121576293, 'last_day_offset': 86}
+[   306s] logit rand 14 23 {'rows': 15852, 'traders': 4936, 'C': 0.1, 'all': 0.8745920011657009, 'band': 0.6721337132463822, 'all01': 0.8745920011657009, 'band01': 0.6721337132463822, 'last_day_offset': 79}
+random 14 days: rows mean 13138; all mean 0.8763 sd 0.0065 range 0.8614..0.8876; band mean 0.6829 sd 0.0304 range 0.6325..0.7388; C [0.01, 0.1, 1.0, 10.0]
+[   308s] logit rand 28 0 {'rows': 22588, 'traders': 4293, 'C': 0.1, 'all': 0.8754434209147334, 'band': 0.6792650790709569, 'all01': 0.8754434209147334, 'band01': 0.6792650790709569, 'last_day_offset': 89}
+[   310s] logit rand 28 1 {'rows': 24133, 'traders': 5035, 'C': 0.01, 'all': 0.887265789464598, 'band': 0.7214565945815207, 'all01': 0.8837852940203542, 'band01': 0.7006592565101897, 'last_day_offset': 90}
+[   312s] logit rand 28 2 {'rows': 29355, 'traders': 7906, 'C': 10.0, 'all': 0.8806993521963234, 'band': 0.6789126201701569, 'all01': 0.882957752946401, 'band01': 0.6883052915226644, 'last_day_offset': 89}
+[   314s] logit rand 28 3 {'rows': 28784, 'traders': 6235, 'C': 10.0, 'all': 0.8750261999281926, 'band': 0.6765780791204293, 'all01': 0.8772691351889892, 'band01': 0.6704257479107549, 'last_day_offset': 86}
+[   316s] logit rand 28 4 {'rows': 27394, 'traders': 7061, 'C': 0.1, 'all': 0.881795442028746, 'band': 0.6889289336334434, 'all01': 0.881795442028746, 'band01': 0.6889289336334434, 'last_day_offset': 81}
+[   318s] logit rand 28 5 {'rows': 29442, 'traders': 8237, 'C': 0.1, 'all': 0.8861150881999796, 'band': 0.7213544900338449, 'all01': 0.8861150881999796, 'band01': 0.7213544900338449, 'last_day_offset': 89}
+[   320s] logit rand 28 6 {'rows': 26108, 'traders': 7650, 'C': 0.1, 'all': 0.8745772046944102, 'band': 0.6682980831474837, 'all01': 0.8745772046944102, 'band01': 0.6682980831474837, 'last_day_offset': 88}
+[   322s] logit rand 28 7 {'rows': 23288, 'traders': 4754, 'C': 0.01, 'all': 0.8861551513535558, 'band': 0.7272231754535193, 'all01': 0.884957023346242, 'band01': 0.7193624736636641, 'last_day_offset': 86}
+[   324s] logit rand 28 8 {'rows': 29114, 'traders': 9371, 'C': 1.0, 'all': 0.8666109709791775, 'band': 0.651665161067228, 'all01': 0.8687304188255531, 'band01': 0.6422066490832399, 'last_day_offset': 90}
+[   326s] logit rand 28 9 {'rows': 26700, 'traders': 5799, 'C': 0.1, 'all': 0.8813186708043872, 'band': 0.6999568883663019, 'all01': 0.8813186708043872, 'band01': 0.6999568883663019, 'last_day_offset': 90}
+[   329s] logit rand 28 10 {'rows': 28436, 'traders': 6981, 'C': 1.0, 'all': 0.8842164133102015, 'band': 0.7296297528998154, 'all01': 0.885727886551794, 'band01': 0.7292617641637983, 'last_day_offset': 87}
+[   331s] logit rand 28 11 {'rows': 26190, 'traders': 6190, 'C': 0.1, 'all': 0.8809075587897628, 'band': 0.7110375076890001, 'all01': 0.8809075587897628, 'band01': 0.7110375076890001, 'last_day_offset': 81}
+[   333s] logit rand 28 12 {'rows': 27855, 'traders': 7518, 'C': 0.1, 'all': 0.8823877178528529, 'band': 0.686532554640736, 'all01': 0.8823877178528529, 'band01': 0.686532554640736, 'last_day_offset': 90}
+[   336s] logit rand 28 13 {'rows': 28861, 'traders': 6463, 'C': 0.1, 'all': 0.8758095734944855, 'band': 0.6816886739746498, 'all01': 0.8758095734944855, 'band01': 0.6816886739746498, 'last_day_offset': 91}
+[   338s] logit rand 28 14 {'rows': 28286, 'traders': 7434, 'C': 10.0, 'all': 0.8770041958831237, 'band': 0.6736647211290627, 'all01': 0.8777014944790188, 'band01': 0.6616973895392128, 'last_day_offset': 91}
+[   340s] logit rand 28 15 {'rows': 27126, 'traders': 6857, 'C': 10.0, 'all': 0.8786815628068342, 'band': 0.7018235915604242, 'all01': 0.8804311900093523, 'band01': 0.6912596737624687, 'last_day_offset': 90}
+random 28 days: rows mean 27104; all mean 0.8796 sd 0.0054 range 0.8666..0.8873; band mean 0.6936 sd 0.0232 range 0.6517..0.7296; C [0.01, 0.1, 1.0, 10.0]
+last14 (0.8834) minus mean random 14 days all: +0.0071 trader [+0.0054,+0.0088] P>0 1.00 | day [+0.0022,+0.0117] P>0 0.99; share of draws at or above last14: 0.08
+last14 (0.7261) minus mean random 14 days band: +0.0433 trader [+0.0284,+0.0594] P>0 1.00 | day [+0.0209,+0.0639] P>0 1.00
+first28 (0.8776) minus mean random 28 days all: -0.0020 trader [-0.0037,-0.0005] P>0 0.00 | day [-0.0048,+0.0009] P>0 0.10; share of draws at or above first28: 0.62
+first28 (0.6875) minus mean random 28 days band: -0.0061 trader [-0.0209,+0.0083] P>0 0.17 | day [-0.0290,+0.0175] P>0 0.28
+last28 (0.8834) minus mean random 28 days all: +0.0038 trader [+0.0023,+0.0057] P>0 1.00 | day [-0.0015,+0.0089] P>0 0.92; share of draws at or above last28: 0.25
+last28 (0.7177) minus mean random 28 days band: +0.0241 trader [+0.0090,+0.0418] P>0 1.00 | day [-0.0052,+0.0514] P>0 0.94
+[   340s] done
